@@ -1,12 +1,17 @@
 // @ts-check
 
-// TODO : importer calculateOutput depuis ../catalyseur/catalyseur.js
+import { calculateOutput } from "../catalyseur/catalyseur";
 
 /**
  * Crée un réservoir vide.
  */
 export function createReservoir(name, capacity) {
-  // TODO
+  return {
+    name: name,
+    capacity: capacity,
+    level: 0,
+    history: [],
+  };
 }
 
 /**
@@ -14,7 +19,14 @@ export function createReservoir(name, capacity) {
  * Le réservoir reçu est modifié.
  */
 export function fillReservoir(reservoir, amount) {
-  // TODO
+  let quantityAdded = 0;
+  if (amount <= 0) throw new Error("Quantité invalide");
+  if (reservoir.level + amount <= reservoir.capacity) quantityAdded = amount;
+  else quantityAdded = reservoir.capacity - reservoir.level;
+
+  reservoir.level += quantityAdded;
+  if (quantityAdded > 0) reservoir.history.push(quantityAdded);
+  return quantityAdded;
 }
 
 /**
@@ -22,7 +34,14 @@ export function fillReservoir(reservoir, amount) {
  * Le réservoir reçu est modifié.
  */
 export function drainReservoir(reservoir, amount) {
-  // TODO
+  let quantityRemoved = 0;
+  if (amount <= 0) throw new Error("Quantité invalide");
+  if (reservoir.level - amount >= 0) quantityRemoved = amount;
+  else quantityRemoved = reservoir.level;
+
+  reservoir.level -= quantityRemoved;
+  if (quantityRemoved > 0) reservoir.history.push(-quantityRemoved);
+  return quantityRemoved;
 }
 
 /**
@@ -30,7 +49,14 @@ export function drainReservoir(reservoir, amount) {
  * Les réservoirs reçus sont modifiés.
  */
 export function applyLeak(reservoirs, loss) {
-  // TODO
+  for (let reservoir of reservoirs) {
+    let newLevel = calculateOutput(reservoir.level, loss);
+    if (newLevel < 0) newLevel = 0;
+
+    if (newLevel - reservoir.level == 0)
+      reservoir.history.push(newLevel - reservoir.level);
+    reservoir.level = newLevel;
+  }
 }
 
 /**
