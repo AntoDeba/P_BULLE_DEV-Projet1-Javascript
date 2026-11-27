@@ -72,18 +72,6 @@ export function compareFormulas(first, second) {
  * Fusionne deux formules en une nouvelle formule, sans modifier les originales.
  */
 export function fuseFormulas(name, first, second) {
-  let bestOne = compareFormulas(first, second).strongest;
-  let mergedArray;
-  if (bestOne === first.name)
-    mergedArray = [...first.ingredients, ...second.ingredients];
-  if (bestOne === second.name)
-    mergedArray = [...second.ingredients, ...first.ingredients];
-
-  let energy = second.energy + first.energy;
-
-  return {
-    name: name,
-    ingredients: mergedArray,
-    energy: energy,
-  };
+  let mergedArray = [...first.ingredients, ...second.ingredients];
+  return createFormula(name, ...mergedArray);
 }
