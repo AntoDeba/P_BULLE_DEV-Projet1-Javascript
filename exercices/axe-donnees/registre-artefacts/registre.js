@@ -1,5 +1,11 @@
 // @ts-check
 
+import { artifactLabel, createArtifact } from "../fiches-artefacts/artefacts";
+import {
+  isArchiveCode,
+  normalizeArtifactName,
+} from "../inventaire-archives/inventaire";
+
 // TODO : importer createArtifact et artifactLabel depuis ../fiches-artefacts/artefacts.js
 // TODO : importer isArchiveCode et normalizeArtifactName depuis ../inventaire-archives/inventaire.js
 
@@ -7,14 +13,29 @@
  * Transforme une ligne du registre en fiche d'artefact.
  */
 export function parseEntry(line) {
-  // TODO
+  let arr = line.split(";");
+  for (let i = 0; i < arr.length; i++) arr[i] = arr[i].trim();
+
+  if (isArchiveCode(arr[0]) === false)
+    throw new Error(`Code invalide : ${arr[0]}`);
+
+  if (arr[2] != Number(arr[2]))
+    throw new Error(`Puissance invalide : ${arr[1]}`);
+
+  return createArtifact(Number(arr[0].split("-")[1]), arr[1], Number(arr[2]));
 }
 
 /**
  * Construit le registre à partir d'un texte de plusieurs lignes.
  */
 export function buildRegistry(text) {
-  // TODO
+  let arr = text.split("\n");
+  for (let i = arr.length - 1; i >= 0; i--) {
+    if (arr[i] != "") arr[i] = parseEntry(arr[i]);
+    else arr.splice(i, 1);
+  }
+
+  return arr;
 }
 
 /**
