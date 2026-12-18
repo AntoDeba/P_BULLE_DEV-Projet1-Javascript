@@ -4,33 +4,45 @@
  * Charge un fragment fourni par une fonction asynchrone.
  */
 export async function loadFragment(loader) {
-  // TODO
+  return await loader();
 }
 
 /**
  * Charge un fragment et construit son message de statut.
  */
 export async function fragmentStatus(loader) {
-  // TODO
+  return `Fragment reçu : ${await loader()}`;
 }
 
 /**
  * Charge un fragment et gère une éventuelle erreur.
  */
 export async function safeLoad(loader) {
-  // TODO
+  try {
+    return await loader();
+  } catch {
+    return "Fragment indisponible";
+  }
 }
 
 /**
  * Charge deux fragments successivement.
  */
 export async function loadSequence(firstLoader, secondLoader) {
-  // TODO
+  let first = await firstLoader();
+  let second = await secondLoader();
+
+  return [first, second];
 }
 
 /**
  * Vérifie l'état d'un portail distant et gère les erreurs.
  */
 export async function openPortal(loader) {
-  // TODO
+  try {
+    if (await loader()) return "Portail ouvert";
+    return "Portail fermé";
+  } catch {
+    return "Erreur temporelle";
+  }
 }
