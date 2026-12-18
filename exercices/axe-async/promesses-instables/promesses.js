@@ -4,33 +4,38 @@
  * Crée une promesse immédiatement résolue avec un message.
  */
 export function createSignal(message) {
-  // TODO
+  return new Promise((resolve, reject) => resolve(message));
 }
 
 /**
  * Retourne une valeur après un délai.
  */
 export function delayValue(value, delay) {
-  // TODO
+  return new Promise((resolve, reject) =>
+    setTimeout(() => resolve(value), delay),
+  );
 }
 
 /**
  * Vérifie un code temporel.
  */
 export function checkTemporalCode(code) {
-  // TODO
+  return new Promise((resolve, reject) => {
+    if (code === "NYX") resolve("Code accepté");
+    reject(new Error("Code refusé"));
+  });
 }
 
 /**
  * Prépare un message à partir d'un signal asynchrone.
  */
 export function prepareMessage(message) {
-  // TODO
+  return createSignal(message).then((value) => `Signal : ${value}`);
 }
 
 /**
  * Vérifie un code et transforme un rejet en message de refus.
  */
 export function safeTemporalCode(code) {
-  // TODO
+  return checkTemporalCode(code).catch((value) => "Code refusé");
 }
