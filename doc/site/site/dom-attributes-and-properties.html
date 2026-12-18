@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attributs et propriétés — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details open><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details open><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html" class="current"><span class="num">1.6</span><span>Attributs et propriétés</span></a><ul class="toc"><li><a href="#proprietes-dom">Propriétés DOM</a></li><li><a href="#attributs-html">Attributs HTML</a></li><li><a href="#synchronisation-des-attributs-de-propriete">Synchronisation des attributs de propriété</a></li><li><a href="#les-proprietes-dom-sont-typees">Les propriétés DOM sont typées</a></li><li><a href="#attributs-non-standard-dataset">Attributs non standard, dataset</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="ui.html">Navigateur : Document, Évènements, Interfaces</a> <span>›</span> <a href="document.html">Document</a></nav>
+<h1>Attributs et propriétés</h1>
+<p>Lorsque le navigateur charge la page, il &quot;lit&quot; (un autre mot: &quot;analyse&quot;) le code HTML et en génère des objets DOM. Pour les nœuds éléments, la plupart des attributs HTML standards deviennent automatiquement des propriétés des objets DOM.</p>
+<p>Par exemple, si la balise est <code>&lt;body id=&quot;page&quot;&gt;</code>, alors l'objet DOM a <code>body.id=&quot;page&quot;</code>.</p>
+<p>Mais le mapping des propriétés d'attribut ne se fait pas un à un ! Dans ce chapitre, nous ferons attention à séparer ces deux notions, pour voir comment travailler avec elles, quand elles sont identiques et quand elles sont différentes.</p>
+<h2 id="proprietes-dom">Propriétés DOM</h2>
+<p>Nous avons déjà vu des propriétés DOM intégrées. Il y en a beaucoup. Mais techniquement, personne ne nous limite et s'il n'y en a pas assez, nous pouvons ajouter les nôtres.</p>
+<p>Les nœuds DOM sont des objets JavaScript normaux. Nous pouvons les modifier.</p>
+<p>Par exemple, créons une nouvelle propriété dans <code>document.body</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">myData</span> = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;Caesar&#x27;</span>,
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;Imperator&#x27;</span>
+};
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">myData</span>.<span class="hljs-property">title</span>); <span class="hljs-comment">// Imperator</span></code></pre></div>
+<p>Nous pouvons également ajouter une méthode :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">sayTagName</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">tagName</span>);
+};
+
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">sayTagName</span>(); <span class="hljs-comment">// BODY (la valeur de &quot;this&quot; dans la méthode est document.body)</span></code></pre></div>
+<p>Nous pouvons également modifier des prototypes intégrés comme <code>Element.prototype</code> et ajouter de nouvelles méthodes à tous les éléments :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title class_">Element</span>.<span class="hljs-property"><span class="hljs-keyword">prototype</span></span>.<span class="hljs-property">sayHi</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, I&#x27;m <span class="hljs-subst">${<span class="hljs-variable language_">this</span>.tagName}</span>`</span>);
+};
+
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span>.<span class="hljs-title function_">sayHi</span>(); <span class="hljs-comment">// Hello, I&#x27;m HTML</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">sayHi</span>(); <span class="hljs-comment">// Hello, I&#x27;m BODY</span></code></pre></div>
+<p>Ainsi, les propriétés et méthodes DOM se comportent comme celles des objets JavaScript normaux :</p>
+<ul>
+<li>Ils peuvent avoir n'importe quelle valeur.</li>
+<li>Ils sont sensibles à la casse (écrivez <code>elem.nodeType</code>, pas <code>elem.NoDeTyPe</code>).</li>
+</ul>
+<h2 id="attributs-html">Attributs HTML</h2>
+<p>En HTML, les balises peuvent avoir des attributs. Lorsque le navigateur analyse le code HTML pour créer des objets DOM pour les balises, il reconnaît les attributs * standard * et crée des propriétés DOM à partir d'elles.</p>
+<p>Ainsi, lorsqu'un élément a <code>id</code> ou un autre attribut <em>standard</em>, la propriété correspondante est créée. Mais cela ne se produit pas si l'attribut n'est pas standard.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">body</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;test&quot;</span> <span class="hljs-attr">something</span>=<span class="hljs-string">&quot;non-standard&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">id</span>); <span class="hljs-comment">// test</span>
+</span><mark><span class="language-javascript">    <span class="hljs-comment">// l&#x27;attribut non standard ne donne pas de propriété</span>
+    <span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">something</span>); <span class="hljs-comment">// undefined</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span></code></pre></div>
+<p>Veuillez noter qu'un attribut standard pour un élément peut être inconnu pour un autre. Par exemple, <code>&quot;type&quot;</code> est standard pour <code>&lt;input&gt;</code> (<a href="https://html.spec.whatwg.org/#htmlinputelement" target="_blank" rel="noopener">HTMLInputElement</a>), mais pas pour <code>&lt;body&gt;</code> (<a href="https://html.spec.whatwg.org/#htmlbodyelement" target="_blank" rel="noopener">HTMLBodyElement</a>). Les attributs standard sont décrits dans la spécification de la classe d'élément correspondante.</p>
+<p>Ici, nous pouvons le voir :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">body</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;body&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;...&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;input&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-title function_">alert</span>(input.<span class="hljs-property">type</span>); <span class="hljs-comment">// text</span>
+</span><mark><span class="language-javascript">    <span class="hljs-title function_">alert</span>(body.<span class="hljs-property">type</span>); <span class="hljs-comment">// undefined: Propriété DOM non créée, car non standard</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span></code></pre></div>
+<p>Donc, si un attribut n'est pas standard, il n'y aura pas de propriété DOM pour lui. Existe-t-il un moyen d'accéder à ces attributs ?</p>
+<p>Bien sûr, tous les attributs sont accessibles en utilisant les méthodes suivantes :</p>
+<ul>
+<li><code>elem.hasAttribute(name)</code> -- vérifie l'existence.</li>
+<li><code>elem.getAttribute(name)</code> -- obtient la valeur.</li>
+<li><code>elem.setAttribute(name, value)</code> -- définit la valeur.</li>
+<li><code>elem.removeAttribute(name)</code> -- supprime l'attribut.</li>
+</ul>
+<p>Ces méthodes fonctionnent exactement avec ce qui est écrit en HTML.</p>
+<p>On peut aussi lire tous les attributs en utilisant <code>elem.attributes</code> : une collection d'objets qui appartiennent à une classe intégrée <a href="https://dom.spec.whatwg.org/#attr" target="_blank" rel="noopener">Attr</a>,avec <code>name</code> et la propriété <code>value</code>.</p>
+<p>Voici une démonstration de la lecture d'une propriété non standard :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">body</span> <span class="hljs-attr">something</span>=<span class="hljs-string">&quot;non-standard&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">    <span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&#x27;something&#x27;</span>)); <span class="hljs-comment">// non-standard</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span></code></pre></div>
+<p>Les attributs HTML ont les fonctionnalités suivantes :</p>
+<ul>
+<li>Leur nom est insensible à la casse (<code>id</code> est identique à <code>ID</code>).</li>
+<li>Leurs valeurs sont toujours des chaînes de caractères.</li>
+</ul>
+<p>Voici une démonstration détaillée de l'utilisation des attributs :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span> <span class="hljs-attr">about</span>=<span class="hljs-string">&quot;Elephant&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-title function_">alert</span>( elem.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&#x27;About&#x27;</span>) ); <span class="hljs-comment">// (1) &#x27;Elephant&#x27;, lecture</span>
+
+    elem.<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">&#x27;Test&#x27;</span>, <span class="hljs-number">123</span>); <span class="hljs-comment">// (2), écriture</span>
+
+    <span class="hljs-title function_">alert</span>( elem.<span class="hljs-property">outerHTML</span> ); <span class="hljs-comment">// (3), voir si l&#x27;attribut est en HTML (oui)</span>
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> attr <span class="hljs-keyword">of</span> elem.<span class="hljs-property">attributes</span>) { <span class="hljs-comment">// (4) lister tout</span>
+      <span class="hljs-title function_">alert</span>( <span class="hljs-string">`<span class="hljs-subst">${attr.name}</span> = <span class="hljs-subst">${attr.value}</span>`</span> );
+    }
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span></code></pre></div>
+<p>Veuillez noter :</p>
+<ol>
+<li><code>getAttribute('About')</code> -- la première lettre est en majuscules ici, et en HTML tout est en minuscules. Mais cela n'a pas d'importance: les noms d'attribut ne sont pas sensibles à la casse.</li>
+<li>Nous pouvons assigner n'importe quoi à un attribut, mais il devient une chaîne. Nous avons donc ici <code>&quot;123&quot;</code> comme valeur.</li>
+<li>Tous les attributs, y compris ceux que nous définissons, sont visibles dans <code>outerHTML</code>.</li>
+<li>La collection <code>attributes</code> est itérable et possède tous les attributs de l'élément (standard et non standard) en tant qu'objets avec les propriétés <code>name</code> et <code>value</code>.</li>
+</ol>
+<h2 id="synchronisation-des-attributs-de-propriete">Synchronisation des attributs de propriété</h2>
+<p>Lorsqu'un attribut standard change, la propriété correspondante est automatiquement mise à jour et (à quelques exceptions près) vice versa.</p>
+<p>Dans l'exemple ci-dessous, <code>id</code> est modifié en tant qu'attribut, et nous pouvons également voir la propriété modifiée. Et puis la même chose à l'envers :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> input = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;input&#x27;</span>);
+
+  <span class="hljs-comment">// attribute =&gt; property</span>
+  input.<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">&#x27;id&#x27;</span>, <span class="hljs-string">&#x27;id&#x27;</span>);
+  <span class="hljs-title function_">alert</span>(input.<span class="hljs-property">id</span>); <span class="hljs-comment">// id (mis à jour)</span>
+
+  <span class="hljs-comment">// property =&gt; attribute</span>
+  input.<span class="hljs-property">id</span> = <span class="hljs-string">&#x27;newId&#x27;</span>;
+  <span class="hljs-title function_">alert</span>(input.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&#x27;id&#x27;</span>)); <span class="hljs-comment">// newId (mis à jour)</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Mais il y a des exclusions, par exemple <code>input.value</code> se synchronise uniquement de l'attribut -&gt; vers la propriété, mais pas dans l'autre sens :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> input = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;input&#x27;</span>);
+
+  <span class="hljs-comment">// attribute =&gt; property</span>
+  input.<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">&#x27;value&#x27;</span>, <span class="hljs-string">&#x27;text&#x27;</span>);
+  <span class="hljs-title function_">alert</span>(input.<span class="hljs-property">value</span>); <span class="hljs-comment">// text</span>
+
+</span><mark><span class="language-javascript">  <span class="hljs-comment">// NOT property =&gt; attribute</span>
+  input.<span class="hljs-property">value</span> = <span class="hljs-string">&#x27;newValue&#x27;</span>;
+  <span class="hljs-title function_">alert</span>(input.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&#x27;value&#x27;</span>)); <span class="hljs-comment">// text (non mis à jour !)</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Dans l'exemple ci-dessus :</p>
+<ul>
+<li>La modification de l'attribut <code>value</code> met à jour la propriété.</li>
+<li>Mais le changement de propriété n'affecte pas l'attribut.</li>
+</ul>
+<p>Cette &quot;fonctionnalité&quot; peut en fait être utile, car les actions de l'utilisateur peuvent entraîner des changements de <code>value</code>, puis après cela, si nous voulons récupérer la valeur &quot;d'origine&quot; du HTML, c'est dans l'attribut.</p>
+<h2 id="les-proprietes-dom-sont-typees">Les propriétés DOM sont typées</h2>
+<p>Les propriétés DOM ne sont pas toujours des chaînes de caractères. Par exemple, la propriété <code>input.checked</code> (pour les cases à cocher) est un booléen :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;input&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">checked</span>&gt;</span> checkbox
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-title function_">alert</span>(input.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&#x27;checked&#x27;</span>)); <span class="hljs-comment">// la valeur d&#x27;attribut est une chaîne de caractères vide</span>
+  <span class="hljs-title function_">alert</span>(input.<span class="hljs-property">checked</span>); <span class="hljs-comment">// la valeur de la propriété est : true</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Il y a d'autres exemples. L'attribut <code>style</code> est une chaîne de caractères, mais la propriété <code>style</code> est un objet :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;div&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;color:red;font-size:120%&quot;</span>&gt;</span>Hello<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// string</span>
+  <span class="hljs-title function_">alert</span>(div.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&#x27;style&#x27;</span>)); <span class="hljs-comment">// color:red;font-size:120%</span>
+
+  <span class="hljs-comment">// object</span>
+  <span class="hljs-title function_">alert</span>(div.<span class="hljs-property">style</span>); <span class="hljs-comment">// [object CSSStyleDeclaration]</span>
+  <span class="hljs-title function_">alert</span>(div.<span class="hljs-property">style</span>.<span class="hljs-property">color</span>); <span class="hljs-comment">// red</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Cependant la plupart des propriétés sont des chaînes de caractères.</p>
+<p>Très rarement, même si un type de propriété DOM est une chaîne de caractères, il peut différer de l'attribut. Par exemple, la propriété DOM <code>href</code> est toujours une URL <em>complète</em>, même si l'attribut contient une URL relative ou juste un <code>#hash</code>.</p>
+<p>Voici un exemple :</p>
+<div class="code" data-lang="html" data-run data-height="30"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;a&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#hello&quot;</span>&gt;</span>link<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// attribute</span>
+  <span class="hljs-title function_">alert</span>(a.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&#x27;href&#x27;</span>)); <span class="hljs-comment">// #hello</span>
+
+  <span class="hljs-comment">// property</span>
+  <span class="hljs-title function_">alert</span>(a.<span class="hljs-property">href</span> ); <span class="hljs-comment">// full URL in the form http://site.com/page#hello</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Si nous avons besoin de la valeur de <code>href</code> ou de tout autre attribut exactement comme écrit dans le HTML, nous pouvons utiliser <code>getAttribute</code>.</p>
+<h2 id="attributs-non-standard-dataset">Attributs non standard, dataset</h2>
+<p>Lors de l'écriture HTML, nous utilisons beaucoup d'attributs standard. Mais qu'en est-il des modèles non standard et personnalisés ? Voyons d'abord s'ils sont utiles ou non? Pourquoi ?</p>
+<p>Parfois, des attributs non standard sont utilisés pour transmettre des données personnalisées de HTML à JavaScript ou pour &quot;marquer&quot; des éléments HTML pour JavaScript.</p>
+<p>Comme ceci :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-comment">&lt;!-- mark the div to show &quot;name&quot; here --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> </span><mark><span class="hljs-tag"><span class="hljs-attr">show-info</span>=<span class="hljs-string">&quot;name&quot;</span></span></mark><span class="hljs-tag">&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-comment">&lt;!-- and age here --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> </span><mark><span class="hljs-tag"><span class="hljs-attr">show-info</span>=<span class="hljs-string">&quot;age&quot;</span></span></mark><span class="hljs-tag">&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// le code trouve un élément avec la marque et montre ce qui est demandé</span>
+  <span class="hljs-keyword">let</span> user = {
+    <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete&quot;</span>,
+    <span class="hljs-attr">age</span>: <span class="hljs-number">25</span>
+  };
+
+  <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> div <span class="hljs-keyword">of</span> <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;[show-info]&#x27;</span>)) {
+    <span class="hljs-comment">// insert the corresponding info into the field</span>
+    <span class="hljs-keyword">let</span> field = div.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&#x27;show-info&#x27;</span>);
+    div.<span class="hljs-property">innerHTML</span> = user[field]; <span class="hljs-comment">// d&#x27;abord Pete dans &quot;name&quot;, puis 25 dans &quot;age&quot;</span>
+  }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Ils peuvent également être utilisés pour styliser un élément.</p>
+<p>Par exemple, ici pour la commande de l'état de l'attribut, <code>order-state</code> est utilisé :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+  <span class="hljs-comment">/* les styles reposent sur l&#x27;attribut personnalisé &quot;order-state&quot; */</span>
+  <span class="hljs-selector-class">.order</span><span class="hljs-selector-attr">[order-state=<span class="hljs-string">&quot;new&quot;</span>]</span> {
+    <span class="hljs-attribute">color</span>: green;
+  }
+
+  <span class="hljs-selector-class">.order</span><span class="hljs-selector-attr">[order-state=<span class="hljs-string">&quot;pending&quot;</span>]</span> {
+    <span class="hljs-attribute">color</span>: blue;
+  }
+
+  <span class="hljs-selector-class">.order</span><span class="hljs-selector-attr">[order-state=<span class="hljs-string">&quot;canceled&quot;</span>]</span> {
+    <span class="hljs-attribute">color</span>: red;
+  }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;order&quot;</span> <span class="hljs-attr">order-state</span>=<span class="hljs-string">&quot;new&quot;</span>&gt;</span>
+  A new order.
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;order&quot;</span> <span class="hljs-attr">order-state</span>=<span class="hljs-string">&quot;pending&quot;</span>&gt;</span>
+  A pending order.
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;order&quot;</span> <span class="hljs-attr">order-state</span>=<span class="hljs-string">&quot;canceled&quot;</span>&gt;</span>
+  A canceled order.
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>Pourquoi l'utilisation d'un attribut serait-elle préférable à des classes comme <code>.order-state-new</code>, <code>.order-state-pending</code>, <code>order-state-canceled</code> ?</p>
+<p>Parce qu'un attribut est plus pratique à gérer. L'état peut être changé aussi facilement que :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// un peu plus simple que de supprimer l&#x27;ancienne / ajouter une nouvelle classe</span>
+div.<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">&#x27;order-state&#x27;</span>, <span class="hljs-string">&#x27;canceled&#x27;</span>);</code></pre></div>
+<p>Mais il peut y avoir un problème possible avec les attributs personnalisés. Que se passe-t-il si nous utilisons un attribut non standard selon nos besoins et que plus tard le standard l'introduit et lui fait faire quelque chose ? Le langage HTML est vivant, il grandit et de plus en plus d'attributs semblent répondre aux besoins des développeurs. Il peut y avoir des effets inattendus dans ce cas.</p>
+<p>Pour éviter les conflits, il existe les attributs <a href="https://html.spec.whatwg.org/#embedding-custom-non-visible-data-with-the-data-*-attributes" target="_blank" rel="noopener">data-*</a>.</p>
+<p><strong>Tous les attributs commençant par &quot;data-&quot; sont réservés à l'usage des programmeurs. Ils sont disponibles dans la propriété <code>dataset</code>.</strong></p>
+<p>Par exemple, si un <code>elem</code> a un attribut nommé <code>&quot;data-about&quot;</code>, il est disponible en tant que <code>elem.dataset.about</code>.</p>
+<p>Comme ceci :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">body</span> <span class="hljs-attr">data-about</span>=<span class="hljs-string">&quot;Elephants&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">dataset</span>.<span class="hljs-property">about</span>); <span class="hljs-comment">// Elephants</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Les attributs de plusieurs mots comme <code>data-order-state</code> deviennent camel-cased : <code>dataset.orderState</code>.</p>
+<p>Voici un exemple d'&quot;order state&quot; réécrit :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+  <span class="hljs-selector-class">.order</span><span class="hljs-selector-attr">[data-order-state=<span class="hljs-string">&quot;new&quot;</span>]</span> {
+    <span class="hljs-attribute">color</span>: green;
+  }
+
+  <span class="hljs-selector-class">.order</span><span class="hljs-selector-attr">[data-order-state=<span class="hljs-string">&quot;pending&quot;</span>]</span> {
+    <span class="hljs-attribute">color</span>: blue;
+  }
+
+  <span class="hljs-selector-class">.order</span><span class="hljs-selector-attr">[data-order-state=<span class="hljs-string">&quot;canceled&quot;</span>]</span> {
+    <span class="hljs-attribute">color</span>: red;
+  }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;order&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;order&quot;</span> <span class="hljs-attr">data-order-state</span>=<span class="hljs-string">&quot;new&quot;</span>&gt;</span>
+  A new order.
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// read</span>
+  <span class="hljs-title function_">alert</span>(order.<span class="hljs-property">dataset</span>.<span class="hljs-property">orderState</span>); <span class="hljs-comment">// new</span>
+
+  <span class="hljs-comment">// modify</span>
+  order.<span class="hljs-property">dataset</span>.<span class="hljs-property">orderState</span> = <span class="hljs-string">&quot;pending&quot;</span>; <span class="hljs-comment">// (*)</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>L'utilisation des attributs <code>data- *</code> est un moyen valide et sûr de transmettre des données personnalisées.</p>
+<p>Veuillez noter que nous pouvons non seulement lire, mais également modifier les attributs de données. Ensuite, CSS met à jour la vue en conséquence : dans l'exemple ci-dessus, la dernière ligne <code>(*)</code> change la couleur en bleu.</p>
+<h2 id="resume">Résumé</h2>
+<ul>
+<li>Les attributs - sont ce qui est écrit en HTML.</li>
+<li>Les propriétés - sont ce qui se trouve dans les objets DOM.</li>
+</ul>
+<p>Une petite comparaison :</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Propriétés</th>
+<th>Attributs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>N'importe quelle valeur, les propriétés standards ont des types décrits dans la spécification</td>
+<td>Une chaîne de caractères</td>
+</tr>
+<tr>
+<td>Nom</td>
+<td>Le nom est sensible à la casse</td>
+<td>Le nom n'est pas sensible à la casse</td>
+</tr>
+</tbody>
+</table>
+<p>Les méthodes de travail avec les attributs sont les suivantes :</p>
+<ul>
+<li><code>elem.hasAttribute(name)</code> -- pour vérifier l'existence.</li>
+<li><code>elem.getAttribute(name)</code> -- pour obtenir la valeur.</li>
+<li><code>elem.setAttribute(name, value)</code> -- pour définir la valeur.</li>
+<li><code>elem.removeAttribute(name)</code> -- pour supprimer l'attribut.</li>
+<li><code>elem.attributes</code> est une collection de tous les attributs.</li>
+</ul>
+<p>Pour la plupart des situations, l'utilisation des propriétés DOM est préférable. Nous devons nous référer aux attributs uniquement lorsque les propriétés DOM ne nous conviennent pas, lorsque nous avons besoin exactement d'attributs, par exemple :</p>
+<ul>
+<li>Nous avons besoin d'un attribut non standard. Mais s'il commence par <code>data-</code>, alors nous devrions utiliser <code>dataset</code>.</li>
+<li>Nous voulons lire la valeur &quot;telle qu'elle est écrite&quot; en HTML. La valeur de la propriété DOM peut être différente, par exemple la propriété <code>href</code> est toujours une URL complète, et nous pouvons vouloir obtenir la valeur &quot;originale&quot;.</li>
+</ul>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-get-user-attribute"><div class="task-h"><h3><a href="#task-get-user-attribute">Obtenez l'attribut</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Écrivez le code pour sélectionner l'élément avec l'attribut <code>data-widget-name</code> dans le document et pour lire sa valeur.</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">data-widget-name</span>=<span class="hljs-string">&quot;menu&quot;</span>&gt;</span>Choose the genre<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-comment">/* your code */</span>
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="html" data-run data-height="100"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">data-widget-name</span>=<span class="hljs-string">&quot;menu&quot;</span>&gt;</span>Choose the genre<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-comment">// getting it</span>
+    <span class="hljs-keyword">let</span> elem = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;[data-widget-name]&#x27;</span>);
+
+    <span class="hljs-comment">// reading the value</span>
+    <span class="hljs-title function_">alert</span>(elem.<span class="hljs-property">dataset</span>.<span class="hljs-property">widgetName</span>);
+    <span class="hljs-comment">// or</span>
+    <span class="hljs-title function_">alert</span>(elem.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&#x27;data-widget-name&#x27;</span>));
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</details></div><div class="task" id="task-yellow-links"><div class="task-h"><h3><a href="#task-yellow-links">Rendre les liens externes orange</a></h3><span class="importance" title="Importance de 1 à 5">importance : 3</span></div><p>Mettez tous les liens externes en orange en modifiant leur propriété <code>style</code>.</p>
+<p>Un lien est externe si :</p>
+<ul>
+<li>Son <code>href</code> contient <code>://</code></li>
+<li>Mais ne commence pas par <code>http://internal.com</code>.</li>
+</ul>
+<p>Exemple :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;list&quot;</span>&gt;</span>the list<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;http://google.com&quot;</span>&gt;</span>http://google.com<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/tutorial&quot;</span>&gt;</span>/tutorial.html<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;local/path&quot;</span>&gt;</span>local/path<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;ftp://ftp.com/my.zip&quot;</span>&gt;</span>ftp://ftp.com/my.zip<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;http://nodejs.org&quot;</span>&gt;</span>http://nodejs.org<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;http://internal.com/test&quot;</span>&gt;</span>http://internal.com/test<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// setting style for a single link</span>
+  <span class="hljs-keyword">let</span> link = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;a&#x27;</span>);
+  link.<span class="hljs-property">style</span>.<span class="hljs-property">color</span> = <span class="hljs-string">&#x27;orange&#x27;</span>;
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Le résultat devrait être :</p>
+<figure class="frame bordered"><iframe src="a/dom-attributes-and-properties/2-yellow-links/solution.view/index.html" style="height:180px" loading="lazy"></iframe><figcaption><a href="a/dom-attributes-and-properties/2-yellow-links/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<details class="solution"><summary>Solution</summary><p>Tout d'abord, nous devons trouver toutes les références externes.</p>
+<p>Il y a deux façons.</p>
+<p>La première consiste à trouver tous les liens à l'aide de <code>document.querySelectorAll('a')</code> puis à filtrer ce dont nous avons besoin :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> links = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;a&#x27;</span>);
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> link <span class="hljs-keyword">of</span> links) {
+<mark>  <span class="hljs-keyword">let</span> href = link.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&#x27;href&#x27;</span>);</mark>
+  <span class="hljs-keyword">if</span> (!href) <span class="hljs-keyword">continue</span>; <span class="hljs-comment">// pas d&#x27;attribut</span>
+
+  <span class="hljs-keyword">if</span> (!href.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&#x27;://&#x27;</span>)) <span class="hljs-keyword">continue</span>; <span class="hljs-comment">// pas de protocol</span>
+
+  <span class="hljs-keyword">if</span> (href.<span class="hljs-title function_">startsWith</span>(<span class="hljs-string">&#x27;http://internal.com&#x27;</span>)) <span class="hljs-keyword">continue</span>; <span class="hljs-comment">// interne</span>
+
+  link.<span class="hljs-property">style</span>.<span class="hljs-property">color</span> = <span class="hljs-string">&#x27;orange&#x27;</span>;
+}</code></pre></div>
+<p>Veuillez noter: nous utilisons <code>link.getAttribute('href')</code>. Pas <code>link.href</code>, car nous avons besoin de la valeur HTML.</p>
+<p>... Un autre moyen plus simple serait d'ajouter les contrôles au sélecteur CSS :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// recherchez tous les liens qui ont :// dans href</span>
+<span class="hljs-comment">// mais href ne commence pas par http://internal.com</span>
+<span class="hljs-keyword">let</span> selector = <span class="hljs-string">&#x27;a[href*=&quot;://&quot;]:not([href^=&quot;http://internal.com&quot;])&#x27;</span>;
+<span class="hljs-keyword">let</span> links = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(selector);
+
+links.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">link</span> =&gt;</span> link.<span class="hljs-property">style</span>.<span class="hljs-property">color</span> = <span class="hljs-string">&#x27;orange&#x27;</span>);</code></pre></div>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="basic-dom-node-properties.html" rel="prev"><small>← Précédent</small><span>Propriétés de nœud : type, balise et contenu</span></a><a class="next" href="modifying-document.html" rel="next"><small>Suivant →</small><span>Modification du document</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/dom-attributes-and-properties" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

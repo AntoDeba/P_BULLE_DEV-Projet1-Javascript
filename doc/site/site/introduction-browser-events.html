@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to browser events — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+/*
+.d0 { text-align:center;margin:auto; }
+.d1 p { margin: 0 }
+.d1 {
+margin:2em;
+background-color:green;
+width:13em;
+height:13em;
+text-align:center;
+}
+.d1 .number {
+  line-height: 2em;
+}
+.d2 {
+text-align:center;
+margin:auto;
+background-color:blue;
+width:9em;
+height:9em;
+}
+.d1 .d2 ,number {
+  line-height: 2em;
+}
+.d3 {
+text-align:center;
+margin:auto;
+background-color:red;
+width:5em;
+height:5em;
+}
+.d1 .d2 .d3 .number {
+  line-height: 5em;
+}
+.d1 .d2 .d2a {
+  color:white;
+  line-height: 2em;
+}
+*/
+</style>
+<script>
+/*
+function highlightMe(elem) {
+    elem.style.backgroundColor='yellow'
+    alert(elem.className)
+    elem.style.backgroundColor = ''
+}
+
+function highlightMe2(e) {
+    highlightMe(e.currentTarget);
+}
+*/
+</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details open><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details open><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html" class="current"><span class="num">2.1</span><span>Introduction to browser events</span></a><ul class="toc"><li><a href="#event-handlers">Event handlers</a></li><li><a href="#accessing-the-element-this">Accessing the element: this</a></li><li><a href="#possible-mistakes">Possible mistakes</a></li><li><a href="#addeventlistener">addEventListener</a></li><li><a href="#event-object">Event object</a></li><li><a href="#object-handlers-handleevent">Object handlers: handleEvent</a></li><li><a href="#summary">Summary</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="ui.html">Navigateur : Document, Évènements, Interfaces</a> <span>›</span> <a href="events.html">Introduction to Events</a></nav>
+<h1>Introduction to browser events</h1>
+<p><em>An event</em> is a signal that something has happened. All DOM nodes generate such signals (but events are not limited to DOM).</p>
+<p>Here's a list of the most useful DOM events, just to take a look at:</p>
+<p><strong>Mouse events:</strong></p>
+<ul>
+<li><code>click</code> -- when the mouse clicks on an element (touchscreen devices generate it on a tap).</li>
+<li><code>contextmenu</code> -- when the mouse right-clicks on an element.</li>
+<li><code>mouseover</code> / <code>mouseout</code> -- when the mouse cursor comes over / leaves an element.</li>
+<li><code>mousedown</code> / <code>mouseup</code> -- when the mouse button is pressed / released over an element.</li>
+<li><code>mousemove</code> -- when the mouse is moved.</li>
+</ul>
+<p><strong>Keyboard events:</strong></p>
+<ul>
+<li><code>keydown</code> and <code>keyup</code> -- when a keyboard key is pressed and released.</li>
+</ul>
+<p><strong>Form element events:</strong></p>
+<ul>
+<li><code>submit</code> -- when the visitor submits a <code>&lt;form&gt;</code>.</li>
+<li><code>focus</code> --  when the visitor focuses on an element, e.g. on an <code>&lt;input&gt;</code>.</li>
+</ul>
+<p><strong>Document events:</strong></p>
+<ul>
+<li><code>DOMContentLoaded</code> -- when the HTML is loaded and processed, DOM is fully built.</li>
+</ul>
+<p><strong>CSS events:</strong></p>
+<ul>
+<li><code>transitionend</code> -- when a CSS-animation finishes.</li>
+</ul>
+<p>There are many other events. We'll get into more details of particular events in upcoming chapters.</p>
+<h2 id="event-handlers">Event handlers</h2>
+<p>To react on events we can assign a <em>handler</em> -- a function that runs in case of an event.</p>
+<p>Handlers are a way to run JavaScript code in case of user actions.</p>
+<p>There are several ways to assign a handler. Let's see them, starting from the simplest one.</p>
+<h3 id="html-attribute">HTML-attribute</h3>
+<p>A handler can be set in HTML with an attribute named <code>on&lt;event&gt;</code>.</p>
+<p>For instance, to assign a <code>click</code> handler for an <code>input</code>, we can use <code>onclick</code>, like here:</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Click me&quot;</span> </span><mark><span class="hljs-tag"><span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;alert(&#x27;Click!&#x27;)&quot;</span></span></mark><span class="hljs-tag"> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span>&gt;</span></code></pre></div>
+<p>On mouse click, the code inside <code>onclick</code> runs.</p>
+<p>Please note that inside <code>onclick</code> we use single quotes, because the attribute itself is in double quotes. If we forget that the code is inside the attribute and use double quotes inside, like this:  <code>onclick=&quot;alert(&quot;Click!&quot;)&quot;</code>, then it won't work right.</p>
+<p>An HTML-attribute is not a convenient place to write a lot of code, so we'd better create a JavaScript function and call it there.</p>
+<p>Here a click runs the function <code>countRabbits()</code>:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="50"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">countRabbits</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> i=<span class="hljs-number">1</span>; i&lt;=<span class="hljs-number">3</span>; i++) {
+      <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Rabbit number &quot;</span> + i);
+    }
+  }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> </span><mark><span class="hljs-tag"><span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;countRabbits()&quot;</span></span></mark><span class="hljs-tag"> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Count rabbits!&quot;</span>&gt;</span></code></pre></div>
+<p>As we know, HTML attribute names are not case-sensitive, so <code>ONCLICK</code> works as well as <code>onClick</code> and <code>onCLICK</code>... But usually attributes are lowercased: <code>onclick</code>.</p>
+<h3 id="dom-property">DOM property</h3>
+<p>We can assign a handler using a DOM property <code>on&lt;event&gt;</code>.</p>
+<p>For instance, <code>elem.onclick</code>:</p>
+<div class="code" data-lang="html" data-run data-autorun><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Click me&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">  elem.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Thank you&#x27;</span>);
+  };</span></mark><span class="language-javascript">
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>If the handler is assigned using an HTML-attribute then the browser reads it, creates a new function from the attribute content and writes it to the DOM property.</p>
+<p>So this way is actually the same as the previous one.</p>
+<p>These two code pieces work the same:</p>
+<ol>
+<li>
+<p>Only HTML:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="50"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> </span><mark><span class="hljs-tag"><span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;alert(&#x27;Click!&#x27;)&quot;</span></span></mark><span class="hljs-tag"> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Button&quot;</span>&gt;</span></code></pre></div>
+</li>
+<li>
+<p>HTML + JS:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="50"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Button&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">  button.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Click!&#x27;</span>);
+  };</span></mark><span class="language-javascript">
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+</li>
+</ol>
+<p>In the first example, the HTML attribute is used to initialize the <code>button.onclick</code>, while in the second example -- the script, that's all the difference.</p>
+<p><strong>As there's only one <code>onclick</code> property, we can't assign more than one event handler.</strong></p>
+<p>In the example below adding a handler with JavaScript overwrites the existing handler:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="50"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;alert(&#x27;Before&#x27;)&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Click me&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">  elem.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) { <span class="hljs-comment">// overwrites the existing handler</span>
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;After&#x27;</span>); <span class="hljs-comment">// only this will be shown</span>
+  };</span></mark><span class="language-javascript">
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>To remove a handler -- assign <code>elem.onclick = null</code>.</p>
+<h2 id="accessing-the-element-this">Accessing the element: this</h2>
+<p>The value of <code>this</code> inside a handler is the element. The one which has the handler on it.</p>
+<p>In the code below <code>button</code> shows its contents using <code>this.innerHTML</code>:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="50"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;alert(this.innerHTML)&quot;</span>&gt;</span>Click me<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></code></pre></div>
+<h2 id="possible-mistakes">Possible mistakes</h2>
+<p>If you're starting to work with events -- please note some subtleties.</p>
+<p>We can set an existing function as a handler:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">sayThanks</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Thanks!&#x27;</span>);
+}
+
+elem.<span class="hljs-property">onclick</span> = sayThanks;</code></pre></div>
+<p>But be careful: the function should be assigned as <code>sayThanks</code>, not <code>sayThanks()</code>.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// right</span>
+button.<span class="hljs-property">onclick</span> = sayThanks;
+
+<span class="hljs-comment">// wrong</span>
+button.<span class="hljs-property">onclick</span> = <span class="hljs-title function_">sayThanks</span>();</code></pre></div>
+<p>If we add parentheses, then <code>sayThanks()</code> becomes a function call. So the last line actually takes the <em>result</em> of the function execution, that is <code>undefined</code> (as the function returns nothing), and assigns it to <code>onclick</code>. That doesn't work.</p>
+<p>...On the other hand, in the markup we do need the parentheses:</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;sayThanks()&quot;</span>&gt;</span></code></pre></div>
+<p>The difference is easy to explain. When the browser reads the attribute, it creates a handler function with body from the attribute content.</p>
+<p>So the markup generates this property:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">button.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+<mark>  <span class="hljs-title function_">sayThanks</span>(); <span class="hljs-comment">// &lt;-- the attribute content goes here</span></mark><span class="hljs-comment"></span>
+};</code></pre></div>
+<p><strong>Don't use <code>setAttribute</code> for handlers.</strong></p>
+<p>Such a call won't work:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// a click on &lt;body&gt; will generate errors,</span>
+<span class="hljs-comment">// because attributes are always strings, function becomes a string</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">&#x27;onclick&#x27;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) { <span class="hljs-title function_">alert</span>(<span class="hljs-number">1</span>) });</code></pre></div>
+<p><strong>DOM-property case matters.</strong></p>
+<p>Assign a handler to <code>elem.onclick</code>, not <code>elem.ONCLICK</code>, because DOM properties are case-sensitive.</p>
+<h2 id="addeventlistener">addEventListener</h2>
+<p>The fundamental problem of the aforementioned ways to assign handlers is that we <em>can't assign multiple handlers to one event</em>.</p>
+<p>Let's say, one part of our code wants to highlight a button on click, and another one wants to show a message on the same click.</p>
+<p>We'd like to assign two event handlers for that. But a new DOM property will overwrite the existing one:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">input.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) { <span class="hljs-title function_">alert</span>(<span class="hljs-number">1</span>); }
+<span class="hljs-comment">// ...</span>
+input.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) { <span class="hljs-title function_">alert</span>(<span class="hljs-number">2</span>); } <span class="hljs-comment">// replaces the previous handler</span></code></pre></div>
+<p>Developers of web standards understood that long ago and suggested an alternative way of managing handlers using the special methods <code>addEventListener</code> and <code>removeEventListener</code> which aren't bound by such constraint.</p>
+<p>The syntax to add a handler:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">element.<span class="hljs-title function_">addEventListener</span>(event, handler, [options]);</code></pre></div>
+<p><code>event</code>
+: Event name, e.g. <code>&quot;click&quot;</code>.</p>
+<p><code>handler</code>
+: The handler function.</p>
+<p><code>options</code>
+: An additional optional object with properties:
+- <code>once</code>: if <code>true</code>, then the listener is automatically removed after it triggers.
+- <code>capture</code>: the phase where to handle the event, to be covered later in the chapter <a href="bubbling-and-capturing.html">Bubbling and capturing</a>. For historical reasons, <code>options</code> can also be <code>false/true</code>, that's the same as <code>{capture: false/true}</code>.
+- <code>passive</code>: if <code>true</code>, then the handler will not call <code>preventDefault()</code>, we'll explain that later in <a href="default-browser-action.html">Actions par défaut du navigateur</a>.</p>
+<p>To remove the handler, use <code>removeEventListener</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">element.<span class="hljs-title function_">removeEventListener</span>(event, handler, [options]);</code></pre></div>
+<div class="note warn"><div class="note-h">Removal requires the same function</div><p>To remove a handler we should pass exactly the same function as was assigned.</p>
+<p>This doesn't work:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">elem.<span class="hljs-title function_">addEventListener</span>( <span class="hljs-string">&quot;click&quot;</span> , <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Thanks!&#x27;</span>));
+<span class="hljs-comment">// ....</span>
+elem.<span class="hljs-title function_">removeEventListener</span>( <span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Thanks!&#x27;</span>));</code></pre></div>
+<p>The handler won't be removed, because <code>removeEventListener</code> gets another function -- with the same code, but that doesn't matter, as it's a different function object.</p>
+<p>Here's the right way:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">handler</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;Thanks!&#x27;</span> );
+}
+
+input.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, handler);
+<span class="hljs-comment">// ....</span>
+input.<span class="hljs-title function_">removeEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, handler);</code></pre></div>
+<p>Please note -- if we don't store the function in a variable, then we can't remove it. There's no way to &quot;read back&quot; handlers assigned by <code>addEventListener</code>.</p>
+</div>
+<p>Multiple calls to <code>addEventListener</code> allow it to add multiple handlers, like this:</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Click me&quot;</span>/&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">handler1</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Thanks!&#x27;</span>);
+  };
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">handler2</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Thanks again!&#x27;</span>);
+  }
+
+</span><mark><span class="language-javascript">  elem.<span class="hljs-property">onclick</span> = <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Hello&quot;</span>);
+  elem.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, handler1); <span class="hljs-comment">// Thanks!</span>
+  elem.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, handler2); <span class="hljs-comment">// Thanks again!</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>As we can see in the example above, we can set handlers <em>both</em> using a DOM-property and <code>addEventListener</code>. But generally we use only one of these ways.</p>
+<div class="note warn"><div class="note-h">For some events, handlers only work with <code>addEventListener</code></div><p>There exist events that can't be assigned via a DOM-property. Only with <code>addEventListener</code>.</p>
+<p>For instance, the <code>DOMContentLoaded</code> event, that triggers when the document is loaded and the DOM has been built.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// will never run</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">onDOMContentLoaded</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;DOM built&quot;</span>);
+};</code></pre></div>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// this way it works</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;DOMContentLoaded&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;DOM built&quot;</span>);
+});</code></pre></div>
+<p>So <code>addEventListener</code> is more universal. Although, such events are an exception rather than the rule.</p>
+</div>
+<h2 id="event-object">Event object</h2>
+<p>To properly handle an event we'd want to know more about what's happened. Not just a &quot;click&quot; or a &quot;keydown&quot;, but what were the pointer coordinates? Which key was pressed? And so on.</p>
+<p>When an event happens, the browser creates an <em>event object</em>, puts details into it and passes it as an argument to the handler.</p>
+<p>Here's an example of getting pointer coordinates from the event object:</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Click me&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  elem.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span></span><mark><span class="language-javascript"><span class="hljs-params">event</span></span></mark><span class="language-javascript"><span class="hljs-params"></span>) {
+    <span class="hljs-comment">// show event type, element and coordinates of the click</span>
+    <span class="hljs-title function_">alert</span>(event.<span class="hljs-property">type</span> + <span class="hljs-string">&quot; at &quot;</span> + event.<span class="hljs-property">currentTarget</span>);
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Coordinates: &quot;</span> + event.<span class="hljs-property">clientX</span> + <span class="hljs-string">&quot;:&quot;</span> + event.<span class="hljs-property">clientY</span>);
+  };
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Some properties of <code>event</code> object:</p>
+<p><code>event.type</code>
+: Event type, here it's <code>&quot;click&quot;</code>.</p>
+<p><code>event.currentTarget</code>
+: Element that handled the event. That's exactly the same as <code>this</code>, unless the handler is an arrow function, or its <code>this</code> is bound to something else, then we can get the element from  <code>event.currentTarget</code>.</p>
+<p><code>event.clientX</code> / <code>event.clientY</code>
+: Window-relative coordinates of the cursor, for pointer events.</p>
+<p>There are more properties. Many of them depend on the event type: keyboard events have one set of properties, pointer events - another one, we'll study them later when as we move on to the details of different events.</p>
+<div class="note smart"><div class="note-h">The event object is also available in HTML handlers</div><p>If we assign a handler in HTML, we can also use the <code>event</code> object, like this:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="60"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;</span></span><mark><span class="hljs-tag"><span class="hljs-string">alert(event.type)</span></span></mark><span class="hljs-tag"><span class="hljs-string">&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Event type&quot;</span>&gt;</span></code></pre></div>
+<p>That's possible because when the browser reads the attribute, it creates a handler like this:  <code>function(event) { alert(event.type) }</code>. That is: its first argument is called <code>&quot;event&quot;</code>, and the body is taken from the attribute.</p>
+</div>
+<h2 id="object-handlers-handleevent">Object handlers: handleEvent</h2>
+<p>We can assign not just a function, but an object as an event handler using <code>addEventListener</code>. When an event occurs, its <code>handleEvent</code> method is called.</p>
+<p>For instance:</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span>&gt;</span>Click me<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> obj = {
+    <span class="hljs-title function_">handleEvent</span>(<span class="hljs-params">event</span>) {
+      <span class="hljs-title function_">alert</span>(event.<span class="hljs-property">type</span> + <span class="hljs-string">&quot; at &quot;</span> + event.<span class="hljs-property">currentTarget</span>);
+    }
+  };
+
+  elem.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;click&#x27;</span>, obj);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>As we can see, when <code>addEventListener</code> receives an object as the handler, it calls <code>obj.handleEvent(event)</code> in case of an event.</p>
+<p>We could also use objects of a custom class, like this:</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span>&gt;</span>Click me<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Menu</span> {
+    <span class="hljs-title function_">handleEvent</span>(<span class="hljs-params">event</span>) {
+      <span class="hljs-keyword">switch</span>(event.<span class="hljs-property">type</span>) {
+        <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;mousedown&#x27;</span>:
+          elem.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;Mouse button pressed&quot;</span>;
+          <span class="hljs-keyword">break</span>;
+        <span class="hljs-keyword">case</span> <span class="hljs-string">&#x27;mouseup&#x27;</span>:
+          elem.<span class="hljs-property">innerHTML</span> += <span class="hljs-string">&quot;...and released.&quot;</span>;
+          <span class="hljs-keyword">break</span>;
+      }
+    }
+  }
+
+</span><mark><span class="language-javascript">  <span class="hljs-keyword">let</span> menu = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Menu</span>();
+
+  elem.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;mousedown&#x27;</span>, menu);
+  elem.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;mouseup&#x27;</span>, menu);</span></mark><span class="language-javascript">
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Here the same object handles both events. Please note that we need to explicitly setup the events to listen using <code>addEventListener</code>. The <code>menu</code> object only gets <code>mousedown</code> and <code>mouseup</code> here, not any other types of events.</p>
+<p>The method <code>handleEvent</code> does not have to do all the job by itself. It can call other event-specific methods instead, like this:</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span>&gt;</span>Click me<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">class</span> <span class="hljs-title class_">Menu</span> {
+    <span class="hljs-title function_">handleEvent</span>(<span class="hljs-params">event</span>) {
+      <span class="hljs-comment">// mousedown -&gt; onMousedown</span>
+      <span class="hljs-keyword">let</span> method = <span class="hljs-string">&#x27;on&#x27;</span> + event.<span class="hljs-property">type</span>[<span class="hljs-number">0</span>].<span class="hljs-title function_">toUpperCase</span>() + event.<span class="hljs-property">type</span>.<span class="hljs-title function_">slice</span>(<span class="hljs-number">1</span>);
+      <span class="hljs-variable language_">this</span>[method](event);
+    }
+
+    <span class="hljs-title function_">onMousedown</span>(<span class="hljs-params"></span>) {
+      elem.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;Mouse button pressed&quot;</span>;
+    }
+
+    <span class="hljs-title function_">onMouseup</span>(<span class="hljs-params"></span>) {
+      elem.<span class="hljs-property">innerHTML</span> += <span class="hljs-string">&quot;...and released.&quot;</span>;
+    }
+  }
+
+  <span class="hljs-keyword">let</span> menu = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Menu</span>();
+  elem.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;mousedown&#x27;</span>, menu);
+  elem.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;mouseup&#x27;</span>, menu);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Now event handlers are clearly separated, that may be easier to support.</p>
+<h2 id="summary">Summary</h2>
+<p>There are 3 ways to assign event handlers:</p>
+<ol>
+<li>HTML attribute: <code>onclick=&quot;...&quot;</code>.</li>
+<li>DOM property: <code>elem.onclick = function</code>.</li>
+<li>Methods: <code>elem.addEventListener(event, handler[, phase])</code> to add, <code>removeEventListener</code> to remove.</li>
+</ol>
+<p>HTML attributes are used sparingly, because JavaScript in the middle of an HTML tag looks a little bit odd and alien. Also can't write lots of code in there.</p>
+<p>DOM properties are ok to use, but we can't assign more than one handler of the particular event. In many cases that limitation is not pressing.</p>
+<p>The last way is the most flexible, but it is also the longest to write. There are few events that only work with it, for instance <code>transitionend</code> and <code>DOMContentLoaded</code> (to be covered). Also <code>addEventListener</code> supports objects as event handlers. In that case the method <code>handleEvent</code> is called in case of the event.</p>
+<p>No matter how you assign the handler -- it gets an event object as the first argument. That object contains the details about what's happened.</p>
+<p>We'll learn more about events in general and about different types of events in the next chapters.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-hide-other"><div class="task-h"><h3><a href="#task-hide-other">Hide on click</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Add JavaScript to the <code>button</code> to make <code>&lt;div id=&quot;text&quot;&gt;</code> disappear when we click it.</p>
+<p>The demo:</p>
+<figure class="frame bordered"><iframe src="a/introduction-browser-events/01-hide-other/solution.view/index.html" style="height:80px" loading="lazy"></iframe><figcaption><a href="a/introduction-browser-events/01-hide-other/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+</div><div class="task" id="task-hide-self-onclick"><div class="task-h"><h3><a href="#task-hide-self-onclick">Hide self</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Create a button that hides itself on click.</p>
+<p>Like this:
+<input type="button" onclick="this.hidden=true" value="Click to hide"></p>
+<details class="solution"><summary>Solution</summary><p>Can use <code>this</code> in the handler to reference &quot;the element itself&quot; here:</p>
+<div class="code" data-lang="html" data-run data-height="50"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;this.hidden=true&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Click to hide&quot;</span>&gt;</span></code></pre></div>
+</details></div><div class="task" id="task-which-handlers-run"><div class="task-h"><h3><a href="#task-which-handlers-run">Which handlers run?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>There's a button in the variable. There are no handlers on it.</p>
+<p>Which handlers run on click after the following code? Which alerts show up?</p>
+<div class="code" data-lang="js"><pre><code class="hljs">button.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;1&quot;</span>));
+
+button.<span class="hljs-title function_">removeEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;1&quot;</span>));
+
+button.<span class="hljs-property">onclick</span> = <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-number">2</span>);</code></pre></div>
+<details class="solution"><summary>Solution</summary><p>The answer: <code>1</code> and <code>2</code>.</p>
+<p>The first handler triggers, because it's not removed by <code>removeEventListener</code>. To remove the handler we need to pass exactly the function that was assigned. And in the code a new function is passed, that looks the same, but is still another function.</p>
+<p>To remove a function object, we need to store a reference to it, like this:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">handler</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-number">1</span>);
+}
+
+button.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, handler);
+button.<span class="hljs-title function_">removeEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, handler);</code></pre></div>
+<p>The handler <code>button.onclick</code> works independently and in addition to <code>addEventListener</code>.</p>
+</details></div><div class="task" id="task-move-ball-field"><div class="task-h"><h3><a href="#task-move-ball-field">Move the ball across the field</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Move the ball across the field to a click. Like this:</p>
+<figure class="frame"><iframe src="a/introduction-browser-events/04-move-ball-field/solution.view/index.html" style="height:260px" loading="lazy"></iframe><figcaption><a href="a/introduction-browser-events/04-move-ball-field/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Requirements:</p>
+<ul>
+<li>The ball center should come exactly under the pointer on click (if possible without crossing the field edge).</li>
+<li>CSS-animation is welcome.</li>
+<li>The ball must not cross field boundaries.</li>
+<li>When the page is scrolled, nothing should break.</li>
+</ul>
+<p>Notes:</p>
+<ul>
+<li>The code should also work with different ball and field sizes, not be bound to any fixed values.</li>
+<li>Use properties <code>event.clientX/event.clientY</code> for click coordinates.</li>
+</ul>
+<details class="solution"><summary>Solution</summary><p>First we need to choose a method of positioning the ball.</p>
+<p>We can't use <code>position:fixed</code> for it, because scrolling the page would move the ball from the field.</p>
+<p>So we should use <code>position:absolute</code> and, to make the positioning really solid, make <code>field</code> itself positioned.</p>
+<p>Then the ball will be positioned relatively to the field:</p>
+<div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#field</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">200px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">150px</span>;
+  <span class="hljs-attribute">position</span>: relative;
+}
+
+<span class="hljs-selector-id">#ball</span> {
+  <span class="hljs-attribute">position</span>: absolute;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">0</span>; <span class="hljs-comment">/* relative to the closest positioned ancestor (field) */</span>
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">transition</span>: <span class="hljs-number">1s</span> all; <span class="hljs-comment">/* CSS animation for left/top makes the ball fly */</span>
+}</code></pre></div>
+<p>Next we need to assign the correct <code>ball.style.left/top</code>. They contain field-relative coordinates now.</p>
+<p>Here's the picture:</p>
+<p><img src="a/introduction-browser-events/04-move-ball-field/move-ball-coords.svg" alt=""></p>
+<p>We have <code>event.clientX/clientY</code> -- window-relative coordinates of the click.</p>
+<p>To get field-relative <code>left</code> coordinate of the click, we can substract the field left edge and the border width:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> left = event.<span class="hljs-property">clientX</span> - fieldCoords.<span class="hljs-property">left</span> - field.<span class="hljs-property">clientLeft</span>;</code></pre></div>
+<p>Normally, <code>ball.style.left</code> means the &quot;left edge of the element&quot; (the ball). So if we assign that <code>left</code>, then the ball edge, not center, would be under the mouse cursor.</p>
+<p>We need to move the ball half-width left and half-height up to make it center.</p>
+<p>So the final <code>left</code> would be:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> left = event.<span class="hljs-property">clientX</span> - fieldCoords.<span class="hljs-property">left</span> - field.<span class="hljs-property">clientLeft</span> - ball.<span class="hljs-property">offsetWidth</span>/<span class="hljs-number">2</span>;</code></pre></div>
+<p>The vertical coordinate is calculated using the same logic.</p>
+<p>Please note that the ball width/height must be known at the time we access <code>ball.offsetWidth</code>. Should be specified in HTML or CSS.</p>
+</details></div><div class="task" id="task-sliding-menu"><div class="task-h"><h3><a href="#task-sliding-menu">Create a sliding menu</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Create a menu that opens/collapses on click:</p>
+<figure class="frame bordered"><iframe src="a/introduction-browser-events/05-sliding-menu/solution.view/index.html" style="height:100px" loading="lazy"></iframe><figcaption><a href="a/introduction-browser-events/05-sliding-menu/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>P.S. HTML/CSS of the source document is to be modified.</p>
+<details class="solution"><summary>Solution</summary><h1 id="sliding-menu-sol-html-css">HTML/CSS</h1>
+<p>First let's create HTML/CSS.</p>
+<p>A menu is a standalone graphical component on the page, so it's better to put it into a single DOM element.</p>
+<p>A list of menu items can be laid out as a list <code>ul/li</code>.</p>
+<p>Here's the example structure:</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;menu&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;title&quot;</span>&gt;</span>Sweeties (click me)!<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Cake<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Donut<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Honey<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>We use <code>&lt;span&gt;</code> for the title, because <code>&lt;div&gt;</code> has an implicit <code>display:block</code> on it, and it will occupy 100% of the horizontal width.</p>
+<p>Like this:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="50"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;border: solid red 1px&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;alert(1)&quot;</span>&gt;</span>Sweeties (click me)!<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>So if we set <code>onclick</code> on it, then it will catch clicks to the right of the text.</p>
+<p>As <code>&lt;span&gt;</code> has an implicit <code>display: inline</code>, it occupies exactly enough place to fit all the text:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="50"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;border: solid red 1px&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;alert(1)&quot;</span>&gt;</span>Sweeties (click me)!<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span></code></pre></div>
+<h1 id="sliding-menu-sol-toggling-the-menu">Toggling the menu</h1>
+<p>Toggling the menu should change the arrow and show/hide the menu list.</p>
+<p>All these changes are perfectly handled by CSS. In JavaScript we should label the current state of the menu by adding/removing the class <code>.open</code>.</p>
+<p>Without it, the menu will be closed:</p>
+<div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-class">.menu</span> <span class="hljs-selector-tag">ul</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">list-style</span>: none;
+  <span class="hljs-attribute">padding-left</span>: <span class="hljs-number">20px</span>;
+  <span class="hljs-attribute">display</span>: none;
+}
+
+<span class="hljs-selector-class">.menu</span> <span class="hljs-selector-class">.title</span><span class="hljs-selector-pseudo">::before</span> {
+  <span class="hljs-attribute">content</span>: <span class="hljs-string">&#x27;▶ &#x27;</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">80%</span>;
+  <span class="hljs-attribute">color</span>: green;
+}</code></pre></div>
+<p>...And with <code>.open</code> the arrow changes and the list shows up:</p>
+<div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-class">.menu</span><span class="hljs-selector-class">.open</span> <span class="hljs-selector-class">.title</span><span class="hljs-selector-pseudo">::before</span> {
+  <span class="hljs-attribute">content</span>: <span class="hljs-string">&#x27;▼ &#x27;</span>;
+}
+
+<span class="hljs-selector-class">.menu</span><span class="hljs-selector-class">.open</span> <span class="hljs-selector-tag">ul</span> {
+  <span class="hljs-attribute">display</span>: block;
+}</code></pre></div>
+</details></div><div class="task" id="task-hide-message"><div class="task-h"><h3><a href="#task-hide-message">Add a closing button</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>There's a list of messages.</p>
+<p>Use JavaScript to add a closing button to the right-upper corner of each message.</p>
+<p>The result should look like this:</p>
+<figure class="frame"><iframe src="a/introduction-browser-events/06-hide-message/solution.view/index.html" style="height:450px" loading="lazy"></iframe><figcaption><a href="a/introduction-browser-events/06-hide-message/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<details class="solution"><summary>Solution</summary><p>To add the button we can use either <code>position:absolute</code> (and make the pane <code>position:relative</code>) or <code>float:right</code>. The <code>float:right</code> has the benefit that the button never overlaps the text, but <code>position:absolute</code> gives more freedom. So the choice is yours.</p>
+<p>Then for each pane the code can be like:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">pane.<span class="hljs-title function_">insertAdjacentHTML</span>(<span class="hljs-string">&quot;afterbegin&quot;</span>, <span class="hljs-string">&#x27;&lt;button class=&quot;remove-button&quot;&gt;[x]&lt;/button&gt;&#x27;</span>);</code></pre></div>
+<p>Then the <code>&lt;button&gt;</code> becomes <code>pane.firstChild</code>, so we can add a handler to it like this:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">pane.<span class="hljs-property">firstChild</span>.<span class="hljs-property">onclick</span> = <span class="hljs-function">() =&gt;</span> pane.<span class="hljs-title function_">remove</span>();</code></pre></div>
+</details></div><div class="task" id="task-carousel"><div class="task-h"><h3><a href="#task-carousel">Carousel</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Create a &quot;carousel&quot; -- a ribbon of images that can be scrolled by clicking on arrows.</p>
+<figure class="frame"><iframe src="a/introduction-browser-events/07-carousel/solution.view/index.html" style="height:200px" loading="lazy"></iframe><figcaption><a href="a/introduction-browser-events/07-carousel/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Later we can add more features to it: infinite scrolling, dynamic loading etc.</p>
+<p>P.S. For this task HTML/CSS structure is actually 90% of the solution.</p>
+<details class="solution"><summary>Solution</summary><p>The images ribbon can be represented as <code>ul/li</code> list of images <code>&lt;img&gt;</code>.</p>
+<p>Normally, such a ribbon is wide, but we put a fixed-size <code>&lt;div&gt;</code> around to &quot;cut&quot; it, so that only a part of the ribbon is visible:</p>
+<p><img src="a/introduction-browser-events/07-carousel/carousel1.svg" alt=""></p>
+<p>To make the list show horizontally we need to apply correct CSS properties for <code>&lt;li&gt;</code>, like <code>display: inline-block</code>.</p>
+<p>For <code>&lt;img&gt;</code> we should also adjust <code>display</code>, because by default it's <code>inline</code>. There's extra space reserved under <code>inline</code> elements for &quot;letter tails&quot;, so we can use <code>display:block</code> to remove it.</p>
+<p>To do the scrolling, we can shift <code>&lt;ul&gt;</code>. There are many ways to do it, for instance by changing <code>margin-left</code> or (better performance) use <code>transform: translateX()</code>:</p>
+<p><img src="a/introduction-browser-events/07-carousel/carousel2.svg" alt=""></p>
+<p>The outer <code>&lt;div&gt;</code> has a fixed width, so &quot;extra&quot; images are cut.</p>
+<p>The whole carousel is a self-contained &quot;graphical component&quot; on the page, so we'd better wrap it into a single <code>&lt;div class=&quot;carousel&quot;&gt;</code> and style things inside it.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="events.html" rel="prev"><small>← Précédent</small><span>Introduction to Events</span></a><a class="next" href="bubbling-and-capturing.html" rel="next"><small>Suivant →</small><span>Bubbling and capturing</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/introduction-browser-events" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

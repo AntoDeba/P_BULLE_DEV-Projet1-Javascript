@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Déplacer la souris : mouseover/out, mouseenter/leave — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details open><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details open><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html" class="current"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a><ul class="toc"><li><a href="#events-mouseover-mouseout-relatedtarget">Events mouseover/mouseout, relatedTarget</a></li><li><a href="#ignorer-des-elements">Ignorer des éléments</a></li><li><a href="#mouseout-en-quittant-pour-un-enfant">Mouseout en quittant pour un enfant</a></li><li><a href="#evenements-mouseenter-and-mouseleave">Evènements mouseenter and mouseleave</a></li><li><a href="#delegation-des-evenements">Délégation des évènements</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="ui.html">Navigateur : Document, Évènements, Interfaces</a> <span>›</span> <a href="event-details.html">UI Events</a></nav>
+<h1>Déplacer la souris : mouseover/out, mouseenter/leave</h1>
+<p>Plongeont dans plus de détails sur les événements qui se produisent lorsque la souris se déplace entre les éléments.</p>
+<h2 id="events-mouseover-mouseout-relatedtarget">Events mouseover/mouseout, relatedTarget</h2>
+<p>L'évènement  <code>mouseover</code>  est exécuté lorsqu'un pointeur de la souris survole un élément, et <code>mouseout</code> -- lorsqu’il le quitte.</p>
+<p><img src="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseover-mouseout.svg" alt=""></p>
+<p>Ces événements sont spéciaux, car ils ont la propriété <code>relatedTarget</code>. Cette propriété complète <code>target</code>. Quand une souris quitte un élément pour un autre, l’un d’eux devient <code>target</code>, et l'autre - <code>relatedTarget</code>.</p>
+<p>Pour  <code>mouseover</code>:</p>
+<ul>
+<li><code>event.target</code> -- l'élément que survole la souris.</li>
+<li><code>event.relatedTarget</code> -- voici l'élément  d'origine la souris (<code>relatedTarget</code> -&gt; <code>target</code>).</li>
+</ul>
+<p>A l'inverse du  <code>mouseout</code>:</p>
+<ul>
+<li><code>event.target</code> -- est l'élément que la souris a quitté.</li>
+<li><code>event.relatedTarget</code> -- est le nouvel élément situé sous le pointeur, celui pour lequel la souris a quitté (<code>target</code> -&gt; <code>relatedTarget</code>).</li>
+</ul>
+<p>Dans l'exemple ci-dessous  chaque aspect facial  est un élément. Lorsque vous déplacez  la souris, vous pouvez voir les évènements de souris dans la zone de texte.</p>
+<p>Chaque événement contient les informations sur <code>target</code> et <code>relatedTarget</code> :</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">script.js</button><button type="button">style.css</button><a href="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseoverout.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseoverout.view/index.html" style="height:280px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">HTML</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;container&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;smiley-green&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;left-eye&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;right-eye&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;smile&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;smiley-yellow&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;left-eye&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;right-eye&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;smile&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;smiley-red&quot;</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;left-eye&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;right-eye&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;smile&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;log&quot;</span>&gt;</span> Les évènements apparaîtront ici!
+<span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;script.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs">container.<span class="hljs-property">onmouseover</span> = container.<span class="hljs-property">onmouseout</span> = handler;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">handler</span>(<span class="hljs-params">event</span>) {
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">str</span>(<span class="hljs-params">el</span>) {
+    <span class="hljs-keyword">if</span> (!el) <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;null&quot;</span>
+    <span class="hljs-keyword">return</span> el.<span class="hljs-property">className</span> || el.<span class="hljs-property">tagName</span>;
+  }
+
+  log.<span class="hljs-property">value</span> += event.<span class="hljs-property">type</span> + <span class="hljs-string">&#x27;:  &#x27;</span> +
+    <span class="hljs-string">&#x27;target=&#x27;</span> + <span class="hljs-title function_">str</span>(event.<span class="hljs-property">target</span>) +
+    <span class="hljs-string">&#x27;,  relatedTarget=&#x27;</span> + <span class="hljs-title function_">str</span>(event.<span class="hljs-property">relatedTarget</span>) + <span class="hljs-string">&quot;\n&quot;</span>;
+  log.<span class="hljs-property">scrollTop</span> = log.<span class="hljs-property">scrollHeight</span>;
+
+  <span class="hljs-keyword">if</span> (event.<span class="hljs-property">type</span> == <span class="hljs-string">&#x27;mouseover&#x27;</span>) {
+    event.<span class="hljs-property">target</span>.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&#x27;pink&#x27;</span>
+  }
+  <span class="hljs-keyword">if</span> (event.<span class="hljs-property">type</span> == <span class="hljs-string">&#x27;mouseout&#x27;</span>) {
+    event.<span class="hljs-property">target</span>.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&#x27;&#x27;</span>
+  }
+}</code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-tag">body</span>,
+<span class="hljs-selector-tag">html</span> {
+  <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-selector-id">#container</span> {
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid brown;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">10px</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">330px</span>;
+  <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">5px</span>;
+  <span class="hljs-attribute">box-sizing</span>: border-box;
+}
+
+<span class="hljs-selector-id">#log</span> {
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">120px</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">350px</span>;
+  <span class="hljs-attribute">display</span>: block;
+  <span class="hljs-attribute">box-sizing</span>: border-box;
+}
+
+<span class="hljs-selector-attr">[class^=<span class="hljs-string">&quot;smiley-&quot;</span>]</span> {
+  <span class="hljs-attribute">display</span>: inline-block;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">70px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">70px</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">margin-right</span>: <span class="hljs-number">20px</span>;
+}
+
+<span class="hljs-selector-class">.smiley-green</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#a9db7a</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">5px</span> solid <span class="hljs-number">#92c563</span>;
+  <span class="hljs-attribute">position</span>: relative;
+}
+
+<span class="hljs-selector-class">.smiley-green</span> <span class="hljs-selector-class">.left-eye</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">18%</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">18%</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#84b458</span>;
+  <span class="hljs-attribute">position</span>: relative;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">29%</span>;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">22%</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">float</span>: left;
+}
+
+<span class="hljs-selector-class">.smiley-green</span> <span class="hljs-selector-class">.right-eye</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">18%</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">18%</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">position</span>: relative;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#84b458</span>;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">29%</span>;
+  <span class="hljs-attribute">right</span>: <span class="hljs-number">22%</span>;
+  <span class="hljs-attribute">float</span>: right;
+}
+
+<span class="hljs-selector-class">.smiley-green</span> <span class="hljs-selector-class">.smile</span> {
+  <span class="hljs-attribute">position</span>: absolute;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">67%</span>;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">16.5%</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">70%</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">20%</span>;
+  <span class="hljs-attribute">overflow</span>: hidden;
+}
+
+<span class="hljs-selector-class">.smiley-green</span> <span class="hljs-selector-class">.smile</span><span class="hljs-selector-pseudo">:after</span>,
+<span class="hljs-selector-class">.smiley-green</span> <span class="hljs-selector-class">.smile</span><span class="hljs-selector-pseudo">:before</span> {
+  <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot;&quot;</span>;
+  <span class="hljs-attribute">position</span>: absolute;
+  <span class="hljs-attribute">top</span>: -<span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">0%</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#84b458</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">100%</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">97%</span>;
+}
+
+<span class="hljs-selector-class">.smiley-green</span> <span class="hljs-selector-class">.smile</span><span class="hljs-selector-pseudo">:after</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#84b458</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">80%</span>;
+  <span class="hljs-attribute">top</span>: -<span class="hljs-number">40%</span>;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">0%</span>;
+}
+
+<span class="hljs-selector-class">.smiley-yellow</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#eed16a</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">5px</span> solid <span class="hljs-number">#dbae51</span>;
+  <span class="hljs-attribute">position</span>: relative;
+}
+
+<span class="hljs-selector-class">.smiley-yellow</span> <span class="hljs-selector-class">.left-eye</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">18%</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">18%</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#dba652</span>;
+  <span class="hljs-attribute">position</span>: relative;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">29%</span>;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">22%</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">float</span>: left;
+}
+
+<span class="hljs-selector-class">.smiley-yellow</span> <span class="hljs-selector-class">.right-eye</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">18%</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">18%</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">position</span>: relative;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#dba652</span>;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">29%</span>;
+  <span class="hljs-attribute">right</span>: <span class="hljs-number">22%</span>;
+  <span class="hljs-attribute">float</span>: right;
+}
+
+<span class="hljs-selector-class">.smiley-yellow</span> <span class="hljs-selector-class">.smile</span> {
+  <span class="hljs-attribute">position</span>: absolute;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">67%</span>;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">19%</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">65%</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">14%</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#dba652</span>;
+  <span class="hljs-attribute">overflow</span>: hidden;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">8px</span>;
+}
+
+<span class="hljs-selector-class">.smiley-red</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#ee9295</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">5px</span> solid <span class="hljs-number">#e27378</span>;
+  <span class="hljs-attribute">position</span>: relative;
+}
+
+<span class="hljs-selector-class">.smiley-red</span> <span class="hljs-selector-class">.left-eye</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">18%</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">18%</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#d96065</span>;
+  <span class="hljs-attribute">position</span>: relative;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">29%</span>;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">22%</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">float</span>: left;
+}
+
+<span class="hljs-selector-class">.smiley-red</span> <span class="hljs-selector-class">.right-eye</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">18%</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">18%</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">position</span>: relative;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#d96065</span>;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">29%</span>;
+  <span class="hljs-attribute">right</span>: <span class="hljs-number">22%</span>;
+  <span class="hljs-attribute">float</span>: right;
+}
+
+<span class="hljs-selector-class">.smiley-red</span> <span class="hljs-selector-class">.smile</span> {
+  <span class="hljs-attribute">position</span>: absolute;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">57%</span>;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">16.5%</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">70%</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">20%</span>;
+  <span class="hljs-attribute">overflow</span>: hidden;
+}
+
+<span class="hljs-selector-class">.smiley-red</span> <span class="hljs-selector-class">.smile</span><span class="hljs-selector-pseudo">:after</span>,
+<span class="hljs-selector-class">.smiley-red</span> <span class="hljs-selector-class">.smile</span><span class="hljs-selector-pseudo">:before</span> {
+  <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot;&quot;</span>;
+  <span class="hljs-attribute">position</span>: absolute;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">0%</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#d96065</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">100%</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">97%</span>;
+}
+
+<span class="hljs-selector-class">.smiley-red</span> <span class="hljs-selector-class">.smile</span><span class="hljs-selector-pseudo">:after</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#d96065</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">80%</span>;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">60%</span>;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">0%</span>;
+}</code></pre></div>
+</div></div>
+<div class="note warn"><div class="note-h"><code>relatedTarget</code> peut être  <code>null</code></div><p>La propriété <code>relatedTarget</code> peut être  <code>null</code>.</p>
+<p>C'est normal et cela signifie simplement que la souris de provient pas d'un autre élément, mais hors de la fenêtre  Windows. Ou bien qu'elle a quitté la fenêtre Windows.</p>
+<p>Nous devons garder cette éventualité à l'esprit lorsqu'on utilise <code>event.relatedTarget</code> dans notre code. Si nous accédons a la propriété <code>event.relatedTarget.tagName</code>, alors il y aura une erreur.</p>
+</div>
+<h2 id="ignorer-des-elements">Ignorer des éléments</h2>
+<p>L'évènement  <code>mousemove</code>   se déclenche lorsque la souris se déplace. Mais cela ne signifie pas chaque pixel mène a  un évènement.</p>
+<p>Le navigateur vérifie la position de la souris de temps en temps. Et s'il remarque des changements, déclenche les événements.</p>
+<p>Cela signifie que si le visiteur déplace la souris très rapidement, certains éléments DOM peuvent être ignorés :</p>
+<p><img src="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseover-mouseout-over-elems.svg" alt=""></p>
+<p>Si la souris se déplace très rapidement de <code>#FROM</code> aux éléments <code>#TO</code> telle que décrite en haut, alors le <code>&lt;div&gt;</code>  intermédiaire (ou certains d'entre eux) peuvent être sautés. L'évènement <code>mouseout</code> peut être déclenche sur <code>#FROM</code> et ensuite immédiatement le <code>mouseover</code> sur <code>#TO</code>.</p>
+<p>C'est bon pour la performance, car s'il peut y avoir beaucoup d'éléments intermédiaires. Nous ne voulons pas vraiment traiter dans et hors de chacun d'entre eux.</p>
+<p>D'autre part, nous devons garder à l'esprit que le pointeur de la souris ne &quot;visite&quot; pas tous les éléments le long du chemin. Il peut &quot;sauter&quot;.</p>
+<p>En particulier, il est possible que le pointeur saute directement au centre de la page depuis l'extérieur de la fenêtre. Dans ce cas <code>relatedTarget</code> est <code>null</code>, parce qu'il venait de &quot;nulle part&quot; :</p>
+<p><img src="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseover-mouseout-from-outside.svg" alt=""></p>
+<p>Vous pouvez le vérifier &quot;en direct&quot; sur un banc d'essai ci-dessous.</p>
+<p>Son code HTML comporte deux éléments imbriqués: la <code>&lt;div id=&quot;child&quot;&gt;</code> est à l'intérieur de <code>&lt;div id=&quot;parent&quot;&gt;</code>. Si vous déplacez rapidement la souris dessus, alors peut-être que seule la div enfant déclenchera les événements, ou peut-être la div parent, ou peut-être qu'il n'y aura aucun événement.</p>
+<p>Déplacez également le pointeur dans la <code>div</code> enfant, puis le déplacer rapidement en dehors à travers le parent. Si le mouvement est assez rapide, l'élément parent est ignoré. La souris traversera l'élément parent sans le remarquer.</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">script.js</button><button type="button">style.css</button><a href="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseoverout-fast.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseoverout-fast.view/index.html" style="height:360px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;parent&quot;</span>&gt;</span>parent
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;child&quot;</span>&gt;</span>child<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;text&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;clearText()&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Clear&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;script.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> parent = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;parent&#x27;</span>);
+parent.<span class="hljs-property">onmouseover</span> = parent.<span class="hljs-property">onmouseout</span> = parent.<span class="hljs-property">onmousemove</span> = handler;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">handler</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-keyword">let</span> type = event.<span class="hljs-property">type</span>;
+  <span class="hljs-keyword">while</span> (type.<span class="hljs-property">length</span> &lt; <span class="hljs-number">11</span>) type += <span class="hljs-string">&#x27; &#x27;</span>;
+
+  <span class="hljs-title function_">log</span>(type + <span class="hljs-string">&quot; target=&quot;</span> + event.<span class="hljs-property">target</span>.<span class="hljs-property">id</span>)
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+}
+
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">clearText</span>(<span class="hljs-params"></span>) {
+  text.<span class="hljs-property">value</span> = <span class="hljs-string">&quot;&quot;</span>;
+  lastMessage = <span class="hljs-string">&quot;&quot;</span>;
+}
+
+<span class="hljs-keyword">let</span> lastMessageTime = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">let</span> lastMessage = <span class="hljs-string">&quot;&quot;</span>;
+<span class="hljs-keyword">let</span> repeatCounter = <span class="hljs-number">1</span>;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">log</span>(<span class="hljs-params">message</span>) {
+  <span class="hljs-keyword">if</span> (lastMessageTime == <span class="hljs-number">0</span>) lastMessageTime = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+
+  <span class="hljs-keyword">let</span> time = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+
+  <span class="hljs-keyword">if</span> (time - lastMessageTime &gt; <span class="hljs-number">500</span>) {
+    message = <span class="hljs-string">&#x27;------------------------------\n&#x27;</span> + message;
+  }
+
+  <span class="hljs-keyword">if</span> (message === lastMessage) {
+    repeatCounter++;
+    <span class="hljs-keyword">if</span> (repeatCounter == <span class="hljs-number">2</span>) {
+      text.<span class="hljs-property">value</span> = text.<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>() + <span class="hljs-string">&#x27; x 2\n&#x27;</span>;
+    } <span class="hljs-keyword">else</span> {
+      text.<span class="hljs-property">value</span> = text.<span class="hljs-property">value</span>.<span class="hljs-title function_">slice</span>(<span class="hljs-number">0</span>, text.<span class="hljs-property">value</span>.<span class="hljs-title function_">lastIndexOf</span>(<span class="hljs-string">&#x27;x&#x27;</span>) + <span class="hljs-number">1</span>) + repeatCounter + <span class="hljs-string">&quot;\n&quot;</span>;
+    }
+
+  } <span class="hljs-keyword">else</span> {
+    repeatCounter = <span class="hljs-number">1</span>;
+    text.<span class="hljs-property">value</span> += message + <span class="hljs-string">&quot;\n&quot;</span>;
+  }
+
+  text.<span class="hljs-property">scrollTop</span> = text.<span class="hljs-property">scrollHeight</span>;
+
+  lastMessageTime = time;
+  lastMessage = message;
+}</code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#parent</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#99C0C3</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">160px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">120px</span>;
+  <span class="hljs-attribute">position</span>: relative;
+}
+
+<span class="hljs-selector-id">#child</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#FFDE99</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">position</span>: absolute;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translate</span>(-<span class="hljs-number">50%</span>, -<span class="hljs-number">50%</span>);
+}
+
+<span class="hljs-selector-tag">textarea</span> {
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">140px</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">300px</span>;
+  <span class="hljs-attribute">display</span>: block;
+}</code></pre></div>
+</div></div>
+<div class="note smart"><div class="note-h">Si <code>mouseover</code> est déclenché, il doit y avoir <code>mouseout</code></div><p>En cas de mouvements rapides de la souris, les éléments intermédiaires peuvent être ignorés, mais une chose est sûre : si le pointeur est &quot;officiellement&quot; entré dans un élément (événement <code>mouseover</code> généré), alors en le quittant, on aura toujours <code>mouseout</code>.</p>
+</div>
+<h2 id="mouseout-en-quittant-pour-un-enfant">Mouseout en quittant pour un enfant</h2>
+<p>Une caractéristique importante de <code>mouseout</code> -- il se déclenche lorsque le pointeur se déplace d’un élément à son descendant, par ex. de <code>#parent</code> à <code>#enfant</code> dans ce code HTML :</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;parent&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;child&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>Si nous sommes sur <code>#parent</code>, puis déplaçons le pointeur plus profondément dans <code>#enfant</code>, nous obtenons <code>mouseout</code> sur <code>#parent</code> !</p>
+<p><img src="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseover-to-child.svg" alt=""></p>
+<p>Cela semble étrange, mais peut être facilement expliqué.</p>
+<p><strong>Selon la logique du navigateur, le curseur de la souris ne peut survoler qu'<em>un seul</em> élément à tout moment - l'élément le plus imbriqué et le plus élevé par z-index.</strong></p>
+<p>Donc, s'il passe à un autre élément (même un descendant), alors il quitte le précédent.</p>
+<p>Veuillez noter un autre détail important du traitement de l'événement.</p>
+<p>L'événement <code>mouseover</code> sur un descendant &quot;bubble up&quot; (remonte). Donc, si <code>#parent</code> a un gestionnaire <code>mouseover</code>, il se déclenche :</p>
+<p><img src="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseover-bubble-nested.svg" alt=""></p>
+<p>Vous pouvez le voir très bien dans l'exemple ci-dessous : <code>&lt;div id=&quot;child &quot;&gt;</code> est à l'intérieur de <code>&lt;div id=&quot;parent&quot;&gt;</code>. Il existe des gestionnaires <code>mouseover/out</code> sur l'élément <code>#parent</code> qui fournissent les détails de l'événement.</p>
+<p>Si vous déplacez la souris de <code>#parent</code> à <code>#enfant</code>, vous voyez deux événements sur <code>#parent</code> :</p>
+<ol>
+<li><code>mouseout [target: parent]</code> (quitte le parent), alors</li>
+<li><code>mouseover [target: child]</code> (est arrivé à l'enfant, bubbled).</li>
+</ol>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">script.js</button><button type="button">style.css</button><a href="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseoverout-child.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseoverout-child.view/index.html" style="height:360px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;parent&quot;</span> <span class="hljs-attr">onmouseover</span>=<span class="hljs-string">&quot;mouselog(event)&quot;</span> <span class="hljs-attr">onmouseout</span>=<span class="hljs-string">&quot;mouselog(event)&quot;</span>&gt;</span>parent
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;child&quot;</span>&gt;</span>child<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;text&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;text.value=&#x27;&#x27;&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Clear&quot;</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;script.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">mouselog</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-keyword">let</span> d = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+  text.<span class="hljs-property">value</span> += <span class="hljs-string">`<span class="hljs-subst">${d.getHours()}</span>:<span class="hljs-subst">${d.getMinutes()}</span>:<span class="hljs-subst">${d.getSeconds()}</span> | <span class="hljs-subst">${event.type}</span> [target: <span class="hljs-subst">${event.target.id}</span>]\n`</span>.<span class="hljs-title function_">replace</span>(<span class="hljs-regexp">/(:|^)(\d\D)/</span>, <span class="hljs-string">&#x27;$10$2&#x27;</span>);
+  text.<span class="hljs-property">scrollTop</span> = text.<span class="hljs-property">scrollHeight</span>;
+}</code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#parent</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#99C0C3</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">160px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">120px</span>;
+  <span class="hljs-attribute">position</span>: relative;
+}
+
+<span class="hljs-selector-id">#child</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#FFDE99</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">position</span>: absolute;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translate</span>(-<span class="hljs-number">50%</span>, -<span class="hljs-number">50%</span>);
+}
+
+<span class="hljs-selector-tag">textarea</span> {
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">140px</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">300px</span>;
+  <span class="hljs-attribute">display</span>: block;
+}</code></pre></div>
+</div></div>
+<p>Comme indiqué, lorsque le pointeur passe de l'élément <code>#parent</code> à l'élément <code>#child</code>,  deux gestionnaires se déclenchent sur l'élément parent : <code>mouseout</code> et <code>mouseover</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">parent.<span class="hljs-property">onmouseout</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-comment">/* event.target: élément parent */</span>
+};
+parent.<span class="hljs-property">onmouseover</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-comment">/* event.target: élément enfant */</span>
+};</code></pre></div>
+<p><strong>Si nous n'examinons pas <code>event.target</code> à l'intérieur des gestionnaires, il peut alors sembler que le pointeur de la souris a quitté l'élément <code>#parent</code>, puis est immédiatement revenu dessus.</strong></p>
+<p>Mais ce n'est pas le cas! Le pointeur se trouve toujours sur le parent, il s’est déplacé plus profondément dans l’élément enfant.</p>
+<p>S'il y a des actions lorsque vous quittez l'élément parent, par exemple une animation qui s'exécute dans <code>parent.onmouseout</code>, nous ne le souhaitons généralement pas lorsque le pointeur va plus en profondeur dans <code>#parent</code>.</p>
+<p>Pour l'éviter, nous pouvons vérifier <code>relatedTarget</code> dans le gestionnaire et, si la souris est toujours dans l'élément, alors ignorer cet événement.</p>
+<p>Alternativement, nous pouvons utiliser d'autres événements : <code>mouseenter</code> et <code>mouseleave</code>, que nous allons couvrir maintenant, car ils n'ont pas ce genre de problèmes.</p>
+<h2 id="evenements-mouseenter-and-mouseleave">Evènements mouseenter and mouseleave</h2>
+<p>Les évènements <code>mouseenter/mouseleave</code> sont comme <code>mouseover/mouseout</code>. Ils se déclenchent lorsque le pointeur de la souris entre/sort de l'élément.</p>
+<p>Mais il y a deux différences importantes :</p>
+<ol>
+<li>Les transitions à l'intérieur de l'élément, vers/depuis les descendants, ne sont pas comptées.</li>
+<li>Les évènements <code>mouseenter/mouseleave</code>  ne &quot;bubble&quot; pas.</li>
+</ol>
+<p>Ces événements sont extrêmement simples.</p>
+<p>Quand le pointeur entre dans un élément -- <code>mouseenter</code> se déclenche. L'emplacement exact du pointeur à l'intérieur de l'élément ou de ses descendants n'a pas d'importance.</p>
+<p>Quand le pointeur quitte un élément -- <code>mouseleave</code> se déclenche.</p>
+<p>Cet exemple est similaire à celui ci-dessus, mais maintenant l’élément supérieur a <code>mouseenter/mouseleave</code> au lieu de  <code>mouseover/mouseout</code>.</p>
+<p>Comme vous pouvez le voir, les seuls événements générés sont ceux liés au déplacement du pointeur dans et hors de l'élément supérieur. Rien ne se passe lorsque le pointeur se dirige vers l'enfant et vice-versa. Les transitions entre les descendants sont ignorées.</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">script.js</button><button type="button">style.css</button><a href="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseleave.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseleave.view/index.html" style="height:340px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;parent&quot;</span> <span class="hljs-attr">onmouseenter</span>=<span class="hljs-string">&quot;mouselog(event)&quot;</span> <span class="hljs-attr">onmouseleave</span>=<span class="hljs-string">&quot;mouselog(event)&quot;</span>&gt;</span>parent
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;child&quot;</span>&gt;</span>child<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;text&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;text.value=&#x27;&#x27;&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Clear&quot;</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;script.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">mouselog</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-keyword">let</span> d = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+  text.<span class="hljs-property">value</span> += <span class="hljs-string">`<span class="hljs-subst">${d.getHours()}</span>:<span class="hljs-subst">${d.getMinutes()}</span>:<span class="hljs-subst">${d.getSeconds()}</span> | <span class="hljs-subst">${event.type}</span> [target: <span class="hljs-subst">${event.target.id}</span>]\n`</span>.<span class="hljs-title function_">replace</span>(<span class="hljs-regexp">/(:|^)(\d\D)/</span>, <span class="hljs-string">&#x27;$10$2&#x27;</span>);
+  text.<span class="hljs-property">scrollTop</span> = text.<span class="hljs-property">scrollHeight</span>;
+}</code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#parent</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#99C0C3</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">160px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">120px</span>;
+  <span class="hljs-attribute">position</span>: relative;
+}
+
+<span class="hljs-selector-id">#child</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#FFDE99</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">position</span>: absolute;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">top</span>: <span class="hljs-number">50%</span>;
+  <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translate</span>(-<span class="hljs-number">50%</span>, -<span class="hljs-number">50%</span>);
+}
+
+<span class="hljs-selector-tag">textarea</span> {
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">140px</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">300px</span>;
+  <span class="hljs-attribute">display</span>: block;
+}</code></pre></div>
+</div></div>
+<h2 id="delegation-des-evenements">Délégation des évènements</h2>
+<p>Les évènements <code>mouseenter/leave</code>  sont très simple et facile à utiliser. Mais il ne remonte pas.  Donc nous ne pouvons pas utiliser la délégation d'évènements sur eux.</p>
+<p>Imaginez qu'on veuille gérer les évènements de souris enter/leave pour les cellules d'un tableau et qu'il ait une centaine de cellules.</p>
+<p>La solution naturelle serait de définir le gestionnaire sur <code>&lt;table&gt;</code> et d'y traiter les événements. Mais <code>mouseenter/leave</code> ne &quot;bubble&quot; pas. Donc, si un tel événement se produit sur <code>&lt;td&gt;</code>, alors seul un gestionnaire sur ce <code>&lt;td&gt;</code> est capable de l'attraper.</p>
+<p>Les gestionnaires pour <code>mouseenter/leave</code> sur <code>&lt;table&gt;</code> ne se déclenche que lorsque le pointeur entre/sort du tableau dans son ensemble. Il est impossible d'obtenir des informations sur les transitions à l'intérieur.</p>
+<p>Alors, utilisons <code>mouseover/mouseout</code>.</p>
+<p>Commençons par des gestionnaires simples qui mettent en évidence l'élément sous la souris :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// mettons en évidence un élément sous le pointeur</span>
+table.<span class="hljs-property">onmouseover</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-keyword">let</span> target = event.<span class="hljs-property">target</span>;
+  target.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&#x27;pink&#x27;</span>;
+};
+
+table.<span class="hljs-property">onmouseout</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-keyword">let</span> target = event.<span class="hljs-property">target</span>;
+  target.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&#x27;&#x27;</span>;
+};</code></pre></div>
+<p>Les voici en action. Lorsque la souris se déplace sur les éléments de ce tableau, celui qui est survolé est mis en évidence:</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">script.js</button><button type="button">style.css</button><a href="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseenter-mouseleave-delegation.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseenter-mouseleave-delegation.view/index.html" style="height:480px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">HTML</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">table</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;table&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">colspan</span>=<span class="hljs-string">&quot;3&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">em</span>&gt;</span>Bagua<span class="hljs-tag">&lt;/<span class="hljs-name">em</span>&gt;</span> Chart: Direction, Element, Color, Meaning<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;nw&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Northwest<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Metal
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Silver
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Elders
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;n&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>North<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Water
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Blue
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Change
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;ne&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Northeast<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Earth
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Yellow
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Direction
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>West<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Metal
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Gold
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Youth
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;c&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Center<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>All
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Purple
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Harmony
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;e&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>East<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Wood
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Blue
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Future
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sw&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Southwest<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Earth
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Brown
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Tranquility
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;s&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>South<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Fire
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Orange
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Fame
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;se&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Southeast<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Wood
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Green
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Romance
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;/<span class="hljs-name">table</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;text&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;text.value=&#x27;&#x27;&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Clear&quot;</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;script.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs">table.<span class="hljs-property">onmouseover</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-keyword">let</span> target = event.<span class="hljs-property">target</span>;
+  target.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&#x27;pink&#x27;</span>;
+
+  text.<span class="hljs-property">value</span> += <span class="hljs-string">`over -&gt; <span class="hljs-subst">${target.tagName}</span>\n`</span>;
+  text.<span class="hljs-property">scrollTop</span> = text.<span class="hljs-property">scrollHeight</span>;
+};
+
+table.<span class="hljs-property">onmouseout</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-keyword">let</span> target = event.<span class="hljs-property">target</span>;
+  target.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&#x27;&#x27;</span>;
+
+  text.<span class="hljs-property">value</span> += <span class="hljs-string">`out &lt;- <span class="hljs-subst">${target.tagName}</span>\n`</span>;
+  text.<span class="hljs-property">scrollTop</span> = text.<span class="hljs-property">scrollHeight</span>;
+};</code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#text</span> {
+  <span class="hljs-attribute">display</span>: block;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">100px</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">456px</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-tag">th</span> {
+  <span class="hljs-attribute">text-align</span>: center;
+  <span class="hljs-attribute">font-weight</span>: bold;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-tag">td</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">150px</span>;
+  <span class="hljs-attribute">white-space</span>: nowrap;
+  <span class="hljs-attribute">text-align</span>: center;
+  <span class="hljs-attribute">vertical-align</span>: bottom;
+  <span class="hljs-attribute">padding-top</span>: <span class="hljs-number">5px</span>;
+  <span class="hljs-attribute">padding-bottom</span>: <span class="hljs-number">12px</span>;
+  <span class="hljs-attribute">cursor</span>: pointer;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.nw</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#999</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.n</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#03f</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.ne</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#ff6</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.w</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#ff0</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.c</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#60c</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.e</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#09f</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.sw</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#963</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.s</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#f60</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.se</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#0c3</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.highlight</span> {
+  <span class="hljs-attribute">background</span>: red;
+}</code></pre></div>
+</div></div>
+<p>Ces gestionnaires fonctionnent lorsqu'on se déplace sur n'importe quel élément dans le tableau.</p>
+<p>Dans notre cas, nous aimerions gérer les transitions entre les cellules du tableau <code>&lt;td&gt;</code>: entrer dans une cellule et la quitter. Les autres transitions, comme à l'intérieur de la cellule ou à l'extérieur de celles-ci, ne nous intéressent pas. Filtrons-les.</p>
+<p>Voici ce que nous pouvons faire :</p>
+<ul>
+<li>Mémoriser le <td> actuellement sélectionné dans une variable, appelons le <code>currentElem</code>.</li>
+<li>Sur <code>mouseover</code> -- ignorer l'événement si nous sommes toujours dans le <code>&lt;td&gt;</code> actuel.</li>
+<li>Sur <code>mouseout</code> -- ignorer si nous n'avons pas quitté le <code>&lt;td&gt;</code> actuel.</li>
+</ul>
+<p>Voici un exemple de code qui prend en compte toutes les situations possibles :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// &lt;td&gt; sous la souris actuellement(le cas échéant)</span>
+<span class="hljs-keyword">let</span> currentElem = <span class="hljs-literal">null</span>;
+
+table.<span class="hljs-property">onmouseover</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-comment">// avant d&#x27;entrer dans un nouvel élément, la souris quitte toujours le précédent</span>
+  <span class="hljs-comment">// Si currentElem est défini, nous n&#x27;avons pas quitté le précédent &lt;td&gt;,</span>
+  <span class="hljs-comment">// c&#x27;est un mouseover à l&#x27;intérieur, ignore l&#x27;événement</span>
+  <span class="hljs-keyword">if</span> (currentElem) <span class="hljs-keyword">return</span>;
+
+  <span class="hljs-keyword">let</span> target = event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&quot;td&quot;</span>);
+
+  <span class="hljs-comment">// nous ne sommes pas passés dans un &lt;td&gt; - ignorer</span>
+  <span class="hljs-keyword">if</span> (!target) <span class="hljs-keyword">return</span>;
+
+  <span class="hljs-comment">// déplacé dans &lt;td&gt;, mais en dehors de notre tableau (possible en cas de tableaux imbriquées)</span>
+  <span class="hljs-comment">// ignorer</span>
+  <span class="hljs-keyword">if</span> (!table.<span class="hljs-title function_">contains</span>(target)) <span class="hljs-keyword">return</span>;
+
+  <span class="hljs-comment">// hourra! nous sommes entrés dans un nouveau &lt;td&gt;</span>
+  currentElem = target;
+  <span class="hljs-title function_">onEnter</span>(currentElem);
+};
+
+table.<span class="hljs-property">onmouseout</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-comment">// si nous sommes en dehors de tout &lt;td&gt; maintenant, alors ignorez l&#x27;événement</span>
+  <span class="hljs-comment">// c&#x27;est probablement un mouvement à l&#x27;intérieur du tableau, mais en dehors des &lt;td&gt;,</span>
+  <span class="hljs-comment">// par exemple. d&#x27;un &lt;tr&gt; à un autre &lt;tr&gt;</span>
+  <span class="hljs-keyword">if</span> (!currentElem) <span class="hljs-keyword">return</span>;
+
+  <span class="hljs-comment">// nous quittons l&#x27;élément - où aller ? Peut-être à un descendant ?</span>
+  <span class="hljs-keyword">let</span> relatedTarget = event.<span class="hljs-property">relatedTarget</span>;
+
+  <span class="hljs-keyword">while</span> (relatedTarget) {
+    <span class="hljs-comment">// monte dans la chaîne parente et vérifie - si nous sommes toujours dans currentElem</span>
+    <span class="hljs-comment">// alors c&#x27;est une transition interne - l&#x27;ignorer</span>
+    <span class="hljs-keyword">if</span> (relatedTarget == currentElem) <span class="hljs-keyword">return</span>;
+
+    relatedTarget = relatedTarget.<span class="hljs-property">parentNode</span>;
+  }
+
+  <span class="hljs-comment">// nous avons quitté le &lt;td&gt;. vraiment.</span>
+  <span class="hljs-title function_">onLeave</span>(currentElem);
+  currentElem = <span class="hljs-literal">null</span>;
+};
+
+<span class="hljs-comment">// any functions to handle entering/leaving an element</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">onEnter</span>(<span class="hljs-params">elem</span>) {
+  elem.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;pink&quot;</span>;
+
+  <span class="hljs-comment">// show that in textarea</span>
+  text.<span class="hljs-property">value</span> += <span class="hljs-string">`over -&gt; <span class="hljs-subst">${currentElem.tagName}</span>.<span class="hljs-subst">${currentElem.className}</span>\n`</span>;
+  text.<span class="hljs-property">scrollTop</span> = <span class="hljs-number">1e6</span>;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">onLeave</span>(<span class="hljs-params">elem</span>) {
+  elem.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;&quot;</span>;
+
+  <span class="hljs-comment">// show that in textarea</span>
+  text.<span class="hljs-property">value</span> += <span class="hljs-string">`out &lt;- <span class="hljs-subst">${elem.tagName}</span>.<span class="hljs-subst">${elem.className}</span>\n`</span>;
+  text.<span class="hljs-property">scrollTop</span> = <span class="hljs-number">1e6</span>;
+}</code></pre></div>
+
+<p>Les caractéristiques importantes sont les suivantes:</p>
+<ol>
+<li>On utilise la délégation d'événements pour gérer l'entrée/sortie de tout <code>&lt;td&gt;</code> à l'intérieur de la table. On s'appuie donc sur le <code>mouseover/out</code> au lieu du <code>mouseenter/leave</code> qui ne fait pas de bulles et ne permet donc aucune délégation..</li>
+<li>Les événements supplémentaires, tels que le déplacement entre les descendants de <code>&lt;td&gt;</code> sont filtrés, de sorte que <code>onEnter/Leave</code> ne fonctionne que si le pointeur quitte ou entre dans <code>&lt;td&gt;</code> dans son ensemble.</li>
+</ol>
+<p>Voici l'exemple complet avec tous les détails:</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">script.js</button><button type="button">style.css</button><a href="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseenter-mouseleave-delegation-2.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/mouseenter-mouseleave-delegation-2.view/index.html" style="height:460px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">HTML</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">table</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;table&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">th</span> <span class="hljs-attr">colspan</span>=<span class="hljs-string">&quot;3&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">em</span>&gt;</span>Bagua<span class="hljs-tag">&lt;/<span class="hljs-name">em</span>&gt;</span> Chart: Direction, Element, Color, Meaning<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;nw&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Northwest<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Metal
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Silver
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Elders
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;n&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>North<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Water
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Blue
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Change
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;ne&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Northeast<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Earth
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Yellow
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Direction
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;w&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>West<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Metal
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Gold
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Youth
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;c&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Center<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>All
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Purple
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Harmony
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;e&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>East<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Wood
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Blue
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Future
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sw&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Southwest<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Earth
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Brown
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Tranquility
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;s&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>South<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Fire
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Orange
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Fame
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">td</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;se&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Southeast<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Wood
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Green
+        <span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>Romance
+      <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;/<span class="hljs-name">table</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;text&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;text.value=&#x27;&#x27;&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Clear&quot;</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;script.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// &lt;td&gt; sous la souris actuellement(le cas échéant)</span>
+<span class="hljs-keyword">let</span> currentElem = <span class="hljs-literal">null</span>;
+
+table.<span class="hljs-property">onmouseover</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-comment">// avant d&#x27;entrer dans un nouvel élément, la souris quitte toujours le précédent</span>
+  <span class="hljs-comment">// Si currentElem est défini, nous n&#x27;avons pas quitté le précédent &lt;td&gt;,</span>
+  <span class="hljs-comment">// c&#x27;est un mouseover à l&#x27;intérieur, ignore l&#x27;événement</span>
+  <span class="hljs-keyword">if</span> (currentElem) <span class="hljs-keyword">return</span>;
+
+  <span class="hljs-keyword">let</span> target = event.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&quot;td&quot;</span>);
+
+  <span class="hljs-comment">// nous ne sommes pas passés dans un &lt;td&gt; - ignorer</span>
+  <span class="hljs-keyword">if</span> (!target) <span class="hljs-keyword">return</span>;
+
+  <span class="hljs-comment">// déplacé dans &lt;td&gt;, mais en dehors de notre tableau (possible en cas de tableaux imbriquées)</span>
+  <span class="hljs-comment">// ignorer</span>
+  <span class="hljs-keyword">if</span> (!table.<span class="hljs-title function_">contains</span>(target)) <span class="hljs-keyword">return</span>;
+
+  <span class="hljs-comment">// hourra! nous sommes entrés dans un nouveau &lt;td&gt;</span>
+  currentElem = target;
+  <span class="hljs-title function_">onEnter</span>(currentElem);
+};
+
+table.<span class="hljs-property">onmouseout</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-comment">// si nous sommes en dehors de tout &lt;td&gt; maintenant, alors ignorez l&#x27;événement</span>
+  <span class="hljs-comment">// c&#x27;est probablement un mouvement à l&#x27;intérieur du tableau, mais en dehors des &lt;td&gt;,</span>
+  <span class="hljs-comment">// par exemple. d&#x27;un &lt;tr&gt; à un autre &lt;tr&gt;</span>
+  <span class="hljs-keyword">if</span> (!currentElem) <span class="hljs-keyword">return</span>;
+
+  <span class="hljs-comment">// nous quittons l&#x27;élément - où aller ? Peut-être à un descendant ?</span>
+  <span class="hljs-keyword">let</span> relatedTarget = event.<span class="hljs-property">relatedTarget</span>;
+
+  <span class="hljs-keyword">while</span> (relatedTarget) {
+    <span class="hljs-comment">// monte dans la chaîne parente et vérifie - si nous sommes toujours dans currentElem</span>
+    <span class="hljs-comment">// alors c&#x27;est une transition interne - l&#x27;ignorer</span>
+    <span class="hljs-keyword">if</span> (relatedTarget == currentElem) <span class="hljs-keyword">return</span>;
+
+    relatedTarget = relatedTarget.<span class="hljs-property">parentNode</span>;
+  }
+
+  <span class="hljs-comment">// nous avons quitté le &lt;td&gt;. vraiment.</span>
+  <span class="hljs-title function_">onLeave</span>(currentElem);
+  currentElem = <span class="hljs-literal">null</span>;
+};
+
+<span class="hljs-comment">// any functions to handle entering/leaving an element</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">onEnter</span>(<span class="hljs-params">elem</span>) {
+  elem.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;pink&quot;</span>;
+
+  <span class="hljs-comment">// show that in textarea</span>
+  text.<span class="hljs-property">value</span> += <span class="hljs-string">`over -&gt; <span class="hljs-subst">${currentElem.tagName}</span>.<span class="hljs-subst">${currentElem.className}</span>\n`</span>;
+  text.<span class="hljs-property">scrollTop</span> = <span class="hljs-number">1e6</span>;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">onLeave</span>(<span class="hljs-params">elem</span>) {
+  elem.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;&quot;</span>;
+
+  <span class="hljs-comment">// show that in textarea</span>
+  text.<span class="hljs-property">value</span> += <span class="hljs-string">`out &lt;- <span class="hljs-subst">${elem.tagName}</span>.<span class="hljs-subst">${elem.className}</span>\n`</span>;
+  text.<span class="hljs-property">scrollTop</span> = <span class="hljs-number">1e6</span>;
+}</code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#text</span> {
+  <span class="hljs-attribute">display</span>: block;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">100px</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">456px</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-tag">th</span> {
+  <span class="hljs-attribute">text-align</span>: center;
+  <span class="hljs-attribute">font-weight</span>: bold;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-tag">td</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">150px</span>;
+  <span class="hljs-attribute">white-space</span>: nowrap;
+  <span class="hljs-attribute">text-align</span>: center;
+  <span class="hljs-attribute">vertical-align</span>: bottom;
+  <span class="hljs-attribute">padding-top</span>: <span class="hljs-number">5px</span>;
+  <span class="hljs-attribute">padding-bottom</span>: <span class="hljs-number">12px</span>;
+  <span class="hljs-attribute">cursor</span>: pointer;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.nw</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#999</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.n</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#03f</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.ne</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#ff6</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.w</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#ff0</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.c</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#60c</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.e</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#09f</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.sw</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#963</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.s</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#f60</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.se</span> {
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#0c3</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#fff</span>;
+}
+
+<span class="hljs-selector-id">#table</span> <span class="hljs-selector-class">.highlight</span> {
+  <span class="hljs-attribute">background</span>: red;
+}</code></pre></div>
+</div></div>
+<p>Essayez de déplacer le curseur dans et hors des cellules du tableau et à l'intérieur de celles-ci. Rapide ou lent - peu importe. Seul <code>&lt;td&gt;</code> dans son ensemble est mis en surbrillance, contrairement à l'exemple précédent.</p>
+<h2 id="resume">Résumé</h2>
+<p>Nous avons abordé les évènements <code>mouseover</code>, <code>mouseout</code>, <code>mousemove</code>, <code>mouseenter</code> et <code>mouseleave</code>.</p>
+<p>Ces choses sont bonnes à noter :</p>
+<ul>
+<li>Un mouvement rapide de la souris peut ignorer les éléments intermédiaires.</li>
+<li>Les évènements <code>mouseover/out</code> et <code>mouseenter/leave</code> ont une propriété supplémentaire : <code>relatedTarget</code>. C'est l'élément duquel nous venons de/à, complémentaire à <code>target</code>.</li>
+</ul>
+<p>Les évènements <code>mouseover/out</code> se déclenchent même lorsque nous passons de l'élément parent à un élément enfant. Le navigateur suppose que la souris ne peut survoler qu'un seul élément à la fois, le plus profond.</p>
+<p>Les évènements <code>mouseenter/leave</code> sont différents à cet égard : ils ne se déclenchent que lorsque la souris entre et sort de l’élément dans son ensemble. En outre, ils ne &quot;bubble&quot; pas.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-behavior-nested-tooltip"><div class="task-h"><h3><a href="#task-behavior-nested-tooltip">Improved tooltip behavior</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Write JavaScript that shows a tooltip over an element with the attribute <code>data-tooltip</code>. The value of this attribute should become the tooltip text.</p>
+<p>That's like the task <a href="event-delegation.html#task-behavior-tooltip">Comportement info-bulle</a>, but here the annotated elements can be nested. The most deeply nested tooltip is shown.</p>
+<p>Only one tooltip may show up at the same time.</p>
+<p>For instance:</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">data-tooltip</span>=<span class="hljs-string">&quot;Here – is the house interior&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;house&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">data-tooltip</span>=<span class="hljs-string">&quot;Here – is the roof&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;roof&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  ...
+  <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://en.wikipedia.org/wiki/The_Three_Little_Pigs&quot;</span> <span class="hljs-attr">data-tooltip</span>=<span class="hljs-string">&quot;Read on…&quot;</span>&gt;</span>Hover over me<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>The result in iframe:</p>
+<figure class="frame bordered"><iframe src="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/1-behavior-nested-tooltip/solution.view/index.html" style="height:300px" loading="lazy"></iframe><figcaption><a href="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/1-behavior-nested-tooltip/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+</div><div class="task" id="task-hoverintent"><div class="task-h"><h3><a href="#task-hoverintent">Info-bulle &quot;Intelligente&quot;</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Ecrivez une fonction qui montre une info-bulle  sur un élément seulement si le visiteur déplace la souris <em>sur celui-ci</em>, et non pas <em>en le traversant</em>.</p>
+<p>En d'autres termes, si l'usager déplace la souris sur l'élément et s'arrête dessus -- afficher l'info bulle. Et si le visiteur déplace seulement la souris en traversant rapidement l'élément, pas besoin de le faire, qui a besoin d'un clignotement supplémentaire ?</p>
+<p>Techniquement, nous pouvons mesurer la vitesse de la souris sur un élément, et si elle est lente alors nous pouvons assumer qu'elle  arrive &quot;sur l'élément&quot; et monter l'info-bulle, si elle est rapide -- alors on l'ignore.</p>
+<p>Créer un objet universel <code>new HoverIntent(options)</code> pour cela.</p>
+<p>Ses <code>options</code> :</p>
+<ul>
+<li><code>elem</code> -- l'élément à surveiller.</li>
+<li><code>over</code> -- une fonction à appeler si la souris arrive sur l’élément : c’est-à-dire qu’elle se déplace lentement ou s’arrête dessus.</li>
+<li><code>out</code> -- une fonction à appeler quand la souris quitte l'élément (si <code>over</code> était appelé).</li>
+</ul>
+<p>Un exemple d'usage d'un tel objet pour l'info-bulle:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// un example d&#x27;info-bulle</span>
+<span class="hljs-keyword">let</span> tooltip = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;div&#x27;</span>);
+tooltip.<span class="hljs-property">className</span> = <span class="hljs-string">&quot;tooltip&quot;</span>;
+tooltip.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;Tooltip&quot;</span>;
+
+<span class="hljs-comment">// L’objet va  suivre la souris et appeler les fonctions over/out</span>
+<span class="hljs-keyword">new</span> <span class="hljs-title class_">HoverIntent</span>({
+  elem,
+  <span class="hljs-title function_">over</span>(<span class="hljs-params"></span>) {
+    tooltip.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = elem.<span class="hljs-title function_">getBoundingClientRect</span>().<span class="hljs-property">left</span> + <span class="hljs-string">&#x27;px&#x27;</span>;
+    tooltip.<span class="hljs-property">style</span>.<span class="hljs-property">top</span> = elem.<span class="hljs-title function_">getBoundingClientRect</span>().<span class="hljs-property">bottom</span> + <span class="hljs-number">5</span> + <span class="hljs-string">&#x27;px&#x27;</span>;
+    <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">append</span>(tooltip);
+  },
+  <span class="hljs-title function_">out</span>(<span class="hljs-params"></span>) {
+    tooltip.<span class="hljs-title function_">remove</span>();
+  }
+});</code></pre></div>
+<p>La demo:</p>
+<figure class="frame"><iframe src="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/2-hoverintent/solution.view/index.html" style="height:140px" loading="lazy"></iframe><figcaption><a href="a/mousemove-mouseover-mouseout-mouseenter-mouseleave/2-hoverintent/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Si vous déplacez la souris rapidement sur la &quot;montre&quot; alors rien ne se passe, et si vous le faites lentement  ou que vous vous arrêtez, alors il y aura une info-bulle.</p>
+<p>Notez bien: l'info-bulle ne &quot;clignote&quot; pas lorsque le curseur se déplace entre la montre et les sous éléments.</p>
+<details class="solution"><summary>Solution</summary><p>The algorithm looks simple:</p>
+<ol>
+<li>Put <code>onmouseover/out</code> handlers on the element. Also can use <code>onmouseenter/leave</code> here, but they are less universal, won't work if we introduce delegation.</li>
+<li>When a mouse cursor entered the element, start measuring the speed on <code>mousemove</code>.</li>
+<li>If the speed is slow, then run <code>over</code>.</li>
+<li>When we're going out of the element, and <code>over</code> was executed, run <code>out</code>.</li>
+</ol>
+<p>But how to measure the speed?</p>
+<p>The first idea can be: run a function every <code>100ms</code> and measure the distance between previous and new coordinates. If it's small, then the speed is small.</p>
+<p>Unfortunately, there's no way to get &quot;current mouse coordinates&quot; in JavaScript. There's no function like <code>getCurrentMouseCoordinates()</code>.</p>
+<p>The only way to get coordinates is to listen for mouse events, like <code>mousemove</code>, and take coordinates from the event object.</p>
+<p>So let's set a handler on <code>mousemove</code> to track coordinates and remember them. And then compare them, once per <code>100ms</code>.</p>
+<p>P.S. Please note: the solution tests use <code>dispatchEvent</code> to see if the tooltip works right.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="mouse-events-basics.html" rel="prev"><small>← Précédent</small><span>Evenements de la souris</span></a><a class="next" href="mouse-drag-and-drop.html" rel="next"><small>Suivant →</small><span>Les évènements Glisser-Déposer de la souris</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/mousemove-mouseover-mouseout-mouseenter-mouseleave" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evenements de la souris — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>
+{
+  let timer = 0;
+
+  function showmesg(t, form) {
+
+     if (timer == 0) {
+       timer = new Date();
+     }
+
+     let tm = new Date();
+
+     if (tm - timer > 300) {
+       t = '------------------------------\n' + t;
+     }
+
+     let area = document.forms[form + 'form'].getElementsByTagName('textarea')[0];
+
+     area.value += t + '\n';
+     area.scrollTop = area.scrollHeight;
+
+     timer = tm;
+  }
+
+  function logMouse(e) {
+     let evt = e.type;
+     while (evt.length < 11) evt += ' ';
+     showmesg(evt + " button=" + e.button, 'test')
+     return false;
+  }
+
+  function keyval(n) {
+     if (n == null) return 'undefined';
+     let s = '' + n;
+     if (n >= 32 && n < 127) s += ' ' + String.fromCharCode(n);
+     while (s.length < 6) s += ' ';
+     return s;
+  }
+
+
+  function logClear(form) {
+  	timer = 0;
+  	document.forms[form+'form'].getElementsByTagName('textarea')[0].value ='';
+  	lines = 0;
+  }
+
+  window.logClear = logClear;
+  window.logMouse = logMouse;
+}
+</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details open><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details open><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html" class="current"><span class="num">3.1</span><span>Evenements de la souris</span></a><ul class="toc"><li><a href="#les-types-d-evenements-de-souris">Les types d'évènements de Souris</a></li><li><a href="#ordre-des-evenements">Ordre des événements</a></li><li><a href="#bouton-de-la-souris">Bouton de la souris</a></li><li><a href="#les-touches-de-modifications-shift-alt-ctrl-and-meta">Les Touches de Modifications: shift, alt, ctrl and meta</a></li><li><a href="#cordonnees-clientx-y-pagex-y">Cordonnées: clientX/Y, pageX/Y</a></li><li><a href="#empecher-la-selection-sur-le-mousedown">Empêcher la sélection sur le mousedown</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="ui.html">Navigateur : Document, Évènements, Interfaces</a> <span>›</span> <a href="event-details.html">UI Events</a></nav>
+<h1>Evenements de la souris</h1>
+<p>Dans ce chapitre, nous verrons plus en détails les événements de la souris et leurs propriétés.</p>
+<p>Remarque: Ces événements peuvent provenir non seulement de &quot;périphériques de souris&quot;, mais également de périphériques, tels que les téléphones et les tablettes, où ils sont émulés pour des raisons de compatibilité.</p>
+<h2 id="les-types-d-evenements-de-souris">Les types d'évènements de Souris</h2>
+<p>Nous avons déjà vu certains de ces événements :</p>
+<p><code>mousedown/mouseup</code>
+: Le bouton de la souris est appuyé puis relâché sur un élément.</p>
+<p><code>mouseover/mouseout</code>
+: Le pointeur de la souris entre  ou sort d'un élément.</p>
+<p><code>mousemove</code>
+: Chaque déplacement de la souris sur un élément déclenche cet évènement.</p>
+<p><code>click</code>
+: est déclenché après un évènement <code>mousedown</code> et suite à un  <code>mouseup</code>  sur le même élément, si le bouton gauche de la souris a été utilisé</p>
+<p><code>dblclick</code>
+: Se déclenche après deux clics sur le même élément dans un court laps de temps. Rarement utilisé de nos jours.</p>
+<p><code>contextmenu</code>
+: Se déclenche lorsque le bouton droit de la souris est enfoncé. Il existe d'autres façons d'ouvrir un menu contextuel, par ex. en utilisant une touche spéciale du clavier, il se déclenche dans ce cas également, donc ce n'est pas exactement l'événement de la souris.</p>
+<p>... Il y a aussi plusieurs autres événements, nous les couvrirons plus tard.</p>
+<h2 id="ordre-des-evenements">Ordre des événements</h2>
+<p>Comme vous pouvez le voir dans la liste ci-dessus, une action utilisateur peut déclencher plusieurs événements.</p>
+<p>Par exemple, un clic gauche déclenche d'abord <code>mousedown</code>, lorsque le bouton est enfoncé, puis <code>mouseup</code> et <code>click</code> lorsqu'il est relâché.</p>
+<p>Au cas où une action unique initialise plusieurs évènements, leur ordre est fixé. C'est-à-dire que les gestionnaires sont appelés dans l'ordre <code>mousedown</code> -&gt; <code>mouseup</code> -&gt; <code>click</code>.</p>
+<p>Clique sur le bouton en bas et vous verrez les évènements. Essayez l’évènement double clic aussi. Dans TestStand en bas tous les évènements de la souris sont enregistrés, et si il y a plus d’une seconde de retard entre eux, ils sont alors séparés par une ligne horizontale.</p>
+<p>Sur le banc de test ci-dessous, tous les événements de souris sont enregistrés et s'il y a un délai de plus d'une seconde entre eux, ils sont séparés par une règle horizontale.</p>
+<p>Nous pouvons également voir la propriété <code>button</code> qui permet de détecter le bouton de la souris, c'est expliqué ci-dessous.</p>
+<p><input onmousedown="return logMouse(event)" onmouseup="return logMouse(event)" onclick="return logMouse(event)" oncontextmenu="return logMouse(event)" ondblclick="return logMouse(event)" value="Click me with the right or the left mouse button" type="button"> <input onclick="logClear('test')" value="Clear" type="button"> <form id="testform" name="testform"> <textarea style="font-size:12px;height:150px;width:360px;"></textarea></form></p>
+<h2 id="bouton-de-la-souris">Bouton de la souris</h2>
+<p>Les événements liés aux clics ont toujours la propriété <code>button</code>, qui permet d'obtenir le bouton exact de la souris.</p>
+<p>Nous ne l'utilisons généralement pas pour les événements <code>click</code> et <code>contextmenu</code>, car le premier se produit uniquement lors d'un clic gauche, et le second - uniquement lors d'un clic droit.</p>
+<p>D'un autre côté, les gestionnaires <code>mousedown</code> et <code>mouseup</code> peuvent avoir besoin de <code>event.button</code>, car ces événements se déclenchent sur n'importe quel bouton, donc <code>button</code> permet de faire la distinction entre &quot;right-mousedown&quot; et &quot;left-mousedown&quot;.</p>
+<p>Les valeurs possibles de <code>event.button</code> sont :</p>
+<table>
+<thead>
+<tr>
+<th>État du bouton</th>
+<th><code>event.button</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bouton gauche (principal)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Bouton central (auxiliaire)</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Bouton droit (secondaire)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>X1 bouton (arrière)</td>
+<td>3</td>
+</tr>
+<tr>
+<td>X2 bouton (avant)</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>La plupart des souris n'ont que les boutons gauche et droit, donc les valeurs possibles sont <code>0</code> ou <code>2</code>. Les appareils tactiles génèrent également des événements similaires lorsque l'on appuie dessus.</p>
+<p>Il existe également la propriété <code>event.buttons</code> qui a tous les boutons actuellement pressés sous forme d'entier, un bit par bouton. En pratique cette propriété est très rarement utilisée, vous pouvez trouver des détails sur <a href="https://developer.mozilla.org/fr/docs/Web//api/MouseEvent/buttons" target="_blank" rel="noopener">MDN</a> si jamais vous en avez besoin.</p>
+<div class="note warn"><div class="note-h">Le <code>event.which</code> obsolète</div><p>L'ancien code peut utiliser la propriété <code>event.which</code> qui est une ancienne manière non standard d'obtenir un bouton, avec des valeurs possibles :</p>
+<ul>
+<li><code>event.which == 1</code> – bouton gauche,</li>
+<li><code>event.which == 2</code> – bouton du milieu,</li>
+<li><code>event.which == 3</code> – bouton de droite.</li>
+</ul>
+<p>Dorénavant, <code>event.which</code> est obsolète, nous ne devrions pas l'utiliser.</p>
+</div>
+<h2 id="les-touches-de-modifications-shift-alt-ctrl-and-meta">Les Touches de Modifications: shift, alt, ctrl and meta</h2>
+<p>Tous les évènements de la souris contiennent des informations à propos des touches de modifications qui sont appuyées.</p>
+<p>Propriétés d'événement :</p>
+<ul>
+<li><code>shiftKey</code>: <kbd>Shift</kbd></li>
+<li><code>altKey</code>: <kbd>Alt</kbd> (or <kbd>Opt</kbd> for Mac)</li>
+<li><code>ctrlKey</code>: <kbd>Ctrl</kbd></li>
+<li><code>metaKey</code>: <kbd>Cmd</kbd> for Mac</li>
+</ul>
+<p>Ils sont <code>true</code> si la touche correspondante fut appuyée durant l'évènement.</p>
+<p>Par exemple le bouton en bas fonctionne seulement avec <kbd>Alt+Shift</kbd>+click:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="60"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;button&quot;</span>&gt;</span>Alt+Shift+Click on me!<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  button.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+</span><mark><span class="language-javascript">    <span class="hljs-keyword">if</span> (event.<span class="hljs-property">altKey</span> &amp;&amp; event.<span class="hljs-property">shiftKey</span>) {</span></mark><span class="language-javascript">
+      <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Hooray!&#x27;</span>);
+    }
+  };
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<div class="note warn"><div class="note-h">Attention : Sur Mac c’est souvent <code>Cmd</code> au lieu de <code>Ctrl</code></div><p>Sous Windows et Linux, il y a des touches modificatrices <kbd>Alt</kbd>, <kbd>Shift</kbd> et <kbd>Ctrl</kbd>. Sur Mac, il y en a une en plus : <kbd>Cmd</kbd>, correspondant à la propriété <code>metaKey</code>.</p>
+<p>Dans la plupart des applications, lorsque Windows / Linux utilise <kbd>Ctrl</kbd>, sur Mac <kbd>Cmd</kbd> est utilisée.</p>
+<p>C'est-à-dire : lorsqu'un utilisateur Windows appuie sur <kbd>Ctrl+Enter</kbd> ou <kbd>Ctrl+A</kbd>, un utilisateur Mac presserait sur <kbd>Cmd+Enter</kbd> ou <kbd>Cmd+A</kbd>, etc.</p>
+<p>Donc, si nous voulons supporter des combinaisons comme <kbd>Ctrl</kbd>+click, alors pour Mac, il est logique d'utiliser <kbd>Cmd</kbd>+click. C'est plus confortable pour les utilisateurs de Mac.</p>
+<p>Même si nous aimerions forcer les utilisateurs de Mac à <kbd>Ctrl</kbd>+click -- c'est un peu difficile. Le problème est: un clic gauche avec <kbd>Ctrl</kbd> est interprété comme un <em>clic droit</em> sur MacOS, et il génère l'évènement <code>menu contextuel</code>, et non un <code>click</code> comme sur Windows/Linux.</p>
+<p>Donc, si nous voulons que les utilisateurs de tous les systèmes d'exploitation se sentent à l'aise, alors avec <code>ctrlKey</code> nous devrions vérifier la <code>metaKey</code>.</p>
+<p>Pour JS-code cela signifie que nous devons contrôler si <code>if (event.ctrlKey || event.metaKey)</code>.</p>
+</div>
+<div class="note warn"><div class="note-h">Il y a aussi les appareils mobiles</div><p>Les combinaisons de clavier sont un bon complément au flux de travail. Donc, si le visiteur utilise un clavier -- ils fonctionnent.</p>
+<p>Mais si leur appareil n'en a pas, il devrait y avoir un moyen de vivre sans touches de modification.</p>
+</div>
+<h2 id="cordonnees-clientx-y-pagex-y">Cordonnées: clientX/Y, pageX/Y</h2>
+<p>Tous les événements de souris fournissent des coordonnées de deux manières :</p>
+<p>Nous avons déjà couvert la différence entre eux dans le chapitre <a href="coordinates.html">Coordonnées</a>.</p>
+<p>En résumé, les coordonnées relatives au document <code>pageX/Y</code> sont comptées à partir du coin supérieur gauche du document, et ne changent pas lorsque la page défile, tandis que <code>clientX/Y</code> sont comptées à partir du coin supérieur gauche de la fenêtre actuelle . Lorsque la page défile, ils changent.</p>
+<p>Par exemple, si nous avons une fenêtre de taille 500x500 et que la souris est dans le coin supérieur gauche, alors <code>clientX</code> et <code>clientY</code> sont <code>0</code>, peu importe comment la page est défilée.</p>
+<p>Et si la souris est au centre, alors <code>clientX</code> et <code>clientY</code> sont <code>250</code>, quelle que soit la place dans le document. Ils sont similaires à <code>position:fixed</code> dans cet aspect.</p>
+<p>Déplacez la souris sur le champ de saisie pour voir <code>clientX/clientY</code> (l'exemple est dans l <code>iframe</code>, ainsi les cordonnées sont relatives à cet <code>iframe</code>) :</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="50"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">onmousemove</span>=<span class="hljs-string">&quot;this.value=event.clientX+&#x27;:&#x27;+event.clientY&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Mouse over me&quot;</span>&gt;</span></code></pre></div>
+<p>Les coordonnées relatives au document <code>pageX</code>, <code>pageY</code> sont comptées à partir du coin supérieur gauche du document, pas de la fenêtre. Vous pouvez en savoir plus sur les coordonnées dans le chapitre <a href="coordinates.html">Coordonnées</a>.</p>
+<h2 id="empecher-la-selection-sur-le-mousedown">Empêcher la sélection sur le mousedown</h2>
+<p>Le double clic de souris a un effet secondaire qui peut être dérangeant dans certaines interfaces: il sélectionne du texte.</p>
+<p>par exemple, double-cliquer sur le texte ci-dessous le sélectionne en plus de notre gestionnaire :</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="50"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">ondblclick</span>=<span class="hljs-string">&quot;alert(&#x27;dblclick&#x27;)&quot;</span>&gt;</span>Double-click me<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span></code></pre></div>
+<p>Si on appuie sur le bouton gauche de la souris et, sans le relâcher, on déplace la souris, la sélection devient alors souvent indésirable.</p>
+<p>Il existe plusieurs façons d’empêcher la sélection, que vous pouvez lire dans le chapitre <a href="selection-range.html">Selection et Range</a>.</p>
+<p>Dans ce cas particulier, le moyen le plus raisonnable consiste à empêcher l'action du navigateur lors du <code>mousedown</code>. Il empêche ces deux sélections :</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="50"><pre><code class="hljs">Avant...
+<span class="hljs-tag">&lt;<span class="hljs-name">b</span> <span class="hljs-attr">ondblclick</span>=<span class="hljs-string">&quot;alert(&#x27;Click!&#x27;)&quot;</span> </span><mark><span class="hljs-tag"><span class="hljs-attr">onmousedown</span>=<span class="hljs-string">&quot;return false&quot;</span></span></mark><span class="hljs-tag">&gt;</span>
+   Double-click sur moi
+<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span>
+...Apres</code></pre></div>
+<p>Désormais, l'élément en gras n'est pas sélectionné lors d'un double-clic, et si vous appuyez sur le bouton gauche de la souris, la sélection ne sera pas lancée.</p>
+<p>Remarque: le texte à l'intérieur est toujours sélectionnable. Cependant, la sélection ne doit pas commencer sur le texte lui-même, mais avant ou après. Cela convient généralement aux utilisateurs.</p>
+<div class="note smart"><div class="note-h">Prévenir la copie</div><p>Si nous voulons désactiver la sélection pour protéger le contenu de notre page du copier-coller, nous pouvons utiliser un autre événement : <code>oncopy</code>.</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="80"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> </span><mark><span class="hljs-tag"><span class="hljs-attr">oncopy</span>=<span class="hljs-string">&quot;alert(&#x27;Copying forbidden!&#x27;);return false&quot;</span></span></mark><span class="hljs-tag">&gt;</span>
+
+Cher Utilisateur
+  Il vous est interdit de faire du copier-coller.
+Si vous connaissez JS ou HTML, alors vous pouvez tout obtenir à partir de la page source néanmoins.
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>Si vous essayer de copier une partie de texte dans un <code>&lt;div&gt;</code>, cela ne va pas fonctionner, parce que l’action par défaut <code>oncopy</code>  est empêchée.</p>
+<p>Certes, l'utilisateur a accès à la source HTML de la page et peut en extraire le contenu, mais tout le monde ne sait pas comment le faire.</p>
+</div>
+<h2 id="resume">Résumé</h2>
+<p>Les évènements de souris ont les propriétés suivantes :</p>
+<ul>
+<li>
+<p>Bouton: <code>button</code>.</p>
+</li>
+<li>
+<p>Touches de modification (<code>true</code> si pressées): <code>altKey</code>, <code>ctrlKey</code>, <code>shiftKey</code> et <code>metaKey</code> (Mac).</p>
+<ul>
+<li>Si vous voulez gérer <kbd>Ctrl</kbd>, alors n'oubliez pas les utilisateurs de Mac, ils utilisent généralement <kbd>Cmd</kbd>, il est donc préférable de vérifier <code>if (e.metaKey || e.ctrlKey)</code>.</li>
+</ul>
+</li>
+<li>
+<p>Coordonnées relatives à la fenêtre : <code>clientX/clientY</code>.</p>
+</li>
+<li>
+<p>Coordonnées relatives au document : <code>pageX/pageY</code>.</p>
+</li>
+</ul>
+<p>L'action par défaut du navigateur de <code>mousedown</code> est la sélection de texte. Si ce n'est pas bon pour l'interface, alors il faut l'empêcher.</p>
+<p>Dans le chapitre suivant, nous verrons plus en détails les événements qui suivent le mouvement du pointeur et  comment suivre les changements d’élément sous ce dernier.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-selectable-list"><div class="task-h"><h3><a href="#task-selectable-list">Liste sélectionnable</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Créer une liste dont les éléments sont sélectionnables,comme dans les gestionnaire de fichiers</p>
+<ul>
+<li>Un click sur un élément de la liste sélectionne seulement cet élément(ajoute la classe <code>.selected</code>), désélectionne tous les autres.</li>
+<li>Si un click est effectué avec <kbd>Ctrl</kbd> (<kbd>Cmd</kbd> sur Mac), alors la sélection est inversée sur l'élément, mais les autres éléments ne sont pas modifiés</li>
+</ul>
+<p>La demo:</p>
+<figure class="frame bordered"><iframe src="a/mouse-events-basics/01-selectable-list/solution.view/index.html" style="height:180px" loading="lazy"></iframe><figcaption><a href="a/mouse-events-basics/01-selectable-list/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>P.S. Pour cette tâche on peut assumer que les éléments de cette liste sont uniquement du texte.Pas de tags imbriqués.</p>
+<p>P.P.S. Empêcher la séléction des textes  déclenchée par défaut par le navigateur lors d'un click.</p>
+</div></section>
+</article>
+<nav class="pager"><a class="prev" href="event-details.html" rel="prev"><small>← Précédent</small><span>UI Events</span></a><a class="next" href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html" rel="next"><small>Suivant →</small><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/mouse-events-basics" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'objet Function, NFE — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details open><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html" class="current"><span class="num">6.6</span><span>L'objet Function, NFE</span></a><ul class="toc"><li><a href="#la-propriete-name">La propriété &quot;name&quot;</a></li><li><a href="#la-propriete-length">La propriété &quot;length&quot;</a></li><li><a href="#proprietes-personnalisees">Propriétés personnalisées</a></li><li><a href="#fonction-expression-nommee-nfe">Fonction Expression Nommée (NFE)</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="advanced-functions.html">Travail avancé avec les fonctions</a></nav>
+<h1>L'objet Function, NFE</h1>
+<p>Comme nous le savons déjà, une fonction en JavaScript est une valeur.</p>
+<p>Chaque valeur en JavaScript a un type. De quel type est une fonction ?</p>
+<p>Pour JavaScript, les fonctions sont des objets.</p>
+<p>Un bon moyen d’imaginer des fonctions est en tant que des &quot;objets d’action&quot; qu'on peut appeler. Nous pouvons non seulement les appeler, mais aussi les traiter comme des objets : ajouter/supprimer des propriétés, passer par référence, etc.</p>
+<h2 id="la-propriete-name">La propriété &quot;name&quot;</h2>
+<p>Les objets Fonction contiennent des propriétés utilisables.</p>
+<p>Par exemple, le nom d'une fonction est accessible en tant que propriété &quot;name&quot; :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Hi&quot;</span>);
+}
+
+<span class="hljs-title function_">alert</span>(sayHi.<span class="hljs-property">name</span>); <span class="hljs-comment">// sayHi</span></code></pre></div>
+<p>Ce qui est drôle, c'est que la logique d'attribution de noms est intelligente. Elle attribue également le nom correct à une fonction même si elle est créée sans, puis immédiatement attribué :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> sayHi = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Hi&quot;</span>);
+};
+
+<span class="hljs-title function_">alert</span>(sayHi.<span class="hljs-property">name</span>); <span class="hljs-comment">// sayHi (il y a un nom !)</span></code></pre></div>
+<p>Cela fonctionne aussi si l’affectation est faite avec une valeur par défaut :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">sayHi = <span class="hljs-keyword">function</span>() {}</span>) {
+  <span class="hljs-title function_">alert</span>(sayHi.<span class="hljs-property">name</span>); <span class="hljs-comment">// sayHi (ça marche !)</span>
+}
+
+<span class="hljs-title function_">f</span>();</code></pre></div>
+<p>Dans la spécification, cette fonctionnalité est appelée &quot;contextual name&quot;. Si la fonction n'en fournit pas, elle est déterminée à partir du contexte lors de l'affectation.</p>
+<p>Les méthodes d'objet ont aussi des noms :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+
+  <span class="hljs-title function_">sayHi</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-comment">// ...</span>
+  },
+
+  <span class="hljs-attr">sayBye</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-comment">// ...</span>
+  }
+
+}
+
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-property">sayHi</span>.<span class="hljs-property">name</span>); <span class="hljs-comment">// sayHi</span>
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-property">sayBye</span>.<span class="hljs-property">name</span>); <span class="hljs-comment">// sayBye</span></code></pre></div>
+<p>Cependant c'est pas magique. Il y a des cas où il n'y a aucun moyen de trouver le bon nom. Dans ce cas, la propriété name est vide, comme ci-dessous :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// fonction créée dans un tableau</span>
+<span class="hljs-keyword">let</span> arr = [<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {}];
+
+<span class="hljs-title function_">alert</span>( arr[<span class="hljs-number">0</span>].<span class="hljs-property">name</span> ); <span class="hljs-comment">// &lt;chaîne de caractères vide&gt;</span>
+<span class="hljs-comment">// le moteur n&#x27;a aucun moyen de définir le bon nom. Donc, il n&#x27;y en a pas</span></code></pre></div>
+<p>Par contre, en pratique la plupart des fonctions ont un nom.</p>
+<h2 id="la-propriete-length">La propriété &quot;length&quot;</h2>
+<p>Il existe une autre propriété native, &quot;length&quot;, qui renvoie le nombre de paramètres de la fonction, par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">f1</span>(<span class="hljs-params">a</span>) {}
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">f2</span>(<span class="hljs-params">a, b</span>) {}
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">many</span>(<span class="hljs-params">a, b, ...more</span>) {}
+
+<span class="hljs-title function_">alert</span>(f1.<span class="hljs-property">length</span>); <span class="hljs-comment">// 1</span>
+<span class="hljs-title function_">alert</span>(f2.<span class="hljs-property">length</span>); <span class="hljs-comment">// 2</span>
+<span class="hljs-title function_">alert</span>(many.<span class="hljs-property">length</span>); <span class="hljs-comment">// 2</span></code></pre></div>
+<p>Nous pouvons voir que les paramètres du reste ne sont pas comptés.</p>
+<p>La propriété <code>length</code> est parfois utilisée pour la <a href="https://fr.wikipedia.org/wiki/R%C3%A9flexion_(informatique)" target="_blank" rel="noopener">réfléxion (introspection en anglais)</a> dans des fonctions qui opèrent sur d'autres fonctions.</p>
+<p>Par exemple, dans le code ci-dessous, la fonction <code>ask</code> accepte une <code>question</code> à poser et un nombre arbitraire de fonctions <code>handler</code> (gestionnaires) à appeler.</p>
+<p>Une fois qu'un utilisateur a fourni sa réponse, la fonction appelle les gestionnaires. Nous pouvons transmettre deux types de gestionnaires :</p>
+<ul>
+<li>Une fonction sans argument, qui n'est appelée que lorsque l'utilisateur donne une réponse positive.</li>
+<li>Une fonction avec des arguments, appelée dans les deux cas et renvoyant une réponse.</li>
+</ul>
+<p>Pour appeler <code>handler</code> correctement, nous examinons la propriété <code>handler.length</code>.</p>
+<p>L'idée est que nous avons une syntaxe de gestionnaire simple, sans argument, pour les cas positifs (variante la plus fréquente), mais que nous pouvons également prendre en charge les gestionnaires universels :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">ask</span>(<span class="hljs-params">question, ...handlers</span>) {
+  <span class="hljs-keyword">let</span> isYes = <span class="hljs-title function_">confirm</span>(question);
+
+  <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> handler <span class="hljs-keyword">of</span> handlers) {
+    <span class="hljs-keyword">if</span> (handler.<span class="hljs-property">length</span> == <span class="hljs-number">0</span>) {
+      <span class="hljs-keyword">if</span> (isYes) <span class="hljs-title function_">handler</span>();
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-title function_">handler</span>(isYes);
+    }
+  }
+
+}
+
+<span class="hljs-comment">// pour une réponse positive, les deux gestionnaires sont appelés</span>
+<span class="hljs-comment">// pour une réponse négative, seulement le second</span>
+<span class="hljs-title function_">ask</span>(<span class="hljs-string">&quot;Question?&quot;</span>, <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;You said yes&#x27;</span>), <span class="hljs-function"><span class="hljs-params">result</span> =&gt;</span> <span class="hljs-title function_">alert</span>(result));</code></pre></div>
+<p>Ceci est un cas particulier de ce qu'on appelle le <a href="https://en.wikipedia.org/wiki/Polymorphism_(computer_science)" target="_blank" rel="noopener">polymorphism</a> -- le traitement des arguments différemment selon leur type ou, dans notre cas, en fonction de la <code>length</code>. Cette approche est utilisée dans les bibliothèques JavaScript.</p>
+<h2 id="proprietes-personnalisees">Propriétés personnalisées</h2>
+<p>Nous pouvons également ajouter nos propres propriétés.</p>
+<p>Nous ajoutons ici la propriété <code>counter</code> pour suivre le nombre total d'appels :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Hi&quot;</span>);
+
+<mark>  <span class="hljs-comment">// comptons combien de fois nous executons</span>
+  sayHi.<span class="hljs-property">counter</span>++;</mark>
+}
+sayHi.<span class="hljs-property">counter</span> = <span class="hljs-number">0</span>; <span class="hljs-comment">// valeur initiale</span>
+
+<span class="hljs-title function_">sayHi</span>(); <span class="hljs-comment">// Hi</span>
+<span class="hljs-title function_">sayHi</span>(); <span class="hljs-comment">// Hi</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">`Called <span class="hljs-subst">${sayHi.counter}</span> times`</span> ); <span class="hljs-comment">// Appelée 2 fois</span></code></pre></div>
+<div class="note warn"><div class="note-h">Une propriété n'est pas une variable</div><p>Une propriété affectée à une fonction comme <code>sayHi.counter = 0</code> <em>ne définit pas</em> une variable locale <code>counter</code> à l'intérieur de celle-ci. En d'autres termes, une propriété <code>counter</code> et une variable <code>let counter</code> sont deux choses indépendantes.</p>
+<p>On peut traiter une fonction comme un objet, y stocker des propriétés, mais cela n’a aucun effet sur son exécution. Les variables ne sont pas des propriétés de fonction et inversement. Ce sont des mondes parallèles.</p>
+</div>
+<p>Les propriétés de fonction peuvent parfois remplacer les fermetures. Par exemple, nous pouvons réécrire l’exemple de fonction de compteur du chapitre <a href="closure.html">Variable scope, closure</a> pour utiliser une propriété de fonction :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">makeCounter</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-comment">// au lieu de :</span>
+  <span class="hljs-comment">// let count = 0</span>
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">counter</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> counter.<span class="hljs-property">count</span>++;
+  };
+
+  counter.<span class="hljs-property">count</span> = <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">return</span> counter;
+}
+
+<span class="hljs-keyword">let</span> counter = <span class="hljs-title function_">makeCounter</span>();
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">counter</span>() ); <span class="hljs-comment">// 0</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">counter</span>() ); <span class="hljs-comment">// 1</span></code></pre></div>
+<p>Le <code>count</code> est maintenant stocké dans la fonction directement, pas dans son environnement lexical externe.</p>
+<p>Est-ce meilleur ou pire que d'utiliser une fermeture ?</p>
+<p>La principale différence est que si la valeur de <code>count</code> réside dans une variable externe, le code externe ne peut pas y accéder. Seules les fonctions imbriquées peuvent le modifier. Et si c'est lié à une fonction, une telle chose est possible :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">makeCounter</span>(<span class="hljs-params"></span>) {
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">counter</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> counter.<span class="hljs-property">count</span>++;
+  };
+
+  counter.<span class="hljs-property">count</span> = <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">return</span> counter;
+}
+
+<span class="hljs-keyword">let</span> counter = <span class="hljs-title function_">makeCounter</span>();
+
+<mark>counter.<span class="hljs-property">count</span> = <span class="hljs-number">10</span>;
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">counter</span>() ); <span class="hljs-comment">// 10</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Le choix dépend donc de nos objectifs.</p>
+<h2 id="fonction-expression-nommee-nfe">Fonction Expression Nommée (NFE)</h2>
+<p>Fonction Expression Nommée, ou NFE (&quot;Named Function Expression&quot; en anglais), est un terme pour les fonctions expressions qui ont un nom.</p>
+<p>Par exemple, prenons une fonction expression ordinaire :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> sayHi = <span class="hljs-keyword">function</span>(<span class="hljs-params">who</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${who}</span>`</span>);
+};</code></pre></div>
+<p>Et ajoutons un nom à cela :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> sayHi = <span class="hljs-keyword">function</span> <mark>func</mark>(who) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${who}</span>`</span>);
+};</code></pre></div>
+<p>Avons-nous réalisé quelque chose ici ? Quel est le but de ce nom supplémentaire <code>&quot;func&quot;</code> ?</p>
+<p>Notons d'abord que nous avons toujours une expression de fonction. L'ajout du nom <code>&quot;func&quot;</code> après <code>function</code> n'en a pas fait une déclaration de fonction, car il est toujours créé dans le cadre d'une expression d'affectation.</p>
+<p>L'ajout d'un tel nom n'a également rien cassé.</p>
+<p>La fonction est toujours disponible sous la forme <code>sayHi()</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> sayHi = <span class="hljs-keyword">function</span> <mark>func</mark>(who) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${who}</span>`</span>);
+};
+
+<span class="hljs-title function_">sayHi</span>(<span class="hljs-string">&quot;John&quot;</span>); <span class="hljs-comment">// Hello, John</span></code></pre></div>
+<p>Il y a deux particularités à propos du nom <code>func</code>, voici les raisons :</p>
+<ol>
+<li>Il permet à la fonction de se référencer en interne.</li>
+<li>Il n'est pas visible en dehors de la fonction.</li>
+</ol>
+<p>Par exemple, la fonction <code>sayHi</code> ci-dessous s’appelle à nouveau avec <code>&quot;Guest&quot;</code> si aucun <code>who</code> est fourni :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> sayHi = <span class="hljs-keyword">function</span> <mark>func</mark>(who) {
+  <span class="hljs-keyword">if</span> (who) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${who}</span>`</span>);
+  } <span class="hljs-keyword">else</span> {
+<mark>    <span class="hljs-title function_">func</span>(<span class="hljs-string">&quot;Guest&quot;</span>); <span class="hljs-comment">// utilise func pour se rappeler</span></mark><span class="hljs-comment"></span>
+  }
+};
+
+<span class="hljs-title function_">sayHi</span>(); <span class="hljs-comment">// Hello, Guest</span>
+
+<span class="hljs-comment">// Mais ceci ne marchera pas :</span>
+<span class="hljs-title function_">func</span>(); <span class="hljs-comment">// Error, func is not defined (pas visible à l&#x27;extérieur de la fonction)</span></code></pre></div>
+<p>Pourquoi utilisons-nous <code>func</code> ? Peut-être juste utiliser <code>sayHi</code> pour l'appel imbriqué ?</p>
+<p>En fait, dans la plupart des cas, nous pouvons :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> sayHi = <span class="hljs-keyword">function</span>(<span class="hljs-params">who</span>) {
+  <span class="hljs-keyword">if</span> (who) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${who}</span>`</span>);
+  } <span class="hljs-keyword">else</span> {
+<mark>    <span class="hljs-title function_">sayHi</span>(<span class="hljs-string">&quot;Guest&quot;</span>);</mark>
+  }
+};</code></pre></div>
+<p>Le problème avec ce code est que <code>sayHi</code> peut changer dans le code externe. Si la fonction est assignée à une autre variable, le code commencera à donner des erreurs :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> sayHi = <span class="hljs-keyword">function</span>(<span class="hljs-params">who</span>) {
+  <span class="hljs-keyword">if</span> (who) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${who}</span>`</span>);
+  } <span class="hljs-keyword">else</span> {
+<mark>    <span class="hljs-title function_">sayHi</span>(<span class="hljs-string">&quot;Guest&quot;</span>); <span class="hljs-comment">// Error: sayHi is not a function</span></mark><span class="hljs-comment"></span>
+  }
+};
+
+<span class="hljs-keyword">let</span> welcome = sayHi;
+sayHi = <span class="hljs-literal">null</span>;
+
+<span class="hljs-title function_">welcome</span>(); <span class="hljs-comment">// Error, l&#x27;appel sayHi imbriqué ne fonctionne plus !</span></code></pre></div>
+<p>Cela se produit parce que la fonction tire <code>sayHi</code> de son environnement lexical externe. Il n'y a pas de <code>sayHi</code> local, donc la variable externe est utilisée. Et au moment de l'appel, ce <code>sayHi</code> extérieur est <code>null</code>.</p>
+<p>Le nom optionnel que nous pouvons mettre dans l’expression de fonction est destiné à résoudre exactement ce type de problèmes.</p>
+<p>Utilisons-le pour corriger notre code :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> sayHi = <span class="hljs-keyword">function</span> <mark>func</mark>(who) {
+  <span class="hljs-keyword">if</span> (who) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${who}</span>`</span>);
+  } <span class="hljs-keyword">else</span> {
+<mark>    <span class="hljs-title function_">func</span>(<span class="hljs-string">&quot;Guest&quot;</span>); <span class="hljs-comment">// Maintenant tout va bien</span></mark><span class="hljs-comment"></span>
+  }
+};
+
+<span class="hljs-keyword">let</span> welcome = sayHi;
+sayHi = <span class="hljs-literal">null</span>;
+
+<span class="hljs-title function_">welcome</span>(); <span class="hljs-comment">// Hello, Guest (l&#x27;appel imbriqué fonctionne)</span></code></pre></div>
+<p>Maintenant cela fonctionne, car le nom <code>'func'</code> est local à la fonction. Il n'est pas pris de l'extérieur (et non visible là-bas). La spécification garantit qu'elle fera toujours référence à la fonction actuelle.</p>
+<p>Le code externe a toujours sa variable <code>sayHi</code> ou <code>welcome</code>. Et <code>func</code> est un &quot;nom de fonction interne&quot;, la façon dont la fonction peut s'appeler de manière fiable.</p>
+<div class="note smart"><div class="note-h">Il n'y a rien de tel pour la déclaration de fonction</div><p>La fonctionnalité &quot;nom interne&quot; décrite ici n'est disponible que pour les expressions de fonction, pas pour les déclarations de fonction. Pour les déclarations de fonctions, il n’y a aucune possibilité de syntaxe d’ajouter un nom &quot;interne&quot; supplémentaire.</p>
+<p>Parfois, lorsque nous avons besoin d’un nom interne fiable, c’est la raison pour laquelle nous réécrivons une déclaration de fonction en tant qu'expression de fonction nommée.</p>
+</div>
+<h2 id="resume">Résumé</h2>
+<p>Les fonctions sont des objets.</p>
+<p>Ici nous avons couvert leurs propriétés :</p>
+<ul>
+<li><code>name</code> - le nom de la fonction. Habituellement tiré de la définition de la fonction, mais s’il n’en existe pas, JavaScript essaie de le deviner à partir du contexte (par exemple, une affectation).</li>
+<li><code>length</code> - le nombre d'arguments dans la définition de la fonction. Les paramètres du reste ne sont pas comptés.</li>
+</ul>
+<p>Si la fonction est déclarée en tant qu'expression de fonction (et non dans le flux du code principal) et qu'elle porte un nom, elle est appelée expression de fonction nommée. Le nom peut être utilisé à l'intérieur pour se référencer, pour des appels récursifs ou autres.</p>
+<p>Les fonctions peuvent également comporter des propriétés supplémentaires. De nombreuses bibliothèques JavaScript bien connues font un grand usage de cette fonctionnalité.</p>
+<p>Elles créent une fonction &quot;principale&quot; et y attachent de nombreuses autres fonctions &quot;d'assistance&quot;. Par exemple, la bibliothèque <a href="https://jquery.com" target="_blank" rel="noopener">jQuery</a> crée une fonction nommée <code>$</code>. La bibliothèque <a href="https://lodash.com" target="_blank" rel="noopener">lodash</a> crée une fonction <code>_</code> et ajoute ensuite <code>_.clone</code>, <code>_.keyBy</code> et d'autres propriétés (voir la <a href="https://lodash.com/docs" target="_blank" rel="noopener">doc</a> lorsque vous souhaitez en savoir plus à leur sujet). En fait, elles le font pour réduire leur pollution de l'espace global, de sorte qu'une seule bibliothèque ne donne qu'une seule variable globale. Cela réduit la possibilité de conflits de noms.</p>
+<p>Ainsi, une fonction peut faire un travail utile par elle-même et aussi porter un tas d’autres fonctionnalités dans les propriétés.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-counter-inc-dec"><div class="task-h"><h3><a href="#task-counter-inc-dec">Un mutateur et diminution pour counter</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Modifiez le code de <code>makeCounter()</code> afin que le compteur puisse également diminuer et définir le nombre:</p>
+<ul>
+<li><code>counter()</code> devrait retourner le nombre suivant (comme avant).</li>
+<li><code>counter.set(value)</code> devrait définir le compteur à <code>value</code>.</li>
+<li><code>counter.decrease()</code> devrait décrémenter le compteur de 1.</li>
+</ul>
+<p>Voir le code sandbox pour un exemple d'utilisation complet.</p>
+<p>P.S. Vous pouvez utiliser une fermeture ou la propriété de fonction pour maintenir le nombre actuel. Ou écrivez les deux variantes.</p>
+<details class="solution"><summary>Solution</summary><p>La solution utilise <code>count</code> dans la variable locale, mais les méthodes d'addition sont écrites directement dans le <code>compteur</code>. Ils partagent le même environnement lexical extérieur et peuvent également accéder au <code>count</code> actuel.</p>
+</details></div><div class="task" id="task-sum-many-brackets"><div class="task-h"><h3><a href="#task-sum-many-brackets">La somme avec une quantité arbitraire de parenthèses</a></h3><span class="importance" title="Importance de 1 à 5">importance : 2</span></div><p>Écrivez la fonction <code>sum</code> qui fonctionnerait comme ceci:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">sum</span>(<span class="hljs-number">1</span>)(<span class="hljs-number">2</span>) == <span class="hljs-number">3</span>; <span class="hljs-comment">// 1 + 2</span>
+<span class="hljs-title function_">sum</span>(<span class="hljs-number">1</span>)(<span class="hljs-number">2</span>)(<span class="hljs-number">3</span>) == <span class="hljs-number">6</span>; <span class="hljs-comment">// 1 + 2 + 3</span>
+<span class="hljs-title function_">sum</span>(<span class="hljs-number">5</span>)(-<span class="hljs-number">1</span>)(<span class="hljs-number">2</span>) == <span class="hljs-number">6</span>
+<span class="hljs-title function_">sum</span>(<span class="hljs-number">6</span>)(-<span class="hljs-number">1</span>)(-<span class="hljs-number">2</span>)(-<span class="hljs-number">3</span>) == <span class="hljs-number">0</span>
+<span class="hljs-title function_">sum</span>(<span class="hljs-number">0</span>)(<span class="hljs-number">1</span>)(<span class="hljs-number">2</span>)(<span class="hljs-number">3</span>)(<span class="hljs-number">4</span>)(<span class="hljs-number">5</span>) == <span class="hljs-number">15</span></code></pre></div>
+<p>P.S. Indice: vous devrez peut-être configurer une conversion d'objet à primitive personnalisé pour votre fonction.</p>
+<details class="solution"><summary>Solution</summary><ol>
+<li>Pour que tout fonctionne * de toute façon *, le résultat de <code>sum</code> doit être fonction.</li>
+<li>Cette fonction doit garder en mémoire la valeur actuelle entre les appels.</li>
+<li>Selon la tâche, la fonction doit devenir le numéro lorsqu'elle est utilisée dans <code>==</code>. Les fonctions étant des objets, la conversion s'effectue comme décrit dans le chapitre <a href="object-toprimitive.html">Conversion d'objet en primitive</a>, et nous pouvons fournir notre propre méthode qui renvoie le nombre.</li>
+</ol>
+<p>Maintenant le code:</p>
+<div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">sum</span>(<span class="hljs-params">a</span>) {
+
+  <span class="hljs-keyword">let</span> currentSum = a;
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">b</span>) {
+    currentSum += b;
+    <span class="hljs-keyword">return</span> f;
+  }
+
+  f.<span class="hljs-property">toString</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> currentSum;
+  };
+
+  <span class="hljs-keyword">return</span> f;
+}
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">sum</span>(<span class="hljs-number">1</span>)(<span class="hljs-number">2</span>) ); <span class="hljs-comment">// 3</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">sum</span>(<span class="hljs-number">5</span>)(-<span class="hljs-number">1</span>)(<span class="hljs-number">2</span>) ); <span class="hljs-comment">// 6</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">sum</span>(<span class="hljs-number">6</span>)(-<span class="hljs-number">1</span>)(-<span class="hljs-number">2</span>)(-<span class="hljs-number">3</span>) ); <span class="hljs-comment">// 0</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">sum</span>(<span class="hljs-number">0</span>)(<span class="hljs-number">1</span>)(<span class="hljs-number">2</span>)(<span class="hljs-number">3</span>)(<span class="hljs-number">4</span>)(<span class="hljs-number">5</span>) ); <span class="hljs-comment">// 15</span></code></pre></div>
+<p>Veuillez noter que la fonction <code>sum</code> ne fonctionne réellement qu'une fois. Il renvoie la fonction <code>f</code>.</p>
+<p>Ensuite, à chaque appel suivant, <code>f</code> ajoute son paramètre à la somme <code>currentSum</code>, et se renvoie lui-même.</p>
+<p><strong>Il n'y a pas de récursion dans la dernière ligne de <code>f</code>.</strong></p>
+<p>Voici à quoi ressemble la récursion:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">b</span>) {
+  currentSum += b;
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">f</span>(); <span class="hljs-comment">// &lt;-- appel récursif</span>
+}</code></pre></div>
+<p>Et dans notre cas, nous renvoyons simplement la fonction, sans l'appeler:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">b</span>) {
+  currentSum += b;
+  <span class="hljs-keyword">return</span> f; <span class="hljs-comment">// &lt;-- ne s&#x27;appelle pas, se renvoie</span>
+}</code></pre></div>
+<p>Ce <code>f</code> sera utilisé lors du prochain appel et se renvera lui-même autant de fois que nécessaire. Ensuite, lorsqu'il est utilisé sous forme de nombre ou de chaîne de caractères, le <code>toString</code> renvoie le <code>currentSum</code>. Nous pourrions aussi utiliser <code>Symbol.toPrimitive</code> ou <code>valueOf</code> ici pour la conversion.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="global-object.html" rel="prev"><small>← Précédent</small><span>L'objet global</span></a><a class="next" href="new-function.html" rel="next"><small>Suivant →</small><span>La syntaxe &quot;new Function&quot;</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/function-object" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

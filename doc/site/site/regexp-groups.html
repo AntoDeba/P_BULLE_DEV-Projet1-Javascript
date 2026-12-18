@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groupes capturant — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details open><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html" class="current"><span class="num">11</span><span>Groupes capturant</span></a><ul class="toc"><li><a href="#exemples">Exemples</a></li><li><a href="#les-contenus-de-parentheses-dans-la-correspondance">Les contenus de parenthèses dans la correspondance</a></li><li><a href="#rechercher-toutes-les-correspondances-avec-des-groupes-matchall">Rechercher toutes les correspondances avec des groupes : matchAll</a></li><li><a href="#groupes-nommes">Groupes nommés</a></li><li><a href="#groupes-capturant-dans-un-remplacement">Groupes capturant dans un remplacement</a></li><li><a href="#groupe-non-capturant-avec">Groupe non capturant avec ?:</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="regular-expressions.html">Expressions régulières</a></nav>
+<h1>Groupes capturant</h1>
+<p>Une partie de motif peut être entourée de parenthèses <code class="pattern">(...)</code>. Cela s'appelle un &quot;groupe capturant&quot;.</p>
+<p>Ceci a deux effets :</p>
+<ol>
+<li>Cela permet d'obtenir cette partie de correspondance comme élément du tableau de résultat.</li>
+<li>Si nous mettons après les parenthèses un quantificateur, celui-ci s'applique à tout l'ensemble entre parenthèses.</li>
+</ol>
+<h2 id="exemples">Exemples</h2>
+<p>Voyons comment fonctionne le parenthésage par des exemples.</p>
+<h3 id="exemple-gogogo">Exemple : gogogo</h3>
+<p>Sans parenthèses, le motif <code class="pattern">go+</code> signifie le caractère <code class="subject">g</code>, suivi par <code class="subject">o</code> répété une ou plusieurs fois. Par exemple, <code class="match">goooo</code> ou <code class="match">gooooooooo</code>.</p>
+<p>Avec des parenthèses regroupant les caractères, <code class="pattern">(go)+</code> signifie alors  <code class="match">go</code>, <code class="match">gogo</code>, <code class="match">gogogo</code> et ainsi de suite.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;Gogogo now!&#x27;</span>.<span class="hljs-title function_">match</span>(<span class="hljs-regexp">/(go)+/ig</span>) ); <span class="hljs-comment">// &quot;Gogogo&quot;</span></code></pre></div>
+<h3 id="exemple-domaine">Exemple : domaine</h3>
+<p>Complexifions maintenant un peu les choses -- une expression régulière pour rechercher le domaine d'un site web.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang=""><pre><code class="hljs">mail.com
+users.mail.com
+smith.users.mail.com</code></pre></div>
+<p>Comme nous pouvons le voir, un domaine est constitué d'une répétition de mots, un point après chaque mot excepté pour le dernier.</p>
+<p>En expression régulière cela donne <code class="pattern">(\w+\.)+\w+</code>:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/(\w+\.)+\w+/g</span>;
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;site.com my.site.com&quot;</span>.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// site.com,my.site.com</span></code></pre></div>
+<p>La recherche fonctionne, mais ce motif ne correspondra pas à un domaine comportant un tiret, par ex. <code>my-site.com</code>, car le tiret n'appartient pas à la classe <code class="pattern">\w</code>.</p>
+<p>Nous pouvons corriger ça en remplaçant <code class="pattern">\w</code> par <code class="pattern">[\w-]</code> pour tous les mots excepté le dernier : <code class="pattern">([\w-]+\.)+\w+</code>.</p>
+<h3 id="exemple-email">Exemple : email</h3>
+<p>En se basant sur l'exemple précédent, nous pouvons créer une expression régulière pour les emails.</p>
+<p>Le format d'un email est : <code>nom@domaine</code>. Le nom peut comporter n'importe quel mot, tirets et points sont permis. En expression régulière cela donne <code class="pattern">[-.\w]+</code>.</p>
+<p>Le motif :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/[-.\w]+@([\w-]+\.)+[\w-]+/g</span>;
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;my@mail.com @ his@site.com.uk&quot;</span>.<span class="hljs-title function_">match</span>(regexp)); <span class="hljs-comment">// my@mail.com, his@site.com.uk</span></code></pre></div>
+<p>Cette regexp loin d'être parfaite, fonctionne dans une majorité de cas et aide à corriger d'éventuelles fautes de frappes. La seule vérification fiable à 100% pour un email est effectuée par l'envoi d'un courrier.</p>
+<h2 id="les-contenus-de-parentheses-dans-la-correspondance">Les contenus de parenthèses dans la correspondance</h2>
+<p>Les parenthèses sont numérotées de gauche à droite. Le moteur de recherche mémorise le contenu correspondant à chacune d'entre elles et permet d'y accéder dans le résultat.</p>
+<p>La méthode <code>str.match(regexp)</code>, si <code>regexp</code> n'a pas de marqueur <code>g</code>, cherche la première correspondance et la retourne dans un tableau :</p>
+<ol>
+<li>À l'index <code>0</code>: la correspondance complète.</li>
+<li>À l'index <code>1</code>: le contenu des premières parenthèses.</li>
+<li>À l'index <code>2</code>: le contenu des secondes parenthèses.</li>
+<li>...etc...</li>
+</ol>
+<p>Par exemple, si nous voulons trouver des balises HTML <code class="pattern">&lt;.*?&gt;</code>, et agir dessus. Cela peut être pratique d'en avoir le contenu (l'intérieur des chevrons), dans des variables distinctes.</p>
+<p>Entourons l'intérieur de la balise de parenthèses, comme ceci : <code class="pattern">&lt;(.*?)&gt;</code>.</p>
+<p>Et nous aurons maintenant à la fois la balise entière <code class="match">&lt;h1&gt;</code> et son contenu <code class="match">h1</code> dans le tableau de correspondance :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;&lt;h1&gt;Hello, world!&lt;/h1&gt;&#x27;</span>;
+
+<span class="hljs-keyword">let</span> tag = str.<span class="hljs-title function_">match</span>(<span class="hljs-regexp">/&lt;(.*?)&gt;/</span>);
+
+<span class="hljs-title function_">alert</span>( tag[<span class="hljs-number">0</span>] ); <span class="hljs-comment">// &lt;h1&gt;</span>
+<span class="hljs-title function_">alert</span>( tag[<span class="hljs-number">1</span>] ); <span class="hljs-comment">// h1</span></code></pre></div>
+<h3 id="groupes-imbriques">Groupes imbriqués</h3>
+<p>Les parenthèses peuvent être imbriquées. Dans ce cas la numérotation se fait aussi de gauche à droite.</p>
+<p>Par exemple, en effectuant une recherche dans la balise <code class="subject">&lt;span class=&quot;my&quot;&gt;</code> nous pourrions être intéressé par :</p>
+<ol>
+<li>Son contenu complet : <code class="match">span class=&quot;my&quot;</code>.</li>
+<li>Son nom : <code class="match">span</code>.</li>
+<li>Ses attributs : <code class="match">class=&quot;my&quot;</code>.</li>
+</ol>
+<p>Entourons-les de parenthèses : <code class="pattern">&lt;(([a-z]+)\s*([^&gt;]*))&gt;</code>.</p>
+<p>Voici comment les groupes sont numérotés(de gauche à droite, par ordre d'ouverture des parenthèses) :</p>
+<p><img src="a/regexp-groups/regexp-nested-groups-pattern.svg" alt=""></p>
+<p>Ce qui donne :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;&lt;span class=&quot;my&quot;&gt;&#x27;</span>;
+
+<span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/&lt;(([a-z]+)\s*([^&gt;]*))&gt;/</span>;
+
+<span class="hljs-keyword">let</span> result = str.<span class="hljs-title function_">match</span>(regexp);
+<span class="hljs-title function_">alert</span>(result[<span class="hljs-number">0</span>]); <span class="hljs-comment">// &lt;span class=&quot;my&quot;&gt;</span>
+<span class="hljs-title function_">alert</span>(result[<span class="hljs-number">1</span>]); <span class="hljs-comment">// span class=&quot;my&quot;</span>
+<span class="hljs-title function_">alert</span>(result[<span class="hljs-number">2</span>]); <span class="hljs-comment">// span</span>
+<span class="hljs-title function_">alert</span>(result[<span class="hljs-number">3</span>]); <span class="hljs-comment">// class=&quot;my&quot;</span></code></pre></div>
+<p>L'index zero de <code>result</code> contient toujours l'entière correspondance, puis les groupes, numérotés de gauche à droite par ordre d'ouverture des parenthèses.</p>
+<p>Le premier groupe est retourné par <code>result[1]</code>. Il contient ici tout l'intérieur de la balise.</p>
+<p>Puis dans <code>result[2]</code> se trouve le groupe de la deuxième parenthèse ouvrante <code class="pattern">([a-z]+)</code> - le nom de balise, puis dans <code>result[3]</code> la suite de la balise : <code class="pattern">([^&gt;]*)</code>.</p>
+<p>Les contenus de chaque groupe dans la chaîne de caractères :</p>
+<p><img src="a/regexp-groups/regexp-nested-groups-matches.svg" alt=""></p>
+<h3 id="groupes-optionnels">Groupes optionnels</h3>
+<p>Même si un groupe est optionnel et n'existe pas dans la correspondance (par ex. s'il a le quantificateur <code class="pattern">(...)?</code>), son élément correspondant dans le tableau <code>result</code> est présent and vaut <code>undefined</code>.</p>
+<p>Par exemple, considérons l'expression régulière <code class="pattern">a(z)?(c)?</code>. Cela cherche un <code>&quot;a&quot;</code> suivi d'un éventuel <code>&quot;z&quot;</code> suivi d'un éventuel <code>&quot;c&quot;</code>.</p>
+<p>Si nous lançons une recherche sur la seule lettre <code class="subject">a</code>, alors le résultat donne:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> match = <span class="hljs-string">&#x27;a&#x27;</span>.<span class="hljs-title function_">match</span>(<span class="hljs-regexp">/a(z)?(c)?/</span>);
+
+<span class="hljs-title function_">alert</span>( match.<span class="hljs-property">length</span> ); <span class="hljs-comment">// 3</span>
+<span class="hljs-title function_">alert</span>( match[<span class="hljs-number">0</span>] ); <span class="hljs-comment">// a (correspondance complète)</span>
+<span class="hljs-title function_">alert</span>( match[<span class="hljs-number">1</span>] ); <span class="hljs-comment">// undefined</span>
+<span class="hljs-title function_">alert</span>( match[<span class="hljs-number">2</span>] ); <span class="hljs-comment">// undefined</span></code></pre></div>
+<p>Le tableau a une longueur de <code>3</code>, mais tous les groupes sont vides.</p>
+<p>Et voici une correspondance plus complexe avec la chaîne <code class="subject">ac</code>:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> match = <span class="hljs-string">&#x27;ac&#x27;</span>.<span class="hljs-title function_">match</span>(<span class="hljs-regexp">/a(z)?(c)?/</span>)
+
+<span class="hljs-title function_">alert</span>( match.<span class="hljs-property">length</span> ); <span class="hljs-comment">// 3</span>
+<span class="hljs-title function_">alert</span>( match[<span class="hljs-number">0</span>] ); <span class="hljs-comment">// ac (correspondance complète)</span>
+<span class="hljs-title function_">alert</span>( match[<span class="hljs-number">1</span>] ); <span class="hljs-comment">// undefined, car il n&#x27;y a rien pour (z)?</span>
+<span class="hljs-title function_">alert</span>( match[<span class="hljs-number">2</span>] ); <span class="hljs-comment">// c</span></code></pre></div>
+<p>La longueur du tableau fixe : <code>3</code>. Mais il n'y a rien pour le groupe <code class="pattern">(z)?</code>, donc le résultat est <code>[&quot;ac&quot;, undefined, &quot;c&quot;]</code>.</p>
+<h2 id="rechercher-toutes-les-correspondances-avec-des-groupes-matchall">Rechercher toutes les correspondances avec des groupes : matchAll</h2>
+<div class="note warn"><div class="note-h"><code>matchAll</code> est une méthode récente, et peut nécessiter un polyfill</div><p>La méthode <code>matchAll</code> n'est pas supportée par d'anciens navigateurs.</p>
+<p>Un polyfill peut être requis, comme <a href="https://github.com/ljharb/String.prototype.matchAll" target="_blank" rel="noopener">https://github.com/ljharb/String.prototype.matchAll</a>.</p>
+</div>
+<p>Lorsque nous recherchons toutes les correspondances (flag <code class="pattern">g</code>), la méthode <code>match</code> ne retourne pas le contenu des groupes.</p>
+<p>Par exemple, trouvons toutes les balises dans une chaîne de caractères:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;&lt;h1&gt; &lt;h2&gt;&#x27;</span>;
+
+<span class="hljs-keyword">let</span> tags = str.<span class="hljs-title function_">match</span>(<span class="hljs-regexp">/&lt;(.*?)&gt;/g</span>);
+
+<span class="hljs-title function_">alert</span>( tags ); <span class="hljs-comment">// &lt;h1&gt;,&lt;h2&gt;</span></code></pre></div>
+<p>Le résultat est un tableau de correspondance, mais sans les détails de chacune d'entre elles. Mais en pratique nous avons souvent besoin des contenus des groupes capturant dans le résultat.</p>
+<p>Pour les obtenir, nous devons rechercher avec la méthode <code>str.matchAll(regexp)</code>.</p>
+<p>Elle a été ajoutée au langage JavaScript longtemps après <code>match</code>, comme étant sa &quot;version nouvelle et améliorée&quot;.</p>
+<p>Tout comme <code>match</code>, elle cherche des correspondances, mais avec 3 différences :</p>
+<ol>
+<li>Elle ne retourne pas de tableau, mais un itérateur.</li>
+<li>Si le marqueur <code class="pattern">g</code> est present, elle retourne toutes les correspondances dans des tableaux avec les groupes.</li>
+<li>S'il n'y a pas de correspondance, elle ne retourne pas <code>null</code>, mais un itérateur vide.</li>
+</ol>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> results = <span class="hljs-string">&#x27;&lt;h1&gt; &lt;h2&gt;&#x27;</span>.<span class="hljs-title function_">matchAll</span>(<span class="hljs-regexp">/&lt;(.*?)&gt;/gi</span>);
+
+<span class="hljs-comment">// results - n&#x27;est pas un tableau, mais un itérateur</span>
+<span class="hljs-title function_">alert</span>(results); <span class="hljs-comment">// [object RegExp String Iterator]</span>
+
+<span class="hljs-title function_">alert</span>(results[<span class="hljs-number">0</span>]); <span class="hljs-comment">// undefined (*)</span>
+
+results = <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(results); <span class="hljs-comment">// convertissons-le en tableau</span>
+
+<span class="hljs-title function_">alert</span>(results[<span class="hljs-number">0</span>]); <span class="hljs-comment">// &lt;h1&gt;,h1 (1st tag)</span>
+<span class="hljs-title function_">alert</span>(results[<span class="hljs-number">1</span>]); <span class="hljs-comment">// &lt;h2&gt;,h2 (2nd tag)</span></code></pre></div>
+<p>Comme nous pouvons le voir, la première différence est très importante, comme le montre la ligne <code>(*)</code>. Nous ne pouvons pas trouver la correspondance dans <code>results[0]</code>, car il ne se comporte pas comme un tableau. Nous pouvons le convertir en véritable <code>Array</code> avec <code>Array.from</code>. Il y a plus de détails sur les objets itérables dans l'article <a href="iterable.html">Iterables</a>.</p>
+<p>Il n'y a pas besoin de <code>Array.from</code> si nous bouclons sur le résultat :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> results = <span class="hljs-string">&#x27;&lt;h1&gt; &lt;h2&gt;&#x27;</span>.<span class="hljs-title function_">matchAll</span>(<span class="hljs-regexp">/&lt;(.*?)&gt;/gi</span>);
+
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> result <span class="hljs-keyword">of</span> results) {
+  <span class="hljs-title function_">alert</span>(result);
+  <span class="hljs-comment">// premier alert: &lt;h1&gt;,h1</span>
+  <span class="hljs-comment">// second: &lt;h2&gt;,h2</span>
+}</code></pre></div>
+<p>...Ou bien en déstructurant :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> [tag1, tag2] = <span class="hljs-string">&#x27;&lt;h1&gt; &lt;h2&gt;&#x27;</span>.<span class="hljs-title function_">matchAll</span>(<span class="hljs-regexp">/&lt;(.*?)&gt;/gi</span>);</code></pre></div>
+<p>Chaque correspondance, retournée par <code>matchAll</code>, a le même format que celui d'un <code>match</code> sans marqueur <code class="pattern">g</code>: c'est un tableau avec les propriétés additionnelles <code>index</code> (index de la correspondance dans la chaîne) et <code>input</code> (chaîne source) :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> results = <span class="hljs-string">&#x27;&lt;h1&gt; &lt;h2&gt;&#x27;</span>.<span class="hljs-title function_">matchAll</span>(<span class="hljs-regexp">/&lt;(.*?)&gt;/gi</span>);
+
+<span class="hljs-keyword">let</span> [tag1, tag2] = results;
+
+<span class="hljs-title function_">alert</span>( tag1[<span class="hljs-number">0</span>] ); <span class="hljs-comment">// &lt;h1&gt;</span>
+<span class="hljs-title function_">alert</span>( tag1[<span class="hljs-number">1</span>] ); <span class="hljs-comment">// h1</span>
+<span class="hljs-title function_">alert</span>( tag1.<span class="hljs-property">index</span> ); <span class="hljs-comment">// 0</span>
+<span class="hljs-title function_">alert</span>( tag1.<span class="hljs-property">input</span> ); <span class="hljs-comment">// &lt;h1&gt; &lt;h2&gt;</span></code></pre></div>
+<div class="note smart"><div class="note-h">Pourquoi le résultat d'un <code>matchAll</code> est un itérateur et pas un tableau ?</div><p>Pourquoi la méthode est-elle conçue comme cela ? La raison est simple - pour l'optimisation.</p>
+<p>L'appel à <code>matchAll</code> n'effectue pas la recherche. À la place, il retourne un itérateur, sans résultats préalables. La recherche est lancée à chaque fois que nous l'itérons, par ex. dans une boucle.</p>
+<p>Ne seront donc trouvés qu'autant de résultats que besoin, pas plus.</p>
+<p>Par ex. s'il y a 100 correspondances potentielles dans un texte, mais dans une boucle <code>for..of</code> nous en trouvons 5, et décidons alors que c'est suffisant en faisant un <code>break</code>. Le moteur de recherche ne perdra pas son temps à rechercher les 95 autres correspondances.</p>
+</div>
+<h2 id="groupes-nommes">Groupes nommés</h2>
+<p>Il est difficile de se souvenir de groupes par leur numéro. Bien que faisable pour des motifs simples, cela devient ardu dans des motifs plus complexes. Il existe une meilleure option : nommer les parenthèses.</p>
+<p>Cela se fait en mettant <code class="pattern">?&lt;name&gt;</code> immédiatement après la parenthèse ouvrante.</p>
+<p>Par exemple, recherchons une date au format &quot;year-month-day&quot;:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><mark><span class="hljs-keyword">let</span> dateRegexp = <span class="hljs-regexp">/(?&lt;year&gt;[0-9]{4})-(?&lt;month&gt;[0-9]{2})-(?&lt;day&gt;[0-9]{2})/</span>;</mark>
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;2019-04-30&quot;</span>;
+
+<span class="hljs-keyword">let</span> groups = str.<span class="hljs-title function_">match</span>(dateRegexp).<span class="hljs-property">groups</span>;
+
+<span class="hljs-title function_">alert</span>(groups.<span class="hljs-property">year</span>); <span class="hljs-comment">// 2019</span>
+<span class="hljs-title function_">alert</span>(groups.<span class="hljs-property">month</span>); <span class="hljs-comment">// 04</span>
+<span class="hljs-title function_">alert</span>(groups.<span class="hljs-property">day</span>); <span class="hljs-comment">// 30</span></code></pre></div>
+<p>Comme vous pouvez le voir, les groupes figurent dans la propriété <code>.groups</code> de la correspondance.</p>
+<p>Pour chercher toutes les dates, nous pouvons ajouter le marqueur <code class="pattern">g</code>.</p>
+<p>Nous aurons aussi besoin de <code>matchAll</code> pour obtenir des correspondances complètes, avec les groupes :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> dateRegexp = <span class="hljs-regexp">/(?&lt;year&gt;[0-9]{4})-(?&lt;month&gt;[0-9]{2})-(?&lt;day&gt;[0-9]{2})/g</span>;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;2019-10-30 2020-01-01&quot;</span>;
+
+<span class="hljs-keyword">let</span> results = str.<span class="hljs-title function_">matchAll</span>(dateRegexp);
+
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> result <span class="hljs-keyword">of</span> results) {
+  <span class="hljs-keyword">let</span> {year, month, day} = result.<span class="hljs-property">groups</span>;
+
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${day}</span>.<span class="hljs-subst">${month}</span>.<span class="hljs-subst">${year}</span>`</span>);
+  <span class="hljs-comment">// premier alert: 30.10.2019</span>
+  <span class="hljs-comment">// second: 01.01.2020</span>
+}</code></pre></div>
+<h2 id="groupes-capturant-dans-un-remplacement">Groupes capturant dans un remplacement</h2>
+<p>La méthode <code>str.replace(regexp, replacement)</code> qui remplace dans <code>str</code> toutes les correspondances de <code>regexp</code>, nous permet d'utiliser le contenu des parenthèses dans la chaîne de <code>replacement</code>. Nous utiliserons alors <code class="pattern">$n</code>, où <code class="pattern">n</code> correspond au numéro de groupe.</p>
+<p>Par exemple,</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;John Bull&quot;</span>;
+<span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/(\w+) (\w+)/</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">replace</span>(regexp, <span class="hljs-string">&#x27;$2, $1&#x27;</span>) ); <span class="hljs-comment">// Bull, John</span></code></pre></div>
+<p>Pour les parenthèses nommées la référence au groupe se fera avec <code class="pattern">$&lt;name&gt;</code>.</p>
+<p>Par exemple, reformatons les dates depuis le format &quot;year-month-day&quot; vers &quot;day.month.year&quot;:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/(?&lt;year&gt;[0-9]{4})-(?&lt;month&gt;[0-9]{2})-(?&lt;day&gt;[0-9]{2})/g</span>;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;2019-10-30, 2020-01-01&quot;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">replace</span>(regexp, <span class="hljs-string">&#x27;$&lt;day&gt;.$&lt;month&gt;.$&lt;year&gt;&#x27;</span>) );
+<span class="hljs-comment">// 30.10.2019, 01.01.2020</span></code></pre></div>
+<h2 id="groupe-non-capturant-avec">Groupe non capturant avec ?:</h2>
+<p>Nous avons parfois besoin de parenthèses pour appliquer correctement un quantificateur, sans avoir besoin de leurs contenu dans les résultats.</p>
+<p>Un groupe peut être exclu des résultats en ajoutant <code class="pattern">?:</code> au début.</p>
+<p>Par exemple, si nous voulons trouver <code class="pattern">(go)+</code>, sans avoir les contenus des parenthèses (<code>go</code>) comme élément du tableau de correspondance, nous pouvons écrire : <code class="pattern">(?:go)+</code>.</p>
+<p>Dans l'exemple suivant nous obtenons seulement <code class="match">John</code> comme élément supplémentaire de la correspondance.:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;Gogogo John!&quot;</span>;
+
+<mark><span class="hljs-comment">// ?: exclu &#x27;go&#x27; d&#x27;une capture</span>
+<span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/(?:go)+ (\w+)/i</span>;</mark>
+
+<span class="hljs-keyword">let</span> result = str.<span class="hljs-title function_">match</span>(regexp);
+
+<span class="hljs-title function_">alert</span>( result[<span class="hljs-number">0</span>] ); <span class="hljs-comment">// Gogogo John (correspondance entière)</span>
+<span class="hljs-title function_">alert</span>( result[<span class="hljs-number">1</span>] ); <span class="hljs-comment">// John</span>
+<span class="hljs-title function_">alert</span>( result.<span class="hljs-property">length</span> ); <span class="hljs-comment">// 2 (pas d&#x27;autres éléments dans le tableau)</span></code></pre></div>
+<h2 id="resume">Résumé</h2>
+<p>Les parenthèses regroupent ensemble une partie de l'expression régulière, de telle sorte qu'un quantificateur s'applique à toute cette partie.</p>
+<p>Les groupes de parenthèses sont numérotés de gauche à droite et peuvent éventuellement être nommés avec  <code>(?&lt;name&gt;...)</code>.</p>
+<p>Le contenu correspondant à un groupe, peut être obtenu dans les résultats :</p>
+<ul>
+<li>La méthode <code>str.match</code> retourne les groupes capturant uniquement en l'absence du marqueur <code class="pattern">g</code>.</li>
+<li>La méthode <code>str.matchAll</code> retourne toujours les groupes capturant.</li>
+</ul>
+<p>Si les parenthèses n'ont pas de nom, alors leur contenu est dans le tableau de correspondances indexé par leur ordre d'ouverture. Les parenthèses nommées sont disponibles aussi par la propriété <code>groups</code>.</p>
+<p>Nous pouvons aussi utiliser les contenus des parenthèses dans la chaîne de remplacement de <code>str.replace</code>: par leur numéro <code>$n</code> ou leur nom <code>$&lt;name&gt;</code>.</p>
+<p>Un groupe peut être exclu de la numérotation en ajoutant <code class="pattern">?:</code> à son début. C'est utile pour appliquer un quantificateur à groupe entier, sans avoir besoin de cet élément dans les résultats. Nous ne pourrons pas non plus y faire référence dans une chaîne de remplacement.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-test-mac"><div class="task-h"><h3><a href="#task-test-mac">Vérification d'adresse MAC</a></h3></div><p>L'<a href="https://fr.wikipedia.org/wiki/Adresse_MAC" target="_blank" rel="noopener">addresse MAC</a> d'une interface réseau est constitué de 6 paires de nombres hexadécimaux séparées par un double point.</p>
+<p>Par exemple : <code class="subject">'01:32:54:67:89:AB'</code>.</p>
+<p>Écrire une regexp qui vérifie qu'une chaîne de caractères soit bien une adresse MAC.</p>
+<p>Utilisation:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/your regexp/</span>;
+
+<span class="hljs-title function_">alert</span>( regexp.<span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;01:32:54:67:89:AB&#x27;</span>) ); <span class="hljs-comment">// true</span>
+
+<span class="hljs-title function_">alert</span>( regexp.<span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;0132546789AB&#x27;</span>) ); <span class="hljs-comment">// false (double point manquant)</span>
+
+<span class="hljs-title function_">alert</span>( regexp.<span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;01:32:54:67:89&#x27;</span>) ); <span class="hljs-comment">// false (5 paires, mais 6 attendues)</span>
+
+<span class="hljs-title function_">alert</span>( regexp.<span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;01:32:54:67:89:ZZ&#x27;</span>) ) <span class="hljs-comment">// false (ZZ à la fin)</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Un nombre hexadécimal à deux chiffres correspond à <code class="pattern">[0-9a-f]{2}</code> (avec le marqueur <code class="pattern">i</code>).</p>
+<p>Nous avons besoin de ce nombre <code>NN</code>, et ensuite <code>:NN</code> répété 5 fois (pour les autres nombres) ;</p>
+<p>L'expression régulière est : <code class="pattern">[0-9a-f]{2}(:[0-9a-f]{2}){5}</code></p>
+<p>Montrons maintenant que la correspondance se fait bien sur l'ensemble du texte : commence dès le début de la chaîne testée et termine à la fin. Cela se fait en entourant le motif de <code class="pattern">^...$</code>.</p>
+<p>Finalement :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/^[0-9a-f]{2}(:[0-9a-f]{2}){5}$/i</span>;
+
+<span class="hljs-title function_">alert</span>( regexp.<span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;01:32:54:67:89:AB&#x27;</span>) ); <span class="hljs-comment">// true</span>
+
+<span class="hljs-title function_">alert</span>( regexp.<span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;0132546789AB&#x27;</span>) ); <span class="hljs-comment">// false (pas de double point)</span>
+
+<span class="hljs-title function_">alert</span>( regexp.<span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;01:32:54:67:89&#x27;</span>) ); <span class="hljs-comment">// false (5 nombres, au lieu de 6)</span>
+
+<span class="hljs-title function_">alert</span>( regexp.<span class="hljs-title function_">test</span>(<span class="hljs-string">&#x27;01:32:54:67:89:ZZ&#x27;</span>) ) <span class="hljs-comment">// false (ZZ à la fin)</span></code></pre></div>
+</details></div><div class="task" id="task-find-webcolor-3-or-6"><div class="task-h"><h3><a href="#task-find-webcolor-3-or-6">Trouver des couleurs au format #abc ou #abcdef</a></h3></div><p>Écrire une RegExp qui correspond à des couleurs au format <code>#abc</code> ou <code>#abcdef</code>. C'est à dire : <code>#</code> suivi par 3 ou 6 chiffres hexadécimaux.</p>
+<p>Exemple d'utilisation :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/your regexp/g</span>;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;color: #3f3; background-color: #AA00ef; and: #abcd&quot;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// #3f3 #AA00ef</span></code></pre></div>
+<p>P.S. Cela doit être exactement 3 ou 6 chiffres. Des valeurs avec 4 chiffres, comme <code>#abcd</code>, ne doivent pas ressortir.</p>
+<details class="solution"><summary>Solution</summary><p>Une regexp pour chercher une couleur à trois chiffres <code>#abc</code>: <code class="pattern">/#[a-f0-9]{3}/i</code>.</p>
+<p>Nous pouvons y ajouter les 3 autres chiffres optionnels. Nous n'avons pas besoin de plus ou moins. La couleur a soit 3 ou 6 chiffres.</p>
+<p>Utilisons le quantificateur <code class="pattern">{1,2}</code> pour obtenir <code class="pattern">/#([a-f0-9]{3}){1,2}/i</code>.</p>
+<p>Ici le schéma <code class="pattern">[a-f0-9]{3}</code> est entouré de parenthèses pour lui appliquer le quantificateur <code class="pattern">{1,2}</code>.</p>
+<p>En pratique :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/#([a-f0-9]{3}){1,2}/gi</span>;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;color: #3f3; background-color: #AA00ef; and: #abcd&quot;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// #3f3 #AA00ef #abc</span></code></pre></div>
+<p>Il reste un petit problème ici : car ce schéma trouve <code class="match">#abc</code> dans <code class="subject">#abcd</code>. Pour éviter cela nous pouvons ajouter à la fin <code class="pattern">\b</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/#([a-f0-9]{3}){1,2}\b/gi</span>;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;color: #3f3; background-color: #AA00ef; and: #abcd&quot;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// #3f3 #AA00ef</span></code></pre></div>
+</details></div><div class="task" id="task-find-decimal-numbers"><div class="task-h"><h3><a href="#task-find-decimal-numbers">Trouvez tous les nombres</a></h3></div><p>Écrire un regexp qui cherche tous les nombres décimaux, comprenant les entiers, les nombres décimaux avec le point comme séparateur et les nombres négatifs.</p>
+<p>Un exemple d'utilisation :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/your regexp/g</span>;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;-1.5 0 2 -123.4.&quot;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// -1.5, 0, 2, -123.4</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Un nombre positif avec une éventuelle partie décimale correspond à : <code class="pattern">\d+(\.\d+)?</code>.</p>
+<p>Ajoutons l'option <code class="pattern">-</code> au début :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/-?\d+(\.\d+)?/g</span>;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;-1.5 0 2 -123.4.&quot;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) );   <span class="hljs-comment">// -1.5, 0, 2, -123.4</span></code></pre></div>
+</details></div><div class="task" id="task-parse-expression"><div class="task-h"><h3><a href="#task-parse-expression">Parsez une expression</a></h3></div><p>Une expression arithmétique consiste en 2 nombres et un opérateur entre les deux, par exemple :</p>
+<ul>
+<li><code>1 + 2</code></li>
+<li><code>1.2 * 3.4</code></li>
+<li><code>-3 / -6</code></li>
+<li><code>-2 - 2</code></li>
+</ul>
+<p>L'opérateur l'un des : <code>&quot;+&quot;</code>, <code>&quot;-&quot;</code>, <code>&quot;*&quot;</code> ou <code>&quot;/&quot;</code>.</p>
+<p>Il peut y avoir des espaces supplémentaires au début, à la fin ou entre chaque partie.</p>
+<p>Créez une fonction <code>parse(expr)</code> qui prend une expression et retourne un tableau de trois éléments :</p>
+<ol>
+<li>Le premier nombre.</li>
+<li>L'opérateur.</li>
+<li>Le second nombre.</li>
+</ol>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> [a, op, b] = <span class="hljs-title function_">parse</span>(<span class="hljs-string">&quot;1.2 * 3.4&quot;</span>);
+
+<span class="hljs-title function_">alert</span>(a); <span class="hljs-comment">// 1.2</span>
+<span class="hljs-title function_">alert</span>(op); <span class="hljs-comment">// *</span>
+<span class="hljs-title function_">alert</span>(b); <span class="hljs-comment">// 3.4</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Une regexp pour un nombre : <code class="pattern">-?\d+(\.\d+)?</code>. Nous l'avons vu dans l'exercice précédent.</p>
+<p>Pour l'opérateur <code class="pattern">[-+*/]</code>. Le tiret <code class="pattern">-</code> est en premier, car il pourrait signifier un intervalle de caractère, alors que nous souhaitons juste le caractère <code>-</code>.</p>
+<p>Le slash <code>/</code> doit être échappé en javascript dans une regexp <code class="pattern">/.../</code>, et nous le ferons plus tard.</p>
+<p>Nous cherchons un nombre, un opérateur puis un autre nombre. Et d'éventuels espaces entre eux.</p>
+<p>Cela done l'expression régulière : <code class="pattern">-?\d+(\.\d+)?\s*[-+*/]\s*-?\d+(\.\d+)?</code>.</p>
+<p>Il y a trois parties, avec <code class="pattern">\s*</code> entre elles :</p>
+<ol>
+<li><code class="pattern">-?\d+(\.\d+)?</code> - le premier nombre,</li>
+<li><code class="pattern">[-+*/]</code> - l'opérateur,</li>
+<li><code class="pattern">-?\d+(\.\d+)?</code> - le deuxième nombre.</li>
+</ol>
+<p>Pour faire de chacune de ces parties un élément distinct du tableau de correspondance, entourons-les de parenthèses : <code class="pattern">(-?\d+(\.\d+)?)\s*([-+*/])\s*(-?\d+(\.\d+)?)</code>.</p>
+<p>Cela donne :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/(-?\d+(\.\d+)?)\s*([-+*\/])\s*(-?\d+(\.\d+)?)/</span>;
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;1.2 + 12&quot;</span>.<span class="hljs-title function_">match</span>(regexp) );</code></pre></div>
+<p>Le résultat inclus :</p>
+<ul>
+<li><code>result[0] == &quot;1.2 + 12&quot;</code> (la correspondance complète)</li>
+<li><code>result[1] == &quot;1.2&quot;</code> (premier groupe <code>(-?\d+(\.\d+)?)</code> -- le premier nombre, avec la partie décimale)</li>
+<li><code>result[2] == &quot;.2&quot;</code> (second groupe<code>(\.\d+)?</code> -- la première partie décimale)</li>
+<li><code>result[3] == &quot;+&quot;</code> (troisième groupe <code>([-+*\/])</code> -- l'opérateur)</li>
+<li><code>result[4] == &quot;12&quot;</code> (quatrième groupe <code>(-?\d+(\.\d+)?)</code> -- le second nombre)</li>
+<li><code>result[5] == undefined</code> (cinquième groupe <code>(\.\d+)?</code> -- la deuxième partie décimale est absente, c'est non défini)</li>
+</ul>
+<p>Nous ne souhaitons que les nombres et l'opérateur, sans la correspondance entière, ni les parties décimales. Faisons alors un peu le ménage.</p>
+<p>La correspondance complète(le premier élément du tableau) peut être enlevée par <code>result.shift()</code>.</p>
+<p>Les groupes contenant les parties décimales(groupes 2 et 4) <code class="pattern">(.\d+)</code> peuvent être exclus en ajoutant <code class="pattern">?:</code> au début : <code class="pattern">(?:\.\d+)?</code>.</p>
+<p>La solution complète :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">parse</span>(<span class="hljs-params">expr</span>) {
+  <span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/(-?\d+(?:\.\d+)?)\s*([-+*\/])\s*(-?\d+(?:\.\d+)?)/</span>;
+
+  <span class="hljs-keyword">let</span> result = expr.<span class="hljs-title function_">match</span>(regexp);
+
+  <span class="hljs-keyword">if</span> (!result) <span class="hljs-keyword">return</span> [];
+  result.<span class="hljs-title function_">shift</span>();
+
+  <span class="hljs-keyword">return</span> result;
+}
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">parse</span>(<span class="hljs-string">&quot;-1.23 * 3.45&quot;</span>) );  <span class="hljs-comment">// -1.23, *, 3.45</span></code></pre></div>
+<p>As an alternative to using the non-capturing <code>?:</code>, we could name the groups, like this:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">parse</span>(<span class="hljs-params">expr</span>) {
+	<span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/(?&lt;a&gt;-?\d+(?:\.\d+)?)\s*(?&lt;operator&gt;[-+*\/])\s*(?&lt;b&gt;-?\d+(?:\.\d+)?)/</span>;
+
+	<span class="hljs-keyword">let</span> result = expr.<span class="hljs-title function_">match</span>(regexp);
+
+	<span class="hljs-keyword">return</span> [result.<span class="hljs-property">groups</span>.<span class="hljs-property">a</span>, result.<span class="hljs-property">groups</span>.<span class="hljs-property">operator</span>, result.<span class="hljs-property">groups</span>.<span class="hljs-property">b</span>];
+}
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">parse</span>(<span class="hljs-string">&quot;-1.23 * 3.45&quot;</span>) );  <span class="hljs-comment">// -1.23, *, 3.45;</span></code></pre></div>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="regexp-greedy-and-lazy.html" rel="prev"><small>← Précédent</small><span>Quantificateurs gloutons ou paresseux</span></a><a class="next" href="regexp-backreferences.html" rel="next"><small>Suivant →</small><span>Rétro référence dans le pattern : \N et \k<name></span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/regexp-groups" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

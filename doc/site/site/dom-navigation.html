@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcourir le DOM — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<style>
+#travel-dom-comment {
+  font-style: italic;
+}
+#travel-dom-control ul {
+  margin: 6px 0;
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details open><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details open><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html" class="current"><span class="num">1.3</span><span>Parcourir le DOM</span></a><ul class="toc"><li><a href="#en-haut-documentelement-et-body">En haut : documentElement et body</a></li><li><a href="#enfants-childnodes-firstchild-lastchild">Enfants : childNodes, firstChild, lastChild</a></li><li><a href="#freres-s-urs-et-parent">Frères, sœurs et parent</a></li><li><a href="#navigation-par-element-uniquement">Navigation par élément uniquement</a></li><li><a href="#plus-de-liens-tableaux">Plus de liens : tableaux <a id="dom-navigation-tables"></a></a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="ui.html">Navigateur : Document, Évènements, Interfaces</a> <span>›</span> <a href="document.html">Document</a></nav>
+<h1>Parcourir le DOM</h1>
+<p>Le DOM nous permet de faire n'importe quoi avec les éléments et leur contenu, mais nous devons d'abord atteindre l'objet DOM correspondant.</p>
+<p>Toutes les opérations sur le DOM commencent par l'objet <code>document</code>. C'est le &quot;point d'entrée&quot; principal du DOM. De là, nous pouvons accéder à n'importe quel nœud.</p>
+<p>Voici une image des liens qui permettent de voyager entre les nœuds DOM :</p>
+<p><img src="a/dom-navigation/dom-links.svg" alt=""></p>
+<p>Discutons-en plus en détail.</p>
+<h2 id="en-haut-documentelement-et-body">En haut : documentElement et body</h2>
+<p>Les nœuds supérieurs de l'arbre sont disponibles directement en tant que propriétés de <code>document</code> :</p>
+<p><code>&lt;html&gt;</code> = <code>document.documentElement</code>
+: Le nœud de document le plus haut est <code>document.documentElement</code>. C'est le noeud DOM de la balise <code>&lt;html&gt;</code>.</p>
+<p><code>&lt;body&gt;</code> = <code>document.body</code>
+: Un autre nœud DOM largement utilisé est l'élément <code>&lt;body&gt;</code> -- <code>document.body</code>.</p>
+<p><code>&lt;head&gt;</code> = <code>document.head</code>
+: La balise <code>&lt;head&gt;</code> est disponible en tant que <code>document.head</code>.</p>
+<div class="note warn"><div class="note-h">Il y a un hic : <code>document.body</code> peut être <code>null</code></div><p>Un script ne peut pas accéder à un élément qui n'existe pas au moment de l'exécution.</p>
+<p>En particulier, si un script se trouve dans <code>&lt;head&gt;</code>, alors <code>document.body</code> n'est pas disponible, car le navigateur ne l'a pas encore lu.</p>
+<p>Ainsi, dans l'exemple ci-dessous, la première <code>alert</code> affiche <code>null</code> :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">    <span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;From HEAD: &quot;</span> + <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span> ); <span class="hljs-comment">// null, il n&#x27;y a pas encore de &lt;body&gt;</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;From BODY: &quot;</span> + <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span> ); <span class="hljs-comment">// HTMLBodyElement maintenant existe</span>
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div>
+<div class="note smart"><div class="note-h">Dans le monde du DOM, <code>null</code> signifie \</div><p>Dans le DOM, la valeur <code>null</code> signifie &quot;n'existe pas&quot; ou &quot;pas ce genre de nœud&quot;.</p>
+</div>
+<h2 id="enfants-childnodes-firstchild-lastchild">Enfants : childNodes, firstChild, lastChild</h2>
+<p>Nous utiliserons désormais deux termes :</p>
+<ul>
+<li><strong>Noeuds enfants (ou enfants)</strong> -- éléments qui sont des enfants directs. En d'autres termes, ils sont imbriqués dans celui donné. Par exemple, <code>&lt;head&gt;</code> et <code>&lt;body&gt;</code> sont des enfants de l'élément <code>&lt;html&gt;</code>.</li>
+<li><strong>Descendants</strong> -- tous les éléments imbriqués dans l'élément donné, y compris les enfants, leurs enfants, etc.</li>
+</ul>
+<p>Par exemple, ici <code>&lt;body&gt;</code> a des enfants <code>&lt;div&gt;</code> et <code>&lt;ul&gt;</code> (et quelques nœuds texte vides) :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>Begin<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>Information<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<p>... Et les descendants de <code>&lt;body&gt;</code> ne sont pas seulement des enfants directs <code>&lt;div&gt;</code>, <code>&lt;ul&gt;</code> mais aussi des éléments plus profondément imbriqués, tels que <code>&lt;li&gt;</code> (un enfant de <code>&lt;ul&gt;</code> ) et <code>&lt;b&gt;</code> (un enfant de <code>&lt;li&gt;</code>) -- le sous-arbre entier.</p>
+<p><strong>La collection <code>childNodes</code> répertorie tous les nœuds enfants, y compris les nœuds texte.</strong></p>
+<p>L'exemple ci-dessous montre des enfants de <code>document.body</code> :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>Begin<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Information<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>End<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">childNodes</span>.<span class="hljs-property">length</span>; i++) {
+      <span class="hljs-title function_">alert</span>( <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">childNodes</span>[i] ); <span class="hljs-comment">// Text, DIV, Text, UL, ..., SCRIPT</span>
+    }</span></mark><span class="language-javascript">
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+  ...more stuff...
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<p>Veuillez noter un détail intéressant ici. Si nous exécutons l'exemple ci-dessus, le dernier élément affiché est <code>&lt;script&gt;</code>. En fait, le document contient plus de choses en dessous, mais au moment de l'exécution du script, le navigateur ne l'a pas encore lu, donc le script ne le voit pas.</p>
+<p><strong>Les propriétés <code>firstChild</code> et <code>lastChild</code> donnent un accès rapide aux premier et dernier enfants.</strong></p>
+<p>Ce ne sont que des raccourcis. S'il existe des nœuds enfants, ce qui suit est toujours vrai :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">elem.<span class="hljs-property">childNodes</span>[<span class="hljs-number">0</span>] === elem.<span class="hljs-property">firstChild</span>
+elem.<span class="hljs-property">childNodes</span>[elem.<span class="hljs-property">childNodes</span>.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>] === elem.<span class="hljs-property">lastChild</span></code></pre></div>
+<p>Il y a aussi une fonction spéciale <code>elem.hasChildNodes()</code> pour vérifier s'il y a des nœuds enfants.</p>
+<h3 id="collections-dom">Collections DOM</h3>
+<p>Comme nous pouvons le voir, <code>childNodes</code> ressemble à un tableau. Mais en réalité ce n'est pas un tableau, mais plutôt une * collection * -- un objet itérable spécial semblable à un tableau.</p>
+<p>Il y a deux conséquences importantes :</p>
+<ol>
+<li>Nous pouvons utiliser <code>for..of</code> pour itérer dessus :</li>
+</ol>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> node <span class="hljs-keyword">of</span> <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">childNodes</span>) {
+  <span class="hljs-title function_">alert</span>(node); <span class="hljs-comment">// shows all nodes from the collection</span>
+}</code></pre></div>
+<p>C'est parce qu'il est itérable (fournit la propriété <code>Symbol.iterator</code>, selon les besoins).</p>
+<ol start="2">
+<li>Les méthodes de tableau ne fonctionneront pas, car ce n'est pas un tableau :</li>
+</ol>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">childNodes</span>.<span class="hljs-property">filter</span>); <span class="hljs-comment">// undefined (there&#x27;s no filter method!)</span></code></pre></div>
+<p>La première chose est sympa. La seconde est tolérable, car nous pouvons utiliser <code>Array.from</code> pour créer un &quot;vrai&quot; tableau à partir de la collection, si nous voulons des méthodes de tableau :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">childNodes</span>).<span class="hljs-property">filter</span> ); <span class="hljs-comment">// function</span></code></pre></div>
+<div class="note warn"><div class="note-h">Les collections DOM sont en lecture seule</div><p>Les collections DOM, et plus encore -- <em>toutes</em> les propriétés de navigation répertoriées dans ce chapitre sont en lecture seule.</p>
+<p>Nous ne pouvons pas remplacer un enfant par autre chose en attribuant <code>childNodes[i] = ...</code>.</p>
+<p>Changer le DOM nécessite d'autres méthodes. Nous les verrons dans le prochain chapitre.</p>
+</div>
+<div class="note warn"><div class="note-h">Les collections DOM sont live</div><p>Presque toutes les collections DOM avec des exceptions mineures sont <em>live</em>. En d'autres termes, elles reflètent l'état actuel du DOM.</p>
+<p>Si nous gardons une référence à <code>element.childNodes</code>, et ajoutons/supprimons des nœuds dans le DOM, alors ils apparaissent automatiquement dans la collection.</p>
+</div>
+<div class="note warn"><div class="note-h">N'utilisez pas <code>for..in</code> pour parcourir les collections</div><p>Les collections sont itérables en utilisant <code>for..of</code>. Parfois, les gens essaient d'utiliser <code>for..in</code> pour cela.</p>
+<p>À ne pas faire. La boucle <code>for..in</code> parcourt toutes les propriétés énumérables. Et les collections ont des propriétés &quot;supplémentaires&quot; rarement utilisées que nous ne voulons généralement pas obtenir :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// affiche 0, 1, length, item, values et plus encore.</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> prop <span class="hljs-keyword">in</span> <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">childNodes</span>) <span class="hljs-title function_">alert</span>(prop);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span></code></pre></div>
+</div>
+<h2 id="freres-s-urs-et-parent">Frères, sœurs et parent</h2>
+<p><em>Les frères et sœurs</em> sont des nœuds qui sont les enfants du même parent.</p>
+<p>Par exemple, ici <code>&lt;head&gt;</code> et <code>&lt;body&gt;</code> sont des frères et sœurs :</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<ul>
+<li><code>&lt;body&gt;</code> est dit être le frère &quot;suivant&quot; ou &quot;droit&quot; de <code>&lt;head&gt;</code>,</li>
+<li><code>&lt;head&gt;</code> est dit être le frère &quot;précédent&quot; ou &quot;gauche&quot; de <code>&lt;body&gt;</code>.</li>
+</ul>
+<p>Le frère suivant est dans la propriété <code>nextSibling</code>, et le précédent - dans <code>previousSibling</code>.</p>
+<p>Le parent est disponible en tant que <code>parentNode</code>.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// le parent de &lt;body&gt; est &lt;html&gt;</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">parentNode</span> === <span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span> ); <span class="hljs-comment">// true</span>
+
+<span class="hljs-comment">// après &lt;head&gt; vient &lt;body&gt;</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-variable language_">document</span>.<span class="hljs-property">head</span>.<span class="hljs-property">nextSibling</span> ); <span class="hljs-comment">// HTMLBodyElement</span>
+
+<span class="hljs-comment">// avant &lt;body&gt; vient &lt;head&gt;</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">previousSibling</span> ); <span class="hljs-comment">// HTMLHeadElement</span></code></pre></div>
+<h2 id="navigation-par-element-uniquement">Navigation par élément uniquement</h2>
+<p>Les propriétés de navigation répertoriées ci-dessus font référence à <em>tous</em> les nœuds. Par exemple, dans <code>childNodes</code>, nous pouvons voir à la fois les nœuds texte, les nœuds élément et même les nœuds commentaire s'il en existe.</p>
+<p>Mais pour de nombreuses tâches, nous ne voulons pas de nœuds texte ou commentaire. Nous voulons manipuler des nœuds élément qui représentent des balises et forment la structure de la page.</p>
+<p>Voyons donc plus de liens de navigation qui ne prennent en compte que les <em>nœuds élément</em> :</p>
+<p><img src="a/dom-navigation/dom-links-elements.svg" alt=""></p>
+<p>Les liens sont similaires à ceux donnés ci-dessus, juste avec le mot <code>Element</code> à l'intérieur :</p>
+<ul>
+<li><code>children</code> -- seuls les enfants qui sont des nœuds élément.</li>
+<li><code>firstElementChild</code>, <code>lastElementChild</code> -- enfants du premier et du dernier élément.</li>
+<li><code>previousElementSibling</code>, <code>nextElementSibling</code> -- éléments voisins.</li>
+<li><code>parentElement</code> -- élément parent.</li>
+</ul>
+<div class="note smart"><div class="note-h">Pourquoi <code>parentElement</code> ? Le parent peut-il ne <em>pas</em> être un élément ?</div><p>La propriété <code>parentElement</code> renvoie l'élément parent, tandis que <code>parentNode</code> retourne le parent &quot;peu importe le nœud&quot;. Ces propriétés sont généralement les mêmes : elles obtiennent toutes deux le parent.</p>
+<p>À la seule exception de <code>document.documentElement</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span>.<span class="hljs-property">parentNode</span> ); <span class="hljs-comment">// document</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span>.<span class="hljs-property">parentElement</span> ); <span class="hljs-comment">// null</span></code></pre></div>
+<p>La raison en est que le nœud racine <code>document.documentElement</code> (<code>&lt;html&gt;</code>) a
+<code>document</code> comme parent. Mais <code>document</code> n'est pas un nœud élément, donc <code>parentNode</code> le renvoie et pas <code>parentElement</code>.</p>
+<p>Ce détail peut être utile lorsque nous voulons passer d'un élément arbitraire <code>elem</code> à <code>&lt;html&gt;</code>, mais pas au <code>document</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">while</span>(elem = elem.<span class="hljs-property">parentElement</span>) { <span class="hljs-comment">// remonter jusqu&#x27;à &lt;html&gt;</span>
+  <span class="hljs-title function_">alert</span>( elem );
+}</code></pre></div>
+</div>
+<p>Modifions l'un des exemples ci-dessus : remplaçons <code>childNodes</code> par <code>children</code>. Maintenant, il ne montre que des éléments :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>Begin<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Information<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>End<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> elem <span class="hljs-keyword">of</span> <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">children</span>) {
+      <span class="hljs-title function_">alert</span>(elem); <span class="hljs-comment">// DIV, UL, DIV, SCRIPT</span>
+    }</span></mark><span class="language-javascript">
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+  ...
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<h2 id="plus-de-liens-tableaux">Plus de liens : tableaux <a id="dom-navigation-tables"></a></h2>
+<p>Jusqu'à présent, nous avons décrit les propriétés de navigation de base.</p>
+<p>Certains types d'éléments DOM peuvent fournir des propriétés supplémentaires, spécifiques à leur type, pour plus de commodité.</p>
+<p>Les tableaux en sont un excellent exemple et représentent un cas particulièrement important :</p>
+<p><strong>L'élément <code>&lt;table&gt;</code></strong> supporte (en plus de ce qui précède) ces propriétés :</p>
+<ul>
+<li><code>table.rows</code> -- la collection d'éléments <code>&lt;tr&gt;</code> du tableau.</li>
+<li><code>table.caption/tHead/tFoot</code> -- références aux éléments <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tfoot&gt;</code>.</li>
+<li><code>table.tBodies</code> -- la collection d'éléments <code>&lt;tbody&gt;</code> (peut être multiple selon la norme, mais il y en aura toujours au moins une - même si elle n'est pas dans le HTML source, le navigateur la mettra dans le DOM).</li>
+</ul>
+<p><strong><code>&lt;thead&gt;</code>, <code>&lt;tfoot&gt;</code>, <code>&lt;tbody&gt;</code></strong> les éléments fournissent la propriété <code>rows</code> :</p>
+<ul>
+<li><code>tbody.rows</code> -- la collection de <code>&lt;tr&gt;</code> à l'intérieur.</li>
+</ul>
+<p><strong><code>&lt;tr&gt;</code>:</strong></p>
+<ul>
+<li><code>tr.cells</code> -- la collection de cellules <code>&lt;td&gt;</code> et <code>&lt;th&gt;</code> à l'intérieur du <code>&lt;tr&gt;</code> donné.</li>
+<li><code>tr.sectionRowIndex</code> -- la position (index) du <code>&lt;tr&gt;</code> donné à l'intérieur du <code>&lt;thead&gt;/&lt;tbody&gt;/&lt;tfoot&gt;</code>.</li>
+<li><code>tr.rowIndex</code> -- le nombre de <code>&lt;tr&gt;</code> dans le tableau dans son ensemble (y compris toutes les lignes du tableau).</li>
+</ul>
+<p>**<code>&lt;td&gt;</code> et <code>&lt;th&gt;</code> : **</p>
+<ul>
+<li><code>td.cellIndex</code> -- le numéro de la cellule à l'intérieur du <code>&lt;tr&gt;</code> qui l'entoure.</li>
+</ul>
+<p>Un exemple d'utilisation :</p>
+<div class="code" data-lang="html" data-run data-height="100"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">table</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;table&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>one<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>two<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>three<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>four<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">table</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// obtenir td avec &quot;two&quot; (première ligne, deuxième colonne)</span>
+  <span class="hljs-keyword">let</span> td = table.</span><mark><span class="language-javascript">rows[<span class="hljs-number">0</span>].<span class="hljs-property">cells</span>[<span class="hljs-number">1</span>]</span></mark><span class="language-javascript">;
+  td.<span class="hljs-property">style</span>.<span class="hljs-property">backgroundColor</span> = <span class="hljs-string">&quot;red&quot;</span>; <span class="hljs-comment">// le mettre en valeur</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>La spécification : <a href="https://html.spec.whatwg.org/multipage/tables.html" target="_blank" rel="noopener">tabular data</a>.</p>
+<p>Il existe également des propriétés de navigation supplémentaires pour les formulaires HTML. Nous les examinerons plus tard lorsque nous commencerons à travailler avec des formulaires.</p>
+<h2 id="resume">Résumé</h2>
+<p>Étant donné un nœud DOM, nous pouvons aller vers ses voisins immédiats en utilisant les propriétés de navigation.</p>
+<p>Il en existe deux ensembles principaux :</p>
+<ul>
+<li>Pour tous les nœuds : <code>parentNode</code>, <code>childNodes</code>, <code>firstChild</code>, <code>lastChild</code>, <code>previousSibling</code>, <code>nextSibling</code>.</li>
+<li>Pour les nœuds élément uniquement : <code>parentElement</code>, <code>children</code>, <code>firstElementChild</code>, <code>lastElementChild</code>, <code>previousElementSibling</code>, <code>nextElementSibling</code>.</li>
+</ul>
+<p>Certains types d'éléments DOM, par exemple , fournissent des propriétés et des collections supplémentaires pour accéder à leur contenu.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-dom-children"><div class="task-h"><h3><a href="#task-dom-children">Enfants DOM</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Regardez cette page :</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>Users:<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>John<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Pete<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+<p>Pour chacun des éléments suivants, donnez au moins un moyen d’y accéder :</p>
+<ul>
+<li>Le noeud <code>&lt;div&gt;</code> du DOM ?</li>
+<li>Le noeud <code>&lt;ul&gt;</code> du DOM ?</li>
+<li>Le deuxième <code>&lt;li&gt;</code> (avec Pete) ?</li>
+</ul>
+<details class="solution"><summary>Solution</summary><p>Il existe de nombreuses façons, par exemple :</p>
+<p>Le noeud <code>&lt;div&gt;</code> du DOM :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">firstElementChild</span>
+<span class="hljs-comment">// ou</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">children</span>[<span class="hljs-number">0</span>]
+<span class="hljs-comment">// ou (le premier nœud est l&#x27;espace, nous prenons donc le deuxième)</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">childNodes</span>[<span class="hljs-number">1</span>]</code></pre></div>
+<p>Le nœud <code>&lt;ul&gt;</code> du DOM :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">lastElementChild</span>
+<span class="hljs-comment">// ou</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">children</span>[<span class="hljs-number">1</span>]</code></pre></div>
+<p>Le deuxième <code>&lt;li&gt;</code> (avec Pete) :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// obtenir &lt;ul&gt;, puis obtenir son dernier élément enfant</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">lastElementChild</span>.<span class="hljs-property">lastElementChild</span></code></pre></div>
+</details></div><div class="task" id="task-navigation-links-which-null"><div class="task-h"><h3><a href="#task-navigation-links-which-null">La question des frères et sœurs</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Si <code>element</code> - est un nœud élément arbitraire du DOM ...</p>
+<ul>
+<li>Est-il vrai que <code>elem.lastChild.nextSibling</code> est toujours <code>null</code> ?</li>
+<li>Est-il vrai que <code>elem.children[0].previousSibling</code> est toujours <code>null</code> ?</li>
+</ul>
+<details class="solution"><summary>Solution</summary><ol>
+<li>Oui c'est vrai. L'élément <code>elem.lastChild</code> est toujours le dernier, il n'a pas de <code>nextSibling</code>.</li>
+<li>Non, c'est faux, car <code>elem.children[0]</code> est le premier enfant <em>parmi les éléments</em>. Mais il peut exister des nœuds non-éléments avant lui. Ainsi, <code>previousSibling</code> peut être un nœud texte.</li>
+</ol>
+<p>Remarque: dans les deux cas, s'il n'y a pas d'enfants, il y aura une erreur.</p>
+<p>S'il n'y a pas d'enfants, <code>elem.lastChild</code> est  <code>null</code>, nous ne pouvons donc pas accéder à <code>elem.lastChild.nextSibling</code>. Et la collection <code>elem.children</code> est vide (comme un tableau vide <code>[]</code>).</p>
+</details></div><div class="task" id="task-select-diagonal-cells"><div class="task-h"><h3><a href="#task-select-diagonal-cells">Sélectionner toutes les cellules diagonales</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Écrivez le code pour colorer toutes les cellules du tableau diagonal en rouge.</p>
+<p>Vous devrez obtenir toutes les diagonales <code>&lt;td&gt;</code> de la <code>&lt;table&gt;</code> et les colorer en utilisant le code :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// td doit être la référence à la cellule du tableau</span>
+td.<span class="hljs-property">style</span>.<span class="hljs-property">backgroundColor</span> = <span class="hljs-string">&#x27;red&#x27;</span>;</code></pre></div>
+<p>Le résultat devrait être :</p>
+<figure class="frame"><iframe src="a/dom-navigation/4-select-diagonal-cells/solution.view/index.html" style="height:180px" loading="lazy"></iframe><figcaption><a href="a/dom-navigation/4-select-diagonal-cells/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<details class="solution"><summary>Solution</summary><p>Nous utiliserons les propriétés <code>rows</code> et <code>cells</code> pour accéder aux cellules du tableau en diagonale.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="dom-nodes.html" rel="prev"><small>← Précédent</small><span>L'arbre DOM</span></a><a class="next" href="searching-elements-dom.html" rel="next"><small>Suivant →</small><span>Recherches: getElement*, querySelector*</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/dom-navigation" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recherches: getElement*, querySelector* — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details open><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details open><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html" class="current"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a><ul class="toc"><li><a href="#document-getelementbyid-ou-juste-id">document.getElementById ou juste id</a></li><li><a href="#queryselectorall">querySelectorAll <a id="querySelectorAll"></a></a></li><li><a href="#queryselector">querySelector <a id="querySelector"></a></a></li><li><a href="#matches">matches</a></li><li><a href="#closest">closest</a></li><li><a href="#getelementsby">getElementsBy*</a></li><li><a href="#ensembles-courants">Ensembles courants</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="ui.html">Navigateur : Document, Évènements, Interfaces</a> <span>›</span> <a href="document.html">Document</a></nav>
+<h1>Recherches: getElement*, querySelector*</h1>
+<p>Les outils de navigation du DOM sont très pratiques quand les éléments sont proches les uns des autres. Mais s'ils ne le sont pas ? Comment atteindre un élément arbitraire de la page ?</p>
+<p>Il existe d'autres méthodes de recherche pour cela.</p>
+<h2 id="document-getelementbyid-ou-juste-id">document.getElementById ou juste id</h2>
+<p>Si un élément a l'attribut <code>id</code>, on peut atteindre cet élément en utilisant la méthode <code>document.getElementById(id)</code>, peu importe où elle se trouve.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem-content&quot;</span>&gt;</span>Elément<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// récupération de l&#x27;élément :</span>
+</span><mark><span class="language-javascript">  <span class="hljs-keyword">let</span> elem = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;elem&#x27;</span>);</span></mark><span class="language-javascript">
+
+  <span class="hljs-comment">// on met son arrière-plan rouge :</span>
+  elem.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&#x27;red&#x27;</span>;
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Il y a aussi une variable globale nommée selon l'<code>id</code> qui référence l'élément :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;</span></span><mark><span class="hljs-tag"><span class="hljs-string">elem</span></span></mark><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;</span></span><mark><span class="hljs-tag"><span class="hljs-string">elem-content</span></span></mark><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span>Elément<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// elem est une référence à l&#x27;élément du DOM ayant l&#x27;id &quot;elem&quot;</span>
+  elem.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&#x27;red&#x27;</span>;
+
+  <span class="hljs-comment">// id=&quot;elem-content&quot; contient un tiret, donc ça ne peut pas être un nom de variable</span>
+  <span class="hljs-comment">// ...mais on peut y accéder en utilisant les crochets : window[&#x27;elem-content&#x27;]</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>...A moins qu'on déclare une variable JavaScript avec le même nom, auquel cas celle-ci obtient la priorité :</p>
+<div class="code" data-lang="html" data-run data-height="150"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> elem = <span class="hljs-number">5</span>; <span class="hljs-comment">// maintenant elem vaut 5, ce n&#x27;est plus une référence à &lt;div id=&quot;elem&quot;&gt;</span>
+
+  <span class="hljs-title function_">alert</span>(elem); <span class="hljs-comment">// 5</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<div class="note warn"><div class="note-h">Ne pas utiliser les variables globales nommées selon l'id pour accéder aux éléments !</div><p>Ce comportement est décrit <a href="https://html.spec.whatwg.org/multipage/window-object.html#named-access-on-the-window-object" target="_blank" rel="noopener">dans la spécification</a>, mais il est pris en charge principalement pour la compatibilité .</p>
+<p>Le navigateur essaie de nous aider en mélangeant les noms de JS et du DOM. C'est bien pour des scripts simples, intégré dans du HTML, mais en général ce n'est pas bon. Il peut y avoir des conflits de noms. Aussi, quand quelqu'un lira le code JS sans avoir le HTML à côté, ce ne sera pas évident pour lui d'où vient la variable.</p>
+<p>Dans ce tutoriel, on utilise <code>id</code> pour directement référencer un élément rapidement, quand il sera évident d'où il vient.</p>
+<p>Dans la vraie vie, <code>document.getElementById</code> est la méthode à avantager.</p>
+</div>
+<div class="note smart"><div class="note-h">L' <code>id</code> doit être unique</div><p>L'<code>id</code> doit être unique. Il ne peut y avoir qu'un élément dans le document avec un <code>id</code> donné.</p>
+<p>S'il y a de multiples éléments avec le même <code>id</code>, alors le comportement de la méthode qui l'utilise est imprévisible, par exemple <code>document.getElementById</code> pourra renvoyer n'importe lequel de ces éléments aléatoirement. Donc suivez la règle et gardez l'<code>id</code> unique.</p>
+</div>
+<div class="note warn"><div class="note-h">Seulement <code>document.getElementById</code>, pas <code>anyElem.getElementById</code></div><p>La méthode <code>getElementById</code> ne peut être appelée que sur l'objet <code>document</code> . Elle va chercher l'<code>id</code> dans le document entier.</p>
+</div>
+<h2 id="queryselectorall">querySelectorAll <a id="querySelectorAll"></a></h2>
+<p>De loin, la méthode la plus polyvalente, <code>elem.querySelectorAll(css)</code> renvoie tous les éléments à l'intérieur de <code>elem</code> correspondant au sélecteur CSS donné en paramètre</p>
+<p>Ici, on recherche tous les éléments <code>&lt;li&gt;</code> qui sont les derniers enfants :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Le<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>test<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>a<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>réussi<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">  <span class="hljs-keyword">let</span> elements = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;ul &gt; li:last-child&#x27;</span>);</span></mark><span class="language-javascript">
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> elem <span class="hljs-keyword">of</span> elements) {
+    <span class="hljs-title function_">alert</span>(elem.<span class="hljs-property">innerHTML</span>); <span class="hljs-comment">// &quot;test&quot;, &quot;réussi&quot;</span>
+  }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Cette méthode est très puissante, car tous les sélecteurs CSS peuvent être utilisés.</p>
+<div class="note smart"><div class="note-h">On peut aussi utiliser des pseudo-classes</div><p>Les pseudo-classes dans le sélecteur CSS comme <code>:hover</code> et <code>:active</code> sont aussi acceptés. Par exemple, <code>document.querySelectorAll(':hover')</code> renverra l'ensemble des éléments dont le curseur est au-dessus en ce moment (dans l'ordre d'imbrication : du plus extérieur <code>&lt;html&gt;</code> au plus imbriqué).</p>
+</div>
+<h2 id="queryselector">querySelector <a id="querySelector"></a></h2>
+<p>Un appel à <code>elem.querySelector(css)</code> renverra le premier élément d'un sélecteur CSS donné.</p>
+<p>En d'autres termes, le résultat sera le même que <code>elem.querySelectorAll(css)[0]</code>, mais celui-ci cherchera <em>tous</em> les éléments et en choisira un seul, alors que <code>elem.querySelector</code> n'en cherchera qu'un. C'est donc plus rapide, et plus court à écrire.</p>
+<h2 id="matches">matches</h2>
+<p>Les méthodes précédentes recherchaient dans le DOM.</p>
+<p>La commande <a href="http://dom.spec.whatwg.org/#dom-element-matches" target="_blank" rel="noopener">elem.matches(css)</a> ne recherche rien, elle vérifie simplement que <code>elem</code> correspond au sélecteur CSS donné. Elle renvoie <code>true</code> ou <code>false</code>.</p>
+<p>Cette méthode devient utile quand on itère sur des éléments (comme dans un array par exemple) et qu'on veut filtrer ceux qui nous intéressent.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;http://example.com/file.zip&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;http://ya.ru&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// on peut mettre n&#x27;importe quel ensemble à la place de document.body.children</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> elem <span class="hljs-keyword">of</span> <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">children</span>) {
+</span><mark><span class="language-javascript">    <span class="hljs-keyword">if</span> (elem.<span class="hljs-title function_">matches</span>(<span class="hljs-string">&#x27;a[href$=&quot;zip&quot;]&#x27;</span>)) {</span></mark><span class="language-javascript">
+      <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;le lien de l&#x27;archive : &quot;</span> + elem.<span class="hljs-property">href</span> );
+    }
+  }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="closest">closest</h2>
+<p>Les <em>ancêtres</em> d'un élément sont : le parent, le parent du parent, son propre parent etc... Les ancêtres forment une chaîne de parents depuis l'élément jusqu'au sommet.</p>
+<p>La méthode <code>elem.closest(css)</code> cherche l'ancêtre le plus proche qui correspond au sélecteur CSS. L'élément <code>elem</code> est lui-même inclus dans la recherche.</p>
+<p>En d'autres mots, la méthode <code>closest</code> part de l'élément et remonte en regardant chacun des parents. S'il correspond au sélecteur, la recherche s'arrête et l'ancêtre est renvoyé.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Contenu<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;contents&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;book&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;chapter&quot;</span>&gt;</span>Chapître 1<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;chapter&quot;</span>&gt;</span>Chapître 2<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> chapter = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.chapter&#x27;</span>); <span class="hljs-comment">// LI</span>
+
+  <span class="hljs-title function_">alert</span>(chapter.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;.book&#x27;</span>)); <span class="hljs-comment">// UL</span>
+  <span class="hljs-title function_">alert</span>(chapter.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;.contents&#x27;</span>)); <span class="hljs-comment">// DIV</span>
+
+  <span class="hljs-title function_">alert</span>(chapter.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;h1&#x27;</span>)); <span class="hljs-comment">// null (car h1 n&#x27;est pas un ancêtre)</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="getelementsby">getElementsBy*</h2>
+<p>Il y a aussi d'autres méthodes pour rechercher des balises par tag, classe, etc...</p>
+<p>Aujourd'hui, elles sont principalement de l'histoire ancienne, car <code>querySelector</code> est plus puissante et plus courte à écrire.</p>
+<p>Donc ici, on va surtout en parler dans le souci d'être complet, comme elles peuvent encore se retrouver dans des vieux scripts.</p>
+<ul>
+<li><code>elem.getElementsByTagName(tag)</code> cherche les éléments avec le tag donné et renvoie l'ensemble de ces éléments. Le paramètre <code>tag</code> peut aussi être une étoile <code>&quot;*&quot;</code> pour signifier n'importe quel tag.</li>
+<li><code>elem.getElementsByClassName(className)</code> renvoie les éléments qui ont la classe CSS donnée.</li>
+<li><code>document.getElementsByName(name)</code> renvoie les éléments qui ont l'attribut <code>name</code>, dans tout le document. Très rarement utilisé.</li>
+</ul>
+<p>Par exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// récupérer tous les divs du document.</span>
+<span class="hljs-keyword">let</span> divs = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementsByTagName</span>(<span class="hljs-string">&#x27;div&#x27;</span>);</code></pre></div>
+<p>Trouvons tous les tags <code>input</code> dans le tableau :</p>
+<div class="code" data-lang="html" data-run data-height="50"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">table</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;table&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Votre âge:<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;radio&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;age&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;young&quot;</span> <span class="hljs-attr">checked</span>&gt;</span> moins de 18
+      <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;radio&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;age&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;mature&quot;</span>&gt;</span> entre 18 et 50
+      <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;radio&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;age&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;senior&quot;</span>&gt;</span> plus de 60
+      <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">table</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">  <span class="hljs-keyword">let</span> inputs = table.<span class="hljs-title function_">getElementsByTagName</span>(<span class="hljs-string">&#x27;input&#x27;</span>);</span></mark><span class="language-javascript">
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> input <span class="hljs-keyword">of</span> inputs) {
+    <span class="hljs-title function_">alert</span>( input.<span class="hljs-property">value</span> + <span class="hljs-string">&#x27;: &#x27;</span> + input.<span class="hljs-property">checked</span> );
+  }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<div class="note warn"><div class="note-h">N'oubliez pas la lettre `\</div><p>Les développeurs junior oublient parfois la lettre <code>&quot;s&quot;</code>. Ils essaient donc d'appeler <code>getElementByTagName</code> au lieu de <code>getElement<b>s</b>ByTagName</code>.</p>
+<p>La lettre <code>&quot;s&quot;</code> letter n'apparaît pas dans <code>getElementById</code>, car cette méthode renvoie un seul élément. Mais <code>getElementsByTagName</code> renvoie un ensemble d'éléments, il y a donc un <code>&quot;s&quot;</code>.</p>
+</div>
+<div class="note warn"><div class="note-h">Elle renvoie un ensemble, pas un élément !</div><p>Une autre erreur répandue parmi les débutants est d'écrire :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// ne fonctionne pas :</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementsByTagName</span>(<span class="hljs-string">&#x27;input&#x27;</span>).<span class="hljs-property">value</span> = <span class="hljs-number">5</span>;</code></pre></div>
+<p>Cela ne va pas marcher, parce qu'on essaie d'affecter une valeur à un ensemble d'objets plutôt qu'à un élément de cet ensemble.
+On devrait plutôt itérer sur l'ensemble ou récupérer un élément par son index, et lui affecter la valeur, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// doit fonctionner (s&#x27;il y a un élément &#x27;input&#x27; )</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementsByTagName</span>(<span class="hljs-string">&#x27;input&#x27;</span>)[<span class="hljs-number">0</span>].<span class="hljs-property">value</span> = <span class="hljs-number">5</span>;</code></pre></div>
+</div>
+<p>Recherche des éléments <code>.article</code> :</p>
+<div class="code" data-lang="html" data-run data-height="50"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;my-form&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;article&quot;</span>&gt;</span>Article<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;long article&quot;</span>&gt;</span>Long article<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// recherche par attribut nom</span>
+  <span class="hljs-keyword">let</span> form = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementsByName</span>(<span class="hljs-string">&#x27;my-form&#x27;</span>)[<span class="hljs-number">0</span>];
+
+  <span class="hljs-comment">// recherche par classe dans le formulaire</span>
+  <span class="hljs-keyword">let</span> articles = form.<span class="hljs-title function_">getElementsByClassName</span>(<span class="hljs-string">&#x27;article&#x27;</span>);
+  <span class="hljs-title function_">alert</span>(articles.<span class="hljs-property">length</span>); <span class="hljs-comment">// 2 éléments trouvés avec la classe &#x27;article&#x27;</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="ensembles-courants">Ensembles courants</h2>
+<p>Toutes les méthodes <code>&quot;getElementsBy*&quot;</code> renvoient l'ensemble <em>courant</em>. De tels ensembles montrent toujours l'état courant du document et se mettent à jour automatiquement quand celui-ci change.</p>
+<p>Dans l'exemple ci-dessous, il y a deux scripts :</p>
+<ol>
+<li>Le premier crée une référence à l'ensemble des <code>&lt;div&gt;</code>. Maintenant, sa longueur est <code>1</code>.</li>
+<li>Le second se lance après que le navigateur aie rencontré un autre <code>&lt;div&gt;</code>, donc sa longueur est <code>2</code>.</li>
+</ol>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>Premier div<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> divs = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementsByTagName</span>(<span class="hljs-string">&#x27;div&#x27;</span>);
+  <span class="hljs-title function_">alert</span>(divs.<span class="hljs-property">length</span>); <span class="hljs-comment">// 1</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>Second div<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">  <span class="hljs-title function_">alert</span>(divs.<span class="hljs-property">length</span>); <span class="hljs-comment">// 2</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>A l'opposé, <code>querySelectorAll</code> renvoie un ensemble <em>statique</em>. C'est comme un tableau fixe d'éléments</p>
+<p>Si on l'utilise, alors les deux scripts ci-dessus renvoient <code>1</code>:</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>Premier div<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> divs = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;div&#x27;</span>);
+  <span class="hljs-title function_">alert</span>(divs.<span class="hljs-property">length</span>); <span class="hljs-comment">// 1</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>Second div<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">  <span class="hljs-title function_">alert</span>(divs.<span class="hljs-property">length</span>); <span class="hljs-comment">// 1</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Maintenant, on voit facilement la différence. L'ensemble statique ne s'est pas incrémenté après l'apparition d'un nouveau <code>div</code> dans le document.</p>
+<h2 id="resume">Résumé</h2>
+<p>Il y a 6 principales méthodes pour rechercher des balises dans le DOM :</p>
+<table>
+<thead>
+<tr>
+<td>Méthode</td>
+<td>Recherches par...</td>
+<td>Peut appeler un élément ?</td>
+<td>Courant ?</td>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>querySelector</code></td>
+<td>sélecteur CSS</td>
+<td>✔</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>querySelectorAll</code></td>
+<td>sélecteur CSS</td>
+<td>✔</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>getElementById</code></td>
+<td><code>id</code></td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>getElementsByName</code></td>
+<td><code>nom</code></td>
+<td>-</td>
+<td>✔</td>
+</tr>
+<tr>
+<td><code>getElementsByTagName</code></td>
+<td>tag ou <code>'*'</code></td>
+<td>✔</td>
+<td>✔</td>
+</tr>
+<tr>
+<td><code>getElementsByClassName</code></td>
+<td>classe</td>
+<td>✔</td>
+<td>✔</td>
+</tr>
+</tbody>
+</table>
+<p>De loin, les plus utilisées sont <code>querySelector</code> et <code>querySelectorAll</code>, mais <code>getElement(s)By*</code> peut être de temps en temps utile ou rencontrée dans de vieux scripts.</p>
+<p>A part ça :</p>
+<ul>
+<li>Il y a <code>elem.matches(css)</code> qui vérifie si <code>elem</code> correspond au sélecteur CSS donné.</li>
+<li>Il y a <code>elem.closest(css)</code> qui va chercher l'ancêtre le plus proche qui correspond au sélecteur CSS donné.</li>
+</ul>
+<p>Et on peut mentionner ici une autre méthode pour vérifier la relation parent-enfant, ce qui est parfois utile :</p>
+<ul>
+<li><code>elemA.contains(elemB)</code> renvoie true si <code>elemB</code> est dans <code>elemA</code> (un descendant de <code>elemA</code>) ou quand <code>elemA==elemB</code>.</li>
+</ul>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-find-elements"><div class="task-h"><h3><a href="#task-find-elements">Recherche d'éléments</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Voici le document avec le tableau et formulaire</p>
+<p>Comment trouver ?...</p>
+<ol>
+<li>Le tableau avec <code>id=&quot;age-table&quot;</code>.</li>
+<li>Tous les éléments <code>label</code> dans ce tableau (il devrait y en avoir 3).</li>
+<li>Le premier <code>td</code> dans ce tableau (avec le mot &quot;Age&quot;).</li>
+<li>Le <code>form</code> avec <code>name=&quot;search&quot;</code>.</li>
+<li>Le premier <code>input</code> dans ce formulaire.</li>
+<li>Le dernier <code>input</code> dans ce formulaire.</li>
+</ol>
+<p>Ouvrez la page <a href="a/searching-elements-dom/1-find-elements/table.html">table.html</a> dans un onglet à part et utilisez les outils du navigateur pour cela.</p>
+<details class="solution"><summary>Solution</summary><p>Il existe plusieurs façons de faire :
+En voici quelques unes :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 1. Le tableau avec `id=&quot;age-table&quot;`.</span>
+<span class="hljs-keyword">let</span> table = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;age-table&#x27;</span>)
+
+<span class="hljs-comment">// 2. Tous les éléments &#x27;label&#x27; dans le tableau</span>
+table.<span class="hljs-title function_">getElementsByTagName</span>(<span class="hljs-string">&#x27;label&#x27;</span>)
+<span class="hljs-comment">// ou</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;#age-table label&#x27;</span>)
+
+<span class="hljs-comment">// 3. Le premier td dans ce tableau (avec le mot &quot;Age&quot;)</span>
+table.<span class="hljs-property">rows</span>[<span class="hljs-number">0</span>].<span class="hljs-property">cells</span>[<span class="hljs-number">0</span>]
+<span class="hljs-comment">// ou</span>
+table.<span class="hljs-title function_">getElementsByTagName</span>(<span class="hljs-string">&#x27;td&#x27;</span>)[<span class="hljs-number">0</span>]
+<span class="hljs-comment">// ou</span>
+table.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;td&#x27;</span>)
+
+<span class="hljs-comment">// 4. Le formulaire avec le nom &quot;search&quot;</span>
+<span class="hljs-comment">// en supposant qu&#x27;il n&#x27;y ait qu&#x27;un élément avec name=&quot;search&quot; dans le document.</span>
+<span class="hljs-keyword">let</span> form = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementsByName</span>(<span class="hljs-string">&#x27;search&#x27;</span>)[<span class="hljs-number">0</span>]
+<span class="hljs-comment">// ou spécifiquement un formulaire</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;form[name=&quot;search&quot;]&#x27;</span>)
+
+<span class="hljs-comment">// 5. Le premier input dans ce formulaire</span>
+form.<span class="hljs-title function_">getElementsByTagName</span>(<span class="hljs-string">&#x27;input&#x27;</span>)[<span class="hljs-number">0</span>]
+<span class="hljs-comment">// ou</span>
+form.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;input&#x27;</span>)
+
+<span class="hljs-comment">// 6. Le dernier input dans ce formulaire</span>
+<span class="hljs-keyword">let</span> inputs = form.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;input&#x27;</span>) <span class="hljs-comment">// trouve tous les inputs</span>
+inputs[inputs.<span class="hljs-property">length</span>-<span class="hljs-number">1</span>] <span class="hljs-comment">// prend le dernier</span></code></pre></div>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="dom-navigation.html" rel="prev"><small>← Précédent</small><span>Parcourir le DOM</span></a><a class="next" href="basic-dom-node-properties.html" rel="next"><small>Suivant →</small><span>Propriétés de nœud : type, balise et contenu</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/searching-elements-dom" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

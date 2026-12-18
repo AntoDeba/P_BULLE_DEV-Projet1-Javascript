@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animations JavaScript — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details open><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html" class="current"><span class="num">3</span><span>Animations JavaScript</span></a><ul class="toc"><li><a href="#utilisation-de-setinterval">Utilisation de setInterval</a></li><li><a href="#utilisation-de-requestanimationframe">Utilisation de requestAnimationFrame</a></li><li><a href="#animation-structuree">Animation structurée</a></li><li><a href="#fonctions-de-temporisation">Fonctions de temporisation</a></li><li><a href="#reversal-ease">Reversal : ease*</a></li><li><a href="#un-draw-plus-interessant">Un &quot; draw &quot; plus intéressant</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="animation.html">Animation</a></nav>
+<h1>Animations JavaScript</h1>
+<p>Les animations JavaScript peuvent gérer des choses que CSS ne peut pas gérer.</p>
+<p>Par exemple, le déplacement le long d'un chemin complexe, avec une fonction de temporisation différente des courbes de Bézier, ou une animation sur un élément canvas.</p>
+<h2 id="utilisation-de-setinterval">Utilisation de setInterval</h2>
+<p>Une animation peut être implémentée sous la forme d'une séquence d'images -- généralement de petites modifications des propriétés HTML/CSS.</p>
+<p>Par exemple, en changeant <code>style.left</code> de <code>0px</code> à <code>100px</code>, on déplace l'élément. Et si nous l'augmentons dans <code>setInterval</code>, en changeant de <code>2px</code> avec un minuscule retard, comme 50 fois par seconde, alors cela semble fluide. C'est le même principe qu'au cinéma : 24 images par seconde suffisent pour que l'image soit fluide.</p>
+<p>Le pseudo-code peut ressembler à ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> timer = <span class="hljs-built_in">setInterval</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">if</span> (animation complete) <span class="hljs-built_in">clearInterval</span>(timer);
+  <span class="hljs-keyword">else</span> increase style.<span class="hljs-property">left</span> by 2px
+}, <span class="hljs-number">20</span>); <span class="hljs-comment">// changement de 2px toutes les 20ms, environ 50 images par seconde</span></code></pre></div>
+<p>Exemple plus complet de l'animation :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> start = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>(); <span class="hljs-comment">// mémoriser l&#x27;heure de début</span>
+
+<span class="hljs-keyword">let</span> timer = <span class="hljs-built_in">setInterval</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-comment">// combien de temps s&#x27;est écoulé depuis le début ?</span>
+  <span class="hljs-keyword">let</span> timePassed = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>() - start;
+
+  <span class="hljs-keyword">if</span> (timePassed &gt;= <span class="hljs-number">2000</span>) {
+    <span class="hljs-built_in">clearInterval</span>(timer); <span class="hljs-comment">// terminer l&#x27;animation après 2 secondes</span>
+    <span class="hljs-keyword">return</span>;
+  }
+
+  <span class="hljs-comment">// dessiner l&#x27;animation à l&#x27;instant timePassed</span>
+  <span class="hljs-title function_">draw</span>(timePassed);
+
+}, <span class="hljs-number">20</span>);
+
+<span class="hljs-comment">// à mesure que timePassed passe de 0 à 2000</span>
+<span class="hljs-comment">// left obtient des valeurs de 0px à 400px</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">draw</span>(<span class="hljs-params">timePassed</span>) {
+  train.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = timePassed / <span class="hljs-number">5</span> + <span class="hljs-string">&#x27;px&#x27;</span>;
+}</code></pre></div>
+<p>Cliquez pour la démo :</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><a href="a/js-animation/move.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/js-animation/move.view/index.html" style="height:200px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">HTML</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+    <span class="hljs-selector-id">#train</span> {
+      <span class="hljs-attribute">position</span>: relative;
+      <span class="hljs-attribute">cursor</span>: pointer;
+    }
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;train&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://js.cx/clipart/train.gif&quot;</span>&gt;</span>
+
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    train.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-keyword">let</span> start = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+
+      <span class="hljs-keyword">let</span> timer = <span class="hljs-built_in">setInterval</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+        <span class="hljs-keyword">let</span> timePassed = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>() - start;
+
+        train.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = timePassed / <span class="hljs-number">5</span> + <span class="hljs-string">&#x27;px&#x27;</span>;
+
+        <span class="hljs-keyword">if</span> (timePassed &gt; <span class="hljs-number">2000</span>) <span class="hljs-built_in">clearInterval</span>(timer);
+
+      }, <span class="hljs-number">20</span>);
+    }
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div></div>
+<h2 id="utilisation-de-requestanimationframe">Utilisation de requestAnimationFrame</h2>
+<p>Imaginons que nous ayons plusieurs animations fonctionnant simultanément.</p>
+<p>Si nous les exécutons séparément, alors même si chacune d'entre elles possède <code>setInterval(..., 20)</code>, le navigateur devra repeindre bien plus souvent que toutes les <code>20ms</code>.</p>
+<p>C'est parce qu'elles ont un temps de départ différent, donc &quot;toutes les 20 ms&quot; diffère entre les différentes animations. Les intervalles ne sont pas alignés. Nous aurons donc plusieurs animations indépendantes dans un intervalle de <code>20ms</code>.</p>
+<p>En d'autres termes, ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-built_in">setInterval</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">animate1</span>();
+  <span class="hljs-title function_">animate2</span>();
+  <span class="hljs-title function_">animate3</span>();
+}, <span class="hljs-number">20</span>)</code></pre></div>
+<p>...Est plus léger que trois appels indépendants :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-built_in">setInterval</span>(animate1, <span class="hljs-number">20</span>); <span class="hljs-comment">// animations indépendantes</span>
+<span class="hljs-built_in">setInterval</span>(animate2, <span class="hljs-number">20</span>); <span class="hljs-comment">// à différents endroits du script</span>
+<span class="hljs-built_in">setInterval</span>(animate3, <span class="hljs-number">20</span>);</code></pre></div>
+<p>Ces redessinages indépendants doivent être regroupés, afin de faciliter le redessinage pour le navigateur et donc de réduire la charge du processeur et d'obtenir un aspect plus fluide.</p>
+<p>Il y a une autre chose à garder en tête. Parfois, le CPU est surchargé, ou il y a d'autres raisons de redessiner moins souvent (comme lorsque l'onglet du navigateur est caché), donc nous ne devrions vraiment pas le lancer tous les <code>20ms</code>.</p>
+<p>Mais comment le savoir en JavaScript ? Il existe une spécification <a href="https://www.w3.org/TR/animation-timing/" target="_blank" rel="noopener">Animation timing</a> qui fournit la fonction <code>requestAnimationFrame</code>. Elle répond à toutes ces questions et même plus.</p>
+<p>La syntaxe :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> requestId = <span class="hljs-title function_">requestAnimationFrame</span>(callback)</code></pre></div>
+<p>Cela programme la fonction <code>callback</code> pour qu'elle s'exécute au moment le plus proche où le navigateur veut faire une animation.</p>
+<p>Si nous modifions des éléments dans <code>callback</code>, ils seront regroupés avec d'autres callbacks <code>requestAnimationFrame</code> et avec les animations CSS. Il y aura donc un seul recalcul de la géométrie et un seul repeint au lieu de plusieurs.</p>
+<p>La valeur retournée <code>requestId</code> peut être utilisée pour annuler l'appel :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// annuler l&#x27;exécution programmée du callback</span>
+<span class="hljs-title function_">cancelAnimationFrame</span>(requestId);</code></pre></div>
+<p>Le <code>callback</code> reçoit un argument -- le temps écoulé depuis le début du chargement de la page en microsecondes. Ce temps peut aussi être obtenu en appelant <a href="https://developer.mozilla.org/fr/docs/Web/API/Performance/now" target="_blank" rel="noopener">performance.now()</a>.</p>
+<p>Habituellement, <code>callback</code> s'exécute très rapidement, à moins que le CPU soit surchargé ou que la batterie de l'ordinateur portable soit presque déchargée, ou qu'il y ait une autre raison.</p>
+<p>Le code ci-dessous montre le temps entre les 10 premières exécutions de <code>requestAnimationFrame</code>. Habituellement, c'est 10-20ms :</p>
+<div class="code" data-lang="html" data-run data-height="40"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> prev = performance.<span class="hljs-title function_">now</span>();
+  <span class="hljs-keyword">let</span> times = <span class="hljs-number">0</span>;
+
+  <span class="hljs-title function_">requestAnimationFrame</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">measure</span>(<span class="hljs-params">time</span>) {
+    <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">insertAdjacentHTML</span>(<span class="hljs-string">&quot;beforeEnd&quot;</span>, <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">floor</span>(time - prev) + <span class="hljs-string">&quot; &quot;</span>);
+    prev = time;
+
+    <span class="hljs-keyword">if</span> (times++ &lt; <span class="hljs-number">10</span>) <span class="hljs-title function_">requestAnimationFrame</span>(measure);
+  })
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="animation-structuree">Animation structurée</h2>
+<p>Maintenant nous pouvons faire une fonction d'animation plus universelle basée sur <code>requestAnimationFrame</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">animate</span>(<span class="hljs-params">{timing, draw, duration}</span>) {
+
+  <span class="hljs-keyword">let</span> start = performance.<span class="hljs-title function_">now</span>();
+
+  <span class="hljs-title function_">requestAnimationFrame</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">animate</span>(<span class="hljs-params">time</span>) {
+    <span class="hljs-comment">// timeFraction passe de 0 à 1</span>
+    <span class="hljs-keyword">let</span> timeFraction = (time - start) / duration;
+    <span class="hljs-keyword">if</span> (timeFraction &gt; <span class="hljs-number">1</span>) timeFraction = <span class="hljs-number">1</span>;
+
+    <span class="hljs-comment">// calculer l&#x27;état courant de l&#x27;animation</span>
+    <span class="hljs-keyword">let</span> progress = <span class="hljs-title function_">timing</span>(timeFraction)
+
+    <span class="hljs-title function_">draw</span>(progress); <span class="hljs-comment">// dessinez-le</span>
+
+    <span class="hljs-keyword">if</span> (timeFraction &lt; <span class="hljs-number">1</span>) {
+      <span class="hljs-title function_">requestAnimationFrame</span>(animate);
+    }
+
+  });
+}</code></pre></div>
+<p>La fonction <code>animate</code> accepte 3 paramètres qui décrivent essentiellement l'animation :</p>
+<p><code>duration`` : Durée totale de l'animation. Par exemple, </code>1000`.</p>
+<p><code>timing(timeFraction)</code>
+: Fonction de chronométrage, comme la propriété CSS <code>transition-timing-function</code> qui obtient la fraction de temps qui s'est écoulée (<code>0</code> au début, <code>1</code> à la fin) et renvoie la fin de l'animation (comme <code>y</code> sur la courbe de Bézier).</p>
+<pre><code>Par exemple, une fonction linéaire signifie que l'animation se déroule uniformément avec la même vitesse :
+
+```js
+function linear(timeFraction) {
+  return timeFraction;
+}
+```
+
+Son graph :
+![](linear.svg)
+
+C'est comme `transition-timing-function : linear`. Il existe d'autres variantes intéressantes présentées ci-dessous.
+</code></pre>
+<p><code>draw(progress)</code>
+: La fonction qui prend l'état final de l'animation et le dessine. La valeur <code>progress=0</code> indique l'état de début d'animation, et <code>progress=1</code> -- l'état de fin.</p>
+<pre><code>Il s'agit de la fonction qui dessine réellement l'animation.
+
+Elle peut déplacer l'élément :
+```js
+function draw(progress) {
+  train.style.left = progress + 'px';
+}
+```
+
+...Ou faire n'importe quoi d'autre, nous pouvons animer toute chose, de n'importe quelle manière.
+</code></pre>
+<p>Animons l'élément <code>width</code> de <code>0</code> à <code>100%</code> en utilisant notre fonction.</p>
+<p>Cliquez sur l'élément pour la démonstration :</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">animate.js</button><a href="a/js-animation/width.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/js-animation/width.view/index.html" style="height:60px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">HTML</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+    progress {
+      <span class="hljs-attribute">width</span>: <span class="hljs-number">5%</span>;
+    }
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;animate.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">progress</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">progress</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    elem.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-title function_">animate</span>({
+        <span class="hljs-attr">duration</span>: <span class="hljs-number">1000</span>,
+        <span class="hljs-attr">timing</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params">timeFraction</span>) {
+          <span class="hljs-keyword">return</span> timeFraction;
+        },
+        <span class="hljs-attr">draw</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params">progress</span>) {
+          elem.<span class="hljs-property">style</span>.<span class="hljs-property">width</span> = progress * <span class="hljs-number">100</span> + <span class="hljs-string">&#x27;%&#x27;</span>;
+        }
+      });
+    };
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">animate</span>(<span class="hljs-params">{duration, draw, timing}</span>) {
+
+  <span class="hljs-keyword">let</span> start = performance.<span class="hljs-title function_">now</span>();
+
+  <span class="hljs-title function_">requestAnimationFrame</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">animate</span>(<span class="hljs-params">time</span>) {
+    <span class="hljs-keyword">let</span> timeFraction = (time - start) / duration;
+    <span class="hljs-keyword">if</span> (timeFraction &gt; <span class="hljs-number">1</span>) timeFraction = <span class="hljs-number">1</span>;
+
+    <span class="hljs-keyword">let</span> progress = <span class="hljs-title function_">timing</span>(timeFraction)
+
+    <span class="hljs-title function_">draw</span>(progress);
+
+    <span class="hljs-keyword">if</span> (timeFraction &lt; <span class="hljs-number">1</span>) {
+      <span class="hljs-title function_">requestAnimationFrame</span>(animate);
+    }
+
+  });
+}</code></pre></div>
+</div></div>
+<p>Le code pour cela :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">animate</span>({
+  <span class="hljs-attr">duration</span>: <span class="hljs-number">1000</span>,
+  <span class="hljs-title function_">timing</span>(<span class="hljs-params">timeFraction</span>) {
+    <span class="hljs-keyword">return</span> timeFraction;
+  },
+  <span class="hljs-title function_">draw</span>(<span class="hljs-params">progress</span>) {
+    elem.<span class="hljs-property">style</span>.<span class="hljs-property">width</span> = progress * <span class="hljs-number">100</span> + <span class="hljs-string">&#x27;%&#x27;</span>;
+  }
+});</code></pre></div>
+<p>Contrairement à l'animation CSS, nous pouvons créer ici n'importe quelle fonction de temporisation et n'importe quelle fonction draw (de dessinnage). La fonction de timing n'est pas limitée par les courbes de Bézier. Et <code>draw</code> peut aller au-delà des propriétés, créer de nouveaux éléments pour une animation de feu d'artifice ou autre.</p>
+<h2 id="fonctions-de-temporisation">Fonctions de temporisation</h2>
+<p>Nous avons vu la fonction de temporisation la plus simple, linéaire, ci-dessus.</p>
+<p>Nous allons en voir d'autres. Nous allons essayer des animations de mouvements avec différentes fonctions de temporisation pour voir comment elles fonctionnent.</p>
+<h3 id="puissance-de-n">Puissance de n</h3>
+<p>Si nous voulons accélérer l'animation, nous pouvons utiliser <code>progress</code> à la puissance <code>n</code>.</p>
+<p>Par exemple, une courbe parabolique :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">quad</span>(<span class="hljs-params">timeFraction</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">pow</span>(timeFraction, <span class="hljs-number">2</span>)
+}</code></pre></div>
+<p>Le graph :</p>
+<p><img src="a/js-animation/quad.svg" alt=""></p>
+<p>Voir en action (cliquer pour activer) :</p>
+<figure class="frame"><iframe src="a/js-animation/quad.view/index.html" style="height:40px" loading="lazy"></iframe><figcaption><a href="a/js-animation/quad.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>...Ou la courbe cubique ou encore un <code>n</code> plus grand. En augmentant la puissance, on accélère la vitesse.</p>
+<p>Voici le graphique de <code>progress</code> à la puissance <code>5</code> :</p>
+<p><img src="a/js-animation/quint.svg" alt=""></p>
+<p>En action :</p>
+<figure class="frame"><iframe src="a/js-animation/quint.view/index.html" style="height:40px" loading="lazy"></iframe><figcaption><a href="a/js-animation/quint.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<h3 id="l-arc">L'arc</h3>
+<p>Fonction :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">circ</span>(<span class="hljs-params">timeFraction</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> - <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">sin</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">acos</span>(timeFraction));
+}</code></pre></div>
+<p>Le graph:</p>
+<p><img src="a/js-animation/circ.svg" alt=""></p>
+<figure class="frame"><iframe src="a/js-animation/circ.view/index.html" style="height:40px" loading="lazy"></iframe><figcaption><a href="a/js-animation/circ.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<h3 id="back-tir-a-l-arc">Back : tir à l'arc</h3>
+<p>Cette fonction effectue le &quot;tir à l'arc&quot; (bow shooting). On commence par &quot;tirer la corde de l'arc&quot;, puis on &quot;tire&quot;.</p>
+<p>Contrairement aux fonctions précédentes, elle dépend d'un paramètre supplémentaire <code>x</code>, le &quot;coefficient d'élasticité&quot;. La distance de &quot;traction de la corde de l'arc&quot; est définie par celui-ci.</p>
+<p>Le code :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">back</span>(<span class="hljs-params">x, timeFraction</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">pow</span>(timeFraction, <span class="hljs-number">2</span>) * ((x + <span class="hljs-number">1</span>) * timeFraction - x)
+}</code></pre></div>
+<p><strong>Le graph pour <code>x = 1.5</code>:</strong></p>
+<p><img src="a/js-animation/back.svg" alt=""></p>
+<p>Pour l'animation, nous l'utilisons avec une valeur spécifique de <code>x</code>. Exemple pour <code>x = 1.5</code> :</p>
+<figure class="frame"><iframe src="a/js-animation/back.view/index.html" style="height:40px" loading="lazy"></iframe><figcaption><a href="a/js-animation/back.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<h3 id="bounce">Bounce</h3>
+<p>Imaginez que nous lâchons une balle. Elle tombe, puis rebondit plusieurs fois et s'arrête.</p>
+<p>La fonction <code>bounce</code> fait la même chose, mais dans l'ordre inverse : Le &quot;rebond&quot; commence immédiatement. Elle utilise quelques coefficients spéciaux pour cela :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">bounce</span>(<span class="hljs-params">timeFraction</span>) {
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> a = <span class="hljs-number">0</span>, b = <span class="hljs-number">1</span>; <span class="hljs-number">1</span>; a += b, b /= <span class="hljs-number">2</span>) {
+    <span class="hljs-keyword">if</span> (timeFraction &gt;= (<span class="hljs-number">7</span> - <span class="hljs-number">4</span> * a) / <span class="hljs-number">11</span>) {
+      <span class="hljs-keyword">return</span> -<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">pow</span>((<span class="hljs-number">11</span> - <span class="hljs-number">6</span> * a - <span class="hljs-number">11</span> * timeFraction) / <span class="hljs-number">4</span>, <span class="hljs-number">2</span>) + <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">pow</span>(b, <span class="hljs-number">2</span>)
+    }
+  }
+}</code></pre></div>
+<p>En action :</p>
+<figure class="frame"><iframe src="a/js-animation/bounce.view/index.html" style="height:40px" loading="lazy"></iframe><figcaption><a href="a/js-animation/bounce.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<h3 id="animation-elastique">Animation élastique</h3>
+<p>Une fonction &quot;élastique&quot; de plus qui accepte un paramètre supplémentaire <code>x</code> pour la &quot;portée initiale&quot;.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">elastic</span>(<span class="hljs-params">x, timeFraction</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">pow</span>(<span class="hljs-number">2</span>, <span class="hljs-number">10</span> * (timeFraction - <span class="hljs-number">1</span>)) * <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">cos</span>(<span class="hljs-number">20</span> * <span class="hljs-title class_">Math</span>.<span class="hljs-property">PI</span> * x / <span class="hljs-number">3</span> * timeFraction)
+}</code></pre></div>
+<p><strong>Le graph pour <code>x=1.5</code>:</strong>
+<img src="a/js-animation/elastic.svg" alt=""></p>
+<p>En action pour <code>x=1.5</code> :</p>
+<figure class="frame"><iframe src="a/js-animation/elastic.view/index.html" style="height:40px" loading="lazy"></iframe><figcaption><a href="a/js-animation/elastic.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<h2 id="reversal-ease">Reversal : ease*</h2>
+<p>Nous avons donc une collection de fonctions de temporisation. Leur application directe est appelée &quot;easeIn&quot;.</p>
+<p>Parfois, nous avons besoin de montrer l'animation dans l'ordre inverse. C'est possible avec la transformation &quot;easeOut&quot;.</p>
+<h3 id="easeout">easeOut</h3>
+<p>Dans le mode &quot;easeOut&quot;, la fonction <code>timing</code> est placée dans un wrapper <code>timingEaseOut</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">timingEaseOut</span>(timeFraction) = <span class="hljs-number">1</span> - <span class="hljs-title function_">timing</span>(<span class="hljs-number">1</span> - timeFraction)</code></pre></div>
+<p>En d'autres termes, nous avons une fonction de &quot;transformation&quot; <code>makeEaseOut</code> qui prend une fonction de temporisation &quot;régulière&quot; et renvoie le wrapper qui l'entoure :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// accepte une fonction de temporisation, renvoie la variante transformée</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">makeEaseOut</span>(<span class="hljs-params">timing</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params">timeFraction</span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> - <span class="hljs-title function_">timing</span>(<span class="hljs-number">1</span> - timeFraction);
+  }
+}</code></pre></div>
+<p>Par exemple, nous pouvons prendre la fonction <code>bounce</code> décrite ci-dessus et l'appliquer :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> bounceEaseOut = <span class="hljs-title function_">makeEaseOut</span>(bounce);</code></pre></div>
+<p>Ainsi, le rebond ne sera pas au début, mais à la fin de l'animation. C'est encore mieux :</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">style.css</button><a href="a/js-animation/bounce-easeout.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/js-animation/bounce-easeout.view/index.html" style="height:300px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">HTML</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://js.cx/libs/animate.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;path&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;brick&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-keyword">function</span> <span class="hljs-title function_">makeEaseOut</span>(<span class="hljs-params">timing</span>) {
+      <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params">timeFraction</span>) {
+        <span class="hljs-keyword">return</span> <span class="hljs-number">1</span> - <span class="hljs-title function_">timing</span>(<span class="hljs-number">1</span> - timeFraction);
+      }
+    }
+
+    <span class="hljs-keyword">function</span> <span class="hljs-title function_">bounce</span>(<span class="hljs-params">timeFraction</span>) {
+      <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> a = <span class="hljs-number">0</span>, b = <span class="hljs-number">1</span>; <span class="hljs-number">1</span>; a += b, b /= <span class="hljs-number">2</span>) {
+        <span class="hljs-keyword">if</span> (timeFraction &gt;= (<span class="hljs-number">7</span> - <span class="hljs-number">4</span> * a) / <span class="hljs-number">11</span>) {
+          <span class="hljs-keyword">return</span> -<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">pow</span>((<span class="hljs-number">11</span> - <span class="hljs-number">6</span> * a - <span class="hljs-number">11</span> * timeFraction) / <span class="hljs-number">4</span>, <span class="hljs-number">2</span>) + <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">pow</span>(b, <span class="hljs-number">2</span>)
+        }
+      }
+    }
+
+    <span class="hljs-keyword">let</span> bounceEaseOut = <span class="hljs-title function_">makeEaseOut</span>(bounce);
+
+    brick.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-title function_">animate</span>({
+        <span class="hljs-attr">duration</span>: <span class="hljs-number">3000</span>,
+        <span class="hljs-attr">timing</span>: bounceEaseOut,
+        <span class="hljs-attr">draw</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params">progress</span>) {
+          brick.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = progress * <span class="hljs-number">500</span> + <span class="hljs-string">&#x27;px&#x27;</span>;
+        }
+      });
+    };
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#brick</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">40px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">20px</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#EE6B47</span>;
+  <span class="hljs-attribute">position</span>: relative;
+  <span class="hljs-attribute">cursor</span>: pointer;
+}
+
+<span class="hljs-selector-id">#path</span> {
+  <span class="hljs-attribute">outline</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#E8C48E</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">540px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">20px</span>;
+}</code></pre></div>
+</div></div>
+<p>Ici, nous pouvons voir comment la transformation change le comportement de la fonction :</p>
+<p><img src="a/js-animation/bounce-inout.svg" alt=""></p>
+<p>S'il y a un effet d'animation au début, comme le rebondissement -- il sera affiché à la fin.</p>
+<p>Dans le graphique ci-dessus, le <span style="color:#EE6B47">regular bounce</span> a la couleur rouge, et le <span style="color:#62C0DC">easeOut bounce</span> est bleu.</p>
+<ul>
+<li>Regular bounce -- l'objet rebondit en bas, puis à la fin saute brusquement en haut.</li>
+<li>Après <code>easeOut</code> -- il saute d'abord vers le haut, puis rebondit là.</li>
+</ul>
+<h3 id="easeinout">easeInOut</h3>
+<p>Nous pouvons également montrer l'effet à la fois au début et à la fin de l'animation. La transformation est appelée &quot;easeInOut&quot;.</p>
+<p>Étant donné la fonction de temporisation, nous calculons l'état de l'animation comme suit :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">if</span> (timeFraction &lt;= <span class="hljs-number">0.5</span>) { <span class="hljs-comment">// première moitié de l&#x27;animation</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">timing</span>(<span class="hljs-number">2</span> * timeFraction) / <span class="hljs-number">2</span>;
+} <span class="hljs-keyword">else</span> { <span class="hljs-comment">// deuxième moitié de l&#x27;animation</span>
+  <span class="hljs-keyword">return</span> (<span class="hljs-number">2</span> - <span class="hljs-title function_">timing</span>(<span class="hljs-number">2</span> * (<span class="hljs-number">1</span> - timeFraction))) / <span class="hljs-number">2</span>;
+}</code></pre></div>
+<p>Le code du wrapper :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">makeEaseInOut</span>(<span class="hljs-params">timing</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params">timeFraction</span>) {
+    <span class="hljs-keyword">if</span> (timeFraction &lt; <span class="hljs-number">.5</span>)
+      <span class="hljs-keyword">return</span> <span class="hljs-title function_">timing</span>(<span class="hljs-number">2</span> * timeFraction) / <span class="hljs-number">2</span>;
+    <span class="hljs-keyword">else</span>
+      <span class="hljs-keyword">return</span> (<span class="hljs-number">2</span> - <span class="hljs-title function_">timing</span>(<span class="hljs-number">2</span> * (<span class="hljs-number">1</span> - timeFraction))) / <span class="hljs-number">2</span>;
+  }
+}
+
+bounceEaseInOut = <span class="hljs-title function_">makeEaseInOut</span>(bounce);</code></pre></div>
+<p>En action, <code>bounceEaseInOut</code> :</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">style.css</button><a href="a/js-animation/bounce-easeinout.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/js-animation/bounce-easeinout.view/index.html" style="height:300px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">HTML</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://js.cx/libs/animate.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;path&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;brick&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-keyword">function</span> <span class="hljs-title function_">makeEaseInOut</span>(<span class="hljs-params">timing</span>) {
+      <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params">timeFraction</span>) {
+        <span class="hljs-keyword">if</span> (timeFraction &lt; <span class="hljs-number">.5</span>)
+          <span class="hljs-keyword">return</span> <span class="hljs-title function_">timing</span>(<span class="hljs-number">2</span> * timeFraction) / <span class="hljs-number">2</span>;
+        <span class="hljs-keyword">else</span>
+          <span class="hljs-keyword">return</span> (<span class="hljs-number">2</span> - <span class="hljs-title function_">timing</span>(<span class="hljs-number">2</span> * (<span class="hljs-number">1</span> - timeFraction))) / <span class="hljs-number">2</span>;
+      }
+    }
+
+
+    <span class="hljs-keyword">function</span> <span class="hljs-title function_">bounce</span>(<span class="hljs-params">timeFraction</span>) {
+      <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> a = <span class="hljs-number">0</span>, b = <span class="hljs-number">1</span>; <span class="hljs-number">1</span>; a += b, b /= <span class="hljs-number">2</span>) {
+        <span class="hljs-keyword">if</span> (timeFraction &gt;= (<span class="hljs-number">7</span> - <span class="hljs-number">4</span> * a) / <span class="hljs-number">11</span>) {
+          <span class="hljs-keyword">return</span> -<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">pow</span>((<span class="hljs-number">11</span> - <span class="hljs-number">6</span> * a - <span class="hljs-number">11</span> * timeFraction) / <span class="hljs-number">4</span>, <span class="hljs-number">2</span>) + <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">pow</span>(b, <span class="hljs-number">2</span>)
+        }
+      }
+    }
+
+    <span class="hljs-keyword">let</span> bounceEaseInOut = <span class="hljs-title function_">makeEaseInOut</span>(bounce);
+
+    brick.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-title function_">animate</span>({
+        <span class="hljs-attr">duration</span>: <span class="hljs-number">3000</span>,
+        <span class="hljs-attr">timing</span>: bounceEaseInOut,
+        <span class="hljs-attr">draw</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params">progress</span>) {
+          brick.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = progress * <span class="hljs-number">500</span> + <span class="hljs-string">&#x27;px&#x27;</span>;
+        }
+      });
+    };
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#brick</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">40px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">20px</span>;
+  <span class="hljs-attribute">background</span>: <span class="hljs-number">#EE6B47</span>;
+  <span class="hljs-attribute">position</span>: relative;
+  <span class="hljs-attribute">cursor</span>: pointer;
+}
+
+<span class="hljs-selector-id">#path</span> {
+  <span class="hljs-attribute">outline</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#E8C48E</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">540px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">20px</span>;
+}</code></pre></div>
+</div></div>
+<p>La transformation &quot;easeInOut&quot; joint deux graphiques en un seul : <code>easeIn</code> (régulier) pour la première moitié de l'animation et <code>easeOut</code> (inversé) -- pour la deuxième moitié.</p>
+<p>L'effet est clairement visible si l'on compare les graphiques de <code>easeIn</code>, <code>easeOut</code> et <code>easeInOut</code> de la fonction de temporisation <code>circ</code> :</p>
+<p><img src="a/js-animation/circ-ease.svg" alt=""></p>
+<ul>
+<li><span style="color:#EE6B47">Red</span> est la variante régulière de <code>circ</code> (<code>easeIn</code>).</li>
+<li><span style="color:#8DB173">Green</span> -- <code>easeOut</code>.</li>
+<li><span style="color:#62C0DC">Blue</span> -- <code>easeInOut</code>.</li>
+</ul>
+<p>Comme nous pouvons le voir, le graphique de la première moitié de l'animation est le <code>easeIn</code> atténué, et la seconde moitié est le <code>easeOut</code> atténué. Par conséquent, l'animation commence et se termine avec le même effet.</p>
+<h2 id="un-draw-plus-interessant">Un &quot; draw &quot; plus intéressant</h2>
+<p>Au lieu de déplacer l'élément, nous pouvons faire autre chose. Il suffit d'écrire le bon <code>draw</code>.</p>
+<p>Voici la saisie animée du texte &quot;rebondissant&quot; :</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">style.css</button><a href="a/js-animation/text.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/js-animation/text.view/index.html" style="height:300px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">HTML</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://js.cx/libs/animate.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;textExample&quot;</span> <span class="hljs-attr">rows</span>=<span class="hljs-string">&quot;5&quot;</span> <span class="hljs-attr">cols</span>=<span class="hljs-string">&quot;60&quot;</span>&gt;</span>He took his vorpal sword in hand:
+Long time the manxome foe he sought—
+So rested he by the Tumtum tree,
+And stood awhile in thought.
+  <span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;animateText(textExample)&quot;</span>&gt;</span>Run the animated typing!<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-keyword">function</span> <span class="hljs-title function_">animateText</span>(<span class="hljs-params">textArea</span>) {
+      <span class="hljs-keyword">let</span> text = textArea.<span class="hljs-property">value</span>;
+      <span class="hljs-keyword">let</span> to = text.<span class="hljs-property">length</span>,
+        <span class="hljs-keyword">from</span> = <span class="hljs-number">0</span>;
+
+      <span class="hljs-title function_">animate</span>({
+        <span class="hljs-attr">duration</span>: <span class="hljs-number">5000</span>,
+        <span class="hljs-attr">timing</span>: bounce,
+        <span class="hljs-attr">draw</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params">progress</span>) {
+          <span class="hljs-keyword">let</span> result = (to - <span class="hljs-keyword">from</span>) * progress + <span class="hljs-keyword">from</span>;
+          textArea.<span class="hljs-property">value</span> = text.<span class="hljs-title function_">slice</span>(<span class="hljs-number">0</span>, <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">ceil</span>(result))
+        }
+      });
+    }
+
+
+    <span class="hljs-keyword">function</span> <span class="hljs-title function_">bounce</span>(<span class="hljs-params">timeFraction</span>) {
+      <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> a = <span class="hljs-number">0</span>, b = <span class="hljs-number">1</span>; <span class="hljs-number">1</span>; a += b, b /= <span class="hljs-number">2</span>) {
+        <span class="hljs-keyword">if</span> (timeFraction &gt;= (<span class="hljs-number">7</span> - <span class="hljs-number">4</span> * a) / <span class="hljs-number">11</span>) {
+          <span class="hljs-keyword">return</span> -<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">pow</span>((<span class="hljs-number">11</span> - <span class="hljs-number">6</span> * a - <span class="hljs-number">11</span> * timeFraction) / <span class="hljs-number">4</span>, <span class="hljs-number">2</span>) + <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">pow</span>(b, <span class="hljs-number">2</span>)
+        }
+      }
+    }
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-tag">textarea</span> {
+  <span class="hljs-attribute">display</span>: block;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#BBB</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#444</span>;
+  <span class="hljs-attribute">font-size</span>: <span class="hljs-number">110%</span>;
+}
+
+<span class="hljs-selector-tag">button</span> {
+  <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">10px</span>;
+}</code></pre></div>
+</div></div>
+<h2 id="resume">Résumé</h2>
+<p>Pour les animations que CSS ne peut pas bien gérer, ou celles qui nécessitent un contrôle précis, JavaScript peut aider. Les animations JavaScript doivent être implémentées via <code>requestAnimationFrame</code>. Cette méthode intégrée permet de configurer une fonction callback à exécuter lorsque le navigateur prépare un repeint. En général, c'est très bientôt, mais le moment exact dépend du navigateur.</p>
+<p>Lorsqu'une page est en arrière-plan, il n'y a pas de repeint du tout, donc la fonction de rappel ne sera pas exécutée : l'animation sera suspendue et ne consommera pas de ressources. C'est très bien.</p>
+<p>Voici la fonction d'aide <code>animate</code> pour configurer la plupart des animations :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">animate</span>(<span class="hljs-params">{timing, draw, duration}</span>) {
+
+  <span class="hljs-keyword">let</span> start = performance.<span class="hljs-title function_">now</span>();
+
+  <span class="hljs-title function_">requestAnimationFrame</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">animate</span>(<span class="hljs-params">time</span>) {
+    <span class="hljs-comment">// timeFraction passe de 0 à 1</span>
+    <span class="hljs-keyword">let</span> timeFraction = (time - start) / duration;
+    <span class="hljs-keyword">if</span> (timeFraction &gt; <span class="hljs-number">1</span>) timeFraction = <span class="hljs-number">1</span>;
+
+    <span class="hljs-comment">// calculer l&#x27;état courant de l&#x27;animation</span>
+    <span class="hljs-keyword">let</span> progress = <span class="hljs-title function_">timing</span>(timeFraction);
+
+    <span class="hljs-title function_">draw</span>(progress); <span class="hljs-comment">// dessinez-le</span>
+
+    <span class="hljs-keyword">if</span> (timeFraction &lt; <span class="hljs-number">1</span>) {
+      <span class="hljs-title function_">requestAnimationFrame</span>(animate);
+    }
+
+  });
+}</code></pre></div>
+<p>Options :</p>
+<ul>
+<li><code>duration</code> -- la durée totale de l'animation en ms.</li>
+<li><code>timing</code> -- la fonction pour calculer la progression de l'animation. Donne une fraction de temps de 0 à 1, retourne la progression de l'animation, généralement de 0 à 1.</li>
+<li><code>draw</code> -- la fonction pour dessiner l'animation.</li>
+</ul>
+<p>Nous pourrions certainement l'améliorer, mais les animations JavaScript ne sont pas utilisées quotidiennement. Elles sont utilisées pour faire quelque chose d'intéressant et de non standard. Vous voudriez donc ajouter les fonctionnalitées dont vous avez besoin quand vous en avez besoin.</p>
+<p>Les animations JavaScript peuvent utiliser n'importe quelle fonction de temporisation. Nous avons couvert beaucoup d'exemples et de transformations pour les rendre encore plus polyvalentes. Contrairement à CSS, nous ne sommes pas limités ici aux courbes de Bézier.</p>
+<p>Il en va de même pour <code>draw</code> : nous pouvons animer n'importe quoi, pas seulement des propriétés CSS.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-animate-ball"><div class="task-h"><h3><a href="#task-animate-ball">Animer la balle rebondissante</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Créez une balle rebondissante. Cliquez pour voir à quoi elle doit ressembler :</p>
+<figure class="frame"><iframe src="a/js-animation/1-animate-ball/solution.view/index.html" style="height:250px" loading="lazy"></iframe><figcaption><a href="a/js-animation/1-animate-ball/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<details class="solution"><summary>Solution</summary><p>Pour rebondir, nous pouvons utiliser les propriétés CSS <code>top</code> et <code>position:absolute</code> pour la balle à l'intérieur du champ avec <code>position:relative</code>.</p>
+<p>La coordonnée du bas du champ est <code>field.clientHeight</code>. La propriété CSS <code>top</code> fait référence au bord supérieur de la balle. Elle doit donc aller de <code>0</code> à <code>field.clientHeight - ball.clientHeight</code>, c'est-à-dire la position finale la plus basse du bord supérieur de la balle.</p>
+<p>Pour obtenir l'effet de &quot;rebond&quot;, nous pouvons utiliser la fonction de timing <code>bounce</code> en mode <code>easeOut</code>.</p>
+<p>Voici le code final de l'animation :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> to = field.<span class="hljs-property">clientHeight</span> - ball.<span class="hljs-property">clientHeight</span>;
+
+<span class="hljs-title function_">animate</span>({
+  <span class="hljs-attr">duration</span>: <span class="hljs-number">2000</span>,
+  <span class="hljs-attr">timing</span>: <span class="hljs-title function_">makeEaseOut</span>(bounce),
+  <span class="hljs-title function_">draw</span>(<span class="hljs-params">progress</span>) {
+    ball.<span class="hljs-property">style</span>.<span class="hljs-property">top</span> = to * progress + <span class="hljs-string">&#x27;px&#x27;</span>
+  }
+});</code></pre></div>
+</details></div><div class="task" id="task-animate-ball-hops"><div class="task-h"><h3><a href="#task-animate-ball-hops">Animer la balle pour qu'elle rebondisse vers la droite.</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Faites rebondir la balle vers la droite. Comme ceci :</p>
+<figure class="frame"><iframe src="a/js-animation/2-animate-ball-hops/solution.view/index.html" style="height:250px" loading="lazy"></iframe><figcaption><a href="a/js-animation/2-animate-ball-hops/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Écrivez le code d'animation. La distance à gauche est de <code>100px</code>.</p>
+<p>Prenez la solution de la tâche précédente <a href="js-animation.html#task-animate-ball">Animer la balle rebondissante</a> comme source.</p>
+<details class="solution"><summary>Solution</summary><p>Dans la tâche <a href="js-animation.html#task-animate-ball">Animer la balle rebondissante</a>, nous n'avions qu'une seule propriété à animer. Maintenant, nous avons besoin d'une supplémentaire : <code>elem.style.left</code>.</p>
+<p>La coordonnée horizontale change selon une autre loi : elle ne &quot;rebondit&quot; pas, mais augmente progressivement en déplaçant la balle vers la droite.</p>
+<p>Nous pouvons écrire un autre <code>animate</code> pour elle.</p>
+<p>Comme fonction de temporisation, nous pourrions utiliser <code>linear</code>, mais quelque chose comme <code>makeEaseOut(quad)</code> semble bien mieux.</p>
+<p>Le code :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> height = field.<span class="hljs-property">clientHeight</span> - ball.<span class="hljs-property">clientHeight</span>;
+<span class="hljs-keyword">let</span> width = <span class="hljs-number">100</span>;
+
+<span class="hljs-comment">// animer top (rebondissement)</span>
+<span class="hljs-title function_">animate</span>({
+  <span class="hljs-attr">duration</span>: <span class="hljs-number">2000</span>,
+  <span class="hljs-attr">timing</span>: <span class="hljs-title function_">makeEaseOut</span>(bounce),
+  <span class="hljs-attr">draw</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params">progress</span>) {
+    ball.<span class="hljs-property">style</span>.<span class="hljs-property">top</span> = height * progress + <span class="hljs-string">&#x27;px&#x27;</span>
+  }
+});
+
+<span class="hljs-comment">// animer left (déplacement vers la droite)</span>
+<span class="hljs-title function_">animate</span>({
+  <span class="hljs-attr">duration</span>: <span class="hljs-number">2000</span>,
+  <span class="hljs-attr">timing</span>: <span class="hljs-title function_">makeEaseOut</span>(quad),
+  <span class="hljs-attr">draw</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params">progress</span>) {
+    ball.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = width * progress + <span class="hljs-string">&quot;px&quot;</span>
+  }
+});</code></pre></div>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="css-animations.html" rel="prev"><small>← Précédent</small><span>CSS-animations</span></a><a class="next" href="web-components.html" rel="next"><small>Suivant →</small><span>Composants Web</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/js-animation" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

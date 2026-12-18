@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Itérateurs et générateurs asynchrones — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>
+  async function* fetchCommits(repo) {
+    let url = `https://api.github.com/repos/${repo}/commits`;
+
+    while (url) {
+      const response = await fetch(url, {
+        headers: {'User-Agent': 'Our script'}, // github requires user-agent header
+      });
+
+      const body = await response.json(); // parses response as JSON (array of commits)
+
+      // the URL of the next page is in the headers, extract it
+      let nextPage = response.headers.get('Link').match(/<(.*?)>; rel="next"/);
+      nextPage = nextPage?.[1];
+
+      url = nextPage;
+
+      // yield commits one by one, when they finish - fetch a new page url
+      for(let commit of body) {
+        yield commit;
+      }
+    }
+  }
+</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details open><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html" class="current"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a><ul class="toc"><li><a href="#rappeler-les-iterables">Rappeler les itérables</a></li><li><a href="#iterables-asynchrones">Itérables asynchrones</a></li><li><a href="#rappeler-les-generateurs">Rappeler les générateurs</a></li><li><a href="#generateurs-asynchrones-finally">Générateurs asynchrones (finally)</a></li><li><a href="#exemple-reel-donnees-paginees">Exemple réel : données paginées</a></li><li><a href="#resume">Résumé</a></li></ul></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="generators-iterators.html">Générateurs, itération avancée</a></nav>
+<h1>Itérateurs et générateurs asynchrones</h1>
+<p>Les itérateurs asynchrones permettent d'itérer sur des données qui arrivent de manière asynchrone, à la demande. Par exemple, quand nous téléchargeons quelque chose morceau par morceau sur un réseau. Les générateurs asynchrones rendent cela encore plus pratique.</p>
+<h2 id="rappeler-les-iterables">Rappeler les itérables</h2>
+<p>Rappelons le sujet des itérables.</p>
+<p>L'idée est que nous avons un objet, tel que <code>range</code> ici :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> range = {
+  <span class="hljs-attr">from</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">to</span>: <span class="hljs-number">5</span>
+};</code></pre></div>
+<p>...Et nous aimerions utiliser la boucle <code>for..of</code> dessus, comme <code>for(value of range)</code>, pour obtenir des valeurs de <code>1</code> à <code>5</code>.</p>
+<p>En d'autres termes, nous voulons ajouter une <em>capacité d'itération</em> à l'objet.</p>
+<p>Cela peut être implémenté en utilisant une méthode spéciale avec le nom <code>Symbol.iterator</code> :</p>
+<ul>
+<li>Cette méthode est appelée par la construction <code>for..of</code> lorsque la boucle est lancée, et elle doit renvoyer un objet avec la méthode <code>next</code>.</li>
+<li>Pour chaque itération, la méthode <code>next()</code> est invoquée pour la valeur suivante.</li>
+<li>Le <code>next()</code> doit retourner une valeur sous la forme <code>{done: true/false, value:&lt;loop value&gt;}</code>, où <code>done:true</code> signifie la fin de la boucle.</li>
+</ul>
+<p>Voici une implémentation pour l'itérable <code>range</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> range = {
+  <span class="hljs-attr">from</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">to</span>: <span class="hljs-number">5</span>,
+
+<mark>  [<span class="hljs-title class_">Symbol</span>.<span class="hljs-property">iterator</span>]() { <span class="hljs-comment">// appelé une fois, au début de for..of</span></mark><span class="hljs-comment"></span>
+    <span class="hljs-keyword">return</span> {
+      <span class="hljs-attr">current</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">from</span>,
+      <span class="hljs-attr">last</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">to</span>,
+
+<mark>      <span class="hljs-title function_">next</span>(<span class="hljs-params"></span>) { <span class="hljs-comment">// appelé à chaque itération, pour obtenir la valeur suivante</span></mark><span class="hljs-comment"></span>
+        <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">this</span>.<span class="hljs-property">current</span> &lt;= <span class="hljs-variable language_">this</span>.<span class="hljs-property">last</span>) {
+          <span class="hljs-keyword">return</span> { <span class="hljs-attr">done</span>: <span class="hljs-literal">false</span>, <span class="hljs-attr">value</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">current</span>++ };
+        } <span class="hljs-keyword">else</span> {
+          <span class="hljs-keyword">return</span> { <span class="hljs-attr">done</span>: <span class="hljs-literal">true</span> };
+        }
+      }
+    };
+  }
+};
+
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> value <span class="hljs-keyword">of</span> range) {
+  <span class="hljs-title function_">alert</span>(value); <span class="hljs-comment">// 1 puis 2, puis 3, puis 4, puis 5</span>
+}</code></pre></div>
+<p>Si quelque chose n'est pas clair, veuillez consulter le chapitre <a href="iterable.html">Iterables</a>, il donne tous les détails sur les itérables réguliers.</p>
+<h2 id="iterables-asynchrones">Itérables asynchrones</h2>
+<p>Une itération asynchrone est nécessaire lorsque les valeurs arrivent de manière asynchrone: après <code>setTimeout</code> ou un autre type de retard.</p>
+<p>Le cas le plus courant est que l'objet doit faire une requête réseau pour fournir la valeur suivante, nous en verrons un exemple réel un peu plus tard.</p>
+<p>Pour rendre un objet itérable de manière asynchrone :</p>
+<ol>
+<li>Utiliser <code>Symbol.asyncIterator</code> au lieu de <code>Symbol.iterator</code>.</li>
+<li>La méthode <code>next()</code> devrait retourner une promesse (à remplir avec la valeur suivante).
+<ul>
+<li>Le mot-clé <code>async</code> le gère, nous pouvons simplement faire <code>async next()</code>.</li>
+</ul>
+</li>
+<li>Pour itérer sur un tel objet, nous devrions utiliser une boucle <code>for await (let item of iterable)</code>.
+<ul>
+<li>Notez le mot <code>await</code>.</li>
+</ul>
+</li>
+</ol>
+<p>Comme exemple de départ, créons un objet <code>range</code> itérable, similaire à celui d'avant, mais maintenant il retournera des valeurs de manière asynchrone, une par seconde.</p>
+<p>Tout ce que nous devons faire est d'effectuer quelques remplacements dans le code ci-dessus :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> range = {
+  <span class="hljs-attr">from</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">to</span>: <span class="hljs-number">5</span>,
+
+<mark>  [<span class="hljs-title class_">Symbol</span>.<span class="hljs-property">asyncIterator</span>]() { <span class="hljs-comment">// (1)</span></mark><span class="hljs-comment"></span>
+    <span class="hljs-keyword">return</span> {
+      <span class="hljs-attr">current</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">from</span>,
+      <span class="hljs-attr">last</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">to</span>,
+
+<mark>      <span class="hljs-keyword">async</span> <span class="hljs-title function_">next</span>(<span class="hljs-params"></span>) { <span class="hljs-comment">// (2)</span></mark><span class="hljs-comment"></span>
+
+<mark>        <span class="hljs-comment">// note: nous pouvons utiliser &quot;await&quot; dans l&#x27;async suivant :</span>
+        <span class="hljs-keyword">await</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function"><span class="hljs-params">resolve</span> =&gt;</span> <span class="hljs-built_in">setTimeout</span>(resolve, <span class="hljs-number">1000</span>)); <span class="hljs-comment">// (3)</span></mark><span class="hljs-comment"></span>
+
+        <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">this</span>.<span class="hljs-property">current</span> &lt;= <span class="hljs-variable language_">this</span>.<span class="hljs-property">last</span>) {
+          <span class="hljs-keyword">return</span> { <span class="hljs-attr">done</span>: <span class="hljs-literal">false</span>, <span class="hljs-attr">value</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">current</span>++ };
+        } <span class="hljs-keyword">else</span> {
+          <span class="hljs-keyword">return</span> { <span class="hljs-attr">done</span>: <span class="hljs-literal">true</span> };
+        }
+      }
+    };
+  }
+};
+
+(<span class="hljs-title function_">async</span> () =&gt; {
+
+<mark>  <span class="hljs-keyword">for</span> <span class="hljs-keyword">await</span> (<span class="hljs-keyword">let</span> value <span class="hljs-keyword">of</span> range) { <span class="hljs-comment">// (4)</span>
+    <span class="hljs-title function_">alert</span>(value); <span class="hljs-comment">// 1,2,3,4,5</span>
+  }</mark>
+
+})()</code></pre></div>
+<p>Nous pouvons observer que la structure est similaire aux itérateurs réguliers :</p>
+<ol>
+<li>Pour rendre un objet itérable, asynchrone, il doit avoir une méthode <code>Symbol.asyncIterator</code> <code>(1)</code>.</li>
+<li>Cette méthode doit retourner l'objet avec la méthode <code>next()</code> retournant une promesse <code>(2)</code>.</li>
+<li>La méthode <code>next()</code> n'a pas besoin d'être <code>async</code>, elle peut être une méthode normale retournant une promesse, mais <code>async</code> permet d'utiliser <code>await</code>, donc c'est pratique. Ici, nous ne faisons qu'attendre une seconde <code>(3)</code>.</li>
+<li>Pour itérer, nous utilisons <code>for await(let value of range)</code> <code>(4)</code>, c'est-à-dire que nous ajoutons &quot;await&quot; après &quot;for&quot;. Il appelle <code>range[Symbol.asyncIterator]()</code> une fois, et ensuite son <code>next()</code> pour chaque valeur.</li>
+</ol>
+<p>Voici un petit tableau avec les différences :</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>itérateurs</th>
+<th>itérateurs asynchrones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Méthode de l'objet qui fournit un itérateur</td>
+<td><code>Symbol.iterator</code></td>
+<td><code>Symbol.asyncIterator</code></td>
+</tr>
+<tr>
+<td>valeur de retour de la fonction <code>next()</code></td>
+<td>peu importe</td>
+<td><code>Promise</code></td>
+</tr>
+<tr>
+<td>pour boucler, utilisez</td>
+<td><code>for..of</code></td>
+<td><code>for await..of</code></td>
+</tr>
+</tbody>
+</table>
+<div class="note warn"><div class="note-h">la 'spread syntax' <code>...</code> ne fonctionne pas de manière asynchrone</div><p>Les fonctionnalités qui nécessitent des itérateurs réguliers et synchrones ne fonctionnent pas avec les asynchrones.</p>
+<p>Par exemple, la 'spread syntax' ne fonctionnera pas :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">alert</span>( [...range] ); <span class="hljs-comment">// Erreur, pas de Symbol.iterator</span></code></pre></div>
+<p>C'est naturel, comme il s'attend à trouver <code>Symbol.iterator</code>, pas <code>Symbol.asyncIterator</code>.</p>
+<p>C'est aussi le cas pour <code>for..of</code> : la syntaxe sans <code>await</code> a besoin de <code>Symbol.iterator</code>.</p>
+</div>
+<h2 id="rappeler-les-generateurs">Rappeler les générateurs</h2>
+<p>Rappelons maintenant les générateurs, car ils permettent de raccourcir le code d'itération. La plupart du temps, lorsque nous souhaitons créer un itérable, nous utiliserons des générateurs.</p>
+<p>Par soucis de simplicité, nous omettons certaines choses importantes, ce sont des &quot;fonctions qui génèrent (produisent) des valeurs&quot;. Elles sont expliquées en détails dans le chapitre <a href="generators.html">Générateurs</a>.</p>
+<p>Les générateurs sont étiquetés avec <code>function*</code> (notez l'étoile) et utilisent <code>yield</code> pour générer une valeur, puis nous pouvons utiliser <code>for..of</code> pour boucler par dessus.</p>
+<p>Cet exemple génère une séquence de valeurs de <code>start</code> à <code>end</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-params">start, end</span>) {
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = start; i &lt;= end; i++) {
+    <span class="hljs-keyword">yield</span> i;
+  }
+}
+
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> value <span class="hljs-keyword">of</span> <span class="hljs-title function_">generateSequence</span>(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>)) {
+  <span class="hljs-title function_">alert</span>(value); <span class="hljs-comment">// 1, puis 2, puis 3, puis 4, puis 5</span>
+}</code></pre></div>
+<p>Comme nous le savons déjà, pour rendre un objet itérable, nous devons lui ajouter <code>Symbol.iterator</code>.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> range = {
+  <span class="hljs-attr">from</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">to</span>: <span class="hljs-number">5</span>,
+<mark>  [<span class="hljs-title class_">Symbol</span>.<span class="hljs-property">iterator</span>]() {
+    <span class="hljs-keyword">return</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">object</span> <span class="hljs-attr">with</span> <span class="hljs-attr">next</span> <span class="hljs-attr">to</span> <span class="hljs-attr">make</span> <span class="hljs-attr">range</span> <span class="hljs-attr">iterable</span>&gt;</span>
+  }</span></mark><span class="language-xml">
+}</span></code></pre></div>
+<p>Une pratique courante pour <code>Symbol.iterator</code> est de renvoyer un générateur, cela raccourcit le code, comme vous pouvez le voir :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> range = {
+  <span class="hljs-attr">from</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">to</span>: <span class="hljs-number">5</span>,
+
+  *[<span class="hljs-title class_">Symbol</span>.<span class="hljs-property">iterator</span>]() { <span class="hljs-comment">// a shorthand for [Symbol.iterator]: function*()</span>
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> value = <span class="hljs-variable language_">this</span>.<span class="hljs-property">from</span>; value &lt;= <span class="hljs-variable language_">this</span>.<span class="hljs-property">to</span>; value++) {
+      <span class="hljs-keyword">yield</span> value;
+    }
+  }
+};
+
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> value <span class="hljs-keyword">of</span> range) {
+  <span class="hljs-title function_">alert</span>(value); <span class="hljs-comment">// 1, ensuite 2, ensuite 3, ensuite 4, ensuite 5</span>
+}</code></pre></div>
+<p>Veuillez consulter le chapitre <a href="generators.html">Générateurs</a> si vous souhaitez plus de détails.</p>
+<p>Dans les générateurs standards, nous ne pouvons pas utiliser <code>await</code>. Toutes les valeurs doivent être synchronisées, comme l'exige la construction <code>for..of</code>.</p>
+<p>Et si nous souhaitons générer des valeurs de manière asynchrone ? À partir de requêtes réseau, par exemple.</p>
+<p>Passons aux générateurs asynchrones pour rendre cela possible.</p>
+<h2 id="generateurs-asynchrones-finally">Générateurs asynchrones (finally)</h2>
+<p>Pour la plupart des applications pratiques, lorsque nous souhaitons créer un objet qui génère de manière asynchrone une séquence de valeurs, nous pouvons utiliser un générateur asynchrone.</p>
+<p>La syntaxe est simple : ajoutez <code>function*</code> à <code>async</code>. Cela rend le générateur asynchrone.</p>
+<p>Et puis utilisez <code>for await (...)</code> pour itérer dessus, comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><mark><span class="hljs-keyword">async</span></mark> <span class="hljs-keyword">function</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-params">start, end</span>) {
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = start; i &lt;= end; i++) {
+
+<mark>    <span class="hljs-comment">// Wow, on peut utiliser await!</span>
+    <span class="hljs-keyword">await</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function"><span class="hljs-params">resolve</span> =&gt;</span> <span class="hljs-built_in">setTimeout</span>(resolve, <span class="hljs-number">1000</span>));</mark>
+
+    <span class="hljs-keyword">yield</span> i;
+  }
+
+}
+
+(<span class="hljs-title function_">async</span> () =&gt; {
+
+  <span class="hljs-keyword">let</span> generator = <span class="hljs-title function_">generateSequence</span>(<span class="hljs-number">1</span>, <span class="hljs-number">5</span>);
+  <span class="hljs-keyword">for</span> <mark><span class="hljs-keyword">await</span></mark> (<span class="hljs-keyword">let</span> value <span class="hljs-keyword">of</span> generator) {
+    <span class="hljs-title function_">alert</span>(value); <span class="hljs-comment">// 1, puis 2, puis 3, puis 4, puis 5 (avec un délai entre)</span>
+  }
+
+})();</code></pre></div>
+<p>Comme le générateur est asynchrone, nous pouvons utiliser <code>await</code> à l'intérieur, nous fier aux promesses, effectuer des requêtes réseau et ainsi de suite.</p>
+<div class="note smart"><div class="note-h">Différence sous le capot</div><p>Techniquement, si vous êtes un lecteur avancé qui se souvient des détails sur les générateurs, il y a une différence interne.</p>
+<p>Pour les générateurs asynchrones, la méthode <code>generator.next()</code> est asynchrone, elle renvoie des promesses.</p>
+<p>Dans un générateur classique, nous utiliserions <code>result = generator.next()</code> pour obtenir des valeurs. Alors que, dans un générateur asynchrone, nous devrions ajouter <code>await</code>, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">result = <span class="hljs-keyword">await</span> generator.<span class="hljs-title function_">next</span>(); <span class="hljs-comment">// result = {value: ..., done: true/false}</span></code></pre></div>
+<p>C'est pourquoi les générateurs asynchrones fonctionnent avec <code>for await...of</code>.</p>
+</div>
+<h3 id="plage-iterative-asynchrone">Plage itérative asynchrone</h3>
+<p>Les générateurs réguliers peuvent être utilisés comme <code>Symbol.iterator</code> pour raccourcir le code d'itération.</p>
+<p>Similaire à cela, les générateurs asynchrones peuvent être utilisés comme <code>Symbol.asyncIterator</code> pour implémenter l'itération asynchrone.</p>
+<p>Par exemple, nous pouvons faire en sorte que l'objet <code>range</code> génère des valeurs de manière asynchrone, une fois par seconde, en remplaçant <code>Symbol.iterator</code> synchrone par <code>Symbol.asyncIterator</code> asynchrone :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> range = {
+  <span class="hljs-attr">from</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">to</span>: <span class="hljs-number">5</span>,
+
+  <span class="hljs-comment">// cette ligne est la même que [Symbol.asyncIterator]: async function*() {</span>
+<mark>  <span class="hljs-keyword">async</span> *[<span class="hljs-title class_">Symbol</span>.<span class="hljs-property">asyncIterator</span>]() {</mark>
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> value = <span class="hljs-variable language_">this</span>.<span class="hljs-property">from</span>; value &lt;= <span class="hljs-variable language_">this</span>.<span class="hljs-property">to</span>; value++) {
+
+      <span class="hljs-comment">// faire une pause entre les valeurs, attendre quelque chose</span>
+      <span class="hljs-keyword">await</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function"><span class="hljs-params">resolve</span> =&gt;</span> <span class="hljs-built_in">setTimeout</span>(resolve, <span class="hljs-number">1000</span>));
+
+      <span class="hljs-keyword">yield</span> value;
+    }
+  }
+};
+
+(<span class="hljs-title function_">async</span> () =&gt; {
+
+  <span class="hljs-keyword">for</span> <mark><span class="hljs-keyword">await</span></mark> (<span class="hljs-keyword">let</span> value <span class="hljs-keyword">of</span> range) {
+    <span class="hljs-title function_">alert</span>(value); <span class="hljs-comment">// 1, puis 2, puis 3, puis 4, puis 5</span>
+  }
+
+})();</code></pre></div>
+<p>Désormais, les valeurs sont accompagnées d'un délai de 1 seconde entre elles.</p>
+<div class="note smart"><p>Techniquement, nous pouvons ajouter à la fois <code>Symbol.iterator</code> et <code>Symbol.asyncIterator</code> à l'objet, donc il est à la fois itérable de manière synchrone (<code>for..of</code>) et asynchrone (<code>for await..of</code>).</p>
+<p>En pratique cependant, ce serait une chose étrange à faire.</p>
+</div>
+<h2 id="exemple-reel-donnees-paginees">Exemple réel : données paginées</h2>
+<p>Jusqu'à présent, nous avons vu des exemples de base pour mieux comprendre. Passons maintenant en revue un cas d'utilisation réel.</p>
+<p>Ce modèle est très courant. Il ne s'agit pas d'utilisateurs, mais de n'importe quoi.</p>
+<p>Par exemple, GitHub nous permet de récupérer les commits de la même manière paginée :</p>
+<ul>
+<li>Nous devrions faire une demande avec <code>fetch</code> sous la forme <code>https://api.github.com/repos/&lt;repo&gt;/commits</code>.</li>
+<li>Il répond avec un JSON de 30 commits et fournit également un lien vers la page suivante dans l'en-tête <code>Link</code>.</li>
+<li>Ensuite, nous pouvons utiliser ce lien pour la prochaine demande, pour obtenir plus de commits, etc.</li>
+</ul>
+<p>Pour notre code, nous aimerions avoir un moyen plus simple d'obtenir des commits.</p>
+<p>Faisons une fonction <code>fetchCommits(repo)</code> qui obtient des commits pour nous, faisant des requêtes chaque fois que nécessaire. Et laissez-le se soucier de tous les trucs de pagination. Pour nous, ce sera une simple itération asynchrone <code>for await..of</code>.</p>
+<p>Donc, l'utilisation sera comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">for</span> <span class="hljs-keyword">await</span> (<span class="hljs-keyword">let</span> commit <span class="hljs-keyword">of</span> <span class="hljs-title function_">fetchCommits</span>(<span class="hljs-string">&quot;username/repository&quot;</span>)) {
+  <span class="hljs-comment">// process commit</span>
+}</code></pre></div>
+<p>Voici une telle fonction, implémentée en tant que générateur asynchrone :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span>* <span class="hljs-title function_">fetchCommits</span>(<span class="hljs-params">repo</span>) {
+  <span class="hljs-keyword">let</span> url = <span class="hljs-string">`https://api.github.com/repos/<span class="hljs-subst">${repo}</span>/commits`</span>;
+
+  <span class="hljs-keyword">while</span> (url) {
+    <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(url, { <span class="hljs-comment">// (1)</span>
+      <span class="hljs-attr">headers</span>: {<span class="hljs-string">&#x27;User-Agent&#x27;</span>: <span class="hljs-string">&#x27;Our script&#x27;</span>}, <span class="hljs-comment">// Github a besoin de l&#x27;en-tête user-agent</span>
+    });
+
+    <span class="hljs-keyword">const</span> body = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>(); <span class="hljs-comment">// (2) la réponse est un JSON (tableau de commits)</span>
+
+    <span class="hljs-comment">// (3) l&#x27;URL de la page suivante est dans le header, il faut l&#x27;extraire</span>
+    <span class="hljs-keyword">let</span> nextPage = response.<span class="hljs-property">headers</span>.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;Link&#x27;</span>).<span class="hljs-title function_">match</span>(<span class="hljs-regexp">/&lt;(.*?)&gt;; rel=&quot;next&quot;/</span>);
+    nextPage = nextPage?.[<span class="hljs-number">1</span>];
+
+    url = nextPage;
+
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> commit <span class="hljs-keyword">of</span> body) { <span class="hljs-comment">// (4) génère les commits un par un, jusqu&#x27;à la fin de la page</span>
+      <span class="hljs-keyword">yield</span> commit;
+    }
+  }
+}</code></pre></div>
+<p>Plus d'explications sur son fonctionnement :</p>
+<ol>
+<li>
+<p>Nous utilisons la méthode du navigateur <a href="fetch.html">fetch</a> pour télécharger les commits.</p>
+<ul>
+<li>L'URL initiale est <code>https://api.github.com/repos/&lt;repo&gt;/commits</code>, et la page suivante sera dans l'en-tête <code>Link</code> de la réponse.</li>
+<li>La méthode <code>fetch</code> nous permet de fournir une autorisation et d'autres en-têtes si nécessaire - ici GitHub nécessite <code>User-Agent</code>.</li>
+</ul>
+</li>
+<li>
+<p>Les commits sont renvoyés au format JSON.</p>
+</li>
+<li>
+<p>Nous devrions obtenir l'URL de la page suivante à partir de l'en-tête <code>Link</code> de la réponse. Il a un format spécial, nous utilisons donc une <a href="regular-expressions.html">expression régulière</a>).
+pour cela.</p>
+<ul>
+<li>L'URL de la page suivante peut ressembler à <code>https://api.github.com/repositories/93253246/commits?page=2</code>. Elle est générée par GitHub lui-même.</li>
+</ul>
+</li>
+<li>
+<p>Ensuite, nous donnons les commits reçus un par un, et quand ils se terminent, la prochaine itération <code>while(url)</code> se déclenchera, faisant une demande de plus.</p>
+</li>
+</ol>
+<p>Un exemple d'utilisation (montrant les auteurs de chaque commit en console) :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs">(<span class="hljs-title function_">async</span> () =&gt; {
+
+  <span class="hljs-keyword">let</span> count = <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">for</span> <span class="hljs-keyword">await</span> (<span class="hljs-keyword">const</span> commit <span class="hljs-keyword">of</span> <span class="hljs-title function_">fetchCommits</span>(<span class="hljs-string">&#x27;javascript-tutorial/en.javascript.info&#x27;</span>)) {
+
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(commit.<span class="hljs-property">author</span>.<span class="hljs-property">login</span>);
+
+    <span class="hljs-keyword">if</span> (++count == <span class="hljs-number">100</span>) { <span class="hljs-comment">// Arrêtons-nous à 100 commits</span>
+      <span class="hljs-keyword">break</span>;
+    }
+  }
+
+})();
+
+<span class="hljs-comment">// Note: If you are running this in an external sandbox, you&#x27;ll need to paste here the function fetchCommits described above</span></code></pre></div>
+<p>C'est exactement ce que nous voulions.</p>
+<p>La mécanique interne des pages est invisible de l'extérieur. Pour nous, c'est juste un générateur asynchrone qui retourne chacun des commits.</p>
+<h2 id="resume">Résumé</h2>
+<p>Les itérateurs et générateurs normaux fonctionnent bien avec les données dont la génération est rapide.</p>
+<p>Lorsque nous nous attendons à ce que les données arrivent de manière asynchrone, puisque leur génération est possiblement chronophage, les équivalents asynchrones ainsi que &quot; for await..of &quot; au lieu de &quot; for..of &quot; peuvent être utilisés.</p>
+<p>Différences de syntaxe entre les itérateurs asynchrones et synchrones :</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>itérateurs</th>
+<th>itérateurs asynchrones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Méthode de l'objet qui fournit un itérateur</td>
+<td><code>Symbol.iterator</code></td>
+<td><code>Symbol.asyncIterator</code></td>
+</tr>
+<tr>
+<td>valeur de retour de la fonction <code>next()</code></td>
+<td><code>{value:…, done: true/false}</code></td>
+<td>Promesse qui se resout en <code>{value:…, done: true/false}</code></td>
+</tr>
+</tbody>
+</table>
+<p>Différences de syntaxe entre les générateurs asynchrones et synchrones :</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Générateurs</th>
+<th>Générateurs asynchrones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Déclaration</td>
+<td><code>function*</code></td>
+<td><code>async function*</code></td>
+</tr>
+<tr>
+<td>valeur de retour de la fonction <code>next()</code></td>
+<td><code>{value:…, done: true/false}</code></td>
+<td>Promesse qui se résout en <code>{value:…, done: true/false}</code></td>
+</tr>
+</tbody>
+</table>
+<p>Dans le développement Web, nous rencontrons souvent des flux de données, circulant morceau par morceau. Par exemple, dans le téléchargement ou l'envoi de gros fichiers.</p>
+<p>Nous pouvons utiliser des générateurs asynchrones pour traiter ce genre de données. Il est également intéressant de noter que dans certains environnements, comme les navigateurs, il existe une autre API appelée Streams, qui fournit des interfaces spéciales pour travailler avec de tels flux, pour transformer les données et pour les faire passer d'un flux à l'autre (par exemple, télécharger à partir d'un endroit et envoyer immédiatement ailleurs).</p>
+
+</article>
+<nav class="pager"><a class="prev" href="generators.html" rel="prev"><small>← Précédent</small><span>Générateurs</span></a><a class="next" href="modules.html" rel="next"><small>Suivant →</small><span>Modules</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/async-iterators-generators" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

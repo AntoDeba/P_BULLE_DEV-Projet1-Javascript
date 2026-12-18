@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookies, document.cookie — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details open><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html" class="current"><span class="num">1</span><span>Cookies, document.cookie</span></a><ul class="toc"><li><a href="#lire-depuis-document-cookie">Lire depuis document.cookie</a></li><li><a href="#ecrire-dans-document-cookie">Écrire dans document.cookie</a></li><li><a href="#path">path</a></li><li><a href="#domain">domain</a></li><li><a href="#expires-max-age">expires, max-age</a></li><li><a href="#secure">secure</a></li><li><a href="#samesite">samesite</a></li><li><a href="#l-attaque-xsrf">L'attaque XSRF</a></li><li><a href="#httponly">httpOnly</a></li><li><a href="#annexe-les-fonctions-du-cookie">Annexe : Les fonctions du cookie</a></li><li><a href="#annexe-les-cookies-tiers">Annexe : Les cookies tiers</a></li><li><a href="#annexe-rgpd">Annexe : RGPD</a></li><li><a href="#resume">Résumé</a></li></ul></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="data-storage.html">Stockage des données dans le navigateur</a></nav>
+<h1>Cookies, document.cookie</h1>
+<p>Les cookies sont des donnés stockées sous forme de petites chaîne de caractères directement dans le navigateur. Ils font parti du protocole HTTP, ils sont définis par la spécification <a href="https://tools.ietf.org/html/rfc6265" target="_blank" rel="noopener">RFC 6265</a>.</p>
+<p>Les cookies sont en général définis par le serveur web en utilisant l'entête HTTP <code>Set-Cookie</code>. Alors, le navigateur les ajoutent automatiquement à (presque) toutes les requêtes provenant du même domaine en utilisant l'entête HTTP <code>Cookie</code>.</p>
+<p>L'un des cas d'utilisation les plus répandus est l'authentification :</p>
+<ol>
+<li>Une fois connecté, le serveur utilise l'entête HTTP <code>Set-Cookie</code> dans la réponse pour définir un cookie avec un &quot;identifiant de session&quot; unique.</li>
+<li>La prochaine fois lorsque la requête est envoyée au même domaine, le navigateur envoie le cookie sur le réseau en utilisant l'entête HTTP <code>Cookie</code>.</li>
+<li>Alors le serveur sait qui a fait la requête.</li>
+</ol>
+<p>Nous pouvons aussi accéder aux cookies depuis le navigateur, en utilisant la propriété <code>document.cookie</code>.</p>
+<p>Il y a beaucoup de chose malignes à faire à propos des cookies et leurs options. Dans ce chapitre nous les couvrirons en détail.</p>
+<h2 id="lire-depuis-document-cookie">Lire depuis document.cookie</h2>
+<p>Votre navigateur stocke t-il des cookies depuis ce site ? Voyons voir :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// Sur javascript.info, nous utilisons Google Analytics pour les statistiques,</span>
+<span class="hljs-comment">// Donc il devrait y avoir quelques cookies</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span> ); <span class="hljs-comment">// cookie1=value1; cookie2=value2;...</span></code></pre></div>
+<p>La valeur de <code>document.cookie</code> consiste en des paires <code>name=value</code>, délimitées par <code>; </code>. Chacune étant un cookie séparé.</p>
+<p>Pour trouver un cookie en particulier, nous pouvons diviser <code>document.cookie</code> par <code>; </code>, et donc trouver le bon nom. Nous pouvons utiliser soit une expression régulière (regex) ou des fonctions de tableau pour faire cela.</p>
+<p>Nous laissons cela en tant qu'exercice pour le lecteur. Aussi, à la fin du chapitre vous trouverez des fonctions utilitaires pour manipuler les cookies.</p>
+<h2 id="ecrire-dans-document-cookie">Écrire dans document.cookie</h2>
+<p>Nous pouvons écrire dans <code>document.cookie</code>. Mais ce n'est pas une propriété de données, c'est un <a href="property-accessors.html">accesseur (getter/setter)</a>. Une affectation à ce dernier est traitée spécialement.</p>
+<p><strong>Une opération d'écriture dans <code>document.cookie</code> met à jour seulement les cookies mentionnés dedans, mais ne touche pas les autres cookies.</strong></p>
+<p>Par exemple, cet appel définit un cookie avec le nom <code>user</code> et la valeur <code>John</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span> = <span class="hljs-string">&quot;user=John&quot;</span>; <span class="hljs-comment">// Met à jour uniquement le cookie nommé &#x27;user&#x27;</span>
+<span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span>); <span class="hljs-comment">// Affiche tous les cookies</span></code></pre></div>
+<p>Si vous exécutez cela, vous verrez probablement plusieurs cookies. Car l'opération <code>document.cookie=</code> ne réécrit pas tous les cookies. Elle définit uniquement le cookie <code>user</code> mentionné.</p>
+<p>Techniquement, le nom et la valeur peuvent être n'importe quel caractère. Pour garder le formattage valide, ils devraient être échappés en utilisant la fonction integrée <code>encodeURIComponent</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// Les caractères spéciaux ont besoin d&#x27;encodage</span>
+<span class="hljs-keyword">let</span> name = <span class="hljs-string">&quot;my name&quot;</span>;
+<span class="hljs-keyword">let</span> value = <span class="hljs-string">&quot;John Smith&quot;</span>
+
+<span class="hljs-comment">// Encode le cookie en tant que my%20name=John%20Smith</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span> = <span class="hljs-built_in">encodeURIComponent</span>(name) + <span class="hljs-string">&#x27;=&#x27;</span> + <span class="hljs-built_in">encodeURIComponent</span>(value);
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span>); <span class="hljs-comment">// ...; my%20name=John%20Smith</span></code></pre></div>
+<div class="note warn"><div class="note-h">Limitations</div><p>Il y a quelques limites :</p>
+<ul>
+<li>La paire <code>name=value</code>, après <code>encodeURIComponent</code>, ne peut pas excéder 4KB. Donc on ne peut pas stocker quelque chose de trop lourd sur un cookie.</li>
+<li>Le nombre total de cookie par domaine est limité à ~ 20+, la limite exacte dépend du navigateur.</li>
+</ul>
+</div>
+<p>Les cookies ont plusieurs options, beaucoup d'entre elles sont importantes et devraient être définies.</p>
+<p>Les options sont listées après <code>key=value</code>, délimité par <code>;</code>, comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span> = <span class="hljs-string">&quot;user=John; path=/; expires=Tue, 19 Jan 2038 03:14:07 GMT&quot;</span></code></pre></div>
+<h2 id="path">path</h2>
+<ul>
+<li><strong><code>path=/mypath</code></strong></li>
+</ul>
+<p>Le préfix du chemin de l'URL doit être absolu. Ça rend le cookie accessible pour les pages du même chemin. Par défaut, il s'agit du chemin courant.</p>
+<p>Si un cookie est défini avec <code>path=/admin</code>, il est visible aux pages <code>/admin</code> et <code>/admin/something</code>, mais pas à <code>/home</code> ou <code>/adminpage</code>.</p>
+<p>Généralement, nous devons définir <code>path</code> à la racine <code>path=/</code> pour rendre le cookie accessible depuis toutes les pages du site.</p>
+<h2 id="domain">domain</h2>
+<ul>
+<li><strong><code>domain=site.com</code></strong></li>
+</ul>
+<p>Un domaine définit par où le cookie est accessible. Cependant en pratique, il y a des limites. Nous ne pouvons pas définir n'importe quel domaine.</p>
+<p><strong>Il n'y a pas de moyen de laisser un cookie être accessible depuis un domaine de second niveau, donc <code>other.com</code> ne recevra jamais un cookie défini à <code>site.com</code></strong></p>
+<p>Il s'agit d'une restriction de sécurité, pour nous permettre de stocker des données sensibles dans nos cookies qui ne seront disponibles que sur un site.</p>
+<p>Par défaut, un cookie est accessible uniquement depuis le domaine qui l'a défini.</p>
+<p>Veuillez noter, par défaut un cookie n'est pas partagé avec un sous-domaine, tel que <code>forum.site.com</code>.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// Si nous définissons un cookie sur site.com</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span> = <span class="hljs-string">&quot;user=John&quot;</span>
+
+<span class="hljs-comment">// ...Nous ne le verrons pas depuis forum.site.com</span>
+<span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span>); <span class="hljs-comment">// no user</span></code></pre></div>
+<p>...Mais cela peut changer. Si nous aimerions permettre aux sous-domaines comme <code>forum.site.com</code> de récupérer un cookie défini par <code>site.com</code>, c'est possible.</p>
+<p>Pour que cela arrive, quand nous definissons un cookie depuis <code>site.com</code>, nous pouvons définir l'option <code>domain</code> à la racine du domaine : <code>domain=site.com</code>. Alors tous les sous-domaines verront un tel cookie.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// Depuis site.com</span>
+<span class="hljs-comment">// Rendre le cookie accessible à tous les sous-domaines *.site.com:</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span> = <span class="hljs-string">&quot;user=John; </span><mark><span class="hljs-string">domain=site.com</span></mark><span class="hljs-string">&quot;</span>
+
+<span class="hljs-comment">// Plus tard</span>
+
+<span class="hljs-comment">// Depuis forum.site.com</span>
+<span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span>); <span class="hljs-comment">// Le cookie user=John existe</span></code></pre></div>
+<p>Pour des raisons historiques, <code>domain=.site.con</code> (avec un point avant <code>site.com</code>) fonctionne de la même manière, permettant l'accés au cookie depuis les sous-domaines. C'est une vielle notation et devrait être utilisée si nous avons besoin de prendre en charge les très vieux navigateurs.</p>
+<p>Pour résumer, l'option <code>domain</code> permet de rendre un cookie accessible aux sous-domaines.</p>
+<h2 id="expires-max-age">expires, max-age</h2>
+<p>Par défaut, si un cookie n'a pas ces options, il disparait quand le navigateur est fermé. De tels cookies sont appellés &quot;cookies de session&quot;</p>
+<p>Pour laisser les cookies survivre à la fermeture du navigateur, nous pouvons soit définir soit l'option <code>expires</code> ou <code>max-age</code>.</p>
+<ul>
+<li><strong><code>expires=Tue, 19 Jan 2038 03:14:07 GMT</code></strong></li>
+</ul>
+<p>La date d'expiration du cookie définit la date, à laquelle le navigateur le supprimera automatiquement.</p>
+<p>La date doit être exactement dans ce format, en timezone GMT. Nous pouvons utiliser <code>date.toUTCString</code> pour le récupérer. Par exemple, nous pouvons définir le cookie pour qu'il expire dans 1 jour :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// +1 jour depuis maintenant</span>
+<span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>() + <span class="hljs-number">86400e3</span>);
+date = date.<span class="hljs-title function_">toUTCString</span>();
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span> = <span class="hljs-string">&quot;user=John; expires=&quot;</span> + date;</code></pre></div>
+<p>Si nous définissons <code>expires</code> à une date dans le passé, le cookie est supprimé.</p>
+<ul>
+<li><strong><code>max-age=3600</code></strong></li>
+</ul>
+<p>Il s'agit d'une alternative à <code>expires</code> et elle spécifie l'expiration du cookie en seconde à partir de l'instant.</p>
+<p>Si elle est définie à zero ou une valeur négative, le cookie sera supprimé :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// Le cookie mourra dans +1 heure à partir de maintenant</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span> = <span class="hljs-string">&quot;user=John; max-age=3600&quot;</span>;
+
+<span class="hljs-comment">// Supprime le cookie (le laisser expirer tout de suite)</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span> = <span class="hljs-string">&quot;user=John; max-age=0&quot;</span>;</code></pre></div>
+<h2 id="secure">secure</h2>
+<ul>
+<li><strong><code>secure</code></strong></li>
+</ul>
+<p>Le cookie devrait être transféré seulement avec HTTPS.</p>
+<p><strong>Par défaut, si nous définissons un cookie à <code>http://site.com</code>, alors il apparaitra aussi à <code>https://site.com</code> et vice versa.</strong></p>
+<p>Les cookies sont &quot;domain-based&quot;, ils ne sont pas distinguables entre les protocoles.</p>
+<p>Avec cette option, si un cookie est défini par <code>https://site.com</code>, alors il n'apparait pas quand le même site est accédé par HTTP, comme <code>http://site.com</code>. Donc si un cookie a un contenu sensible il ne devrait pas être envoyé sur HTTP qui n'est chiffré, le flag <code>secure</code> est la bonne chose.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// Considérons que nous soyons sur https:// maintenant</span>
+<span class="hljs-comment">// Définit le cookie pour être sécurisé (seulement accessible par HTTPS)</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span> = <span class="hljs-string">&quot;user=John; secure&quot;</span>;</code></pre></div>
+<h2 id="samesite">samesite</h2>
+<p>Il s'agit d'un nouvel attribut de sécurité <code>samesite</code>. Il a été conçu pour protéger de ce qu'on appelle attaques XSRF (cross-site request forgery).</p>
+<h2 id="l-attaque-xsrf">L'attaque XSRF</h2>
+<p>Imaginez, vous êtes connecté sur le site <code>bank.com</code>. Ce qui signifie : que vous avez un cookie d'authentification sur ce site. Votre navigateur l'envoie à <code>bank.com</code> à chaque requête, donc il vous reconnait et effectue toutes les opérations financières sensibles.</p>
+<p>Maintenant, pendant que vous naviguez sur le web dans une autre fenêtre, vous arrivez accidentellement sur un autre site <code>evil.com</code>. Ce site a du code JavaScript qui soumet un formulaire <code>&lt;form action=&quot;https://bank.com/pay&quot;&gt;</code> à <code>bank.com</code> avec les champs qui initient une transaction avec le compte du hacker.</p>
+<p>Le navigateur envoie des cookies à chaque fois que vous visitez le site <code>bank.com</code>, même si le formulaire a été envoyé depuis <code>evil.com</code>. Donc la banque vous reconnait et effectue le paiement.</p>
+<p><img src="a/cookie/cookie-xsrf.svg" alt=""></p>
+<p>C'est ce qu'on appelle une attaque &quot;Cross-Site Request Forgery&quot; (XSRF en plus court).</p>
+<p>Les vraies banques en sont évidemment protégées. Tous les formulaires générés par <code>bank.com</code> ont un champ spécial, un certain &quot;XSRF protection token&quot;, qu'une page malveillante ne peut pas générer ou extraire de la page distante. Elle peut y soumettre un formulaire, mais pas récupérer les données. Le site <code>bank.com</code> vérifie ce genre de token dans tous les formulaires qu'il reçoit.</p>
+<p>Une telle protection prend du temps à mettre en œuvre cependant. Nous avons besoin de nous assurer que tous les formulaires ont le champ de token requis, et nous devons aussi vérifier toutes les requêtes.</p>
+<h3 id="entrer-un-cookie-avec-l-option-samesite">Entrer un cookie avec l'option samesite</h3>
+<p>L'option <code>samesite</code> de cookie fournit un autre moyen de se protéger de telles attaques, cela ne devrait (en théorie) pas nécessiter de &quot;tokens de protections xsrf&quot;.</p>
+<p>Elle a deux valeurs possible :</p>
+<ul>
+<li><strong><code>samesite=strict</code> (pareil que <code>samesite</code> sans valeur)</strong></li>
+</ul>
+<p>Un cookie avec <code>samesite=strict</code> n'est jamais envoyé si un utilisateur vient d'en dehors du même site.</p>
+<p>En d'autres termes, qu'importe que l'utilisateur suive un lien de ses mails ou soumette un formulaire provenant d'<code>evil.com</code>, ou qu'il fasse des opérations provenants d'un autre domaine, le cookie n'est pas envoyé.</p>
+<p>Si le cookie d'authentification a l'option <code>samesite</code>, alors l'attaque XSRF n'a aucune chance de se solder par un succés, car une soumission depuis <code>evil.com</code> ne vient pas avec les cookies. Donc <code>bank.com</code> ne reconnaitra pas l'utilisateur et ne procédera pas au paiement.</p>
+<p>La protection est plutôt fiable. Seules les opérations provenants de <code>bank.com</code> vont envoyer le cookie <code>samesite</code>, e.g. une soumission de formulaire depuis une autre page à <code>bank.com</code>.</p>
+<p>Bien que, il y ait un petit inconvénient.</p>
+<p>Quand un utilisateur suit un lien légitime vers <code>bank.com</code>, comme depuis ses propres notes, il sera surpris que <code>bank.com</code> ne le reconnaisse pas. En effet, les cookies <code>samesite=strict</code> ne sont pas envoyés dans ce cas.</p>
+<p>Nous pouvons contourner ça avec deux cookies : une pour la &quot;reconnaissance générale&quot;, uniquement dans le but de dire : &quot;Salut, John&quot;, et un autre pour les opérations de changements de données avec <code>samesite=strict</code>. Alors, une personne venant de l'extérieur du site verra un message de bienvenue, mais les paiements devront être initiés depuis le site de la banque, pour que le second cookie soit envoyé.</p>
+<ul>
+<li><strong><code>samesite=lax</code></strong></li>
+</ul>
+<p>Une approche plus relax qui protège aussi des XSRF et qui n'entrave pas l'expérience utilisateur.</p>
+<p>Le mode lax, tout comme <code>strict</code>, interdit au navigateur d'envoyer des cookies quand venu de l'extérieur du site, mais ajoute une exception.</p>
+<p>Un cookie <code>samesite=lax</code> est envoyé lorsque deux conditions sont réunies :</p>
+<ol>
+<li>La méthode HTTP est &quot;safe&quot; (e.g. GET, mais pas POST).</li>
+</ol>
+<p>La liste complète des méthodes HTTP safes est dans la <a href="https://tools.ietf.org/html/rfc7231" target="_blank" rel="noopener">spécification RFC7231</a>. Basiquement ce sont des méthodes qui peuvent être utilisées pour lire, mais pas pour écrire de données. Elles ne doivent pas effectuer d'opérations de modifications de données. Suivre un lien c'est toujours du GET, la méthode safe.</p>
+<ol start="2">
+<li>L'opération effectue une navigation de haut niveau (change l'URL dans la barre d'adresse).</li>
+</ol>
+<p>C'est généralement vrai, mais si la navigation est effectuée dans une <code>&lt;iframe&gt;</code>, alors ce n'est pas du haut-niveau. Aussi, les méthodes JavaScript n'effectuent aucune navigation, alors elles ne conviennent pas.</p>
+<p>Donc, que fait <code>samesite=lax</code>, il permet les opérations basiques &quot;va à l'URL&quot; à avoir des cookies. E.g. ouvrir un lien depuis des notes satisfait ces conditions.</p>
+<p>Mais quelque chose de plus compliqué, comme une requête depuis un autre site ou une soumission de formulaire, perd les cookies.</p>
+<p>Si cela vous convient, alors ajouter <code>samesite=lax</code> n'entravera probablement pas l'expérience utilisateur et ajoutera une protection.</p>
+<p>Dans l'ensemble, <code>samesite</code> est une bonne option.</p>
+<p>Il y a un inconvénient :</p>
+<ul>
+<li><code>samesite</code> est ignoré (non supporté) par les très vieux navigateurs, datant de 2017 et avant.</li>
+</ul>
+<p><strong>Donc si nous comptions uniquement sur <code>samesite</code> pour fournir une protection, alors les anciens navigateurs seraient vulnérables.</strong></p>
+<p>Mais nous pouvons assurément utiliser <code>samesite</code> avec d'autres mesures de protections, comme les tokens xsrf, pour ajouter une couche de défense additionnelle et donc, dans le futur, quand les anciens navigateurs mourront, nous pourrons probablement nous passer des tokens xsrf.</p>
+<h2 id="httponly">httpOnly</h2>
+<p>Cette option n'a rien à voir avec JavaScript, mais nous devons la mentionner pour des raisons d'exhaustivité.</p>
+<p>Le serveur web utilise l'entête <code>Set-Cookie</code> pour définir un cookie. Aussi, il peut définir l'option <code>httpOnly</code>.</p>
+<p>Cette option interdit à JavaScript d'accéder au cookie. Nous ne pouvons pas voir de tels cookies ou les manipuler en utilisant <code>document.cookie</code>.</p>
+<p>C'est utilisé en tant que précaution, pour protéger de certaines attaques quand un hacker injecte son propre code JavaScript dans une page et attend qu'un utilisateur visite la page. Ça ne devrait pas être possible du tout, les hackers ne devraient pas être capable d'injecter leur code dans votre site, mais il peut y avoir des bugs qui les laisserai le faire.</p>
+<p>Normalement, si ce genre de chose arrive, et qu'un utilisateur visite une page web avec le code JavaScript d'un hacker, alors le code s'exécute et obtient l'accès à <code>document.cookie</code> avec les cookies de l'utilisateur contenant les informations d'authentification. C'est mauvais.</p>
+<p>Mais si un cookie est <code>httpOnly</code>, alors <code>document.cookie</code> ne le voit pas, donc il est protégé.</p>
+<h2 id="annexe-les-fonctions-du-cookie">Annexe : Les fonctions du cookie</h2>
+<p>Ici un petit ensemble de fonctions qui fonctionnent avec les cookies, plus pratiques que des modifications manuelles de <code>document.cookie</code>.</p>
+<p>Il existe beaucoup de librairies de cookie pour ça, celles là sont à but démonstratifs. Elles fonctionnent complétement cependant.</p>
+<h3 id="getcookie-name">getCookie(name)</h3>
+<p>Le moyen le plus court d'accéder à un cookie est d'utiliser une <a href="regular-expressions.html">expression régulière</a>.</p>
+<p>La fonction <code>getCookie(name)</code> retourne un cookie avec le nom donné :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// Retourne le cookie correspondant au nom donné,</span>
+<span class="hljs-comment">// ou undefined si non trouvé</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">getCookie</span>(<span class="hljs-params">name</span>) {
+  <span class="hljs-keyword">let</span> matches = <span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span>.<span class="hljs-title function_">match</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">RegExp</span>(
+    <span class="hljs-string">&quot;(?:^|; )&quot;</span> + name.<span class="hljs-title function_">replace</span>(<span class="hljs-regexp">/([\.$?*|{}\(\)\[\]\\\/\+^])/g</span>, <span class="hljs-string">&#x27;\\$1&#x27;</span>) + <span class="hljs-string">&quot;=([^;]*)&quot;</span>
+  ));
+  <span class="hljs-keyword">return</span> matches ? <span class="hljs-built_in">decodeURIComponent</span>(matches[<span class="hljs-number">1</span>]) : <span class="hljs-literal">undefined</span>;
+}</code></pre></div>
+<p>Ici <code>new RegExp</code> est généré dynamiquement, pour faire correspondre <code>; name=&lt;value&gt;</code>.</p>
+<p>Veuillez noter qu'un cookie a une valeur encodée, donc <code>getCookie</code> utilise une fonction <code>decodeURIComponent</code> intégrée pour la décoder.</p>
+<h3 id="setcookie-name-value-options">setCookie(name, value, options)</h3>
+<p>Définit le cookie <code>name</code> à la valeur <code>valeur</code> avec <code>path=/</code> par défaut (peut être modifié pour ajouter d'autres valeurs par défaut) :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">setCookie</span>(<span class="hljs-params">name, value, options = {}</span>) {
+
+  options = {
+    <span class="hljs-attr">path</span>: <span class="hljs-string">&#x27;/&#x27;</span>,
+    <span class="hljs-comment">// Ajoute d&#x27;autres valeurs par défaut si nécessaire</span>
+    ...options
+  };
+
+  <span class="hljs-keyword">if</span> (options.<span class="hljs-property">expires</span> <span class="hljs-keyword">instanceof</span> <span class="hljs-title class_">Date</span>) {
+    options.<span class="hljs-property">expires</span> = options.<span class="hljs-property">expires</span>.<span class="hljs-title function_">toUTCString</span>();
+  }
+
+  <span class="hljs-keyword">let</span> updatedCookie = <span class="hljs-built_in">encodeURIComponent</span>(name) + <span class="hljs-string">&quot;=&quot;</span> + <span class="hljs-built_in">encodeURIComponent</span>(value);
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> optionKey <span class="hljs-keyword">in</span> options) {
+    updatedCookie += <span class="hljs-string">&quot;; &quot;</span> + optionKey;
+    <span class="hljs-keyword">let</span> optionValue = options[optionKey];
+    <span class="hljs-keyword">if</span> (optionValue !== <span class="hljs-literal">true</span>) {
+      updatedCookie += <span class="hljs-string">&quot;=&quot;</span> + optionValue;
+    }
+  }
+
+  <span class="hljs-variable language_">document</span>.<span class="hljs-property">cookie</span> = updatedCookie;
+}
+
+<span class="hljs-comment">// Exemple d&#x27;utilisation :</span>
+<span class="hljs-title function_">setCookie</span>(<span class="hljs-string">&#x27;user&#x27;</span>, <span class="hljs-string">&#x27;John&#x27;</span>, {<span class="hljs-attr">secure</span>: <span class="hljs-literal">true</span>, <span class="hljs-string">&#x27;max-age&#x27;</span>: <span class="hljs-number">3600</span>});</code></pre></div>
+<h3 id="deletecookie-name">deleteCookie(name)</h3>
+<p>Pour supprimer un cookie, nous pouvons l'appeler avec une date d'expiration négative :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">deleteCookie</span>(<span class="hljs-params">name</span>) {
+  <span class="hljs-title function_">setCookie</span>(name, <span class="hljs-string">&quot;&quot;</span>, {
+    <span class="hljs-string">&#x27;max-age&#x27;</span>: -<span class="hljs-number">1</span>
+  })
+}</code></pre></div>
+<div class="note warn"><div class="note-h">Mettre à jour ou supprimer doivent utiliser le même path et domain</div><p>Veuillez noter : quand nous mettons à jour ou supprimons un cookie, nous devons utiliser exactement les mêmes options path et domain que lorsque nous l'avions défini</p>
+</div>
+<p>Ensemble : <a href="a/cookie/cookie.js">cookie.js</a>.</p>
+<h2 id="annexe-les-cookies-tiers">Annexe : Les cookies tiers</h2>
+<p>Un cookie est appellé &quot;tiers&quot; s'il est placé par un domaine autre que la page que l'utilisateur visite.</p>
+<p>Par exemple :</p>
+<ol>
+<li>
+<p>Une page à <code>site.com</code> charge une bannière depuis un autre site : <code>&lt;img src=&quot;https://ads.com/banner.png&quot;&gt;</code>.</p>
+</li>
+<li>
+<p>Le long de la bannière, le serveur distant à <code>ads.com</code> peut définir un entête <code>Set-Cookie</code> avec un cookie type <code>id=1234</code>. Un tel cookie provenant du domaine <code>ads.com</code>, et ne sera visible que par <code>ads.com</code> :</p>
+<p><img src="a/cookie/cookie-third-party.svg" alt=""></p>
+</li>
+<li>
+<p>La prochaine fois que <code>ads.com</code> est accéder, le serveur distant récupère le cookie <code>id</code> et reconnait l'utilisateur :</p>
+<p><img src="a/cookie/cookie-third-party-2.svg" alt=""></p>
+</li>
+<li>
+<p>Le plus important c'est que, quand un utilisateur bouge depuis <code>site.com</code> vers un autre site <code>other.com</code>, qui a lui aussi une bannière, alors <code>ads.com</code> récupère le cookie, comme elle appartient à <code>ads.com</code>, de fait il reconnait le visiteur et le tracke puisqu'il a bougé entre les sites :</p>
+<p><img src="a/cookie/cookie-third-party-3.svg" alt=""></p>
+</li>
+</ol>
+<p>Les cookies tiers sont traditionnellement utilisés pour le tracking et les services publicitaires, en raison de leur nature. Ils sont liés au domaine dont ils proviennent, donc <code>ads.com</code> peut tracker le même utilisateur entre différents sites, s'ils y accédent tous.</p>
+<p>Naturellement, certaines personnes n'aiment pas être trackées, donc les navigateurs permettent de désactiver ce genre de cookie.</p>
+<p>Aussi, les navigateur modernes mettent en place des politiques spéciales pour de tels cookies :</p>
+<ul>
+<li>Safari ne permet pas du tout les cookies tiers</li>
+<li>Firefox vient avec une &quot;black list&quot; de domaines tiers où sont bloqués les cookies tiers.</li>
+</ul>
+<div class="note smart"><p>Si nous chargeons un script d'un domaine tiers, comme <code>&lt;script src=&quot;https://google-analytics.com/analytics.js&quot;&gt;</code>, et que ce script utilise <code>document.cookie</code> pour définir un cookie, alors un tel cookie n'est pas un cookie tiers.</p>
+<p>Si un script définit un cookie, alors peu importe d'où vient le script -- le cookie appartient au domaine de la page courante.</p>
+</div>
+<h2 id="annexe-rgpd">Annexe : RGPD</h2>
+<p>Ce sujet n'est pas lié à JavaScript du tout, il s'agit de quelque chose à garder à l'esprit quand nous définissons des cookies.</p>
+<p>Il y a une législation en Europe appellée RGPD, qui force les sites web à suivre un ensemble de règle pour respecter la vie privée de l'utilisateur. L'une de ces règles est de nécessiter une permission explicite de l'utilisateur pour les cookies de tracking.</p>
+<p>Veuillez noter, ça concerne seulement les cookies de tracking/identification/autorisation.</p>
+<p>Donc, si nous définissons un cookie pour sauvegarder certaines informations, mais sans tracker ni identifier l'utilisateur, nous sommes libre de le faire.</p>
+<p>Mais si nous allons définir un cookie avec une session d'authentification ou un identifiant de tracking, alors l'utilisateur doit le permettre.</p>
+<p>Les sites web ont généralement deux variantes pour suivre le RGPD. Vous devez les avoir déjà vu sur le web :</p>
+<ol>
+<li>
+<p>Si un site web veut définir des cookies de tracking uniquement pour les utilisateurs authentifiés.</p>
+<p>Pour faire ça, le formulaire d'enregistrement doit avoir une case à cocher comme &quot;Accepter la politique sur la vie privée&quot; (qui décrit comment les cookies sont utilisés), l'utilisateur doit la cocher, et alors le site web est libre de définir des cookies d'authentification.</p>
+</li>
+<li>
+<p>Si un site web veut définir des cookies de tracking pour tout le monde.</p>
+<p>Pour faire ça légalement, un site web affiche une fenêtre contextuelle &quot;de démarrage&quot; pour les nouveaux venus, et nécessite qu'ils acceptent les cookies. Alors le site web peut les définir et laisser les gens voir le contenu. Ça peut être dérangeant pour les nouveaux visiteurs cependant. Personne n'aime voir de tel fenêtre contextuelle &quot;doit cliquer&quot; plutôt que le contenu. Mais le RGPD requiert un accord explicite.</p>
+</li>
+</ol>
+<p>Le RGPD ne concerne pas uniquement les cookies, ça concerne aussi les trucs d'ordres personnels. Mais ça va au delà de notre portée.</p>
+<h2 id="resume">Résumé</h2>
+<p><code>document.cookie</code> fournit un accès aux cookies.</p>
+<ul>
+<li>Les opérations d'écriture modifient uniquement les cookies qu'elles mentionnent.</li>
+<li>Name/value doivent être encodés.</li>
+<li>Un cookie ne peut pas excéder 4KB en taille. Le nombre de cookies permis sur un domaine est d'environ 20+ (variable selon le navigateur)</li>
+</ul>
+<p>Les options de cookies sont :</p>
+<ul>
+<li><code>path=/</code>, par défaut le chemin courant, rend les cookies visibles uniquement sous ce chemin.</li>
+<li><code>domain=site.com</code>, par défaut un cookie est visible seulement sur le domaine courant. Si le domaine est défini explicitement, le cookie devient visible depuis les sous domaines.</li>
+<li><code>expires</code> ou <code>max-age</code> définissent la date d'expiration du cookie. Sans eux le cookie meurt à la fermeture du navigateur.</li>
+<li><code>secure</code> empêche le navigateur d'envoyer un cookie avec les requêtes en dehors du site. Ça aide à prévenir des attaques XSRF.</li>
+</ul>
+<p>Additionnellement :</p>
+<ul>
+<li>Les cookies tiers peuvent être interdis par le navigateur, e.g. Safari le fait par défaut.</li>
+<li>Quand nous définissons un cookie de tracking pour les citoyens Européens, le RGPD nécessite qu'on en demande la permissions.</li>
+</ul>
+
+</article>
+<nav class="pager"><a class="prev" href="data-storage.html" rel="prev"><small>← Précédent</small><span>Stockage des données dans le navigateur</span></a><a class="next" href="localstorage.html" rel="next"><small>Suivant →</small><span>LocalStorage, sessionStorage</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/cookie" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

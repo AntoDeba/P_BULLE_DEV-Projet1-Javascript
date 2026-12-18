@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les évènements Glisser-Déposer de la souris — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details open><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details open><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html" class="current"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a><ul class="toc"><li><a href="#l-algorithme-drag-and-drop">l'algorithme Drag’and’Drop</a></li><li><a href="#positionnent-correcte">Positionnent correcte</a></li><li><a href="#potentiels-cibles-pour-un-deposer-deposables">Potentiels Cibles pour un Déposer (déposables)</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="ui.html">Navigateur : Document, Évènements, Interfaces</a> <span>›</span> <a href="event-details.html">UI Events</a></nav>
+<h1>Les évènements Glisser-Déposer de la souris</h1>
+<p>Drag'n'Drop est une excellente solution d'interface. Prendre quelque chose et le faire glisser est un moyen clair et simple de faire beaucoup de choses, de la copie et du déplacement de documents (comme dans les gestionnaires de fichiers) à la commande (déposer des articles dans un panier).</p>
+<p>Dans la norme HTML moderne, il y a une <a href="https://html.spec.whatwg.org/multipage/interaction.html#dnd" target="_blank" rel="noopener">section à propos du Drag and Drop</a> avec des événements spéciaux tels que <code>dragstart</code>, <code>dragend</code>, etc.</p>
+<p>Ces événements nous permettent de prendre en charge des types spéciaux de glisser-déposer, tels que la gestion du glisser-déposer d'un fichier depuis le gestionnaire de fichiers du système d'exploitation et le déposer dans la fenêtre du navigateur. Ensuite, JavaScript peut accéder au contenu de ces fichiers.</p>
+<p>Mais les événements de drag natifs ont également des limites. Par exemple, nous ne pouvons pas empêcher de faire glisser depuis une certaine zone. Nous ne pouvons pas non plus faire de glisser &quot;horizontal&quot; ou &quot;vertical&quot; uniquement. Et il existe de nombreuses autres tâches de glisser-déposer qui ne peuvent pas être effectuées en les utilisant. En outre, la prise en charge des appareils mobiles pour de tels événements est très faible.</p>
+<p>Ici, nous verrons comment implémenter le glisser-déposer à l'aide d'événements de souris.</p>
+<h2 id="l-algorithme-drag-and-drop">l'algorithme Drag’and’Drop</h2>
+<ol>
+<li>Sur <code>mousedown</code> - préparer l'élément pour le déplacement, si nécessaire (éventuellement en créer une copie, y ajouter une classe ou autre).</li>
+<li>Puis sur <code>mousemove</code> le déplacer en changeant <code>left/top</code> et <code>position:absolute</code>.</li>
+<li>Sur <code>mouseup</code> - effectue toutes les actions liées à un Drag'n'Drop terminé.</li>
+</ol>
+<p>Ce sont les bases. Plus tard, nous verrons comment utiliser d'autres fonctionnalités, telles que la mise en évidence des éléments sous-jacents actuels pendant que nous les glissons.</p>
+<p>Voici la mise en œuvre de faire glisser une balle :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">ball.<span class="hljs-property">onmousedown</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) { 
+  <span class="hljs-comment">// (1) la préparer au déplacement :  réglé en absolute et en haut par z-index</span>
+  ball.<span class="hljs-property">style</span>.<span class="hljs-property">position</span> = <span class="hljs-string">&#x27;absolute&#x27;</span>;
+  ball.<span class="hljs-property">style</span>.<span class="hljs-property">zIndex</span> = <span class="hljs-number">1000</span>;
+
+  <span class="hljs-comment">// déplacez-le de tout parent actuel directement dans body</span>
+  <span class="hljs-comment">// pour le placer par rapport à body</span>
+  <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">append</span>(ball);  
+
+  <span class="hljs-comment">// Centrer la balle aux coordonnées (pageX, pageY)</span>
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">moveAt</span>(<span class="hljs-params">pageX, pageY</span>) {
+    ball.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = pageX - ball.<span class="hljs-property">offsetWidth</span> / <span class="hljs-number">2</span> + <span class="hljs-string">&#x27;px&#x27;</span>;
+    ball.<span class="hljs-property">style</span>.<span class="hljs-property">top</span> = pageY - ball.<span class="hljs-property">offsetHeight</span> / <span class="hljs-number">2</span> + <span class="hljs-string">&#x27;px&#x27;</span>;
+  }
+
+  <span class="hljs-comment">// déplacer notre balle en positionnement absolu sous le pointeur</span>
+  <span class="hljs-title function_">moveAt</span>(event.<span class="hljs-property">pageX</span>, event.<span class="hljs-property">pageY</span>);
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">onMouseMove</span>(<span class="hljs-params">event</span>) {
+    <span class="hljs-title function_">moveAt</span>(event.<span class="hljs-property">pageX</span>, event.<span class="hljs-property">pageY</span>);
+  }
+
+  <span class="hljs-comment">// (2) déplacer la balle sur le déplacement de la souris</span>
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;mousemove&#x27;</span>, onMouseMove);
+
+  <span class="hljs-comment">// (3) laisser tomber la balle, retirer les gestionnaires inutiles</span>
+  ball.<span class="hljs-property">onmouseup</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">removeEventListener</span>(<span class="hljs-string">&#x27;mousemove&#x27;</span>, onMouseMove);
+    ball.<span class="hljs-property">onmouseup</span> = <span class="hljs-literal">null</span>;
+  };
+
+};</code></pre></div>
+<p>Si nous exécutons le code, nous pouvons remarquer quelque chose d’étrange. Au début de l’action Glisser-Déposer, la  balle est prise en &quot;fourchette&quot;: Nous commençons à faire glisser son &quot;clone&quot;.</p>
+<p>Voici un exemple en action:</p>
+<figure class="frame"><iframe src="a/mouse-drag-and-drop/ball.view/index.html" style="height:230px" loading="lazy"></iframe><figcaption><a href="a/mouse-drag-and-drop/ball.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Essayez de faire glisser-déposer avec la souris et vous verrez un tel comportement.</p>
+<p>C’est parce que le navigateur a son propre Glisser-Déposer pour les images  et quelques autres  éléments qui s’exécute automatiquement et entre en conflit avec le nôtre.</p>
+<p>Pour le désactiver:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">ball.<span class="hljs-property">ondragstart</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+};</code></pre></div>
+<p>Maintenant tout rentre dans l’ordre.</p>
+<p>En action:</p>
+<figure class="frame"><iframe src="a/mouse-drag-and-drop/ball2.view/index.html" style="height:230px" loading="lazy"></iframe><figcaption><a href="a/mouse-drag-and-drop/ball2.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Un autre aspect important—nous suivons l’évènement <code>mousemove</code> sur le <code>document</code>, pas sur la <code>balle</code>. A première vue, il semblerait que la souris soit toujours sur la balle, et nous pouvons lui appliquer l’évènement <code>mousemove</code>.</p>
+<p>Mais si nous nous rappelons, l’évènement <code>mousemove</code> se déclenche souvent, mais pas sur chaque pixel. Donc après un mouvement rapide, le curseur peut sauter de la balle pour aller quelque part au milieu du document (ou bien même hors de la fenêtre).</p>
+<p>Donc nous devons écouter le <code>document</code> pour le capturer.</p>
+<h2 id="positionnent-correcte">Positionnent correcte</h2>
+<p>Dans les exemples ci-dessus la balle est toujours déplacée ainsi, de sorte à ce que son centre soit au-dessous  du curseur:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">ball.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = pageX - ball.<span class="hljs-property">offsetWidth</span> / <span class="hljs-number">2</span> + <span class="hljs-string">&#x27;px&#x27;</span>;
+ball.<span class="hljs-property">style</span>.<span class="hljs-property">top</span> = pageY - ball.<span class="hljs-property">offsetHeight</span> / <span class="hljs-number">2</span> + <span class="hljs-string">&#x27;px&#x27;</span>;</code></pre></div>
+<p>Pas mal,  mais il y a un  effet secondaire. Pour initier le Glissser-Deposer, nous pouvons appliquer un <code>mousedown</code> n’importe où sur la balle. Mais si nous le faisons sur le rebord, alors la balle &quot;saute&quot; soudainement  pour être centrée sous le curseur.</p>
+<p>Ce serait mieux si nous gardions le  changement initial de l’élément relativement au curseur.</p>
+<p>Par exemple, si nous commençons le glissement par le rebord de la balle, alors le curseur doit rester sur le rebord pendant le déplacement.</p>
+<p><img src="a/mouse-drag-and-drop/ball_shift.svg" alt=""></p>
+<ol>
+<li>
+<p>Lorsqu’un visiteur appuye sur le bouton (<code>mousedown</code>) – nous pouvons garder en mémoire la distance du curseur au coin gauche en haut de la balle dans des variables <code>shiftX/shiftY</code>. Nous devons garder cette distance en faisant le glissement.</p>
+<p>Pour obtenir ces changements nous pouvons soustraire les coordonnées:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// onmousedown</span>
+<span class="hljs-keyword">let</span> shiftX = event.<span class="hljs-property">clientX</span> - ball.<span class="hljs-title function_">getBoundingClientRect</span>().<span class="hljs-property">left</span>;
+<span class="hljs-keyword">let</span> shiftY = event.<span class="hljs-property">clientY</span> - ball.<span class="hljs-title function_">getBoundingClientRect</span>().<span class="hljs-property">top</span>;</code></pre></div>
+</li>
+<li>
+<p>Ensuite pendant qu’on fait le glissement nous positionnons la balle sur le même changement relativement au curseur, ainsi:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// onmousemove</span>
+<span class="hljs-comment">// la balle a une position:absolute</span>
+ball.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = event.<span class="hljs-property">pageX</span> - <mark>shiftX</mark> + <span class="hljs-string">&#x27;px&#x27;</span>;
+ball.<span class="hljs-property">style</span>.<span class="hljs-property">top</span> = event.<span class="hljs-property">pageY</span> - <mark>shiftY</mark> + <span class="hljs-string">&#x27;px&#x27;</span>;</code></pre></div>
+</li>
+</ol>
+<p>Le code final avec un meilleur positionnement:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">ball.<span class="hljs-property">onmousedown</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+
+<mark>  <span class="hljs-keyword">let</span> shiftX = event.<span class="hljs-property">clientX</span> - ball.<span class="hljs-title function_">getBoundingClientRect</span>().<span class="hljs-property">left</span>;
+  <span class="hljs-keyword">let</span> shiftY = event.<span class="hljs-property">clientY</span> - ball.<span class="hljs-title function_">getBoundingClientRect</span>().<span class="hljs-property">top</span>;</mark>
+
+  ball.<span class="hljs-property">style</span>.<span class="hljs-property">position</span> = <span class="hljs-string">&#x27;absolute&#x27;</span>;
+  ball.<span class="hljs-property">style</span>.<span class="hljs-property">zIndex</span> = <span class="hljs-number">1000</span>;
+  <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">append</span>(ball);
+
+  <span class="hljs-title function_">moveAt</span>(event.<span class="hljs-property">pageX</span>, event.<span class="hljs-property">pageY</span>);
+
+  <span class="hljs-comment">// Déplace la balle aux cordonnées (pageX, pageY) </span>
+  <span class="hljs-comment">// Prenant en compte les changements initiaux </span>
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">moveAt</span>(<span class="hljs-params">pageX, pageY</span>) {
+    ball.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = pageX - <mark>shiftX</mark> + <span class="hljs-string">&#x27;px&#x27;</span>;
+    ball.<span class="hljs-property">style</span>.<span class="hljs-property">top</span> = pageY - <mark>shiftY</mark> + <span class="hljs-string">&#x27;px&#x27;</span>;
+  }
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">onMouseMove</span>(<span class="hljs-params">event</span>) {
+    <span class="hljs-title function_">moveAt</span>(event.<span class="hljs-property">pageX</span>, event.<span class="hljs-property">pageY</span>);
+  }
+
+  <span class="hljs-comment">// déplace la balle à l’évènement mousemove</span>
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;mousemove&#x27;</span>, onMouseMove);
+
+  <span class="hljs-comment">// dépose la balle, enlève les gestionnaires d’évènements dont on a pas besoin</span>
+  ball.<span class="hljs-property">onmouseup</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">removeEventListener</span>(<span class="hljs-string">&#x27;mousemove&#x27;</span>, onMouseMove);
+    ball.<span class="hljs-property">onmouseup</span> = <span class="hljs-literal">null</span>;
+  };
+
+};
+
+ball.<span class="hljs-property">ondragstart</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+};</code></pre></div>
+<p>En action (inside <code>&lt;iframe&gt;</code>):</p>
+<figure class="frame"><iframe src="a/mouse-drag-and-drop/ball3.view/index.html" style="height:230px" loading="lazy"></iframe><figcaption><a href="a/mouse-drag-and-drop/ball3.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>La différence est particulièrement notable si nous faisons glisser la balle depuis son coin gauche. Dans l’exemple précèdent la balle &quot;saute&quot; sous le curseur. Maintenant il suit facilement le curseur à partir de sa position en cours.</p>
+<h2 id="potentiels-cibles-pour-un-deposer-deposables">Potentiels Cibles pour un Déposer (déposables)</h2>
+<p>Dans les exemples précédents la balle pouvait être déposée juste &quot;n’importe où&quot; pour qu’elle y soit. En réalité, nous prenons souvent un élément et le déposons sur un  autre. Par exemple, un fichier dans un dossier, ou autre chose.</p>
+<p>En d’autres termes, nous prenons un élément &quot;déplaçable&quot; et le déposons sur un élément  ou l’on peut déposer un élément &quot;déposable&quot;.</p>
+<p>Nous avons besoin de savoir :</p>
+<ul>
+<li>où l'élément a été déposé à la fin du glisser-déposer -- pour effectuer l'action correspondante,</li>
+<li>et, de préférence, connaitre l'élément droppable que nous déplaçons pour le mettre en surbrillance.</li>
+</ul>
+<p>La solution est assez intéressante et juste un peu délicate, alors couvrons-la ici.</p>
+<p>Quelle peut être la première idée ? Probablement pour définir des gestionnaires de <code>mouseover/mouseup</code> sur des droppables potentiels ?</p>
+<p>Mais cela ne marche pas.</p>
+<p>Le problème est que, pendant que nous exécutons le déplacement, l’élément déplaçable est toujours sur les autres éléments. Et les évènements de la souris ont lieu seulement sur l’élément, pas sur ceux se trouvant au-dessous  de ce dernier.</p>
+<p>Par exemple, ci-dessous deux éléments <code>&lt;div&gt;</code>, un en rouge au-dessus d’un autre en bleu (couvert complètement). Il n’y a aucun moyen de capturer un évènement sur celui en bleu, parce que le rouge se trouve au-dessus de celui-ci:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="60"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+  <span class="hljs-selector-tag">div</span> {
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">50px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">50px</span>;
+    <span class="hljs-attribute">position</span>: absolute;
+    <span class="hljs-attribute">top</span>: <span class="hljs-number">0</span>;
+  }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;background:blue&quot;</span> <span class="hljs-attr">onmouseover</span>=<span class="hljs-string">&quot;alert(Ne marche jamais&#x27;)&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;background:red&quot;</span> <span class="hljs-attr">onmouseover</span>=<span class="hljs-string">&quot;alert(&#x27;sur le rouge!&#x27;)&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>De la même manière avec l’élément déplaçable, la balle est toujours au-dessus des autres éléments, donc les évènements s’exécutent sur lui. Quel que soit les gestionnaires que l’on assigne aux éléments se trouvant en bas, ils ne vont pas fonctionner.</p>
+<p>C’est pourquoi l’idée initiale de mettre les gestionnaires sur des potentiels objets déposables ne fonctionne pas  en pratique. Ils ne vont pas démarrer.</p>
+<p>Alors, que faire?</p>
+<p>Il existe une méthode appelée <code>document.elementFromPoint(clientX, clientY)</code>. Elle retourne l’élément le plus imbriqué sur les coordonnées données  relatif à une fenêtre (ou bien <code>null</code> si les coordonnées données sont hors de la fenêtre). S'il y a plusieurs éléments qui se chevauchent sur les mêmes coordonnées, le plus haut est renvoyé.</p>
+<p>Nous pouvons l’utiliser dans n’importe lequel de nos gestionnaires d’événements à la souris pour détecter le droppable potentiel sous le pointeur, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// dans un gestionnaire d&#x27;événements de souris</span>
+ball.<span class="hljs-property">hidden</span> = <span class="hljs-literal">true</span>; <span class="hljs-comment">// (*) hide the element that we drag</span>
+
+<span class="hljs-keyword">let</span> elemBelow = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">elementFromPoint</span>(event.<span class="hljs-property">clientX</span>, event.<span class="hljs-property">clientY</span>);
+<span class="hljs-comment">// elemBelow est l&#x27;élément situé sous la balle, peut être droppable</span>
+
+ball.<span class="hljs-property">hidden</span> = <span class="hljs-literal">false</span>;</code></pre></div>
+<p>Remarque: nous devons cacher la balle avant l'appel <code>(*)</code>. Sinon, nous aurons généralement une balle sur ces coordonnées, car c'est l'élément supérieur sous le pointeur : <code>elemBelow=ball</code>. Donc, nous le cachons et montrons immédiatement à nouveau.</p>
+<p>Nous pouvons utiliser ce code pour voir quel élément nous sommes entrain de &quot;survoler&quot; à n’importe quel moment. Et gérer le déposer lorsque cela survient.</p>
+<p>Une version élaborée du code de <code>onMouseMove</code> pour trouver les éléments qui peuvent recevoir un &quot;déposer&quot;:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// droppable potentiel que nous survolons en ce moment</span>
+<span class="hljs-keyword">let</span> currentDroppable = <span class="hljs-literal">null</span>;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">onMouseMove</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-title function_">moveAt</span>(event.<span class="hljs-property">pageX</span>, event.<span class="hljs-property">pageY</span>);
+
+  ball.<span class="hljs-property">hidden</span> = <span class="hljs-literal">true</span>;
+  <span class="hljs-keyword">let</span> elemBelow = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">elementFromPoint</span>(event.<span class="hljs-property">clientX</span>, event.<span class="hljs-property">clientY</span>);
+  ball.<span class="hljs-property">hidden</span> = <span class="hljs-literal">false</span>;
+
+  <span class="hljs-comment">// les événements de déplacement de souris peuvent se déclencher en dehors de la fenêtre (lorsque la balle est déplacée hors de l&#x27;écran)</span>
+  <span class="hljs-comment">// si clientX/clientY sont en dehors de la fenêtre, alors elementFromPoint renvoie null</span>
+  <span class="hljs-keyword">if</span> (!elemBelow) <span class="hljs-keyword">return</span>;
+
+  <span class="hljs-comment">// Les objets potentiels pouvant recevoir les déposer sont étiquetés avec la classe &quot;droppable&quot; (peut être une autre logique)</span>
+  <span class="hljs-keyword">let</span> droppableBelow = elemBelow.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;.droppable&#x27;</span>);
+
+  <span class="hljs-keyword">if</span> (currentDroppable != droppableBelow) {
+    <span class="hljs-comment">// on vole dedans ou dehors …</span>
+    <span class="hljs-comment">// note: les deux valeurs peuvent être nulles</span>
+    <span class="hljs-comment">//   currentDroppable=null si nous n&#x27;étions pas sur un droppable avant cet événement (par exemple sur un espace vide)</span>
+    <span class="hljs-comment">//   droppableBelow=null si nous ne sommes pas sur un droppable maintenant, pendant cet événement</span>
+
+    <span class="hljs-keyword">if</span> (currentDroppable) {
+      <span class="hljs-comment">// logique pour évaluer  le &quot;survol hors&quot; de l’objet déposable (enlever la mise en valeur)</span>
+      <span class="hljs-title function_">leaveDroppable</span>(currentDroppable);
+    }
+    currentDroppable = droppableBelow;
+    <span class="hljs-keyword">if</span> (currentDroppable) {
+      <span class="hljs-comment">// logique pour évaluer  le &quot;survol vers l’intérieur&quot; de l’objet déposable</span>
+      <span class="hljs-title function_">enterDroppable</span>(currentDroppable);
+    }
+  }
+}</code></pre></div>
+<p>Dans l’exemple ci-dessous quand la balle est glissée sur le camp du gardien de but, ce dernier est mis en valeur.</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">style.css</button><a href="a/mouse-drag-and-drop/ball4.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/mouse-drag-and-drop/ball4.view/index.html" style="height:250px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Drag the ball.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://en.js.cx/clipart/soccer-gate.svg&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;gate&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;droppable&quot;</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://en.js.cx/clipart/ball.svg&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ball&quot;</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-keyword">let</span> currentDroppable = <span class="hljs-literal">null</span>;
+
+    ball.<span class="hljs-property">onmousedown</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+
+      <span class="hljs-keyword">let</span> shiftX = event.<span class="hljs-property">clientX</span> - ball.<span class="hljs-title function_">getBoundingClientRect</span>().<span class="hljs-property">left</span>;
+      <span class="hljs-keyword">let</span> shiftY = event.<span class="hljs-property">clientY</span> - ball.<span class="hljs-title function_">getBoundingClientRect</span>().<span class="hljs-property">top</span>;
+
+      ball.<span class="hljs-property">style</span>.<span class="hljs-property">position</span> = <span class="hljs-string">&#x27;absolute&#x27;</span>;
+      ball.<span class="hljs-property">style</span>.<span class="hljs-property">zIndex</span> = <span class="hljs-number">1000</span>;
+      <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">append</span>(ball);
+
+      <span class="hljs-title function_">moveAt</span>(event.<span class="hljs-property">pageX</span>, event.<span class="hljs-property">pageY</span>);
+
+      <span class="hljs-keyword">function</span> <span class="hljs-title function_">moveAt</span>(<span class="hljs-params">pageX, pageY</span>) {
+        ball.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = pageX - shiftX + <span class="hljs-string">&#x27;px&#x27;</span>;
+        ball.<span class="hljs-property">style</span>.<span class="hljs-property">top</span> = pageY - shiftY + <span class="hljs-string">&#x27;px&#x27;</span>;
+      }
+
+      <span class="hljs-keyword">function</span> <span class="hljs-title function_">onMouseMove</span>(<span class="hljs-params">event</span>) {
+        <span class="hljs-title function_">moveAt</span>(event.<span class="hljs-property">pageX</span>, event.<span class="hljs-property">pageY</span>);
+
+        ball.<span class="hljs-property">hidden</span> = <span class="hljs-literal">true</span>;
+        <span class="hljs-keyword">let</span> elemBelow = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">elementFromPoint</span>(event.<span class="hljs-property">clientX</span>, event.<span class="hljs-property">clientY</span>);
+        ball.<span class="hljs-property">hidden</span> = <span class="hljs-literal">false</span>;
+
+        <span class="hljs-keyword">if</span> (!elemBelow) <span class="hljs-keyword">return</span>;
+
+        <span class="hljs-keyword">let</span> droppableBelow = elemBelow.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&#x27;.droppable&#x27;</span>);
+        <span class="hljs-keyword">if</span> (currentDroppable != droppableBelow) {
+          <span class="hljs-keyword">if</span> (currentDroppable) { <span class="hljs-comment">// null lorsque nous étions sur un élément déposable avant cet évènement</span>
+            <span class="hljs-title function_">leaveDroppable</span>(currentDroppable);
+          }
+          currentDroppable = droppableBelow;
+          <span class="hljs-keyword">if</span> (currentDroppable) { <span class="hljs-comment">// null si nous ne n&#x27;atterrissions pas sur un élément déposable maintenant</span>
+            <span class="hljs-comment">// (peut être a juste quitte l&#x27;objet déposable)</span>
+            <span class="hljs-title function_">enterDroppable</span>(currentDroppable);
+          }
+        }
+      }
+
+      <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;mousemove&#x27;</span>, onMouseMove);
+
+      ball.<span class="hljs-property">onmouseup</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+        <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">removeEventListener</span>(<span class="hljs-string">&#x27;mousemove&#x27;</span>, onMouseMove);
+        ball.<span class="hljs-property">onmouseup</span> = <span class="hljs-literal">null</span>;
+      };
+
+    };
+
+    <span class="hljs-keyword">function</span> <span class="hljs-title function_">enterDroppable</span>(<span class="hljs-params">elem</span>) {
+      elem.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&#x27;pink&#x27;</span>;
+    }
+
+    <span class="hljs-keyword">function</span> <span class="hljs-title function_">leaveDroppable</span>(<span class="hljs-params">elem</span>) {
+      elem.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&#x27;&#x27;</span>;
+    }
+
+    ball.<span class="hljs-property">ondragstart</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    };
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs">
+<span class="hljs-selector-id">#gate</span> {
+  <span class="hljs-attribute">cursor</span>: pointer;
+  <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">100px</span>;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">83px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">46px</span>;
+}
+
+<span class="hljs-selector-id">#ball</span> {
+  <span class="hljs-attribute">cursor</span>: pointer;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">40px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">40px</span>;
+}</code></pre></div>
+</div></div>
+<p>Maintenant nous avons  &quot;l’objet cible&quot; en cours,  que nous survolons, dans une  variable <code>currentDroppable</code> Durant tout le processus et nous pouvons l’utiliser pour mettre en valeur une chose ou faire une autre chose.</p>
+<h2 id="resume">Résumé</h2>
+<p>Nous avons étudié un algorithme de base du glisser-déposer.
+Les composantes clés sont:</p>
+<ol>
+<li>Flux d'événements : <code>ball.mousedown</code> -&gt; <code>document.mousemove</code> -&gt; <code>ball.mouseup</code> (annule l’évènement natif de <code>ondragstart</code>).</li>
+<li>Au démarrage du glissement – capturer le changement initial du curseur relativement à l’élément: <code>shiftX/shiftY</code> et le garder durant le glissement.</li>
+<li>Détecter les éléments pouvant recevoir l’action déposer sous le curseur en utilisant <code>document.elementFromPoint</code>.</li>
+</ol>
+<ul>
+<li>A l’exécution de l’évènement <code>mouseup</code> nous pouvons finaliser le déposer: changer les données, déplacer les évènements.</li>
+<li>Nous pouvons mettre en valeur les éléments que nous survolons.</li>
+<li>Nous pouvons limiter le glissement sur une surface et selon une direction voulue.</li>
+<li>Nous pouvons utiliser la délégation d’évènements avec  <code>mousedown/up</code>.  Un gestionnaire d’évènement sur une grande surface qui contrôle la propriété <code>event.target</code> peut gérer  le Glisser-déposer pour des centaines d’éléments.</li>
+<li>Ainsi de suite.</li>
+</ul>
+<p>Il existe des frameworks qui fondent leur architecture sur cela : <code>DragZone</code>, <code>Droppable</code>, <code>Draggable</code> et d'autres classes. La plupart d’entre eux font des choses similaires à celles décrites au-dessus, donc cela devrait être facile pour vous de les comprendre maintenant. Ou bien même déployer le vôtre, parce que vous savez déjà comment gérer le processus, et comme vous le voyez cela pourrait être plus flexible que d’adapter une solution tierce.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-slider"><div class="task-h"><h3><a href="#task-slider">Barre de défilement</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Créer une barre de défilement:</p>
+<figure class="frame bordered"><iframe src="a/mouse-drag-and-drop/1-slider/solution.view/index.html" style="height:60px" loading="lazy"></iframe><figcaption><a href="a/mouse-drag-and-drop/1-slider/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Faire glisser le pouce bleu avec la souris et le déplacer -.</p>
+<p>Détails importants:</p>
+<ul>
+<li>Lorsque la souris est appuyée, durant le glissement la souris peut se mettre au-dessus ou en bas de la barre de défilement. La barre de défilement va toujours fonctionner  (c'est convenable pour l'utilisateur).</li>
+<li>Si la souris se déplace très rapidement vers la gauche or la droite, le pouce doit s'arrêter exactement sur le rebord.</li>
+</ul>
+<details class="solution"><summary>Solution</summary><p>Comme nous pouvons le voir avec HTML / CSS, le curseur est un <code>&lt;div&gt;</code> avec un fond coloré, qui contient un executeur - une autre <code>&lt;div&gt;</code> avec <code>position: relative</code>.</p>
+<p>Pour positionner l'executeur , nous utilisons <code>position: relative</code>, afin de fournir les coordonnées relatives à son parent, ici c'est plus pratique que<code> position: absolute</code>.</p>
+<p>Ensuite, nous implémentons un glisser-déposer horizontal uniquement avec une limitation par la largeur.</p>
+</details></div><div class="task" id="task-drag-heroes"><div class="task-h"><h3><a href="#task-drag-heroes">Glisser les superhéros à l’intérieur du terrain</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Cette tache peut vous aider à contrôler votre compréhension de plusieurs aspects du Glissez-déplacez et du DOM</p>
+<p>Donnez tous les éléments la classe <code>draggable</code> -- déplaçable. Comme une balle dans le chapitre.
+Etapes requises:</p>
+<ul>
+<li>
+<p>Utilisez la délégation d’évènement pour détecter start: un gestionnaire d’évènement unique  sur <code>document</code> pour l’évènement  <code>mousedown</code>.</p>
+</li>
+<li>
+<p>Si les éléments sont glisses jusqu’a aux limites supérieures ou inferieure de la fenêtre – la page défile en haut/bas pour permettre plus de déplacement.</p>
+</li>
+<li>
+<p>IL n’y a pas de défilement horizontal.</p>
+</li>
+<li>
+<p>Les éléments déplaçables éléments ne doivent jamais quitter la fenêtre, même si après un déplacement  rapide de la souris.</p>
+</li>
+<li>
+<p>Utiliser la délégation d’événements pour suivre le début du glissement: un seul gestionnaire d’événements sur <code>document</code> pour <code>mousedown</code>.</p>
+</li>
+<li>
+<p>Si des éléments sont déplacés vers les bords supérieur/inférieur de la fenêtre -- la page défilera vers le haut/le bas pour permettre un déplacement ultérieur.</p>
+</li>
+<li>
+<p>Il n'y a pas de défilement horizontal (cela simplifie un peu la tâche car l'ajouter est facile).</p>
+</li>
+<li>
+<p>Les éléments déplaçables ou leurs parties ne doivent jamais quitter la fenêtre, même après un déplacement rapide de la souris.</p>
+</li>
+</ul>
+<p><a class="btn" href="a/mouse-drag-and-drop/2-drag-heroes/solution.view/index.html" target="_blank">▶ Voir la démo</a></p>
+<details class="solution"><summary>Solution</summary><p>Pour déplacer l’élément nous pouvons utiliser <code>position:fixed</code>, cela rend les coordonnées plus facile à manipuler. A la fin nous devons le  repositionner à <code>position:absolute</code> pour mettre l'élément dans le document.</p>
+<p>Ensuite, lorsque les coordonnées sont en haut ou au bas de la fenêtre, nous pouvons utiliser <code>window.scrollTo</code> pour le faire défiler.</p>
+<p>Plus de détails dans votre code, en commentaires.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html" rel="prev"><small>← Précédent</small><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a><a class="next" href="pointer-events.html" rel="next"><small>Suivant →</small><span>Les événements de pointeur</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/mouse-drag-and-drop" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

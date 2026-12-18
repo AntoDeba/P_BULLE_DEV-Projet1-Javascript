@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modules, introduction — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details open><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html" class="current"><span class="num">13.1</span><span>Modules, introduction</span></a><ul class="toc"><li><a href="#qu-est-ce-qu-un-module">Qu'est-ce qu'un module?</a></li><li><a href="#caracteristiques-du-module-de-base">Caractéristiques du module de base</a></li><li><a href="#fonctionnalites-specifiques-au-navigateur">Fonctionnalités spécifiques au navigateur</a></li><li><a href="#construire-des-outils">Construire des outils</a></li><li><a href="#resume">Résumé</a></li></ul></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="modules.html">Modules</a></nav>
+<h1>Modules, introduction</h1>
+<p>Au fur et à mesure que notre application grandit, nous souhaitons la scinder en plusieurs fichiers, appelés &quot;modules&quot;. Un module contient généralement une classe ou une bibliothèque de fonctions pour une tâche précise.</p>
+<p>Pendant longtemps, JavaScript n'avait pas de module. Ce n’était pas un problème, car au départ les scripts étaient petits et simples, il n’était donc pas nécessaire.</p>
+<p>Mais les scripts sont devenus de plus en plus complexes et la communauté a donc inventé diverses méthodes pour organiser le code en modules, des bibliothèques spéciales pour charger des modules à la demande.</p>
+<p>Pour en nommer quelques-uns (pour des raisons historiques) :</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Asynchronous_module_definition" target="_blank" rel="noopener">AMD</a> -- un des systèmes de modules les plus anciens, initialement mis en œuvre par la bibliothèque <a href="https://requirejs.org/" target="_blank" rel="noopener">require.js</a>.</li>
+<li><a href="http://wiki.commonjs.org/wiki/Modules/1.1" target="_blank" rel="noopener">CommonJS</a> -- le système de module créé pour Node.js</li>
+<li><a href="https://github.com/umdjs/umd" target="_blank" rel="noopener">UMD</a> -- un système de module supplémentaire, proposé comme universel, compatible avec AMD et CommonJS</li>
+</ul>
+<p>Maintenant, tous ces éléments deviennent lentement du passé, mais nous pouvons toujours les trouver dans d’anciens scripts.</p>
+<p>Le système de modules au niveau du langage est apparu dans la norme en 2015, a progressivement évolué depuis, et est désormais pris en charge par tous les principaux navigateurs et dans Node.js. Nous allons donc étudier les modules JavaScript modernes à partir de maintenant.</p>
+<h2 id="qu-est-ce-qu-un-module">Qu'est-ce qu'un module?</h2>
+<p>Un module n'est qu'un fichier. Un script est un module. Aussi simple que cela.</p>
+<p>Les modules peuvent se charger mutuellement et utiliser des directives spéciales, <code>export</code> et <code>import</code>, pour échanger des fonctionnalités, appeler les fonctions d’un module dans un autre:</p>
+<ul>
+<li>Le mot-clé <code>export</code> labelise les variables et les fonctions qui doivent être accessibles depuis l'extérieur du module actuel.</li>
+<li><code>import</code> permet l'importation de fonctionnalités à partir d'autres modules.</li>
+</ul>
+<p>Par exemple, si nous avons un fichier <code>sayHi.js</code> exportant une fonction</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 sayHi.js</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params">user</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${user}</span>!`</span>);
+}</code></pre></div>
+<p>...Un autre fichier peut l'importer et l'utiliser:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 main.js</span>
+<span class="hljs-keyword">import</span> {sayHi} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./sayHi.js&#x27;</span>;
+
+<span class="hljs-title function_">alert</span>(sayHi); <span class="hljs-comment">// function...</span>
+<span class="hljs-title function_">sayHi</span>(<span class="hljs-string">&#x27;John&#x27;</span>); <span class="hljs-comment">// Hello, John!</span></code></pre></div>
+<p>La directive <code>import</code> charge le module qui a pour chemin <code>./sayHi.js</code> par rapport au fichier actuel et affecte la fonction exportée <code>sayHi</code> à la variable correspondante.</p>
+<p>Lançons l’exemple dans le navigateur.</p>
+<p>Comme les modules prennent en charge des mots-clés et des fonctionnalités spéciales, nous devons indiquer au navigateur qu'un script doit être traité comme un module, en utilisant l'attribut <code>&lt;script type=&quot;module&quot;&gt;</code>.</p>
+<p>Comme ça:</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">say.js</button><a href="a/modules-intro/say.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/modules-intro/say.view/index.html" style="height:140px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">import</span> {sayHi} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./say.js&#x27;</span>;
+
+  <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">innerHTML</span> = <span class="hljs-title function_">sayHi</span>(<span class="hljs-string">&#x27;John&#x27;</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params">user</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-string">`Hello, <span class="hljs-subst">${user}</span>!`</span>;
+}</code></pre></div>
+</div></div>
+<p>Le navigateur extrait et évalue automatiquement le module importé (et, le cas échéant, ses importations), puis exécute le script.</p>
+<div class="note warn"><div class="note-h">Les modules fonctionnent uniquement via HTTP(s), pas localement</div><p>Si vous essayez d'ouvrir une page Web localement, via le protocole <code>file://</code>, vous verrez que les directives <code>import/export</code> ne fonctionnent pas. Utilisez un serveur Web local, tel que <a href="https://www.npmjs.com/package/static-server#getting-started" target="_blank" rel="noopener">static-server</a> ou utilisez la fonctionnalité &quot;live server&quot; de votre éditeur, tel que VS Code <a href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer" target="_blank" rel="noopener">Live Server Extension</a> pour tester les modules.</p>
+</div>
+<h2 id="caracteristiques-du-module-de-base">Caractéristiques du module de base</h2>
+<p>Qu'est-ce qui est différent dans les modules par rapport aux scripts &quot;normaux&quot;?</p>
+<p>Il existe des fonctionnalités de base, valables à la fois pour le navigateur et le JavaScript côté serveur.</p>
+<h3 id="toujours-en-mode-use-strict">Toujours en mode &quot;use strict&quot;</h3>
+<p>Les modules fonctionnent toujours en mode strict. Par exemple. l'affectation à une variable non déclarée donnera une erreur.</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span>&gt;</span><span class="language-javascript">
+  a = <span class="hljs-number">5</span>; <span class="hljs-comment">// error</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h3 id="portee-au-niveau-du-module">Portée au niveau du module</h3>
+<p>Chaque module a sa propre portée globale. En d'autres termes, les variables et les fonctions globales d'un module ne sont pas visibles dans les autres scripts.</p>
+<p>Dans l'exemple ci-dessous, deux scripts sont importés et <code>hello.js</code> essaie d'utiliser la variable <code>user</code> déclarée dans <code>user.js</code>. Il échoue, car il s'agit d'un module distinct (vous verrez l'erreur dans la console) :</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">hello.js</button><button type="button">user.js</button><a href="a/modules-intro/scopes.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/modules-intro/scopes.view/index.html" style="height:140px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;user.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;hello.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">alert</span>(user); <span class="hljs-comment">// pas de variable user (chaque module a des variables indépendantes)</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> user = <span class="hljs-string">&quot;John&quot;</span>;</code></pre></div>
+</div></div>
+<p>Les modules doivent <code>export</code> ce qu'ils veulent être accessible de l'extérieur et <code>import</code> ce dont ils ont besoin.</p>
+<ul>
+<li><code>user.js</code> devrait exporter la variable <code>user</code>.</li>
+<li><code>hello.js</code> devrait l'importer depuis le module <code>user.js</code>.</li>
+</ul>
+<p>En d'autres termes, avec les modules, nous utilisons l'import/export au lieu de nous appuyer sur des variables globales.</p>
+<p>Ceci est la bonne variante :</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">hello.js</button><button type="button">user.js</button><a href="a/modules-intro/scopes-working.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/modules-intro/scopes-working.view/index.html" style="height:140px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;hello.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">import</span> {user} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./user.js&#x27;</span>;
+
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">innerHTML</span> = user; <span class="hljs-comment">// John</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">export</span> <span class="hljs-keyword">let</span> user = <span class="hljs-string">&quot;John&quot;</span>;</code></pre></div>
+</div></div>
+<p>Dans le navigateur, si nous parlons de pages HTML, une portée de niveau supérieur indépendante existe également pour chaque <code>&lt;script type=&quot;module&quot;&gt;</code>.</p>
+<p>Voici deux scripts sur la même page, tous deux <code>type=&quot;module&quot;</code>. Ils ne voient pas les variables de niveau supérieur de l'autre :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// La variable est uniquement visible dans ce module</span>
+  <span class="hljs-keyword">let</span> user = <span class="hljs-string">&quot;John&quot;</span>;
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">  <span class="hljs-title function_">alert</span>(user); <span class="hljs-comment">// Error: user is not defined</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<div class="note smart"><p>Dans le navigateur, nous pouvons rendre une variable globale au niveau de la fenêtre en l'affectant explicitement à une propriété <code>window</code>, par exemple <code>window.user = &quot;John&quot;</code>.</p>
+<p>Ensuite, tous les scripts la verront, à la fois avec <code>type=&quot;module&quot;</code> et sans.</p>
+<p>Cela dit, faire de telles variables globales est mal vu. Veuillez essayer de les éviter.</p>
+</div>
+<h3 id="un-code-de-module-est-charge-la-premiere-fois-lorsqu-il-est-importe">Un code de module est chargé la première fois lorsqu'il est importé</h3>
+<p>Si le même module est importé dans plusieurs autres modules, son code n'est exécuté qu'une seule fois, lors de la première importation. Ensuite, ses exportations sont données à tous les autres importateurs.</p>
+<p>L'évaluation ponctuelle a des conséquences importantes, dont nous devons être conscients.</p>
+<p>Voyons quelques exemples.</p>
+<p>Premièrement, si exécuter un code de module entraîne des effets secondaires, comme afficher un message, l'importer plusieurs fois ne le déclenchera qu'une seule fois - la première fois:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 alert.js</span>
+<span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Module is evaluated!&quot;</span>);</code></pre></div>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// Importer le même module à partir de fichiers différents</span>
+
+<span class="hljs-comment">// 📁 1.js</span>
+<span class="hljs-keyword">import</span> <span class="hljs-string">`./alert.js`</span>; <span class="hljs-comment">// le module est chargé</span>
+
+<span class="hljs-comment">// 📁 2.js</span>
+<span class="hljs-keyword">import</span> <span class="hljs-string">`./alert.js`</span>; <span class="hljs-comment">// (n&#x27;affiche rien)</span></code></pre></div>
+<p>La deuxième importation ne montre rien, car le module a déjà été évalué.</p>
+<p>Il y a une règle : le code du module de niveau supérieur doit être utilisé pour l'initialisation, la création de structures de données internes spécifiques au module. Si nous devons rendre quelque chose appelable plusieurs fois, nous devons l'exporter en tant que fonction, comme nous l'avons fait avec <code>sayHi</code> ci-dessus.</p>
+<p>Maintenant, considérons un exemple plus profond.</p>
+<p>Disons qu'un module exporte un objet:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 admin.js</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">let</span> admin = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>
+};</code></pre></div>
+<p>Si ce module est importé à partir de plusieurs fichiers, il n'est chargé que la première fois, un objet <code>admin</code> est créé, puis transmis à tous les autres importateurs.</p>
+<p>Tous les importateurs obtiennent exactement le seul et unique objet <code>admin</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 1.js</span>
+<span class="hljs-keyword">import</span> {admin} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./admin.js&#x27;</span>;
+admin.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;Pete&quot;</span>;
+
+<span class="hljs-comment">// 📁 2.js</span>
+<span class="hljs-keyword">import</span> {admin} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./admin.js&#x27;</span>;
+<span class="hljs-title function_">alert</span>(admin.<span class="hljs-property">name</span>); <span class="hljs-comment">// Pete</span>
+
+<mark><span class="hljs-comment">// 1.js et 2.js font référence au même objet admin</span>
+<span class="hljs-comment">// Les modifications apportées dans 1.js sont visibles dans 2.js</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Comme vous pouvez le voir, lorsque <code>1.js</code> modifie la propriété <code>name</code> dans le <code>admin</code> importé, alors <code>2.js</code> peut voir le nouveau <code>admin.name</code>.</p>
+<p>C'est précisément parce que le module n'est exécuté qu'une seule fois. Les exportations sont générées, puis partagées entre les importateurs, donc si quelque chose change l'objet <code>admin</code>, les autres modules le verront.</p>
+<p><strong>Un tel comportement est en fait très pratique, car il nous permet de <em>configurer</em> des modules.</strong></p>
+<p>En d'autres termes, un module peut fournir une fonctionnalité générique qui nécessite une configuration. Par exemple. l'authentification a besoin d'informations d'identification. Ensuite, il peut exporter un objet de configuration en attendant que le code externe lui soit affecté.</p>
+<p>Voici le modèle classique :</p>
+<ol>
+<li>Un module exporte certains moyens de configuration, par exemple un objet de configuration.</li>
+<li>Lors de la première importation, nous l'initialisons, écrivons dans ses propriétés. Le script d'application de niveau supérieur peut le faire.</li>
+<li>D'autres importations utilisent le module.</li>
+</ol>
+<p>Par exemple, le module <code>admin.js</code> peut fournir certaines fonctionnalités (par exemple, l'authentification), mais s'attend à ce que les informations d'identification entrent dans l'objet <code>config</code> de l'extérieur :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 admin.js</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">let</span> config = { };
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Ready to serve, <span class="hljs-subst">${config.user}</span>!`</span>);
+}</code></pre></div>
+<p>Ici, <code>admin.js</code> exporte l'objet <code>config</code> (initialement vide, mais peut également avoir des propriétés par défaut).</p>
+<p>Ensuite, dans <code>init.js</code>, le premier script de notre application, nous en importons <code>config</code> et définissons <code>config.user</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 init.js</span>
+<span class="hljs-keyword">import</span> {config} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./admin.js&#x27;</span>;
+config.<span class="hljs-property">user</span> = <span class="hljs-string">&quot;Pete&quot;</span>;</code></pre></div>
+<p>...Maintenant, le module <code>admin.js</code> est configuré.</p>
+<p>Further importers can call it, and it correctly shows the current user:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 another.js</span>
+<span class="hljs-keyword">import</span> {sayHi} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./admin.js&#x27;</span>;
+
+<span class="hljs-title function_">sayHi</span>(); <span class="hljs-comment">// Prêt à être utilisé, </span><mark><span class="hljs-comment">Pete</span></mark><span class="hljs-comment">!</span></code></pre></div>
+<h3 id="import-meta">import.meta</h3>
+<p>L'objet <code>import.meta</code> contient les informations sur le module actuel.</p>
+<p>Son contenu dépend de l'environnement. Dans le navigateur, il contient l'URL du script ou une URL de page Web actuelle si elle est en HTML:</p>
+<div class="code" data-lang="html" data-run data-height="150"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-title function_">alert</span>(<span class="hljs-keyword">import</span>.<span class="hljs-property">meta</span>.<span class="hljs-property">url</span>); <span class="hljs-comment">// URL du script</span>
+  <span class="hljs-comment">// pour un script en ligne - l&#x27;URL de la page HTML actuelle</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h3 id="dans-un-module-this-n-est-pas-defini">Dans un module, &quot;this&quot; n'est pas défini</h3>
+<p>C’est un peu une caractéristique mineure, mais pour être complet, nous devrions le mentionner.</p>
+<p>Dans un module, l'objet global <code>this</code> est indéfini.</p>
+<p>Comparez-le à des scripts sans module, là où il est un object global:</p>
+<div class="code" data-lang="html" data-run data-height="150"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">this</span>); <span class="hljs-comment">// window</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">this</span>); <span class="hljs-comment">// undefined</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="fonctionnalites-specifiques-au-navigateur">Fonctionnalités spécifiques au navigateur</h2>
+<p>Il existe également plusieurs différences de scripts spécifiques au navigateur avec <code>type=&quot;module&quot;</code> par rapport aux scripts classiques.</p>
+<p>Vous devriez peut-être ignorer cette section pour l'instant si vous lisez pour la première fois ou si vous n'utilisez pas JavaScript dans un navigateur.</p>
+<h3 id="les-modules-sont-differes">Les modules sont différés</h3>
+<p>Les modules sont <em>toujours</em> différés, avec le même effet que l'attribut <code>defer</code> (décrit dans le chapitre <a href="script-async-defer.html">Les scripts: async, defer</a>), pour les scripts externes et intégrés.</p>
+<p>En d'autres termes:</p>
+<ul>
+<li>télécharger des modules externe <code>&lt;script type=&quot;module&quot; src=&quot;...&quot;&gt;</code> ne bloque pas le traitement HTML, ils se chargent en parallèle avec d’autres ressources.</li>
+<li>Les modules attendent que le document HTML soit complètement prêt (même s'ils sont minuscules et se chargent plus rapidement que le HTML), puis s'exécutent.</li>
+<li>l'ordre relatif des scripts est maintenu : les scripts qui entrent en premier dans le document sont exécutés en premier.</li>
+</ul>
+<p>Comme effet secondaire, les modules &quot;voient&quot; toujours la page HTML entièrement chargée, y compris les éléments HTML situés en dessous.</p>
+<p>Par exemple:</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">  <span class="hljs-title function_">alert</span>(<span class="hljs-keyword">typeof</span> button); <span class="hljs-comment">// object: le script peut &#x27;voir&#x27; le bouton ci-dessous</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+  <span class="hljs-comment">// à mesure que les modules sont différés, le script s&#x27;exécute après le chargement de la page entière</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+Comparez au script habituel ci-dessous:
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">  <span class="hljs-title function_">alert</span>(<span class="hljs-keyword">typeof</span> button); <span class="hljs-comment">// button est undefined, le script ne peut pas voir les éléments ci-dessous</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+  <span class="hljs-comment">// les scripts normaux sont exécutés immédiatement, avant que le reste de la page ne soit traité</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;button&quot;</span>&gt;</span>Button<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span></code></pre></div>
+<p>Remarque : le deuxième script fonctionne avant le premier ! Nous verrons donc d'abord <code>undefined</code>, puis <code>object</code>.</p>
+<p>C’est parce que les modules sont différés, nous attendons donc que le document soit traité. Les scripts réguliers s'exécutent immédiatement, nous avons donc vu son resultat en premier.</p>
+<p>Lorsque nous utilisons des modules, nous devons savoir que la page HTML apparaît lors de son chargement et que les modules JavaScript s'exécutent par la suite, afin que l'utilisateur puisse voir la page avant que l'application JavaScript soit prête. Certaines fonctionnalités peuvent ne pas encore fonctionner. Nous devons définir des &quot;indicateurs de chargement&quot; ou veiller à ce que le visiteur ne soit pas confus par cela.</p>
+<h3 id="async-fonctionne-sur-les-scripts-en-ligne">Async fonctionne sur les scripts en ligne</h3>
+<p>Pour les scripts non modulaires, l'attribut <code>async</code> ne fonctionne que sur les scripts externes. Les scripts asynchrones s'exécutent immédiatement lorsqu'ils sont prêts, indépendamment des autres scripts ou du document HTML.</p>
+<p>Pour les modules, cela fonctionne sur tous les scripts.</p>
+<p>Par exemple, le script ci-dessous est <code>async</code> et n’attend donc personne.</p>
+<p>Il effectue l'importation (récupère <code>./analytics.js</code>) et s'exécute lorsqu'il est prêt, même si le document HTML n'est pas encore terminé ou si d'autres scripts sont toujours en attente.</p>
+<p>C’est bon pour une fonctionnalité qui ne dépend de rien, comme des compteurs, des annonces, des écouteurs d’événements au niveau du document.</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-comment">&lt;!-- toutes les dépendances sont récupérées (analytics.js) et le script s&#x27;exécute --&gt;</span>
+<span class="hljs-comment">&lt;!-- il n&#x27;attend pas le document ou d&#x27;autres balises &lt;script&gt; --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> </span><mark><span class="hljs-tag"><span class="hljs-attr">async</span></span></mark><span class="hljs-tag"> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">import</span> {counter} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./analytics.js&#x27;</span>;
+
+  counter.<span class="hljs-title function_">count</span>();
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h3 id="scripts-externes">Scripts externes</h3>
+<p>Les scripts externes de <code>type=&quot;module&quot;</code> se distinguent sous deux aspects:</p>
+<ol>
+<li>
+<p>Les scripts externes avec le même <code>src</code> ne s'exécutent qu'une fois:</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-comment">&lt;!-- le script my.js est récupéré et exécuté une seule fois --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;my.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;my.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+</li>
+<li>
+<p>Les scripts externes extraits d’une autre origine (par exemple, un autre site) nécessitent <a href="https://developer.mozilla.org/fr/docs/Web/HTTP/CORS" target="_blank" rel="noopener">CORS</a> en-têtes, comme décrit dans le chapitre <a href="fetch-crossorigin.html">Fetch: Requêtes Cross-Origin</a>. En d'autres termes, si un module est extrait d'une autre origine, le serveur distant doit fournir un en-tête <code>Access-Control-Allow-Origin</code> permettant l'extraction.</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-comment">&lt;!-- another-site.com doit fournir Access-Control-Allow-Origin --&gt;</span>
+<span class="hljs-comment">&lt;!-- sino, le script ne sera pas exécuté --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;</span></span><mark><span class="hljs-tag"><span class="hljs-string">http://another-site.com/their.js</span></span></mark><span class="hljs-tag"><span class="hljs-string">&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Cela garantit une meilleure sécurité par défaut.</p>
+</li>
+</ol>
+<h3 id="aucun-module-nu-autorise">Aucun module &quot;nu&quot; autorisé</h3>
+<p>Dans le navigateur, <code>import</code> doit avoir une URL relative ou absolue. Les modules sans chemin sont appelés modules &quot;nus&quot;. De tels modules ne sont pas autorisés lors de l'importation.</p>
+<p>Par exemple, cette <code>import</code> n'est pas valide:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">import</span> {sayHi} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;sayHi&#x27;</span>; <span class="hljs-comment">// Error, &quot;bare&quot; module</span>
+<span class="hljs-comment">// le module doit avoir un chemin, par exemple &#x27;./sayHi.js&#x27;</span></code></pre></div>
+<p>Certains environnements, tels que Node.js ou les outils de bundle autorisent les modules nus, sans chemin d'accès, car ils disposent de moyens propres de recherche de modules trouver des modules et des hooks pour les ajuster. Mais les navigateurs ne supportent pas encore les modules nus.</p>
+<h3 id="compatibilite-nomodule">Compatibilité, “nomodule”</h3>
+<p>Les anciens navigateurs ne comprennent pas <code>type=&quot;module&quot;</code>. Les scripts de type inconnu sont simplement ignorés. Pour eux, il est possible de fournir une solution de secours en utilisant l’attribut <code>nomodule</code> :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;module&quot;</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Runs in modern browsers&quot;</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">nomodule</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Modern browsers know both type=module and nomodule, so skip this&quot;</span>)
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Old browsers ignore script with unknown type=module, but execute this.&quot;</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="construire-des-outils">Construire des outils</h2>
+<p>Dans la vie réelle, les modules de navigateur sont rarement utilisés sous leur forme &quot;brute&quot;. Généralement, nous les regroupons avec un bundle tel que <a href="https://webpack.js.org/" target="_blank" rel="noopener">Webpack</a> et les déployons sur le serveur de production.</p>
+<p>L'un des avantages de l'utilisation des bundles est -- qu'ils permettent de mieux contrôler la façon dont les modules sont résolus, permettant ainsi des modules nus et bien plus encore, comme les modules CSS / HTML.</p>
+<p>Les outils de construction font ce qui suit:</p>
+<ol>
+<li>Prenons un module &quot;principal&quot;, celui qui est destiné à être placé dans <code>&lt;script type=&quot;module&quot;&gt;</code> dans le HTML.</li>
+<li>Analyser ses dépendances : importations puis importations d'importations etc.</li>
+<li>Construire un seul fichier avec tous les modules (ou plusieurs fichiers configurables), en remplaçant les appels <code>import</code> natifs par des fonctions d’assemblage, pour que cela fonctionne. Les types de modules &quot;spéciaux&quot; tels que les modules HTML/CSS sont également pris en charge.</li>
+<li>Dans le processus, d'autres transformations et optimisations peuvent être appliquées:
+<ul>
+<li>Le code inaccessible est supprimé.</li>
+<li>Les exportations non utilisées sont supprimées (&quot;tree-shaking&quot;).</li>
+<li>Les instructions spécifiques au développement telles que <code>console</code> et le <code>debugger</code> sont supprimées.</li>
+<li>La syntaxe JavaScript moderne et ultramoderne peut être transformée en une ancienne version dotée de fonctionnalités similaires avec <a href="https://babeljs.io/" target="_blank" rel="noopener">Babel</a>.</li>
+<li>Le fichier résultant est minifié (espaces supprimés, variables remplacées par des noms plus courts, etc.).</li>
+</ul>
+</li>
+</ol>
+<p>Si nous utilisons des outils d'ensemble, alors que les scripts sont regroupés dans un seul fichier (ou quelques fichiers), les instructions <code>import/export</code> contenues dans ces scripts sont remplacées par des fonctions spéciales de regroupeur. Ainsi, le script &quot;fourni&quot; résultant ne contient aucune <code>import/export</code>, il ne nécessite pas <code>type=&quot;module&quot;</code>, et nous pouvons le mettre dans un script standard:</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-comment">&lt;!-- En supposant que nous ayons bundle.js d&#x27;un outil tel que Webpack --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;bundle.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Cela dit, les modules natifs sont également utilisables. Nous n’utilisons donc pas Webpack ici: vous pourrez le configurer plus tard.</p>
+<h2 id="resume">Résumé</h2>
+<p>Pour résumer, les concepts de base sont les suivants:</p>
+<ol>
+<li>Un module est un fichier. Pour que <code>import/export</code> fonctionne, les navigateurs ont besoin de <code>&lt;script type=&quot;module&quot;&gt;</code>. Les modules ont plusieurs différences:
+<ul>
+<li>Différé par défaut.</li>
+<li>Async fonctionne sur les scripts en ligne.</li>
+<li>Pour charger des scripts externes d'une autre origine (domain/protocol/port), des en-têtes CORS sont nécessaires.</li>
+<li>Les scripts externes en double sont ignorés.</li>
+</ul>
+</li>
+<li>Les modules ont leur propre portée globale et leurs fonctionnalités d’échange via <code>import/export</code>.</li>
+<li>Les modules utilisent toujours <code>use strict</code>.</li>
+<li>Le code des modules est exécuté une seule fois. Les exportations sont créées une fois et partagées entre les importateurs</li>
+</ol>
+<p>Lorsque nous utilisons des modules, chaque module implémente la fonctionnalité et l'exporte. Nous utilisons ensuite <code>import</code> pour l’importer directement là où il le faut. Le navigateur charge et exécute les scripts automatiquement.</p>
+<p>En production, les gens utilisent souvent des &quot;bundlers&quot; tels que <a href="https://webpack.js.org" target="_blank" rel="noopener">Webpack</a> qui regroupe des modules pour des raisons de performances ou pour d’autres raisons.</p>
+<p>Dans le chapitre suivant, nous verrons plus d’exemples de modules et comment des choses peuvent être importé / exporté.</p>
+
+</article>
+<nav class="pager"><a class="prev" href="modules.html" rel="prev"><small>← Précédent</small><span>Modules</span></a><a class="next" href="import-export.html" rel="next"><small>Suivant →</small><span>Exporter et importer</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/modules-intro" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

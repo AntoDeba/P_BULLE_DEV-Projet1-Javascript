@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Héritage de classe — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details open><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html" class="current"><span class="num">9.2</span><span>Héritage de classe</span></a><ul class="toc"><li><a href="#le-mot-cle-extends">Le mot-clé &quot;extends&quot;</a></li><li><a href="#remplacer-une-methode">Remplacer une méthode</a></li><li><a href="#remplacement-du-constructeur">Remplacement du constructeur</a></li><li><a href="#super-les-internes-homeobject">Super: les internes, [[HomeObject]]</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="classes.html">Classes</a></nav>
+<h1>Héritage de classe</h1>
+<p>L'héritage de classe est un moyen pour une classe d'étendre une autre classe.</p>
+<p>Nous pouvons donc créer de nouvelles fonctionnalités à partir de celles qui existent déjà.</p>
+<h2 id="le-mot-cle-extends">Le mot-clé &quot;extends&quot;</h2>
+<p>Supposons que nous ayons la classe <code>Animal</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Animal</span> {
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">speed</span> = <span class="hljs-number">0</span>;
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> = name;
+  }
+  <span class="hljs-title function_">run</span>(<span class="hljs-params">speed</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">speed</span> = speed;
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.name}</span> runs with speed <span class="hljs-subst">${<span class="hljs-variable language_">this</span>.speed}</span>.`</span>);
+  }
+  <span class="hljs-title function_">stop</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">speed</span> = <span class="hljs-number">0</span>;
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.name}</span> stands still.`</span>);
+  }
+}
+
+<span class="hljs-keyword">let</span> animal = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Animal</span>(<span class="hljs-string">&quot;My animal&quot;</span>);</code></pre></div>
+<p>Voici comment nous pouvons représenter graphiquement l'objet <code>animal</code> et la classe <code>Animal</code> :</p>
+<p><img src="a/class-inheritance/rabbit-animal-independent-animal.svg" alt=""></p>
+<p>... Et nous aimerions créer une autre <code>class Rabbit</code>.</p>
+<p>Comme les lapins sont des animaux, la classe <code>Rabbit</code> devrait être basé sur <code>Animal</code>, avoir accès à des méthodes animales, de sorte que les lapins puissent faire ce que les animaux &quot;génériques&quot; peuvent faire.</p>
+<p>La syntaxe pour étendre une autre classe est la suivante : <code>class Child extends Parent</code>.</p>
+<p>Créons <code>class Rabbit</code> qui hérite de <code>Animal</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><mark><span class="hljs-keyword">class</span> <span class="hljs-title class_">Rabbit</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Animal</span> {</mark>
+  <span class="hljs-title function_">hide</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.name}</span> hides!`</span>);
+  }
+}
+
+<span class="hljs-keyword">let</span> rabbit = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rabbit</span>(<span class="hljs-string">&quot;White Rabbit&quot;</span>);
+
+rabbit.<span class="hljs-title function_">run</span>(<span class="hljs-number">5</span>); <span class="hljs-comment">// White Rabbit court à la vitesse 5.</span>
+rabbit.<span class="hljs-title function_">hide</span>(); <span class="hljs-comment">// White Rabbit se cache!</span></code></pre></div>
+<p>L’objet de la classe <code>Rabbit</code> a accès à la fois aux méthodes <code>Rabbit</code>, telles que <code>rabbit.hide()</code>, et aux méthodes <code>Animal</code>, telles que <code>rabbit.run()</code>.</p>
+<p>En interne, le mot clé <code>extended</code> fonctionne en utilisant le bon vieux prototype. Il établit <code>Rabbit.prototype.[[Prototype]]</code> vers <code>Animal.prototype</code>. Donc, si une méthode n'est pas trouvée dans <code>Rabbit.prototype</code>, JavaScript le prend de <code>Animal.prototype</code>.</p>
+<p><img src="a/class-inheritance/animal-rabbit-extends.svg" alt=""></p>
+<p>Par exemple, pour trouver la méthode <code>rabbit.run</code>, le moteur vérifie (de bas en haut sur l'image) :</p>
+<ol>
+<li>L'objet <code>rabbit</code> (n'a pas de <code>run</code>).</li>
+<li>Son prototype, c'est-à-dire <code>Rabbit.prototype</code> (a <code>hide</code>, mais pas <code>run</code>).</li>
+<li>Son prototype, c'est-à-dire (en raison de <code>extends</code>) <code>Animal.prototype</code>, qui a finalement la méthode <code>run</code>.</li>
+</ol>
+<p>Comme nous pouvons nous en rappeler dans le chapitre <a href="native-prototypes.html">Prototypes natifs</a>, JavaScript lui-même utilise l'héritage prototypale pour les objets intégrés. Exemple : <code>Date.prototype.[[Prototype]]</code> est <code>Object.prototype</code>. C'est pourquoi les dates ont accès aux méthodes d'objet génériques.</p>
+<div class="note smart"><div class="note-h">Toute expression est autorisée après <code>extends</code></div><p>La syntaxe de classe permet de spécifier non seulement une classe, mais toute expression après <code>extends</code>.</p>
+<p>Par exemple, un appel de fonction qui génère la classe parent :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">phrase</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">class</span> {
+    <span class="hljs-title function_">sayHi</span>(<span class="hljs-params"></span>) { <span class="hljs-title function_">alert</span>(phrase); }
+  };
+}
+
+<mark><span class="hljs-keyword">class</span> <span class="hljs-title class_">User</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">f</span>(<span class="hljs-string">&quot;Hello&quot;</span>) {}</mark>
+
+<span class="hljs-keyword">new</span> <span class="hljs-title class_">User</span>().<span class="hljs-title function_">sayHi</span>(); <span class="hljs-comment">// Hello</span></code></pre></div>
+<p>Ici la classe <code>user</code> hérite du résultat de <code>f(&quot;Hello&quot;)</code>.</p>
+<p>Cela peut être utile pour les modèles de programmation avancés lorsque nous utilisons des fonctions pour générer des classes en fonction de nombreuses conditions et que nous pouvons en hériter.</p>
+</div>
+<h2 id="remplacer-une-methode">Remplacer une méthode</h2>
+<p>Maintenant, avançons et substituons une méthode. Par défaut, toutes les méthodes qui ne sont pas spécifiées dans <code>class Rabbit</code> sont prises directement &quot;telles quelles&quot; dans <code>class Animal</code>.</p>
+<p>Mais si nous spécifions notre propre méthode dans <code>Rabbit</code>, telle que <code>stop()</code>, elle sera utilisée à la place :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Rabbit</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Animal</span> {
+  <span class="hljs-title function_">stop</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-comment">// ...maintenant ceci sera utilisé pour rabbit.stop()</span>
+    <span class="hljs-comment">// au lieu de stop() de la classe Animal</span>
+  }
+}</code></pre></div>
+<p>Mais en général, nous ne voulons pas remplacer totalement une méthode parente, mais plutôt construire dessus, modifier ou étendre ses fonctionnalités. Nous faisons quelque chose dans notre méthode, mais appelons la méthode parente avant / après ou dans le processus.</p>
+<p>Les classes fournissent le mot clé <code>&quot;super&quot;</code> pour cela.</p>
+<ul>
+<li><code>super.method(...)</code> pour appeler une méthode parente.</li>
+<li><code>super(...)</code> pour appeler un constructeur parent (dans notre constructeur uniquement).</li>
+</ul>
+<p>Par exemple, laissons rabbit se cacher automatiquement à l’arrêt :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Animal</span> {
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">speed</span> = <span class="hljs-number">0</span>;
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> = name;
+  }
+
+  <span class="hljs-title function_">run</span>(<span class="hljs-params">speed</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">speed</span> = speed;
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.name}</span> runs with speed <span class="hljs-subst">${<span class="hljs-variable language_">this</span>.speed}</span>.`</span>);
+  }
+
+  <span class="hljs-title function_">stop</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">speed</span> = <span class="hljs-number">0</span>;
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.name}</span> stands still.`</span>);
+  }
+
+}
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Rabbit</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Animal</span> {
+  <span class="hljs-title function_">hide</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.name}</span> hides!`</span>);
+  }
+
+<mark>  <span class="hljs-title function_">stop</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">super</span>.<span class="hljs-title function_">stop</span>(); <span class="hljs-comment">// appeler stop du parent</span>
+    <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">hide</span>(); <span class="hljs-comment">// puis hide</span>
+  }</mark>
+}
+
+<span class="hljs-keyword">let</span> rabbit = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rabbit</span>(<span class="hljs-string">&quot;White Rabbit&quot;</span>);
+
+rabbit.<span class="hljs-title function_">run</span>(<span class="hljs-number">5</span>); <span class="hljs-comment">// White Rabbit court à la vitesse 5.</span>
+rabbit.<span class="hljs-title function_">stop</span>(); <span class="hljs-comment">// White Rabbit reste immobile. White Rabbit se cache!</span></code></pre></div>
+<p>Maintenant, <code>Rabbit</code> a la méthode <code>stop</code> qui appelle le <code>super.stop()</code> du parent dans le processus.</p>
+<div class="note smart"><div class="note-h">Les fonctions fléchées n'ont pas de <code>super</code></div><p>Comme mentionné dans le chapitre <a href="arrow-functions.html">Les fonctions fléchées revisitées</a>, les fonctions fléchées n'ont pas <code>super</code>.</p>
+<p>Si on y accède, c'est tiré de la fonction externe. Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Rabbit</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Animal</span> {
+  <span class="hljs-title function_">stop</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">super</span>.<span class="hljs-title function_">stop</span>(), <span class="hljs-number">1000</span>); <span class="hljs-comment">// appel stop du parent après 1sec</span>
+  }
+}</code></pre></div>
+<p>Le <code>super</code> dans la fonction fléchée est le même que dans <code>stop()</code>, donc cela fonctionne comme prévu. Si nous spécifions ici une fonction &quot;régulière&quot;, il y aurait une erreur :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// Super inattendu</span>
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) { <span class="hljs-variable language_">super</span>.<span class="hljs-title function_">stop</span>() }, <span class="hljs-number">1000</span>);</code></pre></div>
+</div>
+<h2 id="remplacement-du-constructeur">Remplacement du constructeur</h2>
+<p>Avec les constructeurs, cela devient un peu délicat.</p>
+<p>Jusqu'à maintenant, <code>Rabbit</code> n'avait pas son propre <code>constructor</code>.</p>
+<p>Selon la <a href="https://tc39.github.io/ecma262/#sec-runtime-semantics-classdefinitionevaluation" target="_blank" rel="noopener">spécification</a>, si une classe étend une autre classe et n'a pas de <code>constructor</code>, alors le <code>constructor</code> &quot;vide&quot; suivant est généré :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Rabbit</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Animal</span> {
+  <span class="hljs-comment">// généré pour l&#x27;extension de classes sans constructeur propre</span>
+<mark>  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">...args</span>) {
+    <span class="hljs-variable language_">super</span>(...args);
+  }</mark>
+}</code></pre></div>
+<p>Comme nous pouvons le constater, il appelle essentiellement le <code>constructor</code> du parent en lui passant tous les arguments. Cela se produit si nous n'écrivons pas notre propre constructeur.</p>
+<p>Ajoutons maintenant un constructeur personnalisé à <code>Rabbit</code>. Il spécifiera le <code>earLength</code> en plus de <code>name</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Animal</span> {
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">speed</span> = <span class="hljs-number">0</span>;
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> = name;
+  }
+  <span class="hljs-comment">// ...</span>
+}
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Rabbit</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Animal</span> {
+
+<mark>  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name, earLength</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">speed</span> = <span class="hljs-number">0</span>;
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> = name;
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">earLength</span> = earLength;
+  }</mark>
+
+  <span class="hljs-comment">// ...</span>
+}
+
+<mark><span class="hljs-comment">// Ça ne marche pas!</span>
+<span class="hljs-keyword">let</span> rabbit = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rabbit</span>(<span class="hljs-string">&quot;White Rabbit&quot;</span>, <span class="hljs-number">10</span>); <span class="hljs-comment">// Error: this is not defined.</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Oups ! Nous avons une erreur. Maintenant, nous ne pouvons pas créer de lapins. Qu'est-ce qui s'est passé ?</p>
+<p>La réponse courte est :</p>
+<ul>
+<li><strong>les constructeurs dans les classes qui héritent doivent appeler <code>super(...)</code>, et (!) le faire avant d'utiliser <code>this</code>.</strong></li>
+</ul>
+<p>...Mais pourquoi ? Que se passe t-il ici ? En effet, l'exigence semble étrange.</p>
+<p>Bien sûr, il y a une explication. Entrons dans les détails pour que vous compreniez vraiment ce qui se passe.</p>
+<p>En JavaScript, il existe une distinction entre une fonction constructeur d'une classe héritante (appelée &quot;constructeur dérivé&quot;) et d'autres fonctions. Un constructeur dérivé a une propriété interne spéciale <code>[[ConstructorKind]] : &quot;derived&quot;</code>. C'est un label interne spécial.</p>
+<p>Ce label affecte son comportement avec <code>new</code>.</p>
+<ul>
+<li>Lorsqu'une fonction normale est exécutée avec <code>new</code>, elle crée un objet vide et l'assigne à <code>this</code>.</li>
+<li>Mais lorsqu'un constructeur dérivé s'exécute, il ne le fait pas. Il s'attend à ce que le constructeur parent fasse ce travail.</li>
+</ul>
+<p>Ainsi, un constructeur dérivé doit appeler <code>super</code> pour exécuter son constructeur parent (de base), sinon l'objet pour <code>this</code> ne sera pas créé. Et nous aurons une erreur.</p>
+<p>Pour que le constructeur <code>Rabbit</code> fonctionne, il doit appeler <code>super()</code> avant d'utiliser <code>this</code>, comme ici :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Animal</span> {
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">speed</span> = <span class="hljs-number">0</span>;
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> = name;
+  }
+
+  <span class="hljs-comment">// ...</span>
+}
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Rabbit</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Animal</span> {
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name, earLength</span>) {
+<mark>    <span class="hljs-variable language_">super</span>(name);</mark>
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">earLength</span> = earLength;
+  }
+
+  <span class="hljs-comment">// ...</span>
+}
+
+<mark><span class="hljs-comment">// maintenant ça marche</span>
+<span class="hljs-keyword">let</span> rabbit = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rabbit</span>(<span class="hljs-string">&quot;White Rabbit&quot;</span>, <span class="hljs-number">10</span>);
+<span class="hljs-title function_">alert</span>(rabbit.<span class="hljs-property">name</span>); <span class="hljs-comment">// White Rabbit</span>
+<span class="hljs-title function_">alert</span>(rabbit.<span class="hljs-property">earLength</span>); <span class="hljs-comment">// 10</span></mark><span class="hljs-comment"></span></code></pre></div>
+<h3 id="remplacer-les-champs-de-classe-une-note-delicate">Remplacer les champs de classe : une note délicate</h3>
+<div class="note warn"><div class="note-h">Note avancée</div><p>Cette note suppose que vous avez une certaine expérience avec les classes, peut-être dans d'autres langages de programmation.</p>
+<p>Cela donne un meilleur aperçu du langage et explique également le comportement qui pourrait être une source de bogues (mais pas très souvent).</p>
+<p>Si vous avez du mal à comprendre, continuez, poursuivez votre lecture et revenez-y un peu plus tard.</p>
+</div>
+<p>Nous pouvons remplacer non seulement les méthodes, mais également les champs de classe.</p>
+<p>Cependant, il existe un comportement délicat lorsque nous accédons à un champ surchargé dans le constructeur parent, assez différent de la plupart des autres langages de programmation.</p>
+<p>Prenons cet exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Animal</span> {
+  name = <span class="hljs-string">&#x27;animal&#x27;</span>;
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span>); <span class="hljs-comment">// (*)</span>
+  }
+}
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Rabbit</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Animal</span> {
+  name = <span class="hljs-string">&#x27;rabbit&#x27;</span>;
+}
+
+<span class="hljs-keyword">new</span> <span class="hljs-title class_">Animal</span>(); <span class="hljs-comment">// animal</span>
+<mark><span class="hljs-keyword">new</span> <span class="hljs-title class_">Rabbit</span>(); <span class="hljs-comment">// animal</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Ici, la classe <code>Rabbit</code> étend <code>Animal</code> et remplace le champ <code>name</code> par sa propre valeur.</p>
+<p>Il n'y a pas de constructeur propre dans <code>Rabbit</code>, donc le constructeur <code>Animal</code> est appelé.</p>
+<p>Ce qui est intéressant, c'est que dans les deux cas : <code>new Animal()</code> et <code>new Rabbit()</code>, l'<code>alert</code> dans la ligne <code>(*)</code> montre <code>animal</code>.</p>
+<p><strong>En d'autres termes, le constructeur parent utilise toujours sa propre valeur de champ, pas celle remplacée.</strong></p>
+<p>Qu'est-ce qui est étrange à ce sujet ?</p>
+<p>Si ce n'est pas encore clair, veuillez comparer avec les méthodes.</p>
+<p>Voici le même code, mais au lieu du champ <code>this.name</code>, nous appelons la méthode <code>this.showName()</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Animal</span> {
+  <span class="hljs-title function_">showName</span>(<span class="hljs-params"></span>) {  <span class="hljs-comment">// au lieu de this.name = &#x27;animal&#x27;</span>
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;animal&#x27;</span>);
+  }
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">showName</span>(); <span class="hljs-comment">// au lieu de alert(this.name);</span>
+  }
+}
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Rabbit</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Animal</span> {
+  <span class="hljs-title function_">showName</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;rabbit&#x27;</span>);
+  }
+}
+
+<span class="hljs-keyword">new</span> <span class="hljs-title class_">Animal</span>(); <span class="hljs-comment">// animal</span>
+<mark><span class="hljs-keyword">new</span> <span class="hljs-title class_">Rabbit</span>(); <span class="hljs-comment">// rabbit</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Remarque : maintenant la sortie est différente.</p>
+<p>Et c'est ce à quoi nous nous attendons naturellement. Lorsque le constructeur parent est appelé dans la classe dérivée, il utilise la méthode substituée.</p>
+<p>... Mais ce n'est pas le cas pour les champs de classe. Comme nous l'avons dit, le constructeur parent utilise toujours le champ parent.</p>
+<p>Pourquoi y a-t-il une différence ?</p>
+<p>Eh bien, la raison est dans l'ordre d'initialisation du champ. Le champ de classe est initialisé :</p>
+<ul>
+<li>Avant le constructeur de la classe de base (qui n'étend rien),</li>
+<li>Immédiatement après <code>super()</code> pour la classe dérivée.</li>
+</ul>
+<p>Dans notre cas, <code>Rabbit</code> est la classe dérivée. Il n'y a pas de <code>constructor()</code> dedans. Comme dit précédemment, c'est la même chose que s'il y avait un constructeur vide avec seulement <code>super(...args)</code>.</p>
+<p>Ainsi, <code>new Rabbit()</code> appelle <code>super()</code>, exécutant ainsi le constructeur parent, et (selon la règle pour les classes dérivées) seulement après cela ses champs de classe sont initialisés. Au moment de l'exécution du constructeur parent, il n'y a pas encore de champs de classe <code>Rabbit</code>, c'est pourquoi les champs <code>Animal</code> sont utilisés.</p>
+<p>Cette subtile différence entre les champs et les méthodes est propre à JavaScript.</p>
+<p>Heureusement, ce comportement ne se révèle que si un champ surchargé est utilisé dans le constructeur parent. Ensuite, il peut être difficile de comprendre ce qui se passe, alors nous l'expliquons ici.</p>
+<p>Si cela devient un problème, on peut le résoudre en utilisant des méthodes ou des getters / setters au lieu de champs.</p>
+<h2 id="super-les-internes-homeobject">Super: les internes, [[HomeObject]]</h2>
+<div class="note warn"><div class="note-h">Informations avancées</div><p>Si vous lisez le tutoriel pour la première fois - cette section peut être ignorée.</p>
+<p>Il concerne les mécanismes internes de l'héritage et du &quot;super&quot;.</p>
+</div>
+<p>Poussons un peu plus loin sous le capot de <code>super</code>. Nous y verrons des choses intéressantes.</p>
+<p>Tout d'abord, d'après tout ce que nous avons appris jusqu'à présent, <code>super</code> ne devrait pas fonctionner du tout !</p>
+<p>Oui, en effet, demandons-nous comment cela devrait fonctionner techniquement ? Lorsqu'une méthode d'objet est exécutée, l'objet actuel est remplacé par <code>this</code>. Si nous appelons <code>super.method()</code>, le moteur doit obtenir la <code>method</code> à partir du prototype de l'objet actuel. Mais comment ?</p>
+<p>La tâche peut sembler simple, mais elle ne l’est pas. Le moteur connaît l'objet en cours <code>this</code>, de sorte qu'il pourrait obtenir la <code>method</code> parent sous la forme <code>this.__proto__.Method</code>. Malheureusement, une telle solution &quot;naïve&quot; ne fonctionnera pas.</p>
+<p>Montrons le problème. Sans les classes, en utilisant des objets simples pour des raisons de simplicité.</p>
+<p>Si vous ne voulez pas connaître les détails, vous pouvez sauter cette partie et aller en bas à la sous-section <code>[[HomeObject]]</code>. Cela ne fera pas de mal. Ou lisez si vous souhaitez comprendre les choses en profondeur.</p>
+<p>Dans l'exemple ci-dessous, <code>rabbit.__proto__=animal</code>. Essayons maintenant : dans <code>rabbit.eat()</code> nous appellerons <code>animal.eat()</code>, en utilisant <code>this.__proto__</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Animal&quot;</span>,
+  <span class="hljs-title function_">eat</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.name}</span> eats.`</span>);
+  }
+};
+
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">__proto__</span>: animal,
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Rabbit&quot;</span>,
+  <span class="hljs-title function_">eat</span>(<span class="hljs-params"></span>) {
+<mark>    <span class="hljs-comment">// c&#x27;est ainsi que super.eat() pourrait fonctionner</span>
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">__proto__</span>.<span class="hljs-property">eat</span>.<span class="hljs-title function_">call</span>(<span class="hljs-variable language_">this</span>); <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+  }
+};
+
+rabbit.<span class="hljs-title function_">eat</span>(); <span class="hljs-comment">// Rabbit eats.</span></code></pre></div>
+<p>À la ligne <code>(*)</code> nous prenons <code>eat</code> du prototype (<code>animal</code>) et l'appelons dans le contexte de l'objet actuel. Veuillez noter que <code>.call(this)</code> est important ici, car un simple <code>this.__proto__.eat()</code> exécuterait le <code>eat</code> du parent dans le contexte du prototype et non de l'objet actuel.</p>
+<p>Et dans le code ci-dessus, cela fonctionne réellement comme prévu : nous avons la bonne <code>alert</code>.</p>
+<p>Ajoutons maintenant un objet de plus à la chaîne. Nous verrons comment les choses se cassent :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Animal&quot;</span>,
+  <span class="hljs-title function_">eat</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.name}</span> eats.`</span>);
+  }
+};
+
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">__proto__</span>: animal,
+  <span class="hljs-title function_">eat</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-comment">// ...rebondir et appeler la méthode du parent (animal)</span>
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">__proto__</span>.<span class="hljs-property">eat</span>.<span class="hljs-title function_">call</span>(<span class="hljs-variable language_">this</span>); <span class="hljs-comment">// (*)</span>
+  }
+};
+
+<span class="hljs-keyword">let</span> longEar = {
+  <span class="hljs-attr">__proto__</span>: rabbit,
+  <span class="hljs-title function_">eat</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-comment">// ...faire quelque chose puis appeler la méthode du parent (rabbit)</span>
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">__proto__</span>.<span class="hljs-property">eat</span>.<span class="hljs-title function_">call</span>(<span class="hljs-variable language_">this</span>); <span class="hljs-comment">// (**)</span>
+  }
+};
+
+<mark>longEar.<span class="hljs-title function_">eat</span>(); <span class="hljs-comment">// Error: Maximum call stack size exceeded</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Le code ne fonctionne plus ! Nous pouvons voir l'erreur en essayant d'appeler <code>longEar.eat()</code>.</p>
+<p>Ce n'est peut-être pas si évident, mais si nous suivons l'appel de <code>longEar.eat()</code>, nous pouvons voir pourquoi. Dans les deux lignes <code>(*)</code> et <code>(**)</code>, la valeur de <code>this</code> est l'objet actuel (<code>longEar</code>). C'est essentiel : toutes les méthodes d'objet obtiennent l'objet actuel sous la forme <code>this</code>, pas un prototype ou quelque chose d'autre.</p>
+<p>Ainsi, dans les deux lignes <code>(*)</code> et <code>(**)</code>, la valeur de <code>this.__proto__</code> est exactement la même : <code>rabbit</code>. Ils appellent tous deux <code>rabbit.eat</code> sans remonter la chaîne, dans une boucle infinie.</p>
+<p>Voici l'image de ce qui se passe :</p>
+<p><img src="a/class-inheritance/this-super-loop.svg" alt=""></p>
+<ol>
+<li>
+<p>Dans <code>longEar.eat()</code>, la ligne <code>(**)</code> appelle <code>rabbit.eat</code> et lui fournit <code>this = longEar</code>.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// dans longEar.eat() nous avons this = longEar</span>
+<span class="hljs-variable language_">this</span>.<span class="hljs-property">__proto__</span>.<span class="hljs-property">eat</span>.<span class="hljs-title function_">call</span>(<span class="hljs-variable language_">this</span>) <span class="hljs-comment">// (**)</span>
+<span class="hljs-comment">// devient</span>
+longEar.<span class="hljs-property">__proto__</span>.<span class="hljs-property">eat</span>.<span class="hljs-title function_">call</span>(<span class="hljs-variable language_">this</span>)
+<span class="hljs-comment">// à savoir</span>
+rabbit.<span class="hljs-property">eat</span>.<span class="hljs-title function_">call</span>(<span class="hljs-variable language_">this</span>);</code></pre></div>
+</li>
+<li>
+<p>Ensuite, dans la ligne <code>(*)</code> de <code>rabbit.eat</code>, nous aimerions passer l'appel encore plus haut dans la chaîne, mais <code>this = longEar</code>, donc <code>this.__proto__.eat</code> est encore <code>rabbit.eat</code> !</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// dans rabbit.eat() nous avons aussi this = longEar</span>
+<span class="hljs-variable language_">this</span>.<span class="hljs-property">__proto__</span>.<span class="hljs-property">eat</span>.<span class="hljs-title function_">call</span>(<span class="hljs-variable language_">this</span>) <span class="hljs-comment">// (*)</span>
+<span class="hljs-comment">// devient</span>
+longEar.<span class="hljs-property">__proto__</span>.<span class="hljs-property">eat</span>.<span class="hljs-title function_">call</span>(<span class="hljs-variable language_">this</span>)
+<span class="hljs-comment">// ou (encore)</span>
+rabbit.<span class="hljs-property">eat</span>.<span class="hljs-title function_">call</span>(<span class="hljs-variable language_">this</span>);</code></pre></div>
+</li>
+<li>
+<p>...Donc <code>rabbit.eat</code> s’appelle lui-même dans une boucle infinie, car il ne peut pas monter plus loin.</p>
+</li>
+</ol>
+<p>Le problème ne peut pas être résolu en utilisant seulement <code>this</code>.</p>
+<h3 id="homeobject"><code>[[HomeObject]]</code></h3>
+<p>Pour fournir la solution, JavaScript ajoute une propriété interne spéciale supplémentaire pour les fonctions : <code>[[HomeObject]]</code>.</p>
+<p>Lorsqu'une fonction est spécifiée en tant que méthode de classe ou d'objet, sa propriété <code>[[HomeObject]]</code> devient cet objet.</p>
+<p>Ensuite, <code>super</code> l'utilise pour résoudre le prototype parent et ses méthodes.</p>
+<p>Voyons comment cela fonctionne, d'abord avec les objets simples :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Animal&quot;</span>,
+  <span class="hljs-title function_">eat</span>(<span class="hljs-params"></span>) {         <span class="hljs-comment">// animal.eat.[[HomeObject]] == animal</span>
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.name}</span> eats.`</span>);
+  }
+};
+
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">__proto__</span>: animal,
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Rabbit&quot;</span>,
+  <span class="hljs-title function_">eat</span>(<span class="hljs-params"></span>) {         <span class="hljs-comment">// rabbit.eat.[[HomeObject]] == rabbit</span>
+    <span class="hljs-variable language_">super</span>.<span class="hljs-title function_">eat</span>();
+  }
+};
+
+<span class="hljs-keyword">let</span> longEar = {
+  <span class="hljs-attr">__proto__</span>: rabbit,
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Long Ear&quot;</span>,
+  <span class="hljs-title function_">eat</span>(<span class="hljs-params"></span>) {         <span class="hljs-comment">// longEar.eat.[[HomeObject]] == longEar</span>
+    <span class="hljs-variable language_">super</span>.<span class="hljs-title function_">eat</span>();
+  }
+};
+
+<mark><span class="hljs-comment">// fonctionne correctement</span>
+longEar.<span class="hljs-title function_">eat</span>();  <span class="hljs-comment">// Long Ear eats.</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Cela fonctionne comme prévu, en raison de la mécanique <code>[[HomeObject]]</code>. Une méthode, telle que <code>longEar.eat</code>, connaît son <code>[[HomeObject]]</code> et prend la méthode parente de son prototype. Sans aucune utilisation de <code>this</code>.</p>
+<h3 id="les-methodes-ne-sont-pas-libres">Les méthodes ne sont pas &quot;libres&quot;</h3>
+<p>Comme nous l'avons vu précédemment, les fonctions sont généralement &quot;libres&quot; et ne sont pas liées à des objets en JavaScript. Ils peuvent donc être copiés entre des objets et appelés avec un autre <code>this</code>.</p>
+<p>L'existence même de <code>[[HomeObject]]</code> viole ce principe, car les méthodes se souviennent de leurs objets. <code>[[HomeObject]]</code> ne peut pas être changé, ce lien est donc permanent.</p>
+<p>Le seul endroit dans le langage où <code>[[HomeObject]]</code> est utilisé est <code>super</code>. Donc, si une méthode n'utilise pas <code>super</code>, on peut toujours la considérer comme libre et la copier entre les objets. Mais avec <code>super</code>, les choses peuvent mal tourner.</p>
+<p>Voici la démo d'un mauvais résultat de <code>super</code> après la copie :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-title function_">sayHi</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`I&#x27;m an animal`</span>);
+  }
+};
+
+<span class="hljs-comment">// rabbit hérite de animal</span>
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">__proto__</span>: animal,
+  <span class="hljs-title function_">sayHi</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">super</span>.<span class="hljs-title function_">sayHi</span>();
+  }
+};
+
+<span class="hljs-keyword">let</span> plant = {
+  <span class="hljs-title function_">sayHi</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;I&#x27;m a plant&quot;</span>);
+  }
+};
+
+<span class="hljs-comment">// tree hérite de plant</span>
+<span class="hljs-keyword">let</span> tree = {
+  <span class="hljs-attr">__proto__</span>: plant,
+<mark>  <span class="hljs-attr">sayHi</span>: rabbit.<span class="hljs-property">sayHi</span> <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+};
+
+<mark>tree.<span class="hljs-title function_">sayHi</span>();  <span class="hljs-comment">// I&#x27;m an animal (?!?)</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Un appel à <code>tree.sayHi()</code> indique &quot;I'm an animal&quot;. Certainement faux.</p>
+<p>La raison est simple :</p>
+<ul>
+<li>Dans la ligne <code>(*)</code>, la méthode <code>tree.sayHi</code> a été copiée à partir de <code>rabbit</code>. Peut-être que nous voulions simplement éviter la duplication de code ?</li>
+<li>Son <code>[[[HomeObject]]</code> est <code>rabbit</code>, comme il a été créé dans <code>rabbit</code>. Il n'y a aucun moyen de changer <code>[[HomeObject]]</code>.</li>
+<li>Le code de <code>tree.sayHi()</code> a <code>super.sayHi()</code> à l'intérieur. Il monte de <code>rabbit</code> et prend la méthode de <code>animal</code>.</li>
+</ul>
+<p>Voici le schéma de ce qui se passe :</p>
+<p><img src="a/class-inheritance/super-homeobject-wrong.svg" alt=""></p>
+<h3 id="methodes-pas-des-proprietes-de-fonction">Méthodes, pas des propriétés de fonction</h3>
+<p><code>[[HomeObject]]</code> est défini pour les méthodes à la fois dans les classes et dans les objets simples. Mais pour les objets, les méthodes doivent être spécifiées exactement comme <code>method()</code>, pas comme <code>&quot;method: function()&quot;</code>.</p>
+<p>La différence peut être non essentielle pour nous, mais c'est important pour JavaScript.</p>
+<p>Dans l'exemple ci-dessous, une syntaxe non-méthode est utilisée pour la comparaison. La propriété <code>[[HomeObject]]</code> n'est pas définie et l'héritage ne fonctionne pas :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-attr">eat</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) { <span class="hljs-comment">// écrire intentionnellement comme ceci au lieu de eat() {...</span>
+    <span class="hljs-comment">// ...</span>
+  }
+};
+
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">__proto__</span>: animal,
+  <span class="hljs-attr">eat</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">super</span>.<span class="hljs-title function_">eat</span>();
+  }
+};
+
+<mark>rabbit.<span class="hljs-title function_">eat</span>();  <span class="hljs-comment">// Error calling super (parce qu&#x27;il n&#x27;y a pas de [[HomeObject]])</span></mark><span class="hljs-comment"></span></code></pre></div>
+<h2 id="resume">Résumé</h2>
+<ol>
+<li>Pour étendre une classe : <code>class Child extends Parent</code> :
+<ul>
+<li>Cela signifie que <code>Child.prototype.__proto__</code> sera <code>Parent.prototype</code>, donc les méthodes sont héritées.</li>
+</ul>
+</li>
+<li>Lors du remplacement d'un constructeur :
+<ul>
+<li>Nous devons appeler le constructeur parent en tant que <code>super()</code> dans le constructeur <code>Child</code> avant d'utiliser <code>this</code>.</li>
+</ul>
+</li>
+<li>Lors du remplacement d'une autre méthode :
+<ul>
+<li>Nous pouvons utiliser <code>super.method()</code> dans une méthode <code>Child</code> pour appeler la méthode <code>Parent</code>.</li>
+</ul>
+</li>
+<li>Internes :
+<ul>
+<li>Les méthodes se souviennent de leur classe/objet dans la propriété interne <code>[[HomeObject]]</code>. C'est ainsi que <code>super</code> résout les méthodes parent.</li>
+<li>Il n'est donc pas prudent de copier une méthode avec <code>super</code> d'un objet à un autre.</li>
+</ul>
+</li>
+</ol>
+<p>Également :</p>
+<ul>
+<li>Les fonctions fléchées n'ont pas leurs propre <code>this</code> ou <code>super</code>, elles s'adaptent donc de manière transparente au contexte environnant.</li>
+</ul>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-class-constructor-error"><div class="task-h"><h3><a href="#task-class-constructor-error">Erreur lors de la création d'une instance</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Voici le code avec <code>Rabbit</code> étendant <code>Animal</code>.</p>
+<p>Malheureusement, des objets <code>Rabbit</code> ne peuvent pas être créés. Qu'est-ce qui ne va pas ? Répare-le.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Animal</span> {
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> = name;
+  }
+
+}
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Rabbit</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Animal</span> {
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> = name;
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">created</span> = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+  }
+}
+
+<mark><span class="hljs-keyword">let</span> rabbit = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rabbit</span>(<span class="hljs-string">&quot;White Rabbit&quot;</span>); <span class="hljs-comment">// Error: this is not defined</span></mark><span class="hljs-comment"></span>
+<span class="hljs-title function_">alert</span>(rabbit.<span class="hljs-property">name</span>);</code></pre></div>
+<details class="solution"><summary>Solution</summary><p>C'est parce que le constructeur de l'enfant doit appeler <code>super()</code>.</p>
+<p>Voici le code corrigé:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Animal</span> {
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> = name;
+  }
+
+}
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Rabbit</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Animal</span> {
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name</span>) {  
+<mark>    <span class="hljs-variable language_">super</span>(name);</mark>
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">created</span> = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+  }
+}
+
+<mark><span class="hljs-keyword">let</span> rabbit = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Rabbit</span>(<span class="hljs-string">&quot;White Rabbit&quot;</span>); <span class="hljs-comment">// OK maintenant</span></mark><span class="hljs-comment"></span>
+<span class="hljs-title function_">alert</span>(rabbit.<span class="hljs-property">name</span>); <span class="hljs-comment">// White Rabbit</span></code></pre></div>
+</details></div><div class="task" id="task-clock-class-extended"><div class="task-h"><h3><a href="#task-clock-class-extended">Horloge étendue</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Nous avons une classe <code>Clock</code>. À partir de maintenant, il affiche l'heure à chaque seconde.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Clock</span> {
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">{ template }</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">template</span> = template;
+  }
+
+  <span class="hljs-title function_">render</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+
+    <span class="hljs-keyword">let</span> hours = date.<span class="hljs-title function_">getHours</span>();
+    <span class="hljs-keyword">if</span> (hours &lt; <span class="hljs-number">10</span>) hours = <span class="hljs-string">&#x27;0&#x27;</span> + hours;
+
+    <span class="hljs-keyword">let</span> mins = date.<span class="hljs-title function_">getMinutes</span>();
+    <span class="hljs-keyword">if</span> (mins &lt; <span class="hljs-number">10</span>) mins = <span class="hljs-string">&#x27;0&#x27;</span> + mins;
+
+    <span class="hljs-keyword">let</span> secs = date.<span class="hljs-title function_">getSeconds</span>();
+    <span class="hljs-keyword">if</span> (secs &lt; <span class="hljs-number">10</span>) secs = <span class="hljs-string">&#x27;0&#x27;</span> + secs;
+
+    <span class="hljs-keyword">let</span> output = <span class="hljs-variable language_">this</span>.<span class="hljs-property">template</span>
+      .<span class="hljs-title function_">replace</span>(<span class="hljs-string">&#x27;h&#x27;</span>, hours)
+      .<span class="hljs-title function_">replace</span>(<span class="hljs-string">&#x27;m&#x27;</span>, mins)
+      .<span class="hljs-title function_">replace</span>(<span class="hljs-string">&#x27;s&#x27;</span>, secs);
+
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(output);
+  }
+
+  <span class="hljs-title function_">stop</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-built_in">clearInterval</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">timer</span>);
+  }
+
+  <span class="hljs-title function_">start</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">render</span>();
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">timer</span> = <span class="hljs-built_in">setInterval</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">render</span>(), <span class="hljs-number">1000</span>);
+  }
+}</code></pre></div>
+
+<p>Créez une nouvelle classe <code>ExtendedClock</code> qui hérite de <code>Clock</code> et ajoute le paramètre <code>precision</code> - le nombre de <code>ms</code> entre &quot;ticks&quot;. Devrait être <code>1000</code> (1 seconde) par défaut.</p>
+<ul>
+<li>Votre code devrait être dans le fichier <code>extended-clock.js</code></li>
+<li>Ne modifiez pas le fichier <code>clock.js</code> d'origine. Étendez-le.</li>
+</ul>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">ExtendedClock</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">Clock</span> {
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">options</span>) {
+    <span class="hljs-variable language_">super</span>(options);
+    <span class="hljs-keyword">let</span> { precision = <span class="hljs-number">1000</span> } = options;
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">precision</span> = precision;
+  }
+
+  <span class="hljs-title function_">start</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">render</span>();
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">timer</span> = <span class="hljs-built_in">setInterval</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">render</span>(), <span class="hljs-variable language_">this</span>.<span class="hljs-property">precision</span>);
+  }
+};</code></pre></div>
+
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="class.html" rel="prev"><small>← Précédent</small><span>Syntaxe de base de la Classe</span></a><a class="next" href="static-properties-methods.html" rel="next"><small>Suivant →</small><span>Propriétés et méthodes statiques</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/class-inheritance" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Héritage prototypal — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details open><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html" class="current"><span class="num">8.1</span><span>Héritage prototypal</span></a><ul class="toc"><li><a href="#prototype">[[Prototype]]</a></li><li><a href="#l-ecriture-n-utilise-pas-de-prototype">L'écriture n'utilise pas de prototype</a></li><li><a href="#la-valeur-de-this">La valeur de &quot;this&quot;</a></li><li><a href="#la-boucle-for-in">La boucle for..in</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="prototypes.html">Prototypes, héritage</a></nav>
+<h1>Héritage prototypal</h1>
+<p>En programmation, nous voulons souvent prendre quelque chose et l’étendre.</p>
+<p>Par exemple, nous avons un objet <code>user</code> avec ses propriétés et méthodes et souhaitons en faire des variantes <code>admin</code> et <code>guest</code> légèrement modifiées. Nous aimerions réutiliser ce que nous avons dans <code>user</code>, et non pas copier/réimplémenter ses méthodes, mais simplement créer un nouvel objet par-dessus.</p>
+<p><em>L'héritage prototypal</em> est une fonctionnalité de langage qui aide à cela.</p>
+<h2 id="prototype">[[Prototype]]</h2>
+<p>En JavaScript, les objets ont une propriété cachée spéciale <code>[[Prototype]]</code> (comme indiqué dans la spécification), qui est soit <code>null</code> ou fait référence à un autre objet. Cet objet s'appelle &quot;un prototype&quot; :</p>
+<p><img src="a/prototype-inheritance/object-prototype-empty.svg" alt="prototype"></p>
+<p>Lorsque nous lisons une propriété depuis <code>object</code>, et qu'elle est manquante, JavaScript la prend automatiquement du prototype. En programmation, une telle chose est appelée &quot;héritage prototypal&quot;. Et bientôt, nous étudierons de nombreux exemples d'un tel héritage, ainsi que des fonctionnalités de langage plus cool qui en découlent.</p>
+<p>La propriété <code>[[Prototype]]</code> est interne et cachée, mais il y a plusieurs façons de la définir.</p>
+<p>L'un d'eux est d'utiliser le nom spécial <code>__proto__</code>, comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-attr">eats</span>: <span class="hljs-literal">true</span>
+};
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">jumps</span>: <span class="hljs-literal">true</span>
+};
+
+<mark>rabbit.<span class="hljs-property">__proto__</span> = animal; <span class="hljs-comment">// sets rabbit.[[Prototype]] = animal</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Si nous recherchons une propriété dans <code>rabbit</code>, et qu'elle en manque, JavaScript la prend automatiquement à partir de <code>animal</code>.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-attr">eats</span>: <span class="hljs-literal">true</span>
+};
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">jumps</span>: <span class="hljs-literal">true</span>
+};
+
+<mark>rabbit.<span class="hljs-property">__proto__</span> = animal; <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+
+<span class="hljs-comment">// nous pouvons maintenant trouver les deux propriétés dans rabbit :</span>
+<mark><span class="hljs-title function_">alert</span>( rabbit.<span class="hljs-property">eats</span> ); <span class="hljs-comment">// true (**)</span></mark><span class="hljs-comment"></span>
+<span class="hljs-title function_">alert</span>( rabbit.<span class="hljs-property">jumps</span> ); <span class="hljs-comment">// true</span></code></pre></div>
+<p>Ici, la ligne <code>(*)</code> définit <code>animal</code> comme le prototype de <code>lapin</code>.</p>
+<p>Ensuite, lorsque <code>alert</code> essaie de lire la propriété <code>rabbit.eats</code> <code>(**)</code>, ce n'est pas dans <code>rabbit</code>, donc JavaScript suit la référence <code>[[Prototype]]</code> et la trouve dans <code>animal</code> (regarde de bas en haut) :</p>
+<p><img src="a/prototype-inheritance/proto-animal-rabbit.svg" alt=""></p>
+<p>Ici, nous pouvons dire que &quot;<code>animal</code> est le prototype de <code>rabbit</code>&quot; ou que &quot;<code>rabit</code> hérite de manière prototypal de <code>animal</code>&quot;.</p>
+<p>Donc, si <code>animal</code> a beaucoup de propriétés et de méthodes utiles, elles deviennent automatiquement disponibles dans <code>rabbit</code>. De telles propriétés sont appelées &quot;héritées&quot;.</p>
+<p>Si nous avons une méthode dans <code>animal</code>, elle peut être appelée sur <code>rabbit</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-attr">eats</span>: <span class="hljs-literal">true</span>,
+<mark>  <span class="hljs-title function_">walk</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Animal walk&quot;</span>);
+  }</mark>
+};
+
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">jumps</span>: <span class="hljs-literal">true</span>,
+  <span class="hljs-attr">__proto__</span>: animal
+};
+
+<span class="hljs-comment">// walk est prise à partir du prototype</span>
+<mark>rabbit.<span class="hljs-title function_">walk</span>(); <span class="hljs-comment">// Animal walk</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>La méthode est automatiquement prise à partir du prototype, comme ceci :</p>
+<p><img src="a/prototype-inheritance/proto-animal-rabbit-walk.svg" alt=""></p>
+<p>La chaîne de prototypes peut être plus longue :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-attr">eats</span>: <span class="hljs-literal">true</span>,
+  <span class="hljs-title function_">walk</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Animal walk&quot;</span>);
+  }
+};
+
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">jumps</span>: <span class="hljs-literal">true</span>,
+<mark>  <span class="hljs-attr">__proto__</span>: animal</mark>
+};
+
+<span class="hljs-keyword">let</span> longEar = {
+  <span class="hljs-attr">earLength</span>: <span class="hljs-number">10</span>,
+<mark>  <span class="hljs-attr">__proto__</span>: rabbit</mark>
+};
+
+<span class="hljs-comment">// walk est prise à partir de la chaîne de prototype</span>
+longEar.<span class="hljs-title function_">walk</span>(); <span class="hljs-comment">// Animal walk</span>
+<span class="hljs-title function_">alert</span>(longEar.<span class="hljs-property">jumps</span>); <span class="hljs-comment">// true (de rabbit)</span></code></pre></div>
+<p><img src="a/prototype-inheritance/proto-animal-rabbit-chain.svg" alt=""></p>
+<p>Maintenant, si nous lisons quelque chose de <code>longEar</code>, et qu'il est manquant, JavaScript le recherchera dans <code>rabbit</code>, puis dans <code>animal</code>.</p>
+<p>Il n'y a que deux limitations :</p>
+<ol>
+<li>Les références ne peuvent pas tourner en rond. JavaScript va générer une erreur si nous essayons d'assigner <code>__proto__</code> dans un cercle.</li>
+<li>La valeur de <code>__proto__</code> peut être un objet ou <code>null</code>. Les autres types sont ignorés.</li>
+</ol>
+<p>Cela peut aussi être évident, mais quand même : il ne peut y avoir qu'un seul <code>[[Prototype]]</code>. Un objet ne peut pas hériter de deux autres.</p>
+<div class="note smart"><div class="note-h"><code>__proto__</code> est un getter/setter historique pour [[Prototype]]`</div><p>C'est une erreur courante des développeurs novices de ne pas connaître la différence entre les deux.</p>
+<p>Veuillez noter que <code>__proto__</code> n'est <em>pas la même</em> que la propriété interne <code>[[Prototype]]</code>. C'est un getter/setter pour <code>[[Prototype]]</code>. Plus tard, nous verrons des situations où cela compte, pour l'instant gardons cela à l'esprit, alors que nous construisons notre compréhension du langage JavaScript.</p>
+<p>La propriété <code>__proto__</code> est un peu obsolète. Elle existe pour des raisons historiques, le JavaScript moderne suggère que nous devrions utiliser les fonctions <code>Object.getPrototypeOf/Object.setPrototypeOf</code> à la place pour obtenir/définir le prototype. Nous aborderons également ces fonctions plus tard.</p>
+<p>Selon la spécification, <code>__proto__</code> ne doit être pris en charge que par les navigateurs. En fait cependant, tous les environnements, y compris côté serveur, prennent en charge <code>__proto__</code>, donc nous sommes assez sûrs de l'utiliser.</p>
+<p>Comme la notation <code>__proto__</code> est un peu plus évidente, nous l'utilisons dans les exemples.</p>
+</div>
+<h2 id="l-ecriture-n-utilise-pas-de-prototype">L'écriture n'utilise pas de prototype</h2>
+<p>Le prototype n'est utilisé que pour la lecture des propriétés.</p>
+<p>Les opérations d'écriture/suppression fonctionnent directement avec l'objet.</p>
+<p>Dans l'exemple ci-dessous, nous affectons sa propre méthode <code>walk</code> à <code>rabbit</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-attr">eats</span>: <span class="hljs-literal">true</span>,
+  <span class="hljs-title function_">walk</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-comment">/* cette méthode ne sera pas utilisée par rabbit */</span>
+  }
+};
+
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">__proto__</span>: animal
+};
+
+<mark>rabbit.<span class="hljs-property">walk</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Rabbit! Bounce-bounce!&quot;</span>);
+};</mark>
+
+rabbit.<span class="hljs-title function_">walk</span>(); <span class="hljs-comment">// Rabbit! Bounce-bounce!</span></code></pre></div>
+<p>A partir de maintenant, l'appel <code>rabbit.walk()</code> trouve la méthode immédiatement dans l'objet et l'exécute, sans utiliser le prototype :</p>
+<p><img src="a/prototype-inheritance/proto-animal-rabbit-walk-2.svg" alt=""></p>
+<p>Les propriétés d'accesseur constituent une exception, car l'affectation est gérée par une fonction mutateur. Donc, écrire dans une telle propriété revient en fait à appeler une fonction.</p>
+<p>Pour cette raison, <code>admin.fullName</code> fonctionne correctement dans le code ci-dessous :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">surname</span>: <span class="hljs-string">&quot;Smith&quot;</span>,
+
+  <span class="hljs-keyword">set</span> <span class="hljs-title function_">fullName</span>(<span class="hljs-params">value</span>) {
+    [<span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span>, <span class="hljs-variable language_">this</span>.<span class="hljs-property">surname</span>] = value.<span class="hljs-title function_">split</span>(<span class="hljs-string">&quot; &quot;</span>);
+  },
+
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">fullName</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.name}</span> <span class="hljs-subst">${<span class="hljs-variable language_">this</span>.surname}</span>`</span>;
+  }
+};
+
+<span class="hljs-keyword">let</span> admin = {
+  <span class="hljs-attr">__proto__</span>: user,
+  <span class="hljs-attr">isAdmin</span>: <span class="hljs-literal">true</span>
+};
+
+<span class="hljs-title function_">alert</span>(admin.<span class="hljs-property">fullName</span>); <span class="hljs-comment">// John Smith (*)</span>
+
+<span class="hljs-comment">// le mutateur se déclanche !</span>
+admin.<span class="hljs-property">fullName</span> = <span class="hljs-string">&quot;Alice Cooper&quot;</span>; <span class="hljs-comment">// (**)</span>
+
+<span class="hljs-title function_">alert</span>(admin.<span class="hljs-property">fullName</span>); <span class="hljs-comment">// Alice Cooper, l&#x27;état de admin est modifié</span>
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-property">fullName</span>); <span class="hljs-comment">// John Smith, l&#x27;état de user est protégé</span></code></pre></div>
+<p>Ici dans la ligne <code>(*)</code> la propriété <code>admin.fullName</code> a un accesseur dans le prototype <code>user</code>, il est donc appelé. Et dans la ligne <code>(**)</code> la propriété a un mutateur dans le prototype, il est donc appelé.</p>
+<h2 id="la-valeur-de-this">La valeur de &quot;this&quot;</h2>
+<p>Une question intéressante peut se poser dans l'exemple ci-dessus : quelle est la valeur de <code>this</code> dans <code>set fullName(value)</code> ? Où sont écrites les propriétés <code>this.name</code> et <code>this.surname</code> : dans <code>user</code> ou <code>admin</code> ?</p>
+<p>La réponse est simple : <code>this</code> n'est pas du tout affecté par les prototypes.</p>
+<p><strong>Peu importe où la méthode est trouvée : dans un objet ou son prototype. Dans un appel de méthode, <code>this</code> est toujours l'objet avant le point.</strong></p>
+<p>Ainsi, l'appel du groupe <code>admin.fullName=</code> utilise <code>admin</code> comme <code>this</code>, pas <code>user</code>.</p>
+<p>C'est en fait une chose très importante, car nous pouvons avoir un gros objet avec de nombreuses méthodes et en hériter. Ensuite, les objets hérités peuvent exécuter ces méthodes héritées, ils ne modifieront que leurs propres états, pas l'état du gros objet.</p>
+<p>Par exemple, ici <code>animal</code> représente un &quot;stockage de méthode&quot; et <code>rabbit</code> en fait usage.</p>
+<p>L'appel <code>rabbit.sleep()</code> définit <code>this.isSleeping</code> sur l'objet <code>rabbit</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// animal a des méthodes</span>
+<span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-title function_">walk</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">if</span> (!<span class="hljs-variable language_">this</span>.<span class="hljs-property">isSleeping</span>) {
+      <span class="hljs-title function_">alert</span>(<span class="hljs-string">`I walk`</span>);
+    }
+  },
+  <span class="hljs-title function_">sleep</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">isSleeping</span> = <span class="hljs-literal">true</span>;
+  }
+};
+
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;White Rabbit&quot;</span>,
+  <span class="hljs-attr">__proto__</span>: animal
+};
+
+<span class="hljs-comment">// modifie rabbit.isSleeping</span>
+rabbit.<span class="hljs-title function_">sleep</span>();
+
+<span class="hljs-title function_">alert</span>(rabbit.<span class="hljs-property">isSleeping</span>); <span class="hljs-comment">// true</span>
+<span class="hljs-title function_">alert</span>(animal.<span class="hljs-property">isSleeping</span>); <span class="hljs-comment">// undefined (aucune propriété de ce type dans le prototype)</span></code></pre></div>
+<p>L'image résultante :</p>
+<p><img src="a/prototype-inheritance/proto-animal-rabbit-walk-3.svg" alt=""></p>
+<p>Si nous avions d'autres objets tels que <code>bird</code>, <code>snake</code> etc. héritant de <code>animal</code>, ils auraient également accès aux méthodes de <code>animal</code>. Mais <code>this</code> dans chaque appel de méthode serait l'objet correspondant, évalué au moment de l'appel (avant le point), et non <code>animal</code>. Ainsi, lorsque nous écrivons des données dans <code>this</code>, elles sont stockées dans ces objets.</p>
+<p>En conséquence, les méthodes sont partagées, mais pas l'état d'objet.</p>
+<h2 id="la-boucle-for-in">La boucle for..in</h2>
+<p>La boucle <code>for..in</code> itère aussi sur les propriétés héritées.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-attr">eats</span>: <span class="hljs-literal">true</span>
+};
+
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">jumps</span>: <span class="hljs-literal">true</span>,
+  <span class="hljs-attr">__proto__</span>: animal
+};
+
+<mark><span class="hljs-comment">// Object.keys ne renvoie que ses propres clés</span>
+<span class="hljs-title function_">alert</span>(<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">keys</span>(rabbit)); <span class="hljs-comment">// jumps</span></mark><span class="hljs-comment"></span>
+
+<mark><span class="hljs-comment">// for..in boucle sur les clés propres et héritées</span>
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> prop <span class="hljs-keyword">in</span> rabbit) <span class="hljs-title function_">alert</span>(prop); <span class="hljs-comment">// jumps, puis eats</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Si ce n'est pas ce que nous voulons et que nous aimerions exclure les propriétés héritées, il existe une méthode intégrée <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/hasOwnProperty" target="_blank" rel="noopener">obj.hasOwnProperty(key)</a> : elle renvoie <code>true</code> si <code>obj</code> a sa propre propriété (non héritée) nommée <code>key</code>.</p>
+<p>Nous pouvons donc filtrer les propriétés héritées (ou faire autre chose avec elles) :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-attr">eats</span>: <span class="hljs-literal">true</span>
+};
+
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">jumps</span>: <span class="hljs-literal">true</span>,
+  <span class="hljs-attr">__proto__</span>: animal
+};
+
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> prop <span class="hljs-keyword">in</span> rabbit) {
+  <span class="hljs-keyword">let</span> isOwn = rabbit.<span class="hljs-title function_">hasOwnProperty</span>(prop);
+
+  <span class="hljs-keyword">if</span> (isOwn) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Our: <span class="hljs-subst">${prop}</span>`</span>); <span class="hljs-comment">// Our : jumps</span>
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Inherited: <span class="hljs-subst">${prop}</span>`</span>); <span class="hljs-comment">// Inherited: eats</span>
+  }
+}</code></pre></div>
+<p>Nous avons ici la chaîne d'héritage suivante : <code>rabbit</code> hérite de <code>animal</code>, qui lui hérite de <code>Object.prototype</code> (car <code>animal</code> est un objet littéral <code>{...}</code>, donc c'est par défaut), puis <code>null</code> au-dessus :</p>
+<p><img src="a/prototype-inheritance/rabbit-animal-object.svg" alt=""></p>
+<p>Remarque, il y a une chose amusante. D'où vient la méthode <code>rabbit.hasOwnProperty</code> ? Nous ne l'avons pas défini. En regardant la chaîne, nous pouvons voir que la méthode est fournie par <code>Object.prototype.hasOwnProperty</code>. En d'autres termes, c'est hérité.</p>
+<p>...Mais pourquoi <code>hasOwnProperty</code> n'apparaît pas dans la boucle <code>for..in</code>, comme <code>eats</code> et <code>jumps</code>, s'il répertorie toutes les propriétés héritées.</p>
+<p>La réponse est simple : ce n'est pas énumérable. Comme toutes les autres propriétés de <code>Object.prototype</code>, il possède l'attribut <code>enumerable: false</code>. C'est pourquoi ils ne sont pas répertoriés. Et <code>for..in</code> ne répertorie que les propriétés énumérables. C'est pourquoi elle et le reste des propriétés de <code>Object.prototype</code> ne sont pas listés.</p>
+<div class="note smart"><div class="note-h">Presque toutes les autres méthodes d'obtention de clé/valeur ignorent les propriétés héritées</div><p>Presque toutes les autres méthodes d'obtention de clé/valeur, telles que <code>Object.keys</code>, <code>Object.values</code> et ainsi de suite ignorent les propriétés héritées.</p>
+<p>Elles ne fonctionnent que sur l'objet lui-même. Les propriétés du prototype ne sont <em>pas</em> prises en compte.</p>
+</div>
+<h2 id="resume">Résumé</h2>
+<ul>
+<li>En JavaScript, tous les objets ont une propriété masquée <code>[[Prototype]]</code> qui est soit un autre objet, soit <code>null</code>.</li>
+<li>Nous pouvons utiliser <code>obj.__ proto__</code> pour y accéder (un accesseur/mutateur historique, il existe d'autres moyens, à couvrir bientôt).</li>
+<li>L'objet référencé par <code>[[Prototype]]</code> s'appelle un &quot;prototype&quot;.</li>
+<li>Si nous voulons lire une propriété de <code>obj</code> ou appeler une méthode, et que celle-ci n'existe pas, alors JavaScript essaye de la trouver dans le prototype.</li>
+<li>Les opérations d'écriture/suppression agissent directement sur l'objet, elles n'utilisent pas le prototype (en supposant qu'il s'agisse d'une propriété de données, et non d'un setter).</li>
+<li>Si nous appelons <code>obj.method()</code>, et que la <code>méthode</code> est extraite du prototype, <code>this</code> fait toujours référence à <code>obj</code>. Les méthodes fonctionnent donc toujours avec l'objet actuel, même si elles sont héritées.</li>
+<li>La boucle <code>for..in</code> parcourt les propriétés propres et héritées. Toutes les autres méthodes d'obtention de clé / valeur ne fonctionnent que sur l'objet lui-même.</li>
+</ul>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-property-after-delete"><div class="task-h"><h3><a href="#task-property-after-delete">Travailler avec prototype</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Voici le code qui crée une paire d'objets, puis les modifie.</p>
+<p>Quelles sont les valeurs affichées dans le processus ?</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-attr">jumps</span>: <span class="hljs-literal">null</span>
+};
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">__proto__</span>: animal,
+  <span class="hljs-attr">jumps</span>: <span class="hljs-literal">true</span>
+};
+
+<span class="hljs-title function_">alert</span>( rabbit.<span class="hljs-property">jumps</span> ); <span class="hljs-comment">// ? (1)</span>
+
+<span class="hljs-keyword">delete</span> rabbit.<span class="hljs-property">jumps</span>;
+
+<span class="hljs-title function_">alert</span>( rabbit.<span class="hljs-property">jumps</span> ); <span class="hljs-comment">// ? (2)</span>
+
+<span class="hljs-keyword">delete</span> animal.<span class="hljs-property">jumps</span>;
+
+<span class="hljs-title function_">alert</span>( rabbit.<span class="hljs-property">jumps</span> ); <span class="hljs-comment">// ? (3)</span></code></pre></div>
+<p>Il devrait y avoir 3 réponses.</p>
+<details class="solution"><summary>Solution</summary><ol>
+<li><code>true</code>, tiré de <code>rabbit</code>.</li>
+<li><code>null</code>, tiré de <code>animal</code>.</li>
+<li><code>undefined</code>, il n'y a plus une telle propriété.</li>
+</ol>
+</details></div><div class="task" id="task-search-algorithm"><div class="task-h"><h3><a href="#task-search-algorithm">Algorithme de recherche</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>La tâche comporte deux parties.</p>
+<p>Étant donné les objets suivants :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> head = {
+  <span class="hljs-attr">glasses</span>: <span class="hljs-number">1</span>
+};
+
+<span class="hljs-keyword">let</span> table = {
+  <span class="hljs-attr">pen</span>: <span class="hljs-number">3</span>
+};
+
+<span class="hljs-keyword">let</span> bed = {
+  <span class="hljs-attr">sheet</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">pillow</span>: <span class="hljs-number">2</span>
+};
+
+<span class="hljs-keyword">let</span> pockets = {
+  <span class="hljs-attr">money</span>: <span class="hljs-number">2000</span>
+};</code></pre></div>
+<ol>
+<li>Utilisez <code>__proto__</code> pour attribuer des prototypes de manière à ce que toute recherche de propriété suive le chemin:<code>pockets</code> -&gt; <code>bed</code> -&gt; <code>table</code> -&gt; <code>head</code>. Par exemple, <code>pocket.pen</code> devrait être <code>3</code> (trouvé dans <code>table</code>), et <code>bed.glasses</code> devrait être <code>1</code> (trouvé dans <code>head</code>).</li>
+<li>Répondez à la question: est-il plus rapide d’obtenir <code>glasses</code> en tant que <code>pockets.glasses</code> ou <code>head.glasses</code>? Analyse si nécessaire.</li>
+</ol>
+<details class="solution"><summary>Solution</summary><ol>
+<li>
+<p>Ajoutons <code>__proto__</code>:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> head = {
+  <span class="hljs-attr">glasses</span>: <span class="hljs-number">1</span>
+};
+
+<span class="hljs-keyword">let</span> table = {
+  <span class="hljs-attr">pen</span>: <span class="hljs-number">3</span>,
+  <span class="hljs-attr">__proto__</span>: head
+};
+
+<span class="hljs-keyword">let</span> bed = {
+  <span class="hljs-attr">sheet</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">pillow</span>: <span class="hljs-number">2</span>,
+  <span class="hljs-attr">__proto__</span>: table
+};
+
+<span class="hljs-keyword">let</span> pockets = {
+  <span class="hljs-attr">money</span>: <span class="hljs-number">2000</span>,
+  <span class="hljs-attr">__proto__</span>: bed
+};
+
+<span class="hljs-title function_">alert</span>( pockets.<span class="hljs-property">pen</span> ); <span class="hljs-comment">// 3</span>
+<span class="hljs-title function_">alert</span>( bed.<span class="hljs-property">glasses</span> ); <span class="hljs-comment">// 1</span>
+<span class="hljs-title function_">alert</span>( table.<span class="hljs-property">money</span> ); <span class="hljs-comment">// undefined</span></code></pre></div>
+</li>
+<li>
+<p>Dans les moteurs modernes, en termes de performances, il n’ya pas de différence selon que l’on prend une propriété d’un objet ou de son prototype. Ils se souviennent du lieu où la propriété a été trouvée et le réutilisent à la demande suivante.</p>
+<p>Par exemple, pour <code>pockets.glasses</code> ils se souviennent où ils ont trouvé <code>glasses</code> (dans <code>head</code>), et la prochaine fois rechercheront là. Ils sont également assez intelligents pour mettre à jour les caches internes en cas de changement, de sorte que l'optimisation est sécurisée.</p>
+</li>
+</ol>
+</details></div><div class="task" id="task-proto-and-this"><div class="task-h"><h3><a href="#task-proto-and-this">Où est-ce écrit ?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Nous avons <code>rabbit</code> héritant de <code>animal</code>.</p>
+<p>Si nous appelons <code>rabbit.eat()</code>, quel objet reçoit la propriété <code>full</code>: <code>animal</code> ou <code>rabbit</code>?</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> animal = {
+  <span class="hljs-title function_">eat</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">full</span> = <span class="hljs-literal">true</span>;
+  }
+};
+
+<span class="hljs-keyword">let</span> rabbit = {
+  <span class="hljs-attr">__proto__</span>: animal
+};
+
+rabbit.<span class="hljs-title function_">eat</span>();</code></pre></div>
+<details class="solution"><summary>Solution</summary><p><strong>La réponse: <code>rabbit</code>.</strong></p>
+<p>C'est parce que <code>this</code> est un objet avant le point, donc <code>rabbit.eat()</code> modifie <code>rabbit</code>.</p>
+<p>La recherche et l'exécution de propriétés sont deux choses différentes.</p>
+<p>La méthode <code>rabbit.eat</code> est d'abord trouvée dans le prototype, puis exécutée avec <code>this=rabbit</code>.</p>
+</details></div><div class="task" id="task-hamster-proto"><div class="task-h"><h3><a href="#task-hamster-proto">Pourquoi deux hamsters sont rassasiés ?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Nous avons deux hamsters: <code>speedy</code> et <code>lazy</code> héritant de l'objet général <code>hamster</code>.</p>
+<p>Lorsque nous nourrissons l'un d'eux, l'autre est également rassasié. Pourquoi ? Comment y remédier ?</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> hamster = {
+  <span class="hljs-attr">stomach</span>: [],
+
+  <span class="hljs-title function_">eat</span>(<span class="hljs-params">food</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">stomach</span>.<span class="hljs-title function_">push</span>(food);
+  }
+};
+
+<span class="hljs-keyword">let</span> speedy = {
+  <span class="hljs-attr">__proto__</span>: hamster
+};
+
+<span class="hljs-keyword">let</span> lazy = {
+  <span class="hljs-attr">__proto__</span>: hamster
+};
+
+<span class="hljs-comment">// Celui-ci a trouvé la nourriture</span>
+speedy.<span class="hljs-title function_">eat</span>(<span class="hljs-string">&quot;apple&quot;</span>);
+<span class="hljs-title function_">alert</span>( speedy.<span class="hljs-property">stomach</span> ); <span class="hljs-comment">// apple</span>
+
+<span class="hljs-comment">// Celui-ci l&#x27;a aussi, pourquoi ? Merci de corriger cela.</span>
+<span class="hljs-title function_">alert</span>( lazy.<span class="hljs-property">stomach</span> ); <span class="hljs-comment">// apple</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Examinons attentivement ce qui se passe dans l'appel <code>speedy.eat(&quot;apple&quot;)</code>.</p>
+<ol>
+<li>
+<p>La méthode <code>speedy.eat</code> se trouve dans le prototype (<code>=hamster</code>), puis exécutée avec <code>this=speedy</code> (l'objet avant le point).</p>
+</li>
+<li>
+<p>Ensuite, <code>this.stomach.push()</code> doit trouver la propriété <code>stomach</code> et appeler <code>push</code> dessus. Il cherche <code>stomach</code> dans <code>this</code> (<code>=speedy</code>), mais rien n'est trouvé.</p>
+</li>
+<li>
+<p>Ensuite, il suit la chaîne de prototypes et trouve <code>stomach</code> dans <code>hamster</code>.</p>
+</li>
+<li>
+<p>Ensuite, il appelle <code>push</code> dessus, en ajoutant la nourriture dans <em>stomach du prototype</em>.</p>
+</li>
+</ol>
+<p>Tous les hamsters partagent donc un seul estomac!</p>
+<p>Tant pour <code>lazy.stomach.push(...)</code> et <code>speedy.stomach.push()</code>, la propriété <code>stomach</code> se trouve dans le prototype (comme il est pas dans l'objet lui-même), alors les nouvelles données sont poussé dedans.</p>
+<p>Veuillez noter qu'une telle chose ne se produit pas dans le cas d'une simple affectation <code>this.stomach=</code>:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> hamster = {
+  <span class="hljs-attr">stomach</span>: [],
+
+  <span class="hljs-title function_">eat</span>(<span class="hljs-params">food</span>) {
+<mark>    <span class="hljs-comment">// assigner à this.stomach au lieu de this.stomach.push</span>
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">stomach</span> = [food];</mark>
+  }
+};
+
+<span class="hljs-keyword">let</span> speedy = {
+   <span class="hljs-attr">__proto__</span>: hamster
+};
+
+<span class="hljs-keyword">let</span> lazy = {
+  <span class="hljs-attr">__proto__</span>: hamster
+};
+
+<span class="hljs-comment">// Speedy a trouvé la nourriture</span>
+speedy.<span class="hljs-title function_">eat</span>(<span class="hljs-string">&quot;apple&quot;</span>);
+<span class="hljs-title function_">alert</span>( speedy.<span class="hljs-property">stomach</span> ); <span class="hljs-comment">// apple</span>
+
+<span class="hljs-comment">// L&#x27;estomac de Lazy est vide</span>
+<span class="hljs-title function_">alert</span>( lazy.<span class="hljs-property">stomach</span> ); <span class="hljs-comment">// &lt;rien&gt;</span></code></pre></div>
+<p>Maintenant, tout fonctionne bien, car <code>this.stomach=</code> n'effectue pas de recherche de <code>stomach</code>. La valeur est écrite directement dans l'objet <code>this</code>.</p>
+<p>Nous pouvons également éviter le problème en nous assurant que chaque hamster a son propre stomach :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> hamster = {
+  <span class="hljs-attr">stomach</span>: [],
+
+  <span class="hljs-title function_">eat</span>(<span class="hljs-params">food</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">stomach</span>.<span class="hljs-title function_">push</span>(food);
+  }
+};
+
+<span class="hljs-keyword">let</span> speedy = {
+  <span class="hljs-attr">__proto__</span>: hamster,
+<mark>  <span class="hljs-attr">stomach</span>: []</mark>
+};
+
+<span class="hljs-keyword">let</span> lazy = {
+  <span class="hljs-attr">__proto__</span>: hamster,
+<mark>  <span class="hljs-attr">stomach</span>: []</mark>
+};
+
+<span class="hljs-comment">// Speedy a trouvé la nourriture</span>
+speedy.<span class="hljs-title function_">eat</span>(<span class="hljs-string">&quot;apple&quot;</span>);
+<span class="hljs-title function_">alert</span>( speedy.<span class="hljs-property">stomach</span> ); <span class="hljs-comment">// apple</span>
+
+<span class="hljs-comment">// L&#x27;estomac de Lazy est vide</span>
+<span class="hljs-title function_">alert</span>( lazy.<span class="hljs-property">stomach</span> ); <span class="hljs-comment">// &lt;rien&gt;</span></code></pre></div>
+<p>En tant que solution commune, toutes les propriétés qui décrivent l'état d'un objet particulier, comme <code>stomach</code> ci-dessus, devraient être écrits dans cet objet. Cela empêche de tels problèmes.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="prototypes.html" rel="prev"><small>← Précédent</small><span>Prototypes, héritage</span></a><a class="next" href="function-prototype.html" rel="next"><small>Suivant →</small><span>F.prototype</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/prototype-inheritance" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

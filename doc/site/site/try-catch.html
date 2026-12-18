@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestion des erreurs, &quot;try...catch&quot; — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details open><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html" class="current"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a><ul class="toc"><li><a href="#la-syntaxe-try-catch">La syntaxe &quot;try...catch&quot;</a></li><li><a href="#objet-d-erreur">Objet d'erreur</a></li><li><a href="#omission-facultative-pour-catch">Omission facultative pour &quot;catch&quot;</a></li><li><a href="#l-utilisation-de-try-catch">L'utilisation de &quot;try..catch&quot;</a></li><li><a href="#lever-nos-propres-exceptions">Lever nos propres exceptions</a></li><li><a href="#propager-une-exception">Propager une exception</a></li><li><a href="#try-catch-finally">try...catch...finally</a></li><li><a href="#catch-global">Catch global</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="error-handling.html">La gestion des erreurs</a></nav>
+<h1>Gestion des erreurs, &quot;try...catch&quot;</h1>
+<p>Peu importe notre niveau en programmation, nos scripts comportent parfois des erreurs. Elles peuvent être dues à nos erreurs, à une entrée utilisateur imprévue, à une réponse erronée du serveur et à mille autres raisons.</p>
+<p>Généralement, un script &quot;meurt&quot; (s'arrête immédiatement) en cas d'erreur, en l'affichant dans la console.</p>
+<p>Mais il existe une structure de syntaxe <code>try...catch</code> qui permet au script &quot;d'attraper&quot; les erreurs et, au lieu de mourir en cas de problème, de faire quelque chose de plus raisonnable.</p>
+<h2 id="la-syntaxe-try-catch">La syntaxe &quot;try...catch&quot;</h2>
+<p>La structure <code>try...catch</code> a deux blocs principaux : <code>try</code>, puis <code>catch</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+
+  <span class="hljs-comment">// code...</span>
+
+} <span class="hljs-keyword">catch</span> (err) {
+
+  <span class="hljs-comment">// Gestion des erreurs</span>
+
+}</code></pre></div>
+<p>Cela fonctionne comme ceci :</p>
+<ol>
+<li>Tout d'abord, le code dans <code>try {...}</code> est exécuté.</li>
+<li>S'il n'y a pas eu d'erreur, alors <code>catch(err)</code> est ignoré : l'exécution arrive à la fin de <code>try</code> et continue en ignorant <code>catch</code>.</li>
+<li>Si une erreur survient, alors l'exécution de <code>try</code> est arrêtée et le contrôle se place au début de <code>catch(err)</code>. La variable <code>err</code> (qui peut utiliser n'importe quel nom) contient un objet d'erreur avec des détails sur ce qui s'est passé.</li>
+</ol>
+<p><img src="a/try-catch/try-catch-flow.svg" alt=""></p>
+<p>Donc, une erreur dans le bloc <code>try {...}</code> ne tue pas le script -- nous avons une opportunité de la gérer dans <code>catch</code>.</p>
+<p>Voyons des exemples.</p>
+<ul>
+<li>
+<p>Un exemple sans erreur : affiche <code>alert</code> <code>(1)</code> et <code>(2)</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Start of try runs&#x27;</span>);  <span class="hljs-comment">// </span><mark><span class="hljs-comment">(1) &lt;--</span></mark><span class="hljs-comment"></span>
+
+  <span class="hljs-comment">// ...pas d&#x27;erreur</span>
+
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;End of try runs&#x27;</span>);   <span class="hljs-comment">// </span><mark><span class="hljs-comment">(2) &lt;--</span></mark><span class="hljs-comment"></span>
+
+} <span class="hljs-keyword">catch</span> (err) {
+
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Catch is ignored, because there are no errors&#x27;</span>); <span class="hljs-comment">// (3)</span>
+
+}</code></pre></div>
+</li>
+<li>
+<p>Un exemple avec une erreur : montre <code>(1)</code> et <code>(3)</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Start of try runs&#x27;</span>);  <span class="hljs-comment">// </span><mark><span class="hljs-comment">(1) &lt;--</span></mark><span class="hljs-comment"></span>
+
+<mark>  lalala; <span class="hljs-comment">// error, variable is not defined!</span></mark><span class="hljs-comment"></span>
+
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;End of try (never reached)&#x27;</span>);  <span class="hljs-comment">// (2)</span>
+
+} <span class="hljs-keyword">catch</span> (err) {
+
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Error has occurred!`</span>); <span class="hljs-comment">// </span><mark><span class="hljs-comment">(3) &lt;--</span></mark><span class="hljs-comment"></span>
+
+}</code></pre></div>
+</li>
+</ul>
+<div class="note warn"><div class="note-h"><code>try...catch</code> ne fonctionne que pour les erreurs d'exécution</div><p>Pour que <code>try...catch</code> fonctionne, le code doit être exécutable. En d'autres termes, le code doit être du JavaScript valide.</p>
+<p>Cela ne fonctionnera pas si le code est syntaxiquement incorrect, par exemple, il a des accolades inégalées :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+  {{{{{{{{{{{{
+} <span class="hljs-keyword">catch</span> (err) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;The engine can&#x27;t understand this code, it&#x27;s invalid&quot;</span>);
+}</code></pre></div>
+<p>Le moteur JavaScript lit d'abord le code, puis l'exécute. Les erreurs qui se produisent lors de la phase de lecture sont appelées erreurs &quot;d'analyse&quot; et sont irrécupérables (de l'intérieur de ce code). C'est parce que le moteur ne peut pas comprendre le code.</p>
+<p>Ainsi, <code>try...catch</code> ne peut gérer que les erreurs qui se produisent dans du code valide. De telles erreurs sont appelées &quot;erreurs d'exécution&quot; ou, parfois, &quot;exceptions&quot;.</p>
+</div>
+<div class="note warn"><div class="note-h"><code>try...catch</code> fonctionne de manière synchrone</div><p>Si une exception se produit dans le code &quot;planifié&quot;, comme dans <code>setTimeout</code>, <code>try...catch</code> ne l'attrapera pas :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    noSuchVariable; <span class="hljs-comment">// le script mourra ici</span>
+  }, <span class="hljs-number">1000</span>);
+} <span class="hljs-keyword">catch</span> (err) {
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;won&#x27;t work&quot;</span> );
+}</code></pre></div>
+<p>C’est parce que la fonction elle-même est exécutée ultérieurement, lorsque le moteur a déjà quitté la structure <code>try...catch</code>.</p>
+<p>Pour capturer une exception dans une fonction planifiée, <code>try...catch</code> doit être à l'intérieur de cette fonction :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">try</span> {
+    noSuchVariable; <span class="hljs-comment">// try...catch gère l&#x27;erreur !</span>
+  } <span class="hljs-keyword">catch</span> {
+    <span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;error is caught here!&quot;</span> );
+  }
+}, <span class="hljs-number">1000</span>);</code></pre></div>
+</div>
+<h2 id="objet-d-erreur">Objet d'erreur</h2>
+<p>En cas d'erreur, JavaScript génère un objet contenant les détails à son sujet. L'objet est ensuite passé en argument à <code>catch</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+  <span class="hljs-comment">// ...</span>
+} <span class="hljs-keyword">catch</span>(err) { <span class="hljs-comment">// &lt;-- &quot;l&#x27;objet d&#x27;erreur&quot;, pourrait utiliser un autre mot au lieu de err</span>
+  <span class="hljs-comment">// ...</span>
+}</code></pre></div>
+<p>Pour toutes les erreurs intégrées, l'objet d'erreur a deux propriétés principales :</p>
+<p><code>name</code>
+: Nom de l'erreur. Par exemple, pour une variable non définie, il s'agit de <code>&quot;ReferenceError&quot;</code>.</p>
+<p><code>message</code>
+: Message textuel sur les détails de l'erreur.</p>
+<p>Il existe d'autres propriétés non standard disponibles dans la plupart des environnements. L'un des plus largement utilisés et supportés est :</p>
+<p><code>stack</code>
+: Pile d'exécution en cours : chaîne contenant des informations sur la séquence d'appels imbriqués ayant entraîné l'erreur. Utilisé à des fins de débogage.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+<mark>  lalala; <span class="hljs-comment">// error, variable is not defined!</span></mark><span class="hljs-comment"></span>
+} <span class="hljs-keyword">catch</span> (err) {
+  <span class="hljs-title function_">alert</span>(err.<span class="hljs-property">name</span>); <span class="hljs-comment">// ReferenceError</span>
+  <span class="hljs-title function_">alert</span>(err.<span class="hljs-property">message</span>); <span class="hljs-comment">// lalala is not defined</span>
+  <span class="hljs-title function_">alert</span>(err.<span class="hljs-property">stack</span>); <span class="hljs-comment">// ReferenceError: lalala is not defined at (...call stack)</span>
+
+  <span class="hljs-comment">// Peut aussi montrer une erreur dans son ensemble</span>
+  <span class="hljs-comment">// L&#x27;erreur est convertie en chaîne comme &quot;name: message&quot;</span>
+  <span class="hljs-title function_">alert</span>(err); <span class="hljs-comment">// ReferenceError: lalala is not defined</span>
+}</code></pre></div>
+<h2 id="omission-facultative-pour-catch">Omission facultative pour &quot;catch&quot;</h2>
+<div class="note recent"><div class="note-h">Ajout récent</div><p>Cette fonctionnalité a été ajoutée récemment au langage. Les anciens navigateurs peuvent nécessiter des <a href="polyfills.html">polyfills</a>.</p></div>
+<p>Si nous n'avons pas besoin de détails d'erreur, <code>catch</code> peut l'omettre :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+  <span class="hljs-comment">// ...</span>
+} <span class="hljs-keyword">catch</span> { <span class="hljs-comment">// &lt;-- sans (err)</span>
+  <span class="hljs-comment">// ...</span>
+}</code></pre></div>
+<h2 id="l-utilisation-de-try-catch">L'utilisation de &quot;try..catch&quot;</h2>
+<p>Explorons un cas d'utilisation réel de <code>try...catch</code>.</p>
+<p>Comme nous le savons déjà, JavaScript prend en charge la méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/JSON/parse" target="_blank" rel="noopener">JSON.parse(str)</a> pour lire les valeurs encodées en JSON.</p>
+<p>Il est généralement utilisé pour décoder les données reçues sur le réseau, par le serveur ou par une autre source.</p>
+<p>Nous le recevons et appelons <code>JSON.parse</code> comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> json = <span class="hljs-string">&#x27;{&quot;name&quot;:&quot;John&quot;, &quot;age&quot;: 30}&#x27;</span>; <span class="hljs-comment">// données du serveur</span>
+
+<mark><span class="hljs-keyword">let</span> user = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(json); <span class="hljs-comment">// convertir la représentation textuelle en objet JS</span></mark><span class="hljs-comment"></span>
+
+<span class="hljs-comment">// maintenant, user est un objet avec les propriétés de la chaîne</span>
+<span class="hljs-title function_">alert</span>( user.<span class="hljs-property">name</span> ); <span class="hljs-comment">// John</span>
+<span class="hljs-title function_">alert</span>( user.<span class="hljs-property">age</span> );  <span class="hljs-comment">// 30</span></code></pre></div>
+<p>Vous trouverez des informations plus détaillées sur JSON dans le chapitre <a href="json.html">JSON methods, toJSON</a>.</p>
+<p><strong>Si <code>json</code> est malformé, <code>JSON.parse</code> génère une erreur, de sorte que le script &quot;meurt&quot;.</strong></p>
+<p>Devrions-nous en être satisfaits ? Bien sûr que non !</p>
+<p>De cette façon, si quelque chose ne va pas avec les données, le visiteur ne le saura jamais (à moins d'ouvrir la console du développeur). Et les gens n'aiment vraiment pas quand quelque chose &quot;meurt&quot; sans aucun message d'erreur.</p>
+<p>Utilisons <code>try...catch</code> pour gérer l'erreur :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> json = <span class="hljs-string">&quot;{ bad json }&quot;</span>;
+
+<span class="hljs-keyword">try</span> {
+
+<mark>  <span class="hljs-keyword">let</span> user = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(json); <span class="hljs-comment">// &lt;-- quand une erreur se produit...</span></mark><span class="hljs-comment"></span>
+  <span class="hljs-title function_">alert</span>( user.<span class="hljs-property">name</span> ); <span class="hljs-comment">// ne fonctionne pas</span>
+
+} <span class="hljs-keyword">catch</span> (err) {
+<mark>  <span class="hljs-comment">// ...l&#x27;exécution saute ici</span>
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;Our apologies, the data has errors, we&#x27;ll try to request it one more time.&quot;</span> );
+  <span class="hljs-title function_">alert</span>( err.<span class="hljs-property">name</span> );
+  <span class="hljs-title function_">alert</span>( err.<span class="hljs-property">message</span> );</mark>
+}</code></pre></div>
+<p>Ici, nous utilisons le bloc <code>catch</code> uniquement pour afficher le message, mais nous pouvons faire beaucoup plus : envoyer une nouvelle requête réseau, suggérer une alternative au visiteur, envoyer des informations sur l'erreur à un système de journalisation, ... Bien mieux que de juste mourir.</p>
+<h2 id="lever-nos-propres-exceptions">Lever nos propres exceptions</h2>
+<p>Que se passe-t-il si <code>json</code> est correct du point de vue syntaxique, mais qu'il n'a pas de propriété requise <code>name</code> ?</p>
+<p>Comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> json = <span class="hljs-string">&#x27;{ &quot;age&quot;: 30 }&#x27;</span>; <span class="hljs-comment">// données incomplètes</span>
+
+<span class="hljs-keyword">try</span> {
+
+  <span class="hljs-keyword">let</span> user = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(json); <span class="hljs-comment">// &lt;-- pas d&#x27;erreurs</span>
+<mark>  <span class="hljs-title function_">alert</span>( user.<span class="hljs-property">name</span> ); <span class="hljs-comment">// pas de &quot;name&quot; !</span></mark><span class="hljs-comment"></span>
+
+} <span class="hljs-keyword">catch</span> (err) {
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;doesn&#x27;t execute&quot;</span> );
+}</code></pre></div>
+<p>Ici, <code>JSON.parse</code> fonctionne normalement, mais l'absence de <code>name</code> est en réalité une erreur pour nous.</p>
+<p>Pour unifier le traitement des erreurs, nous allons utiliser l'opérateur <code>throw</code>.</p>
+<h3 id="l-instruction-throw">L'instruction &quot;throw&quot;</h3>
+<p>L'instruction <code>throw</code> génère une erreur.</p>
+<p>La syntaxe est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">throw</span> <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">error</span> <span class="hljs-attr">object</span>&gt;</span></span></code></pre></div>
+<p>Techniquement, on peut utiliser n'importe quoi comme objet d'erreur. Cela peut même être une primitive, comme un nombre ou une chaîne, mais il est préférable d’utiliser des objets, de préférence avec les propriétés <code>name</code> et <code>message</code> (pour rester quelque peu compatibles avec les erreurs intégrées).</p>
+<p>JavaScript comporte de nombreux constructeurs intégrés pour les erreurs standards : <code>Error</code>, <code>SyntaxError</code>, <code>ReferenceError</code>, <code>TypeError</code> et autres. Nous pouvons également les utiliser pour créer des objets d'erreur.</p>
+<p>Leur syntaxe est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> error = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(message);
+<span class="hljs-comment">// ou</span>
+<span class="hljs-keyword">let</span> error = <span class="hljs-keyword">new</span> <span class="hljs-title class_">SyntaxError</span>(message);
+<span class="hljs-keyword">let</span> error = <span class="hljs-keyword">new</span> <span class="hljs-title class_">ReferenceError</span>(message);
+<span class="hljs-comment">// ...</span></code></pre></div>
+<p>Pour les erreurs intégrées (pas pour les objets, mais pour les erreurs), la propriété <code>name</code> est exactement le nom du constructeur. Et <code>message</code> est tiré de l'argument.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> error = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;Things happen o_O&quot;</span>);
+
+<span class="hljs-title function_">alert</span>(error.<span class="hljs-property">name</span>); <span class="hljs-comment">// Error</span>
+<span class="hljs-title function_">alert</span>(error.<span class="hljs-property">message</span>); <span class="hljs-comment">// Things happen o_O</span></code></pre></div>
+<p>Voyons quel type d'erreur <code>JSON.parse</code> génère :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+  <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(<span class="hljs-string">&quot;{ bad json o_O }&quot;</span>);
+} <span class="hljs-keyword">catch</span> (err) {
+<mark>  <span class="hljs-title function_">alert</span>(err.<span class="hljs-property">name</span>); <span class="hljs-comment">// SyntaxError</span></mark><span class="hljs-comment"></span>
+  <span class="hljs-title function_">alert</span>(err.<span class="hljs-property">message</span>); <span class="hljs-comment">// Unexpected token b in JSON at position 2</span>
+}</code></pre></div>
+<p>Comme on peut le constater, c’est une <code>SyntaxError</code>.</p>
+<p>Et dans notre cas, l’absence de <code>name</code> est une erreur, car les utilisateurs doivent avoir un <code>name</code>.</p>
+<p>Alors utilisons <code>throw</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> json = <span class="hljs-string">&#x27;{ &quot;age&quot;: 30 }&#x27;</span>; <span class="hljs-comment">// données incomplètes</span>
+
+<span class="hljs-keyword">try</span> {
+
+  <span class="hljs-keyword">let</span> user = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(json); <span class="hljs-comment">// &lt;-- pas d&#x27;erreurs</span>
+
+  <span class="hljs-keyword">if</span> (!user.<span class="hljs-property">name</span>) {
+<mark>    <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">SyntaxError</span>(<span class="hljs-string">&quot;Incomplete data: no name&quot;</span>); <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+  }
+
+  <span class="hljs-title function_">alert</span>( user.<span class="hljs-property">name</span> );
+
+} <span class="hljs-keyword">catch</span> (err) {
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;JSON Error: &quot;</span> + err.<span class="hljs-property">message</span> ); <span class="hljs-comment">// JSON Error: Incomplete data: no name</span>
+}</code></pre></div>
+<p>À la ligne <code>(*)</code>, l'instruction <code>throw</code> génère une <code>SyntaxError</code> avec le <code>message</code> donné, de la même manière que JavaScript le générerait lui-même. L'exécution de <code>try</code> s'arrête immédiatement et le flux de contrôle saute dans <code>catch</code>.</p>
+<p>Maintenant, <code>catch</code> est devenu un emplacement unique pour toutes les erreurs de traitement : à la fois pour <code>JSON.parse</code> et d'autres cas.</p>
+<h2 id="propager-une-exception">Propager une exception</h2>
+<p>Dans l'exemple ci-dessus, nous utilisons <code>try...catch</code> pour gérer des données incorrectes. Mais est-il possible qu’<em>une autre erreur inattendue</em> se produise dans le bloc <code>try {...}</code> ? Comme une erreur de programmation (variable is not defined) ou quelque chose d'autre, pas seulement cette &quot;donnée incorrecte&quot;.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> json = <span class="hljs-string">&#x27;{ &quot;age&quot;: 30 }&#x27;</span>; <span class="hljs-comment">// données incomplètes</span>
+
+<span class="hljs-keyword">try</span> {
+  user = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(json); <span class="hljs-comment">// &lt;-- oublié de mettre &quot;let&quot; avant user</span>
+
+  <span class="hljs-comment">// ...</span>
+} <span class="hljs-keyword">catch</span> (err) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;JSON Error: &quot;</span> + err); <span class="hljs-comment">// JSON Error: ReferenceError: user is not defined</span>
+  <span class="hljs-comment">// (aucune erreur JSON)</span>
+}</code></pre></div>
+<p>Bien sûr, tout est possible ! Les programmeurs font des erreurs. Même dans les utilitaires à code source ouvert utilisés par des millions de personnes pendant des décennies, on découvre soudainement un bug qui conduit à de terribles piratages.</p>
+<p>Dans notre cas, <code>try...catch</code> est destiné à intercepter les erreurs &quot;incorrect data&quot;. Mais par sa nature, <code>catch</code> obtient <em>toutes</em> les erreurs de <code>try</code>. Ici, une erreur inattendue se produit, mais le même message <code>&quot;JSON Error&quot;</code> est toujours affiché. C'est faux et rend également le code plus difficile à déboguer.</p>
+<p>Pour éviter de tels problèmes, nous pouvons utiliser la technique du &quot;rethrowing&quot; (re-lancement). La règle est simple :</p>
+<p><strong>Catch ne doit traiter que les erreurs qu'il connaît et &quot;renvoyer&quot; toutes les autres.</strong></p>
+<p>La technique &quot;rethrowing&quot; peut être expliqué plus en détail comme :</p>
+<ol>
+<li>Catch obtient toutes les erreurs.</li>
+<li>Dans le bloc <code>catch (err) {...}</code> nous analysons l'objet d'erreur <code>err</code>.</li>
+<li>Si nous ne savons pas comment le gérer, nous faisons <code>throw err</code>.</li>
+</ol>
+<p>Habituellement, nous pouvons vérifier le type d'erreur en utilisant l'opérateur <code>instanceof</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+  user = { <span class="hljs-comment">/*...*/</span> };
+} <span class="hljs-keyword">catch</span> (err) {
+<mark>  <span class="hljs-keyword">if</span> (err <span class="hljs-keyword">instanceof</span> <span class="hljs-title class_">ReferenceError</span>) {</mark>
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;ReferenceError&#x27;</span>); <span class="hljs-comment">// &quot;ReferenceError&quot; pour avoir accédé à une variable non définie</span>
+  }
+}</code></pre></div>
+<p>Nous pouvons également obtenir le nom de la classe d'erreur à partir de la propriété <code>err.name</code>. Toutes les erreurs natives l'ont. Une autre option est de lire <code>err.constructor.name</code>.</p>
+<p>Dans le code ci-dessous, nous utilisons la technique de &quot;propagation&quot; pour que <code>catch</code> ne traite que <code>SyntaxError</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> json = <span class="hljs-string">&#x27;{ &quot;age&quot;: 30 }&#x27;</span>; <span class="hljs-comment">// données incomplètes</span>
+<span class="hljs-keyword">try</span> {
+
+  <span class="hljs-keyword">let</span> user = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(json);
+
+  <span class="hljs-keyword">if</span> (!user.<span class="hljs-property">name</span>) {
+    <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">SyntaxError</span>(<span class="hljs-string">&quot;Incomplete data: no name&quot;</span>);
+  }
+
+<mark>  <span class="hljs-title function_">blabla</span>(); <span class="hljs-comment">// erreur inattendue</span></mark><span class="hljs-comment"></span>
+
+  <span class="hljs-title function_">alert</span>( user.<span class="hljs-property">name</span> );
+
+} <span class="hljs-keyword">catch</span> (err) {
+
+<mark>  <span class="hljs-keyword">if</span> (err <span class="hljs-keyword">instanceof</span> <span class="hljs-title class_">SyntaxError</span>) {
+    <span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;JSON Error: &quot;</span> + err.<span class="hljs-property">message</span> );
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-keyword">throw</span> err; <span class="hljs-comment">// propager (*)</span>
+  }</mark>
+
+}</code></pre></div>
+<p>L’erreur de l’instruction <code>throw</code> à la ligne <code>(*)</code> de l’intérieur du bloc <code>catch</code> &quot;sort&quot; de <code>try...catch</code> et peut être soit capturée par une structure <code>try...catch</code> externe (si elle existe), soit elle arrête le script.</p>
+<p>Ainsi, le bloc <code>catch</code> ne traite que les erreurs qu’il sait gérer et &quot;ignore&quot; toutes les autres.</p>
+<p>L'exemple ci-dessous montre comment de telles erreurs peuvent être capturées par un niveau supplémentaire de <code>try...catch</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">readData</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> json = <span class="hljs-string">&#x27;{ &quot;age&quot;: 30 }&#x27;</span>;
+
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-comment">// ...</span>
+<mark>    <span class="hljs-title function_">blabla</span>(); <span class="hljs-comment">// error!</span></mark><span class="hljs-comment"></span>
+  } <span class="hljs-keyword">catch</span> (err) {
+    <span class="hljs-comment">// ...</span>
+    <span class="hljs-keyword">if</span> (!(err <span class="hljs-keyword">instanceof</span> <span class="hljs-title class_">SyntaxError</span>)) {
+<mark>      <span class="hljs-keyword">throw</span> err; <span class="hljs-comment">// propager l&#x27;erreur (ne sachant pas comment la gérer)</span></mark><span class="hljs-comment"></span>
+    }
+  }
+}
+
+<span class="hljs-keyword">try</span> {
+  <span class="hljs-title function_">readData</span>();
+} <span class="hljs-keyword">catch</span> (err) {
+<mark>  <span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;External catch got: &quot;</span> + err ); <span class="hljs-comment">// attrapé !</span></mark><span class="hljs-comment"></span>
+}</code></pre></div>
+<p>Ici, <code>readData</code> ne sait que gérer <code>SyntaxError</code>, alors que le <code>try...catch</code> extérieur sait comment tout gérer.</p>
+<h2 id="try-catch-finally">try...catch...finally</h2>
+<p>Mais ce n'est pas tout.</p>
+<p>La structure <code>try...catch</code> peut avoir un bloc de code supplémentaire : <code>finally</code>.</p>
+<p>S'il existe, il s'exécute dans tous les cas :</p>
+<ul>
+<li>après <code>try</code>, s'il n'y a pas eu d'erreur,</li>
+<li>après <code>catch</code>, s'il y a eu des erreurs.</li>
+</ul>
+<p>La syntaxe étendue ressemble à ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><mark><span class="hljs-keyword">try</span></mark> {
+   ... <span class="hljs-keyword">try</span> to execute the code ...
+} <mark><span class="hljs-keyword">catch</span></mark> (err) {
+   ... handle errors ...
+} <mark><span class="hljs-keyword">finally</span></mark> {
+   ... execute always ...
+}</code></pre></div>
+<p>Essayez d'exécuter ce code :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;try&#x27;</span> );
+  <span class="hljs-keyword">if</span> (<span class="hljs-title function_">confirm</span>(<span class="hljs-string">&#x27;Make an error?&#x27;</span>)) <span class="hljs-title function_">BAD_CODE</span>();
+} <span class="hljs-keyword">catch</span> (err) {
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;catch&#x27;</span> );
+} <span class="hljs-keyword">finally</span> {
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;finally&#x27;</span> );
+}</code></pre></div>
+<p>Ce code a deux manières de s'exécuter :</p>
+<ol>
+<li>Si vous répondez &quot;Yes&quot; à &quot;Make an error?&quot;, Alors <code>try -&gt; catch -&gt; finally</code>.</li>
+<li>Si vous dites &quot;No&quot;, alors <code>try -&gt; finally</code>.</li>
+</ol>
+<p>La clause <code>finally</code> est souvent utilisée lorsque nous commençons à faire quelque chose et que nous voulons le finaliser dans tous les cas de figure.</p>
+<p>Par exemple, nous voulons mesurer le temps que prend une fonction de nombre de Fibonacci <code>fib(n)</code>. Naturellement, nous pouvons commencer à mesurer avant l'exécution et finir ensuite. Mais que se passe-t-il s'il y a une erreur lors de l'appel de la fonction ? En particulier, la mise en oeuvre de <code>fib(n)</code> dans le code ci-dessous renvoie une erreur pour les nombres négatifs ou non entiers.</p>
+<p>La clause <code>finally</code> est un bon endroit pour finir les mesures, quoi qu’il arrive.</p>
+<p>Ici, <code>finally</code> garantit que le temps sera correctement mesuré dans les deux situations - en cas d’exécution réussie de <code>fib</code> et en cas d’erreur :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> num = +<span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;Enter a positive integer number.&quot;</span>, <span class="hljs-number">35</span>)
+
+<span class="hljs-keyword">let</span> diff, result;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">fib</span>(<span class="hljs-params">n</span>) {
+  <span class="hljs-keyword">if</span> (n &lt; <span class="hljs-number">0</span> || <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">trunc</span>(n) != n) {
+    <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;Must not be negative, and also an integer.&quot;</span>);
+  }
+  <span class="hljs-keyword">return</span> n &lt;= <span class="hljs-number">1</span> ? n : <span class="hljs-title function_">fib</span>(n - <span class="hljs-number">1</span>) + <span class="hljs-title function_">fib</span>(n - <span class="hljs-number">2</span>);
+}
+
+<span class="hljs-keyword">let</span> start = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+
+<span class="hljs-keyword">try</span> {
+  result = <span class="hljs-title function_">fib</span>(num);
+} <span class="hljs-keyword">catch</span> (err) {
+  result = <span class="hljs-number">0</span>;
+<mark>} <span class="hljs-keyword">finally</span> {
+  diff = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>() - start;
+}</mark>
+
+<span class="hljs-title function_">alert</span>(result || <span class="hljs-string">&quot;error occurred&quot;</span>);
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">`execution took <span class="hljs-subst">${diff}</span>ms`</span> );</code></pre></div>
+<p>Vous pouvez vérifier en exécutant le code en entrant <code>35</code> dans <code>prompt</code> - il s'exécute normalement, <code>finally</code> après <code>try</code>. Puis entrez <code>-1</code> -- il y aura une erreur immédiate, puis l'exécution prendra <code>0ms</code>. Les deux mesures sont effectuées correctement.</p>
+<p>En d'autres termes, la fonction peut finir par <code>return</code> ou <code>throw</code>, cela n'a pas d'importance. La clause <code>finally</code> s'exécute dans les deux cas.</p>
+<div class="note smart"><div class="note-h">Les variables sont locales à l'intérieur de <code>try...catch...finally</code></div><p>Veuillez noter que les variables <code>result</code> et <code>diff</code> dans le code ci-dessus sont déclarées <em>avant</em> <code>try...catch</code>.</p>
+<p>Sinon, si nous déclarions <code>let</code> dans le bloc <code>try</code>, il ne serait visible qu'à l'intérieur de celui-ci.</p>
+</div>
+<div class="note smart"><div class="note-h"><code>finally</code> et <code>return</code></div><p>La clause <code>finally</code> fonctionne pour <em>toute</em> sortie de <code>try...catch</code>. Cela inclut un <code>return</code> explicite.</p>
+<p>Dans l'exemple ci-dessous, il y a <code>return</code> dans <code>try</code>. Dans ce cas, <code>finally</code> est exécuté juste avant que le contrôle ne retourne au code externe.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">func</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">try</span> {
+<mark>    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;</mark>
+  } <span class="hljs-keyword">catch</span> (err) {
+    <span class="hljs-comment">/* ... */</span>
+  } <span class="hljs-keyword">finally</span> {
+<mark>    <span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;finally&#x27;</span> );</mark>
+  }
+}
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">func</span>() ); <span class="hljs-comment">// en premier l&#x27;alert du `finally`, puis celle-ci (`1`)</span></code></pre></div>
+</div>
+<div class="note smart"><div class="note-h"><code>try...finally</code></div><p>La structure <code>try...finally</code>, sans la clause <code>catch</code>, est également utile. Nous l'appliquons lorsque nous ne voulons pas gérer les erreurs ici (les laisser passer), mais nous voulons être sûrs que les processus que nous avons démarrés sont finalisés.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">func</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-comment">// commencer à faire quelque chose qui doit être complété (comme des mesures)</span>
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-comment">// ...</span>
+  } <span class="hljs-keyword">finally</span> {
+    <span class="hljs-comment">// compléter cette chose, même si tout meurt</span>
+  }
+}</code></pre></div>
+<p>Dans le code ci-dessus, une erreur à l'intérieur de <code>try</code> ressort toujours, car il n'y a pas de <code>catch</code>. Mais <code>finally</code> fonctionne avant que le flux d’exécution ne quitte la fonction.</p>
+</div>
+<h2 id="catch-global">Catch global</h2>
+<div class="note warn"><div class="note-h">Spécifique à l'environnement</div><p>Les informations de cette section ne font pas partie du JavaScript de base.</p>
+</div>
+<p>Imaginons que nous ayons une erreur fatale en dehors de <code>try...catch</code> et que le script soit mort. Comme une erreur de programmation ou une autre chose terrible.</p>
+<p>Y a-t-il un moyen de réagir à de tels événements ? Nous pouvons vouloir enregistrer l'erreur, montrer quelque chose à l'utilisateur (normalement, ils ne voient pas les messages d'erreur), etc.</p>
+<p>Il n'y en a pas dans la spécification, mais les environnements le fournissent généralement, car c'est vraiment utile. Par exemple, Node.js a <a href="https://nodejs.org/api/process.html#process_event_uncaughtexception" target="_blank" rel="noopener"><code>process.on(&quot;uncaughtException&quot;)</code></a> pour ça. Et dans le navigateur, nous pouvons attribuer une fonction à la propriété <a href="https://developer.mozilla.org/fr/docs/Web/API/GlobalEventHandlers/onerror" target="_blank" rel="noopener">window.onerror</a>, qui fonctionnera en cas d'erreur non interceptée.</p>
+<p>La syntaxe :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-variable language_">window</span>.<span class="hljs-property">onerror</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">message, url, line, col, error</span>) {
+  <span class="hljs-comment">// ...</span>
+};</code></pre></div>
+<p><code>message</code>
+: Message d'erreur.</p>
+<p><code>url</code>
+: URL du script où l'erreur s'est produite.</p>
+<p><code>line</code>, <code>col</code>
+: Numéros de ligne et de colonne où une erreur s'est produite.</p>
+<p><code>error</code>
+: Objet d'erreur.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="html" data-run data-height="1"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">  <span class="hljs-variable language_">window</span>.<span class="hljs-property">onerror</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">message, url, line, col, error</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${message}</span>\n At <span class="hljs-subst">${line}</span>:<span class="hljs-subst">${col}</span> of <span class="hljs-subst">${url}</span>`</span>);
+  };</span></mark><span class="language-javascript">
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">readData</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">badFunc</span>(); <span class="hljs-comment">// Whoops, quelque chose s&#x27;est mal passé !</span>
+  }
+
+  <span class="hljs-title function_">readData</span>();
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Le rôle du gestionnaire global <code>window.onerror</code> est généralement de ne pas récupérer l'exécution du script - c'est probablement impossible en cas d'erreur de programmation, mais d'envoyer le message d'erreur aux développeurs.</p>
+<p>Il existe également des services Web fournissant un journal des erreurs pour de tels cas, comme <a href="https://errorception.com" target="_blank" rel="noopener">https://errorception.com</a> ou <a href="https://www.muscula.com" target="_blank" rel="noopener">https://www.muscula.com</a>.</p>
+<p>Ils fonctionnent comme ceci :</p>
+<ol>
+<li>Nous nous inscrivons au service et obtenons un morceau de JS (ou une URL de script) à insérer sur des pages.</li>
+<li>Ce script JS définit une fonction <code>window.onerror</code> personnalisée.</li>
+<li>Lorsqu'une erreur se produit, une demande réseau à ce sujet est envoyée au service.</li>
+<li>Nous pouvons nous connecter à l'interface Web du service et voir les erreurs.</li>
+</ol>
+<h2 id="resume">Résumé</h2>
+<p>La structure <code>try...catch</code> permet de gérer les erreurs d'exécution. Cela permet littéralement &quot;d'essayer&quot; (<code>try</code>) d'exécuter le code et &quot;d’attraper&quot; (<code>catch</code>) les erreurs qui peuvent s'y produire.</p>
+<p>La syntaxe est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+  <span class="hljs-comment">// exécuter ce code</span>
+} <span class="hljs-keyword">catch</span>(err) {
+  <span class="hljs-comment">// si une erreur s&#x27;est produite, alors saute ici</span>
+  <span class="hljs-comment">// err est l&#x27;objet d&#x27;erreur</span>
+} <span class="hljs-keyword">finally</span> {
+  <span class="hljs-comment">// faire dans tous les cas après try / catch</span>
+}</code></pre></div>
+<p>Il peut ne pas y avoir de section <code>catch</code> ou de <code>finally</code>, donc les structures plus courtes <code>try...catch</code> et <code>try...finally</code> sont également valides.</p>
+<p>Les objets d'erreur ont les propriétés suivantes :</p>
+<ul>
+<li><code>message</code> - le message d'erreur.</li>
+<li><code>name</code> - la chaîne avec le nom d'erreur (nom du constructeur de l'erreur).</li>
+<li><code>stack</code> (non standard, mais bien supporté) - la pile d'exécution au moment de la création de l'erreur.</li>
+</ul>
+<p>Si un objet d'erreur n'est pas nécessaire, nous pouvons l'omettre en utilisant <code>catch {...}</code> au lieu de <code>catch(err) {...}</code>.</p>
+<p>Nous pouvons également générer nos propres erreurs en utilisant l'opérateur <code>throw</code>. Techniquement, l'argument de <code>throw</code> peut être n'importe quoi, mais il s'agit généralement d'un objet d'erreur héritant de la classe <code>Error</code> intégrée. Plus d'informations sur l'extension des erreurs dans le chapitre suivant.</p>
+<p>La technique de <em>propagation</em> est un modèle très important de gestion des erreurs : un bloc <code>catch</code> s'attend généralement à un type d'erreur particulier et sait comment le gérer, il doit donc &quot;propager&quot; (renvoyer) les erreurs qu'il ne connaît pas.</p>
+<p>Même si nous n'avons pas <code>try...catch</code>, la plupart des environnements permettent de configurer un gestionnaire d'erreurs &quot;globales&quot; pour intercepter les erreurs qui &quot;tombent&quot;. Dans le navigateur, c'est <code>window.onerror</code>.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-finally-or-code-after"><div class="task-h"><h3><a href="#task-finally-or-code-after">Finally ou juste le code ?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Comparez les deux fragments de code.</p>
+<ol>
+<li>
+<p>Le premier utilise <code>finally</code> pour exécuter le code après <code>try..catch</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+  work work
+} <span class="hljs-keyword">catch</span> (err) {
+  handle errors
+} <span class="hljs-keyword">finally</span> {
+<mark>  cleanup the working space</mark>
+}</code></pre></div>
+</li>
+<li>
+<p>Le deuxième fragment fait le nettoyage juste après <code>try..catch</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+  work work
+} <span class="hljs-keyword">catch</span> (err) {
+  handle errors
+}
+
+<mark>cleanup the working space</mark></code></pre></div>
+</li>
+</ol>
+<p>Nous avons absolument besoin du nettoyage après le travail, peu importe qu'il y ait une erreur ou non.</p>
+<p>Y at-il un avantage ici à utiliser <code>finally</code> ou les deux fragments de code sont égaux ? Si un tel avantage existe, donnez un exemple lorsque cela compte.</p>
+<details class="solution"><summary>Solution</summary><p>La différence devient évidente quand on regarde le code dans une fonction.</p>
+<p>Le comportement est différent s'il y a un &quot;saut en dehors&quot; de <code>try..catch</code>.</p>
+<p>Par exemple, quand il y a un <code>return</code> dans <code>try..catch</code>. La clause <code>finally</code> fonctionne en cas de <em>toute</em> sortie de <code>try..catch</code>, même via l'instruction <code>return</code> : juste après la fin de <code>try..catch</code>, mais avant que le code appelant obtienne le contrôle.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">f</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;start&#x27;</span>);
+<mark>    <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;result&quot;</span>;</mark>
+  } <span class="hljs-keyword">catch</span> (err) {
+    <span class="hljs-comment">// ...</span>
+  } <span class="hljs-keyword">finally</span> {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;cleanup!&#x27;</span>);
+  }
+}
+
+<span class="hljs-title function_">f</span>(); <span class="hljs-comment">// cleanup!</span></code></pre></div>
+<p>...Ou quand il y a un <code>throw</code>, comme ici :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">f</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;start&#x27;</span>);
+    <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;an error&quot;</span>);
+  } <span class="hljs-keyword">catch</span> (err) {
+    <span class="hljs-comment">// ...</span>
+    <span class="hljs-keyword">if</span>(<span class="hljs-string">&quot;can&#x27;t handle the error&quot;</span>) {
+<mark>      <span class="hljs-keyword">throw</span> err;</mark>
+    }
+
+  } <span class="hljs-keyword">finally</span> {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;cleanup!&#x27;</span>)
+  }
+}
+
+<span class="hljs-title function_">f</span>(); <span class="hljs-comment">// cleanup!</span></code></pre></div>
+<p>C'est <code>finally</code> qui garantit le nettoyage ici. Si nous mettons simplement le code à la fin de <code>f</code>, il ne fonctionnerait pas dans ces situations.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="error-handling.html" rel="prev"><small>← Précédent</small><span>La gestion des erreurs</span></a><a class="next" href="custom-errors.html" rel="next"><small>Suivant →</small><span>Les erreurs personnalisées, extension de Error</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/try-catch" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

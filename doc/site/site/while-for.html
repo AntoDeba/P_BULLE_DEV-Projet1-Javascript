@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boucles : while et for — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details open><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html" class="current"><span class="num">2.13</span><span>Boucles : while et for</span></a><ul class="toc"><li><a href="#la-boucle-while">La boucle &quot;while&quot;</a></li><li><a href="#la-boucle-do-while">La boucle &quot;do…while&quot;</a></li><li><a href="#la-boucle-for">La boucle &quot;for&quot;</a></li><li><a href="#briser-la-boucle">Briser la boucle</a></li><li><a href="#continuer-jusqu-a-la-prochaine-iteration">Continuer jusqu'à la prochaine itération <a id="continue"></a></a></li><li><a href="#des-labels-pour-break-continue">Des labels pour break/continue</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="first-steps.html">Fondamentaux JavaScript</a></nav>
+<h1>Boucles : while et for</h1>
+<p>Nous avons souvent besoin d'effectuer des actions similaires plusieurs fois de suite.</p>
+<p>Par exemple, lorsque nous devons extraire des marchandises d'une liste les unes à la suite des autres. Ou exécutez simplement le même code pour chaque numéro de 1 à 10.</p>
+<p><em>Les boucles</em> permettent de répéter plusieurs fois la même partie du code.</p>
+<div class="note smart"><div class="note-h">Les boucles for..of et for..in</div><p>Une petite annonce pour les lecteurs avertis.</p>
+<p>Cet article ne couvre que les boucles de base : <code>while</code>, <code>do..while</code> et <code>for(..;..;..)</code>.</p>
+<p>Si vous êtes venu à cet article à la recherche d'autres types de boucles, voici les pointeurs :</p>
+<ul>
+<li>Voir <a href="object.html#forin">for..in</a> pour boucler sur les propriétés de l'objet.</li>
+<li>Voir <a href="array.html#loops">for..of</a> et <a href="iterable.html">iterables</a> pour boucler sur des tableaux et des objets itérables.</li>
+</ul>
+<p>Sinon, lisez la suite.</p>
+</div>
+<h2 id="la-boucle-while">La boucle &quot;while&quot;</h2>
+<p>La boucle <code>while</code> a la syntaxe suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">while</span> (condition) {
+  <span class="hljs-comment">// code</span>
+  <span class="hljs-comment">// appelé &quot;loop body&quot; (&quot;corps de boucle&quot;)</span>
+}</code></pre></div>
+<p>Tant que la <code>condition</code> est vraie, le <code>code</code> du corps de la boucle est exécuté.</p>
+<p>Par exemple, la boucle ci-dessous affiche <code>i</code> tant que <code>i &lt; 3</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">while</span> (i &lt; <span class="hljs-number">3</span>) { <span class="hljs-comment">// affiche 0, puis 1, puis 2</span>
+  <span class="hljs-title function_">alert</span>( i );
+  i++;
+}</code></pre></div>
+<p>Une unique exécution du corps de la boucle est appelée <strong>une itération</strong>. La boucle dans l'exemple ci-dessus fait trois itérations.</p>
+<p>S'il n'y avait pas d'<code>i++</code> dans l'exemple ci-dessus, la boucle se répèterait (en théorie) pour toujours. En pratique, le navigateur fournit des moyens d’arrêter ces boucles, et pour JavaScript côté serveur, nous pouvons tuer le processus.</p>
+<p>Toute expression ou variable peut être une condition de boucle, pas seulement une comparaison. Ils sont évalués et convertis en un booléen par <code>while</code>.</p>
+<p>Par exemple, le moyen le plus court d'écrire <code>while (i != 0)</code> pourrait être <code>while (i)</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">3</span>;
+<mark><span class="hljs-keyword">while</span> (i) { <span class="hljs-comment">// quand i devient 0, la condition devient fausse et la boucle s&#x27;arrête</span></mark><span class="hljs-comment"></span>
+  <span class="hljs-title function_">alert</span>( i );
+  i--;
+}</code></pre></div>
+<div class="note smart"><div class="note-h">Les accolades ne sont pas requis pour un corps à une seule ligne</div><p>Si le corps de la boucle a une seule déclaration, nous pouvons omettre les accolades <code>{…}</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">3</span>;
+<mark><span class="hljs-keyword">while</span> (i) <span class="hljs-title function_">alert</span>(i--);</mark></code></pre></div>
+</div>
+<h2 id="la-boucle-do-while">La boucle &quot;do…while&quot;</h2>
+<p>La vérification de la condition peut être déplacée <em>sous</em> le corps de la boucle en utilisant la syntaxe <code>do..while</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">do</span> {
+  <span class="hljs-comment">// corps de la boucle</span>
+} <span class="hljs-keyword">while</span> (condition);</code></pre></div>
+<p>La boucle exécute d'abord le corps, puis vérifie la condition et, tant que c'est vrai, l'exécute encore et encore.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">do</span> {
+  <span class="hljs-title function_">alert</span>( i );
+  i++;
+} <span class="hljs-keyword">while</span> (i &lt; <span class="hljs-number">3</span>);</code></pre></div>
+<p>Cette forme de syntaxe est rarement utilisée, sauf lorsque vous souhaitez que le corps de la boucle s'exécute <strong>au moins une fois</strong>, quelle que soit la condition. Habituellement, l'autre forme est préférée : <code>while(…) {…}</code>.</p>
+<h2 id="la-boucle-for">La boucle &quot;for&quot;</h2>
+<p>La boucle <code>for</code> est plus complexe, mais c’est aussi la boucle la plus utilisée.</p>
+<p>Cela ressemble à ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">for</span> (début; condition; étape) {
+  <span class="hljs-comment">// ... corps de la boucle ...</span>
+}</code></pre></div>
+<p>Apprenons la signification de ces parties par l'exemple. La boucle ci-dessous exécute <code>alert(i)</code> pour <code>i</code> en partant de <code>0</code> jusqu'à <code>3</code> (mais non compris) :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">3</span>; i++) { <span class="hljs-comment">// affiche 0, puis 1, puis 2</span>
+  <span class="hljs-title function_">alert</span>(i);
+}</code></pre></div>
+<p>Examinons la déclaration <code>for</code> partie par partie :</p>
+<table>
+<thead>
+<tr>
+<th>partie</th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>début</td>
+<td><code>let i = 0</code></td>
+<td>Exécute une fois en entrant dans la boucle.</td>
+</tr>
+<tr>
+<td>condition</td>
+<td><code>i &lt; 3</code></td>
+<td>Vérifié avant chaque itération de la boucle, en cas d'échec, la boucle s'arrête.</td>
+</tr>
+<tr>
+<td>corps</td>
+<td><code>alert(i)</code></td>
+<td>Exécute encore et encore tant que la condition est vraie</td>
+</tr>
+<tr>
+<td>étape</td>
+<td><code>i++</code></td>
+<td>Exécute après le corps à chaque itération</td>
+</tr>
+</tbody>
+</table>
+<p>L'algorithme de boucle général fonctionne comme ceci :</p>
+<div class="code" data-lang=""><pre><code class="hljs">Exécuter le début
+→ (si condition → exécuter le corps et exécuter l'étape)
+→ (si condition → exécuter le corps et exécuter l'étape)
+→ (si condition → exécuter le corps et exécuter l'étape)
+→ ...</code></pre></div>
+<p>C'est-à-dire que <code>begin</code> est exécuté une fois, puis itéré : après chaque test de <code>condition</code>, <code>body</code> et <code>step</code> sont exécutés.</p>
+<p>Si vous débutez dans les boucles, il pourrait être utile de revenir à l'exemple et de reproduire comment elle s'exécute pas à pas sur une feuille de papier.</p>
+<p>Voici ce qui se passe exactement dans notre cas :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// for (let i = 0; i &lt; 3; i++) alert(i)</span>
+
+<span class="hljs-comment">// exécute début</span>
+<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>
+<span class="hljs-comment">// si condition → exécuter le corps et exécuter l&#x27;étape</span>
+<span class="hljs-keyword">if</span> (i &lt; <span class="hljs-number">3</span>) { <span class="hljs-title function_">alert</span>(i); i++ }
+<span class="hljs-comment">// si condition → exécuter le corps et exécuter l&#x27;étape</span>
+<span class="hljs-keyword">if</span> (i &lt; <span class="hljs-number">3</span>) { <span class="hljs-title function_">alert</span>(i); i++ }
+<span class="hljs-comment">// si condition → exécuter le corps et exécuter l&#x27;étape</span>
+<span class="hljs-keyword">if</span> (i &lt; <span class="hljs-number">3</span>) { <span class="hljs-title function_">alert</span>(i); i++ }
+<span class="hljs-comment">// ... fini, parce que maintenant i == 3</span></code></pre></div>
+<div class="note smart"><div class="note-h">Déclaration de variable en ligne</div><p>Ici, la variable &quot;counter&quot; <code>i</code> est déclarée directement dans la boucle. Cela s'appelle une déclaration de variable &quot;en ligne&quot;. De telles variables ne sont visibles que dans la boucle.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">for</span> (<mark><span class="hljs-keyword">let</span></mark> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">3</span>; i++) {
+  <span class="hljs-title function_">alert</span>(i); <span class="hljs-comment">// 0, 1, 2</span>
+}
+<span class="hljs-title function_">alert</span>(i); <span class="hljs-comment">// erreur, pas de variable</span></code></pre></div>
+<p>Au lieu de définir une variable, nous pouvons en utiliser une existante :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+
+<span class="hljs-keyword">for</span> (i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">3</span>; i++) { <span class="hljs-comment">// utiliser une variable existante</span>
+  <span class="hljs-title function_">alert</span>(i); <span class="hljs-comment">// 0, 1, 2</span>
+}
+
+<span class="hljs-title function_">alert</span>(i); <span class="hljs-comment">// 3, visible, car déclaré en dehors de la boucle</span></code></pre></div>
+</div>
+<h3 id="sauter-des-parties">Sauter des parties</h3>
+<p>Toute partie de <code>for</code> peut être ignorée.</p>
+<p>Par exemple, nous pouvons omettre <code>le début</code> si nous n'avons rien à faire au début de la boucle.</p>
+<p>Comme ici :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; <span class="hljs-comment">// nous avons i déjà déclaré et assigné</span>
+
+<span class="hljs-keyword">for</span> (; i &lt; <span class="hljs-number">3</span>; i++) { <span class="hljs-comment">// pas besoin de &quot;début&quot;</span>
+  <span class="hljs-title function_">alert</span>( i ); <span class="hljs-comment">// 0, 1, 2</span>
+}</code></pre></div>
+<p>Nous pouvons également supprimer la partie <code>étape</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+
+<span class="hljs-keyword">for</span> (; i &lt; <span class="hljs-number">3</span>;) {
+  <span class="hljs-title function_">alert</span>( i++ );
+}</code></pre></div>
+<p>La boucle est devenue identique à <code>while (i &lt; 3)</code>.</p>
+<p>Nous pouvons tout supprimer, créant ainsi une boucle infinie :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">for</span> (;;) {
+  <span class="hljs-comment">// répète sans limites</span>
+}</code></pre></div>
+<p>Veuillez noter que les deux les points-virgules <code>;</code> de <code>for</code> doivent être présents, sinon ce serait une erreur de syntaxe.</p>
+<h2 id="briser-la-boucle">Briser la boucle</h2>
+<p>Normalement, la boucle sort quand la condition devient fausse.</p>
+<p>Mais nous pouvons forcer la sortie à tout moment. Il y a une directive spéciale appelée <code>break</code> pour cela.</p>
+<p>Par exemple, la boucle ci-dessous demande à l'utilisateur une série de chiffres, mais &quot;se casse&quot; quand aucun numéro n'est entré :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> sum = <span class="hljs-number">0</span>;
+
+<span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) {
+
+  <span class="hljs-keyword">let</span> value = +<span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;Entrez un nombre&quot;</span>, <span class="hljs-string">&#x27;&#x27;</span>);
+
+<mark>  <span class="hljs-keyword">if</span> (!value) <span class="hljs-keyword">break</span>; <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+
+  sum += value;
+
+}
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;Sum: &#x27;</span> + sum );</code></pre></div>
+<p>La directive <code>break</code> est activée sur la ligne <code>(*)</code> si l'utilisateur entre une ligne vide ou annule l'entrée. Il arrête la boucle immédiatement, en passant le contrôle à la première ligne après la boucle. À savoir, <code>alert</code>.</p>
+<p>La combinaison &quot;boucle infinie + <code>break</code> au besoin&quot; est idéale pour les situations où la condition doit être vérifiée non pas au début / à la fin de la boucle, mais au milieu, voire à plusieurs endroits du corps.</p>
+<h2 id="continuer-jusqu-a-la-prochaine-iteration">Continuer jusqu'à la prochaine itération <a id="continue"></a></h2>
+<p>La directive <code>continue</code> est une &quot;version plus légère&quot; de <code>break</code>. Cela n'arrête pas toute la boucle. Au lieu de cela, elle arrête l'itération en cours et force la boucle à en démarrer une nouvelle (si la condition le permet).</p>
+<p>Nous pouvons l’utiliser si nous avons terminé l’itération en cours et aimerions passer à la suivante.</p>
+<p>La boucle ci-dessous utilise <code>continue</code> pour ne produire que des valeurs impaires :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++) {
+
+  <span class="hljs-comment">// si vrai, saute le reste du corps</span>
+  <mark><span class="hljs-keyword">if</span> (i % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>) <span class="hljs-keyword">continue</span>;</mark>
+
+  <span class="hljs-title function_">alert</span>(i); <span class="hljs-comment">// 1, ensuite 3, 5, 7, 9</span>
+}</code></pre></div>
+<p>Pour les valeurs paires de <code>i</code>, la directive <code>continue</code> arrête l'exécution du corps en passant le contrôle à la prochaine itération de <code>for</code> (avec le nombre suivant). Donc, l'<code>alert</code> n'est appelée que pour les valeurs impaires.</p>
+<div class="note smart"><div class="note-h">La directive <code>continue</code> aide à réduire le niveau d'imbrication</div><p>Une boucle affichant des valeurs impaires pourrait ressembler à ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++) {
+
+  <span class="hljs-keyword">if</span> (i % <span class="hljs-number">2</span>) {
+    <span class="hljs-title function_">alert</span>( i );
+  }
+
+}</code></pre></div>
+<p>D'un point de vue technique, c'est identique à l'exemple du dessus. Certes, nous pouvons simplement envelopper le code dans un bloc <code>if</code> au lieu de <code>continue</code>.</p>
+<p>Mais comme effet secondaire, nous avons obtenu un niveau d'imbrication supplémentaire (l'appel de l'<code>alert</code> à l'intérieur des accolades). Si le code à l'intérieur du <code>if</code> est plus long que quelques lignes, la lisibilité globale peut en être réduite.</p>
+</div>
+<div class="note warn"><div class="note-h">Pas de <code>break/continue</code> à droite de '?'</div><p>Veuillez noter que les constructions de syntaxe qui ne sont pas des expressions ne peuvent pas être utilisées avec l'opérateur ternaire <code>?</code>. Tout particulièrement les directives telles que <code>break/continue</code> ne sont pas autorisées.</p>
+<p>Par exemple, si nous prenons ce code :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">if</span> (i &gt; <span class="hljs-number">5</span>) {
+  <span class="hljs-title function_">alert</span>(i);
+} <span class="hljs-keyword">else</span> {
+  <span class="hljs-keyword">continue</span>;
+}</code></pre></div>
+<p>… Et le réécrivons à l'aide d'un point d'interrogation :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">(i &gt; <span class="hljs-number">5</span>) ? <span class="hljs-title function_">alert</span>(i) : <mark><span class="hljs-keyword">continue</span></mark>; <span class="hljs-comment">// continue n&#x27;est pas autorisé ici</span></code></pre></div>
+<p>… Ensuite cesse de fonctionner : il y a une erreur de syntaxe.</p>
+<p>C’est une autre raison pour ne pas utiliser l'opérateur point d’interrogation <code>?</code> au lieu de <code>if</code>.</p>
+</div>
+<h2 id="des-labels-pour-break-continue">Des labels pour break/continue</h2>
+<p>Parfois, nous devons sortir de plusieurs boucles imbriquées en même temps.</p>
+<p>Par exemple, dans le code ci-dessous, nous bouclons sur <code>i</code> et <code>j</code> pour demander les coordonnées <code>(i, j)</code> de <code>(0,0)</code> à <code>(2,2)</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">3</span>; i++) {
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> j = <span class="hljs-number">0</span>; j &lt; <span class="hljs-number">3</span>; j++) {
+
+    <span class="hljs-keyword">let</span> input = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">`Value at coords (<span class="hljs-subst">${i}</span>,<span class="hljs-subst">${j}</span>)`</span>, <span class="hljs-string">&#x27;&#x27;</span>);
+
+    <span class="hljs-comment">// Et si nous voulons sortir d&#x27;ici à Done (ci-dessous) ?</span>
+  }
+}
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Done!&#x27;</span>);</code></pre></div>
+<p>Nous avons besoin d'un moyen d'arrêter le processus si l'utilisateur annule la saisie.</p>
+<p>Le <code>break</code> ordinaire après <code>input</code> ne ferait que briser la boucle intérieure. Ce n’est pas suffisant -- les <em>labels</em> viennent à la rescousse.</p>
+<p>Une <em>label</em> est un identifiant avec deux points avant une boucle :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-attr">labelName</span>: <span class="hljs-keyword">for</span> (...) {
+  ...
+}</code></pre></div>
+<p>L'instruction <code>break &lt;labelName&gt;</code> dans la boucle interrompt tout le bloc de code relatif au label.</p>
+<p>Comme ici :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><mark><span class="hljs-attr">outer</span>:</mark> <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">3</span>; i++) {
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> j = <span class="hljs-number">0</span>; j &lt; <span class="hljs-number">3</span>; j++) {
+
+    <span class="hljs-keyword">let</span> input = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">`Value at coords (<span class="hljs-subst">${i}</span>,<span class="hljs-subst">${j}</span>)`</span>, <span class="hljs-string">&#x27;&#x27;</span>);
+
+    <span class="hljs-comment">// si une chaîne est vide ou annulée, alors rompre les deux boucles</span>
+    <span class="hljs-keyword">if</span> (!input) <mark><span class="hljs-keyword">break</span> outer</mark>; <span class="hljs-comment">// (*)</span>
+
+    <span class="hljs-comment">// faire quelque chose avec la valeur …</span>
+  }
+}
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Done!&#x27;</span>);</code></pre></div>
+<p>Dans le code ci-dessus, <code>break outer</code> regarde vers le haut le label <code>outer</code> et sort de cette boucle.</p>
+<p>Donc, le contrôle va directement de <code>(*)</code> à <code>alert('Done!')</code>.</p>
+<p>Nous pouvons également déplacer le label sur une ligne séparée :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-attr">outer</span>:
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">3</span>; i++) { ... }</code></pre></div>
+<p>La directive <code>continue</code> peut également être utilisée avec un label. Dans ce cas, l'exécution passe à l'itération suivante de la boucle labellisée.</p>
+<div class="note warn"><div class="note-h">Les labels ne permettent pas de \</div><p>Les labels ne nous permettent pas de sauter dans un endroit arbitraire du code.</p>
+<p>Par exemple, il est impossible de faire ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">break</span> label;  <span class="hljs-comment">// saute au label ci-dessous (ne fonctionne pas)</span>
+
+<span class="hljs-attr">label</span>: <span class="hljs-keyword">for</span> (...)</code></pre></div>
+<p>Une directive <code>break</code> doit être à l'intérieur d'un bloc de code. Techniquement, tout bloc de code étiqueté fera l'affaire, par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-attr">label</span>: {
+  <span class="hljs-comment">// ...</span>
+  <span class="hljs-keyword">break</span> label; <span class="hljs-comment">// works</span>
+  <span class="hljs-comment">// ...</span>
+}</code></pre></div>
+<p>... Bien que 99,9% du temps les <code>break</code> utilisés sont à l'intérieur de boucles, comme nous l'avons vu dans les exemples ci-dessus.</p>
+<p>Un <code>continue</code> n'est possible que depuis l'intérieur d'une boucle.</p>
+</div>
+<h2 id="resume">Résumé</h2>
+<p>Nous avons couvert 3 types de boucles :</p>
+<ul>
+<li><code>while</code> -- La condition est vérifiée avant chaque itération.</li>
+<li><code>do..while</code> -- La condition est vérifiée après chaque itération.</li>
+<li><code>for (;;)</code> -- La condition est vérifiée avant chaque itération, des paramètres supplémentaires sont disponibles.</li>
+</ul>
+<p>Pour créer une boucle &quot;infinie&quot;, on utilise généralement la construction <code>while(true)</code>. Une telle boucle, comme toute autre, peut être stoppée avec la directive <code>break</code>.</p>
+<p>Si nous ne voulons rien faire avec l’itération actuelle et que nous souhaitons avancer jusqu'à la suivante, la directive <code>continue</code> nous permet de faire cela.</p>
+<p><code>break/continue</code> accepte les labels précédents la boucle. Un label est le seul moyen de <code>break/continue</code> pour échapper à l'imbrication et accéder en dehors de la boucle.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-loop-last-value"><div class="task-h"><h3><a href="#task-loop-last-value">Dernière valeur de boucle</a></h3><span class="importance" title="Importance de 1 à 5">importance : 3</span></div><p>Quelle est la dernière valeur affichée par ce code ? Pourquoi ?</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">3</span>;
+
+<span class="hljs-keyword">while</span> (i) {
+  <span class="hljs-title function_">alert</span>( i-- );
+}</code></pre></div>
+<details class="solution"><summary>Solution</summary><p>La réponse : <code>1</code>.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">3</span>;
+
+<span class="hljs-keyword">while</span> (i) {
+  <span class="hljs-title function_">alert</span>( i-- );
+}</code></pre></div>
+<p>Chaque itération de boucle diminue <code>i</code> de <code>1</code>. La vérification <code>while(i)</code> arrête la boucle lorsque <code>i = 0</code>.</p>
+<p>Par conséquent, les étapes de la boucle forment la séquence suivante (&quot;boucle décomposée&quot;) :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">3</span>;
+
+<span class="hljs-title function_">alert</span>(i--); <span class="hljs-comment">// affiche 3, diminue i à 2</span>
+
+<span class="hljs-title function_">alert</span>(i--) <span class="hljs-comment">// affiche 2, diminue i à 1</span>
+
+<span class="hljs-title function_">alert</span>(i--) <span class="hljs-comment">// affiche 1, diminue i à 0</span>
+
+<span class="hljs-comment">// terminé, la vérification while(i) termine la boucle</span></code></pre></div>
+</details></div><div class="task" id="task-which-value-while"><div class="task-h"><h3><a href="#task-which-value-while">Quelles valeurs affiche la boucle while ?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>A votre avis, quelles sont les valeurs affichées pour chaque boucle ?  Notez-les puis comparer avec la réponse.</p>
+<p>Les deux boucles affichent-elles les mêmes valeurs dans l'<code>alert</code> ou pas ?</p>
+<ol>
+<li>
+<p>Le préfixe sous forme <code>++i</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">while</span> (++i &lt; <span class="hljs-number">5</span>) <span class="hljs-title function_">alert</span>( i );</code></pre></div>
+</li>
+<li>
+<p>Le postfixe sous forme <code>i++</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">while</span> (i++ &lt; <span class="hljs-number">5</span>) <span class="hljs-title function_">alert</span>( i );</code></pre></div>
+</li>
+</ol>
+<details class="solution"><summary>Solution</summary><p>L'exercice montre comment les formes postfix/prefix peuvent conduire à des résultats différents lorsqu’ils sont utilisés dans des comparaisons.</p>
+<ol>
+<li>
+<p><strong>De 1 à 4</strong></p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">while</span> (++i &lt; <span class="hljs-number">5</span>) <span class="hljs-title function_">alert</span>( i );</code></pre></div>
+<p>La première valeur est <code>i=1</code>, parce que <code>++i</code> incrémente d'abord <code>i</code> puis renvoie la nouvelle valeur. La première comparaison est donc <code>1 &lt; 5</code> et <code>alert</code> indique <code>1</code>.</p>
+<p>Ensuite, viennent <code>2,3,4…</code> -- les valeurs apparaissent les unes après les autres. La comparaison utilise toujours la valeur incrémentée, car <code>++</code> est avant la variable.</p>
+<p>Enfin, <code>i=4</code> est incrémenté à <code>5</code>, la comparaison <code>while(5 &lt; 5)</code> échoue et la boucle s'arrête. Donc <code>5</code> n'est pas affiché.</p>
+</li>
+<li>
+<p><strong>De 1 à 5</strong></p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">while</span> (i++ &lt; <span class="hljs-number">5</span>) <span class="hljs-title function_">alert</span>( i );</code></pre></div>
+<p>La première valeur est encore <code>i=1</code>. La forme postfixée de <code>i++</code> incrémente <code>i</code> puis renvoie <em>l'ancienne</em> valeur, la comparaison <code>i++ &lt; 5</code> utilisera donc <code>i=0</code> (contrairement à <code>++i &lt; 5</code>).</p>
+<p>Mais l'appel d'<code>alert</code> est séparé. C’est une autre instruction qui s’exécute après l’incrémentation et la comparaison. Donc, on obtient <code>i=1</code>.</p>
+<p>Ensuite viennent <code>2,3,4…</code></p>
+<p>Arrêtons-nous sur <code>i=4</code>. Le préfixe sous forme <code>++i</code> l'incrémenterait et utiliserait <code>5</code> dans la comparaison. Mais ici nous avons la forme postfixée <code>i++</code>. Donc, <code>i</code> augmente à <code>5</code>, mais renvoie l'ancienne valeur. Par conséquent, la comparaison est en réalité <code>while(4 &lt; 5)</code> -- true, et le contrôle continue à <code>alert</code>.</p>
+<p>La valeur <code>i=5</code> est la dernière, car à l'étape suivante <code>while(5 &lt;5)</code> est faux.</p>
+</li>
+</ol>
+</details></div><div class="task" id="task-which-value-for"><div class="task-h"><h3><a href="#task-which-value-for">Quelles valeurs sont affichées par la boucle &quot;for&quot; ?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Pour chaque boucle, notez les valeurs qui vont s'afficher. Ensuite, comparez avec la réponse.</p>
+<p>Les deux boucles <code>alert</code> les mêmes valeurs ou pas ?</p>
+<ol>
+<li>
+<p>La forme postfix :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">5</span>; i++) <span class="hljs-title function_">alert</span>( i );</code></pre></div>
+</li>
+<li>
+<p>La forme préfix :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">5</span>; ++i) <span class="hljs-title function_">alert</span>( i );</code></pre></div>
+</li>
+</ol>
+<details class="solution"><summary>Solution</summary><p><strong>La réponse: de <code>0</code> à <code>4</code> dans les deux cas.</strong></p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">5</span>; ++i) <span class="hljs-title function_">alert</span>( i );
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">5</span>; i++) <span class="hljs-title function_">alert</span>( i );</code></pre></div>
+<p>Cela peut être facilement déduit de l'algorithme de <code>for</code> :</p>
+<ol>
+<li>Exécute une fois <code>i = 0</code> avant tout (début).</li>
+<li>Vérifie l'état <code>i &lt; 5</code></li>
+<li>Si <code>true</code> -- execute le corps de la boucle <code>alert(i)</code>, et ensuite <code>i++</code></li>
+</ol>
+<p>L'incrément <code>i++</code> est séparé de la vérification de condition (2). C’est juste une autre déclaration.</p>
+<p>La valeur renvoyée par l’incrémentation n’est pas utilisée ici, il n’y a donc pas de différence entre <code>i++</code> et <code>++i</code>.</p>
+</details></div><div class="task" id="task-for-even"><div class="task-h"><h3><a href="#task-for-even">Extraire les nombres pairs dans la boucle</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Utilisez la boucle <code>for</code> pour afficher les nombres pairs de <code>2</code> à <code>10</code>.</p>
+<p><button type="button" class="btn demo-btn">▶ Lancer la démo</button></p>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">2</span>; i &lt;= <span class="hljs-number">10</span>; i++) {
+  <span class="hljs-keyword">if</span> (i % <span class="hljs-number">2</span> == <span class="hljs-number">0</span>) {
+    <span class="hljs-title function_">alert</span>( i );
+  }
+}</code></pre></div>
+<p>Ici nous utilisons l'opérateur “modulo” <code>%</code> pour obtenir le reste et vérifier si c'est pair ou pas.</p>
+</details></div><div class="task" id="task-replace-for-while"><div class="task-h"><h3><a href="#task-replace-for-while">Remplacer &quot;for&quot; par &quot;while&quot;</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Réécrivez le code en modifiant la boucle <code>for</code> en <code>while</code> sans modifier son comportement (la sortie doit rester la même).</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">3</span>; i++) {
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">`number <span class="hljs-subst">${i}</span>!`</span> );
+}</code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">while</span> (i &lt; <span class="hljs-number">3</span>) {
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">`number <span class="hljs-subst">${i}</span>!`</span> );
+  i++;
+}</code></pre></div>
+</details></div><div class="task" id="task-repeat-until-correct"><div class="task-h"><h3><a href="#task-repeat-until-correct">Répéter jusqu'à ce que l'entrée soit correcte</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Ecrivez une boucle qui demande un nombre supérieur à <code>100</code>. Si le visiteur saisit un autre numéro, demandez-lui de le saisir à nouveau.</p>
+<p>La boucle doit demander un numéro jusqu'à ce que le visiteur saisisse un nombre supérieur à <code>100</code> ou annule l'entrée/entre une ligne vide.</p>
+<p>Ici, nous pouvons supposer que le visiteur ne saisit que des chiffres. Il n’est pas nécessaire de mettre en œuvre un traitement spécial pour une entrée non numérique dans cette tâche.</p>
+<p><button type="button" class="btn demo-btn">▶ Lancer la démo</button></p>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">let</span> num;
+
+<span class="hljs-keyword">do</span> {
+  num = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;Enter a number greater than 100?&quot;</span>, <span class="hljs-number">0</span>);
+} <span class="hljs-keyword">while</span> (num &lt;= <span class="hljs-number">100</span> &amp;&amp; num);</code></pre></div>
+<p>La boucle <code>do..while</code> se répète tant que les deux vérifications sont vrai :</p>
+<ol>
+<li>La vérification de <code>num &lt;= 100</code> - c’est-à-dire que la valeur entrée n’est toujours pas supérieure à <code>100</code>.</li>
+<li>La vérification que <code>&amp;&amp; num</code> est <code>false</code> lorsque <code>num</code> est <code>null</code> ou une chaîne vide. Ensuite, la boucle <code>while</code> s'arrête aussi.</li>
+</ol>
+<p>P.S. Si <code>num</code> est <code>null</code>, alors <code>num &lt;= 100</code> est <code>true</code>. Par conséquent, sans la seconde vérification, la boucle ne s’arrêterait pas si l’utilisateur cliquait sur CANCEL. Les deux vérifications sont obligatoires.</p>
+</details></div><div class="task" id="task-list-primes"><div class="task-h"><h3><a href="#task-list-primes">Extraire des nombres premiers</a></h3><span class="importance" title="Importance de 1 à 5">importance : 3</span></div><p>Un nombre entier supérieur à 1 est appelé un <a href="https://fr.wikipedia.org/wiki/Nombre_premier" target="_blank" rel="noopener">Nombre premier</a> s'il ne peut être divisé sans reste par rien d'autre que 1 et lui-même.</p>
+<p>En d’autres termes, <code>n &gt; 1</code> est un nombre premier s’il ne peut être divisé de manière égale par autre chose que <code>1</code> et <code>n</code>.</p>
+<p>Par exemple, <code>5</code> est un nombre premier, car il ne peut pas être divisé sans reste par <code>2</code>, <code>3</code> et <code>4</code>.</p>
+<p><strong>Écrivez un code qui produit les nombres premiers dans l’intervall e 2 à n.</strong></p>
+<p>Pour <code>n = 10</code>, le résultat sera <code>2</code>,<code>3</code>,<code>5</code>,<code>7</code>.</p>
+<p>P.S. Le code devrait fonctionner pour n'importe quel <code>n</code> et aucune valeur fixe ne doit être codé en dur.</p>
+<details class="solution"><summary>Solution</summary><p>Il existe de nombreux algorithmes pour cette tâche.</p>
+<p>Utilisons une boucle imbriquée :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title class_">Pour</span> chaque i dans l<span class="hljs-string">&#x27;intervalle {
+  vérifier si i a un diviseur de 1..i
+  si oui =&gt; la valeur n&#x27;</span>est pas un nombre premier
+  si non =&gt; la valeur est un nombre premier, affichez-le
+}</code></pre></div>
+<p>Un code utilisant un label :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> n = <span class="hljs-number">10</span>;
+
+<span class="hljs-attr">nextPrime</span>:
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">2</span>; i &lt;= n; i++) { <span class="hljs-comment">// Pour chaque i...</span>
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> j = <span class="hljs-number">2</span>; j &lt; i; j++) { <span class="hljs-comment">// cherche un diviseur ..</span>
+    <span class="hljs-keyword">if</span> (i % j == <span class="hljs-number">0</span>) <span class="hljs-keyword">continue</span> nextPrime; <span class="hljs-comment">// pas un premier, on passe au prochain i</span>
+  }
+
+  <span class="hljs-title function_">alert</span>( i ); <span class="hljs-comment">// un premier</span>
+}</code></pre></div>
+<p>Il y a beaucoup d’espace pour l’optimiser. Par exemple, nous pourrions rechercher les diviseurs de <code>2</code> à la racine carrée de <code>i</code>. Quoi qu’il en soit, si nous voulons être vraiment efficaces pour les grands intervalles, nous devons changer d’approche et nous baser sur des mathématiques avancées et des algorithmes complexes comme <a href="https://fr.wikipedia.org/wiki/Crible_quadratique" target="_blank" rel="noopener">Crible quadratique</a>, <a href="https://fr.wikipedia.org/wiki/Crible_alg%C3%A9brique" target="_blank" rel="noopener">Crible algébrique</a> etc.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="nullish-coalescing-operator.html" rel="prev"><small>← Précédent</small><span>L'opérateur de coalescence des nuls '??'</span></a><a class="next" href="switch.html" rel="next"><small>Suivant →</small><span>La déclaration &quot;switch&quot;</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/while-for" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

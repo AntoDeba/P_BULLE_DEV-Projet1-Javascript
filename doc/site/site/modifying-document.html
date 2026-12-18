@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modification du document — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details open><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details open><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html" class="current"><span class="num">1.7</span><span>Modification du document</span></a><ul class="toc"><li><a href="#exemple-afficher-un-message">Exemple : afficher un message</a></li><li><a href="#creation-d-un-element">Création d'un élément</a></li><li><a href="#methodes-d-insertion">Méthodes d'insertion</a></li><li><a href="#insertadjacenthtml-text-element">insertAdjacentHTML/Text/Element</a></li><li><a href="#suppression-de-noeuds">Suppression de noeuds</a></li><li><a href="#clonage-de-noeuds-clonenode">Clonage de Noeuds : cloneNode</a></li><li><a href="#documentfragment">DocumentFragment <a id="document-fragment"></a></a></li><li><a href="#methodes-d-insertion-suppression-a-l-ancienne">Méthodes d'insertion/suppression à l'ancienne</a></li><li><a href="#un-mot-sur-document-write">Un mot sur &quot;document.write&quot;</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="ui.html">Navigateur : Document, Évènements, Interfaces</a> <span>›</span> <a href="document.html">Document</a></nav>
+<h1>Modification du document</h1>
+<p>La modification DOM est la clé pour créer des pages &quot;live&quot;.</p>
+<p>Ici, nous verrons comment créer de nouveaux éléments &quot;à la volée&quot; et modifier le contenu de la page existante.</p>
+<h2 id="exemple-afficher-un-message">Exemple : afficher un message</h2>
+<p>Démontrons en utilisant un exemple. Nous allons ajouter un message sur la page qui est plus joli que <code>alert</code>.</p>
+<p>Voici à quoi cela ressemblera :</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="80"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+<span class="hljs-selector-class">.alert</span> {
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">15px</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#d6e9c6</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">4px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#3c763d</span>;
+  <span class="hljs-attribute">background-color</span>: <span class="hljs-number">#dff0d8</span>;
+}
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+
+<mark><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;alert&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Hi there!<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span> You&#x27;ve read an important message.
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></mark></code></pre></div>
+<p>C'était un exemple HTML. Créons maintenant la même <code>div</code> avec JavaScript (en supposant que les styles sont déjà dans le HTML ou un fichier CSS externe).</p>
+<h2 id="creation-d-un-element">Création d'un élément</h2>
+<p>Pour créer des nœuds DOM, il existe deux méthodes :</p>
+<p><code>document.createElement(tag)</code>
+: Crée un nouveau <em>noeud élément</em> avec la balise donnée :</p>
+<pre><code>```js
+let div = document.createElement('div');
+```
+</code></pre>
+<p><code>document.createTextNode(text)</code>
+: Crée un nouveau <em>nœud texte</em> avec le texte donné :</p>
+<pre><code>```js
+let textNode = document.createTextNode('Here I am');
+```
+</code></pre>
+<p>La plupart du temps, nous devons créer des nœuds d'élément, tels que le <code>div</code> pour le message.</p>
+<h3 id="creation-du-message">Création du message</h3>
+<p>La création du message div prend 3 étapes :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 1. Create &lt;div&gt; element</span>
+<span class="hljs-keyword">let</span> div = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;div&#x27;</span>);
+
+<span class="hljs-comment">// 2. Set its class to &quot;alert&quot;</span>
+div.<span class="hljs-property">className</span> = <span class="hljs-string">&quot;alert&quot;</span>;
+
+<span class="hljs-comment">// 3. Fill it with the content</span>
+div.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;&lt;strong&gt;Hi there!&lt;/strong&gt; You&#x27;ve read an important message.&quot;</span>;</code></pre></div>
+<p>Nous avons créé l'élément. Mais pour le moment, ce n'est que dans une variable nommée <code>div</code>, pas encore dans la page. Nous ne pouvons donc pas le voir.</p>
+<h2 id="methodes-d-insertion">Méthodes d'insertion</h2>
+<p>Pour faire apparaître la <code>div</code>, nous devons l'insérer quelque part dans <code>document</code>. Par exemple, dans l'élément <code>&lt;body&gt;</code>, référencé par <code>document.body</code>.</p>
+<p>Il existe une méthode spéciale <code>append</code> pour cela : <code>document.body.append(div)</code>.</p>
+<p>Voici le code complet :</p>
+<div class="code" data-lang="html" data-run data-height="80"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+<span class="hljs-selector-class">.alert</span> {
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">15px</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#d6e9c6</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">4px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#3c763d</span>;
+  <span class="hljs-attribute">background-color</span>: <span class="hljs-number">#dff0d8</span>;
+}
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> div = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;div&#x27;</span>);
+  div.<span class="hljs-property">className</span> = <span class="hljs-string">&quot;alert&quot;</span>;
+  div.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;&lt;strong&gt;Hi there!&lt;/strong&gt; You&#x27;ve read an important message.&quot;</span>;
+
+</span><mark><span class="language-javascript">  <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">append</span>(div);</span></mark><span class="language-javascript">
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Ici, nous avons appelé <code>append</code> sur <code>document.body</code>, mais nous pouvons appeler la méthode <code>append</code> sur n'importe quel autre élément, pour y mettre un autre élément. Par exemple, nous pouvons ajouter quelque chose à <code>&lt;div&gt;</code> en appelant <code>div.append(anotherElement)</code>.</p>
+<p>Voici plus de méthodes d'insertion, elles spécifient différents endroits où insérer :</p>
+<ul>
+<li><code>node.append(...nodes or strings)</code> -- ajouter des nœuds ou des chaînes de caractères <em>à la fin</em> de <code>node</code>,</li>
+<li><code>node.prepend(...nodes or strings)</code> -- insérer des nœuds ou des chaînes de caractères <em>au début</em> de <code>node</code>,</li>
+<li><code>node.before(...nodes or strings)</code> –- insérer des nœuds ou des chaînes de caractères <em>avant</em> <code>node</code>,</li>
+<li><code>node.after(...nodes or strings)</code> –- insérer des nœuds ou des chaînes de caractères <em>après</em> <code>node</code>,</li>
+<li><code>node.replaceWith(...nodes or strings)</code> –- remplace <code>node</code> avec les nœuds ou chaînes de caractères donnés.</li>
+</ul>
+<p>Les arguments de ces méthodes sont une liste arbitraire de nœuds DOM à insérer ou des chaînes de texte (qui deviennent automatiquement des nœuds de texte).</p>
+<p>Voyons-les en action.</p>
+<p>Voici un exemple d'utilisation de ces méthodes pour ajouter des éléments à une liste et le texte avant/après :</p>
+<div class="code" data-lang="html" data-run data-autorun><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">ol</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ol&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>0<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>2<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ol</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  ol.<span class="hljs-title function_">before</span>(<span class="hljs-string">&#x27;before&#x27;</span>); <span class="hljs-comment">// insère la chaîne de caractères &quot;before&quot; avant &lt;ol&gt;</span>
+  ol.<span class="hljs-title function_">after</span>(<span class="hljs-string">&#x27;after&#x27;</span>); <span class="hljs-comment">// insère la chaîne de caractères &quot;after&quot; après &lt;ol&gt;</span>
+
+  <span class="hljs-keyword">let</span> liFirst = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;li&#x27;</span>);
+  liFirst.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&#x27;prepend&#x27;</span>;
+  ol.<span class="hljs-title function_">prepend</span>(liFirst); <span class="hljs-comment">// insère liFirst au début de &lt;ol&gt;</span>
+
+  <span class="hljs-keyword">let</span> liLast = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;li&#x27;</span>);
+  liLast.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&#x27;append&#x27;</span>;
+  ol.<span class="hljs-title function_">append</span>(liLast); <span class="hljs-comment">// insère liLast à la fin de &lt;ol&gt;</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Voici une image visuelle de ce que font les méthodes :</p>
+<p><img src="a/modifying-document/before-prepend-append-after.svg" alt=""></p>
+<p>La liste finale sera donc :</p>
+<div class="code" data-lang="html"><pre><code class="hljs">before
+<span class="hljs-tag">&lt;<span class="hljs-name">ol</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ol&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>prepend<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>0<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>2<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>append<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ol</span>&gt;</span>
+after</code></pre></div>
+<p>Comme indiqué, ces méthodes peuvent insérer plusieurs nœuds et morceaux de texte en un seul appel.</p>
+<p>Par exemple, ici une chaîne de caractères et un élément sont insérés :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;div&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  div.<span class="hljs-title function_">before</span>(<span class="hljs-string">&#x27;&lt;p&gt;Hello&lt;/p&gt;&#x27;</span>, <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;hr&#x27;</span>));
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Remarque: le texte est inséré &quot;en tant que texte&quot;, pas &quot;en tant que HTML&quot;, avec un échappement approprié des caractères tels que <code>&lt;</code>, <code>&gt;</code>.</p>
+<p>Le HTML final est donc :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><mark><span class="hljs-symbol">&amp;lt;</span>p<span class="hljs-symbol">&amp;gt;</span>Hello<span class="hljs-symbol">&amp;lt;</span>/p<span class="hljs-symbol">&amp;gt;</span></mark>
+<span class="hljs-tag">&lt;<span class="hljs-name">hr</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;div&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>En d'autres termes, les chaînes de caractères sont insérées de manière sûre, comme le fait <code>elem.textContent</code>.</p>
+<p>Ainsi, ces méthodes ne peuvent être utilisées que pour insérer des nœuds DOM ou des morceaux de texte.</p>
+<p>Mais que se passe-t-il si nous voulons insérer du HTML &quot;en tant que html&quot;, avec toutes les balises et les trucs qui fonctionnent, comme <code>elem.innerHTML</code> le fait ?</p>
+<h2 id="insertadjacenthtml-text-element">insertAdjacentHTML/Text/Element</h2>
+<p>Pour cela, nous pouvons utiliser une autre méthode assez polyvalente : <code>elem.insertAdjacentHTML(where, html)</code>.</p>
+<p>Le premier paramètre est un mot de code, spécifiant où insérer par rapport à <code>elem</code>. Doit être l'un des suivants :</p>
+<ul>
+<li><code>&quot;beforebegin&quot;</code> -- insère <code>html</code> immédiatement avant <code>elem</code>,</li>
+<li><code>&quot;afterbegin&quot;</code> -- insère <code>html</code> dans <code>elem</code>, au début,</li>
+<li><code>&quot;beforeend&quot;</code> -- insère <code>html</code> dans <code>elem</code>, à la fin,</li>
+<li><code>&quot;afterend&quot;</code> -- insère <code>html</code> immédiatement après <code>elem</code>.</li>
+</ul>
+<p>Le second paramètre est une chaîne HTML insérée &quot;au format HTML&quot;.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;div&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  div.<span class="hljs-title function_">insertAdjacentHTML</span>(<span class="hljs-string">&#x27;beforebegin&#x27;</span>, <span class="hljs-string">&#x27;&lt;p&gt;Hello&lt;/p&gt;&#x27;</span>);
+  div.<span class="hljs-title function_">insertAdjacentHTML</span>(<span class="hljs-string">&#x27;afterend&#x27;</span>, <span class="hljs-string">&#x27;&lt;p&gt;Bye&lt;/p&gt;&#x27;</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>...Conduirait à :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Hello<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;div&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Bye<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre></div>
+<p>Voilà comment nous pouvons ajouter du code HTML arbitraire à la page.</p>
+<p>Voici l'image des variantes d'insertion :</p>
+<p><img src="a/modifying-document/insert-adjacent.svg" alt=""></p>
+<p>Nous pouvons facilement remarquer des similitudes entre cette image et l'image précédente. Les points d'insertion sont en fait les mêmes, mais cette méthode insère du HTML.</p>
+<p>La méthode a deux sœurs :</p>
+<ul>
+<li><code>elem.insertAdjacentText(where, text)</code> -- la même syntaxe, mais une chaîne de caractères <code>text</code> est insérée <code>en tant que texte</code> au lieu de HTML,</li>
+<li><code>elem.insertAdjacentElement(where, elem)</code> -- la même syntaxe, mais insère un élément.</li>
+</ul>
+<p>Elles existent principalement pour rendre la syntaxe &quot;uniforme&quot;. En pratique, seule <code>insertAdjacentHTML</code> est utilisée la plupart du temps. Parce que pour les éléments et le texte, nous avons des méthodes <code>append/prepend/before/after</code> -- elles sont plus courtes à écrire et peuvent insérer des nœuds/morceaux de texte.</p>
+<p>Voici donc une variante alternative pour afficher un message :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+<span class="hljs-selector-class">.alert</span> {
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">15px</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#d6e9c6</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">4px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#3c763d</span>;
+  <span class="hljs-attribute">background-color</span>: <span class="hljs-number">#dff0d8</span>;
+}
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">insertAdjacentHTML</span>(<span class="hljs-string">&quot;afterbegin&quot;</span>, <span class="hljs-string">`&lt;div class=&quot;alert&quot;&gt;
+    &lt;strong&gt;Hi there!&lt;/strong&gt; You&#x27;ve read an important message.
+  &lt;/div&gt;`</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="suppression-de-noeuds">Suppression de noeuds</h2>
+<p>Pour supprimer un nœud, il existe une méthode <code>node.remove()</code>.</p>
+<p>Faisons disparaître notre message après une seconde :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+<span class="hljs-selector-class">.alert</span> {
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">15px</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#d6e9c6</span>;
+  <span class="hljs-attribute">border-radius</span>: px;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#3c763d</span>;
+  <span class="hljs-attribute">background-color</span>: <span class="hljs-number">#dff0d8</span>;
+}
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> div = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;div&#x27;</span>);
+  div.<span class="hljs-property">className</span> = <span class="hljs-string">&quot;alert&quot;</span>;
+  div.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;&lt;strong&gt;Hi there!&lt;/strong&gt; You&#x27;ve read an important message.&quot;</span>;
+
+  <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">append</span>(div);
+</span><mark><span class="language-javascript">  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> div.<span class="hljs-title function_">remove</span>(), <span class="hljs-number">1000</span>);</span></mark><span class="language-javascript">
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Veuillez noter : si nous voulons <em>déplacer</em> un élément vers un autre endroit -- il n'est pas nécessaire de le supprimer de l'ancien.</p>
+<p><strong>Toutes les méthodes d'insertion suppriment automatiquement le nœud de l'ancien emplacement.</strong></p>
+<p>Par exemple, permutons les éléments :</p>
+<div class="code" data-lang="html" data-run data-height="50"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;first&quot;</span>&gt;</span>First<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;second&quot;</span>&gt;</span>Second<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// pas besoin d&#x27;appeler remove</span>
+  second.<span class="hljs-title function_">after</span>(first); <span class="hljs-comment">// prend #second et après insère #first</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="clonage-de-noeuds-clonenode">Clonage de Noeuds : cloneNode</h2>
+<p>Comment insérer un autre message similaire ?</p>
+<p>Nous pourrions créer une fonction et y mettre le code. Mais l'alternative serait de <em>cloner</em> la <code>div</code> existant et de modifier le texte à l'intérieur (si nécessaire).</p>
+<p>Parfois, lorsque nous avons un gros élément, cela peut être plus rapide et plus simple.</p>
+<ul>
+<li>L'appel <code>elem.cloneNode(true)</code> crée un clone &quot;profond&quot; de l'élément -- avec tous les attributs et sous-éléments. Si nous appelons <code>elem.cloneNode(false)</code>, alors le clone est fait sans éléments enfants.</li>
+</ul>
+<p>Un exemple de copie du message :</p>
+<div class="code" data-lang="html" data-run data-height="120"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+<span class="hljs-selector-class">.alert</span> {
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">15px</span>;
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-number">#d6e9c6</span>;
+  <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">4px</span>;
+  <span class="hljs-attribute">color</span>: <span class="hljs-number">#3c763d</span>;
+  <span class="hljs-attribute">background-color</span>: <span class="hljs-number">#dff0d8</span>;
+}
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;alert&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;div&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">strong</span>&gt;</span>Hi there!<span class="hljs-tag">&lt;/<span class="hljs-name">strong</span>&gt;</span> You&#x27;ve read an important message.
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">  <span class="hljs-keyword">let</span> div2 = div.<span class="hljs-title function_">cloneNode</span>(<span class="hljs-literal">true</span>); <span class="hljs-comment">// clone the message</span>
+  div2.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;strong&#x27;</span>).<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&#x27;Bye there!&#x27;</span>; <span class="hljs-comment">// change le clone</span>
+
+  div.<span class="hljs-title function_">after</span>(div2); <span class="hljs-comment">// affiche le clone après le div existant</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="documentfragment">DocumentFragment <a id="document-fragment"></a></h2>
+<p><code>DocumentFragment</code> est un nœud DOM spécial qui sert de wrapper pour passer autour des listes de nœuds.</p>
+<p>Nous pouvons y ajouter d'autres nœuds, mais lorsque nous l'insérons quelque part, son contenu est inséré à la place.</p>
+<p>Par exemple, <code>getListContent</code> ci-dessous génère un fragment avec des éléments <code>&lt;li&gt;</code>, qui sont ensuite insérés dans <code>&lt;ul&gt;</code> :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ul&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">getListContent</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> fragment = <span class="hljs-keyword">new</span> <span class="hljs-title class_">DocumentFragment</span>();
+
+  <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> i=<span class="hljs-number">1</span>; i&lt;=<span class="hljs-number">3</span>; i++) {
+    <span class="hljs-keyword">let</span> li = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;li&#x27;</span>);
+    li.<span class="hljs-title function_">append</span>(i);
+    fragment.<span class="hljs-title function_">append</span>(li);
+  }
+
+  <span class="hljs-keyword">return</span> fragment;
+}
+
+</span><mark><span class="language-javascript">ul.<span class="hljs-title function_">append</span>(<span class="hljs-title function_">getListContent</span>()); <span class="hljs-comment">// (*)</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Veuillez noter qu'à la dernière ligne <code>(*)</code> nous ajoutons <code>DocumentFragment</code>, mais il &quot;s'adapte&quot;, donc la structure résultante sera :</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>2<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>3<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span></code></pre></div>
+<p><code>DocumentFragment</code> est rarement utilisé explicitement. Pourquoi ajouter à un type spécial de nœud, si nous pouvons renvoyer un tableau de nœuds à la place ? Exemple réécrit :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ul&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">getListContent</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> result = [];
+
+  <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> i=<span class="hljs-number">1</span>; i&lt;=<span class="hljs-number">3</span>; i++) {
+    <span class="hljs-keyword">let</span> li = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;li&#x27;</span>);
+    li.<span class="hljs-title function_">append</span>(i);
+    result.<span class="hljs-title function_">push</span>(li);
+  }
+
+  <span class="hljs-keyword">return</span> result;
+}
+
+</span><mark><span class="language-javascript">ul.<span class="hljs-title function_">append</span>(...<span class="hljs-title function_">getListContent</span>()); <span class="hljs-comment">// append + &quot;...&quot; operator = friends!</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Nous mentionnons <code>DocumentFragment</code> principalement parce qu'il y a quelques concepts dessus, comme l'élément <a href="template-element.html">template</a>, que nous couvrirons beaucoup plus tard.</p>
+<h2 id="methodes-d-insertion-suppression-a-l-ancienne">Méthodes d'insertion/suppression à l'ancienne</h2>
+<p>[old]</p>
+<p>Il existe également des méthodes de manipulation du DOM &quot;à l'ancienne&quot;, qui existent pour des raisons historiques.</p>
+<p>Ces méthodes viennent d'une époque très ancienne. De nos jours, il n'y a aucune raison de les utiliser, depuis qu'il existe des méthodes modernes, telles que <code>append</code>, <code>prepend</code>, <code>before</code>, <code>after</code>, <code>remove</code>, <code>replaceWith</code>, qui sont plus flexibles.</p>
+<p>La seule raison pour laquelle nous listons ces méthodes ici est que vous pouvez les trouver dans de nombreux anciens scripts :</p>
+<p><code>parentElem.appendChild(node)</code>
+: Appends <code>node</code> as the last child of <code>parentElem</code>.</p>
+<pre><code>The following example adds a new `&lt;li&gt;` to the end of `&lt;ol&gt;`:
+
+```html run height=100
+&lt;ol id=&quot;list&quot;&gt;
+  &lt;li&gt;0&lt;/li&gt;
+  &lt;li&gt;1&lt;/li&gt;
+  &lt;li&gt;2&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;script&gt;
+  let newLi = document.createElement('li');
+  newLi.innerHTML = 'Hello, world!';
+
+  list.appendChild(newLi);
+&lt;/script&gt;
+```
+</code></pre>
+<p><code>parentElem.insertBefore(node, nextSibling)</code>
+: Insère <code>node</code> avant <code>nextSibling</code> dans <code>parentElem</code>.</p>
+<pre><code>Le code suivant insère un nouvel élément de liste avant le second `&lt;li&gt;` :
+
+```html run height=100
+&lt;ol id=&quot;list&quot;&gt;
+  &lt;li&gt;0&lt;/li&gt;
+  &lt;li&gt;1&lt;/li&gt;
+  &lt;li&gt;2&lt;/li&gt;
+&lt;/ol&gt;
+&lt;script&gt;
+  let newLi = document.createElement('li');
+  newLi.innerHTML = 'Hello, world!';
+
+*!*
+  list.insertBefore(newLi, list.children[1]);
+*/!*
+&lt;/script&gt;
+```
+Pour insérer `newLi` comme premier élément, nous pouvons le faire comme ceci :
+
+```js
+list.insertBefore(newLi, list.firstChild);
+```
+</code></pre>
+<p><code>parentElem.replaceChild(node, oldChild)</code>
+: Remplace <code>oldChild</code> avec <code>node</code> chez les enfants de <code>parentElem</code>.</p>
+<p><code>parentElem.removeChild(node)</code>
+: Supprime <code>node</code> de <code>parentElem</code> (en supposant que <code>node</code> est son enfant).</p>
+<pre><code>L'exemple suivant supprime d'abord `&lt;li&gt;` de `&lt;ol&gt;` :
+
+```html run height=100
+&lt;ol id=&quot;list&quot;&gt;
+  &lt;li&gt;0&lt;/li&gt;
+  &lt;li&gt;1&lt;/li&gt;
+  &lt;li&gt;2&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;script&gt;
+  let li = list.firstElementChild;
+  list.removeChild(li);
+&lt;/script&gt;
+```
+</code></pre>
+<p>Toutes ces méthodes renvoient le nœud inséré/supprimé. En d'autres termes, <code>parentElem.appendChild(node)</code> renvoie <code>node</code>. Mais généralement, la valeur retournée n'est pas utilisée, nous exécutons simplement la méthode.</p>
+<h2 id="un-mot-sur-document-write">Un mot sur &quot;document.write&quot;</h2>
+<p>Il existe une autre méthode très ancienne pour ajouter quelque chose à une page Web : <code>document.write</code>.</p>
+<p>La syntaxe :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Somewhere in the page...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<mark><span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">write</span>(<span class="hljs-string">&#x27;&lt;b&gt;Hello from JS&lt;/b&gt;&#x27;</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></mark>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>The end<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre></div>
+<p>L'appel à <code>document.write(html)</code> écrit le <code>html</code> dans la page &quot;ici et maintenant&quot;. La chaîne de caractères <code>html</code> peut être générée dynamiquement, donc c'est un peu flexible. Nous pouvons utiliser JavaScript pour créer une page Web à part entière et l'écrire.</p>
+<p>La méthode vient de l'époque où il n'y avait pas de DOM, pas de standards ... Des temps vraiment anciens. Il vit toujours, car il existe des scripts qui l'utilisent.</p>
+<p>Dans les scripts modernes, nous le voyons rarement, en raison de la limitation importante suivante :</p>
+<p><strong>L'appel à <code>document.write</code> ne fonctionne que pendant le chargement de la page.</strong></p>
+<p>Si nous l'appelons ensuite, le contenu du document existant est effacé.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>After one second the contents of this page will be replaced...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<mark><span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// document.write après 1 seconde</span>
+  <span class="hljs-comment">// cela après que la page soit chargée, donc il efface le contenu existant</span>
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">write</span>(<span class="hljs-string">&#x27;&lt;b&gt;...By this.&lt;/b&gt;&#x27;</span>), <span class="hljs-number">1000</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></mark></code></pre></div>
+<p>C'est donc un peu inutilisable au stade &quot;post chargement&quot;, contrairement aux autres méthodes DOM que nous avons couvertes ci-dessus.</p>
+<p>Voilà l'inconvénient.</p>
+<p>Il y a aussi un avantage. Techniquement, lorsque <code>document.write</code> est appelé pendant que le navigateur lit (&quot;analyse&quot;) le HTML entrant, et qu'il écrit quelque chose, le navigateur le consomme comme s'il était initialement là, dans le texte HTML.</p>
+<p>Cela fonctionne donc très rapidement, car il n'y a <em>aucune modification du DOM</em> impliquée. Il écrit directement dans le texte de la page, tandis que le DOM n'est pas encore construit.</p>
+<p>Donc, si nous devons ajouter beaucoup de texte en HTML de manière dynamique, et que nous sommes en phase de chargement de page, et que la vitesse compte, cela peut aider. Mais dans la pratique, ces exigences se rencontrent rarement. Et généralement, nous pouvons voir cette méthode dans les scripts simplement parce qu'ils sont anciens.</p>
+<h2 id="resume">Résumé</h2>
+<ul>
+<li>
+<p>Méthodes pour créer de nouveaux nœuds :</p>
+<ul>
+<li><code>document.createElement(tag)</code> -- crée un élément avec la balise donnée,</li>
+<li><code>document.createTextNode(value)</code> -- crée un nœud texte (rarement utilisé),</li>
+<li><code>elem.cloneNode(deep)</code> -- clone l'élément, si <code>deep==true</code> tous les descendants viennent avec.</li>
+</ul>
+</li>
+<li>
+<p>Insertion et suppression :</p>
+<ul>
+<li><code>node.append(...nodes or strings)</code> -- insère dans <code>node</code>, à la fin,</li>
+<li><code>node.prepend(...nodes or strings)</code> -- insère dans <code>node</code>, au début,</li>
+<li><code>node.before(...nodes or strings)</code> –- insère juste avant <code>node</code>,</li>
+<li><code>node.after(...nodes or strings)</code> –- insère juste après <code>node</code>,</li>
+<li><code>node.replaceWith(...nodes or strings)</code> –- remplace <code>node</code>.</li>
+<li><code>node.remove()</code> –- supprime le <code>node</code>.</li>
+</ul>
+<p>Les chaînes de caractères texte sont insérées &quot;sous forme de texte&quot;.</p>
+</li>
+<li>
+<p>Il existe également des méthodes &quot;old school&quot; :</p>
+<ul>
+<li><code>parent.appendChild(node)</code></li>
+<li><code>parent.insertBefore(node, nextSibling)</code></li>
+<li><code>parent.removeChild(node)</code></li>
+<li><code>parent.replaceChild(newElem, node)</code></li>
+</ul>
+<p>Toutes ces méthodes retournent le <code>node</code>.</p>
+</li>
+<li>
+<p>Étant donné un peu de HTML dans <code>html</code>, <code>elem.insertAdjacentHTML(where, html)</code> l'insère en fonction de la valeur de <code>where</code> :</p>
+<ul>
+<li><code>&quot;beforebegin&quot;</code> -- insère <code>html</code> juste avant <code>elem</code>,</li>
+<li><code>&quot;afterbegin&quot;</code> -- insère <code>html</code> dans <code>elem</code>, au début,</li>
+<li><code>&quot;beforeend&quot;</code> -- insère <code>html</code> dans <code>elem</code>, à la fin,</li>
+<li><code>&quot;afterend&quot;</code> -- insère <code>html</code> juste après <code>elem</code>.</li>
+</ul>
+<p>Il existe également des méthodes similaires, <code>elem.insertAdjacentText</code> et <code>elem.insertAdjacentElement</code>, qui insèrent des chaînes de caractères texte et des éléments, mais ils sont rarement utilisés.</p>
+</li>
+<li>
+<p>Pour ajouter du HTML à la page avant la fin du chargement :</p>
+<ul>
+<li><code>document.write(html)</code></li>
+</ul>
+<p>Une fois la page chargée, un tel appel efface le document. Surtout vu dans les anciens scripts.</p>
+</li>
+</ul>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-createtextnode-vs-innerhtml"><div class="task-h"><h3><a href="#task-createtextnode-vs-innerhtml">createTextNode vs innerHTML vs textContent</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Nous avons un élément DOM vide <code>elem</code> et une chaîne de caractères <code>text</code>.</p>
+<p>Lesquelles de ces 3 commandes feront exactement la même chose ?</p>
+<ol>
+<li><code>elem.append(document.createTextNode(text))</code></li>
+<li><code>elem.innerHTML = text</code></li>
+<li><code>elem.textContent = text</code></li>
+</ol>
+<details class="solution"><summary>Solution</summary><p>Réponse : <strong>1 et 3</strong>.</p>
+<p>Les deux commandes ont pour résultat d'ajouter le <code>texte</code> &quot;en tant que texte&quot; dans <code>elem</code>.</p>
+<p>Voici un exemple :</p>
+<div class="code" data-lang="html" data-run data-height="80"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem1&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem2&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem3&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> text = <span class="hljs-string">&#x27;&lt;b&gt;text&lt;/b&gt;&#x27;</span>;
+
+  elem1.<span class="hljs-title function_">append</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createTextNode</span>(text));
+  elem2.<span class="hljs-property">innerHTML</span> = text;
+  elem3.<span class="hljs-property">textContent</span> = text;
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+</details></div><div class="task" id="task-clear-elem"><div class="task-h"><h3><a href="#task-clear-elem">Effacer l'élément</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Créez une fonction <code>clear(elem)</code> qui supprime tout de l'élément.</p>
+<div class="code" data-lang="html" data-run data-height="60"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">ol</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Hello<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>World<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ol</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">clear</span>(<span class="hljs-params">elem</span>) { <span class="hljs-comment">/* votre code */</span> }
+
+  <span class="hljs-title function_">clear</span>(elem); <span class="hljs-comment">// efface la liste</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Voyons d'abord comment ne <em>pas</em> le faire :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">clear</span>(<span class="hljs-params">elem</span>) {
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i=<span class="hljs-number">0</span>; i &lt; elem.<span class="hljs-property">childNodes</span>.<span class="hljs-property">length</span>; i++) {
+      elem.<span class="hljs-property">childNodes</span>[i].<span class="hljs-title function_">remove</span>();
+  }
+}</code></pre></div>
+<p>Cela ne fonctionnera pas, car l'appel à <code>remove()</code> décale la collection <code>elem.childNodes</code>, donc les éléments commencent à partir de l'index <code>0</code> à chaque fois. Mais <code>i</code> augmente et certains éléments seront ignorés.</p>
+<p>La boucle <code>for..of</code> fait de même.</p>
+<p>La bonne variante pourrait être :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">clear</span>(<span class="hljs-params">elem</span>) {
+  <span class="hljs-keyword">while</span> (elem.<span class="hljs-property">firstChild</span>) {
+    elem.<span class="hljs-property">firstChild</span>.<span class="hljs-title function_">remove</span>();
+  }
+}</code></pre></div>
+<p>Et il existe également un moyen plus simple de faire de même :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">clear</span>(<span class="hljs-params">elem</span>) {
+  elem.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&#x27;&#x27;</span>;
+}</code></pre></div>
+</details></div><div class="task" id="task-why-aaa"><div class="task-h"><h3><a href="#task-why-aaa">Pourquoi &quot;aaa&quot; reste-t-il ?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 1</span></div><p>Dans l'exemple ci-dessous, l'appel <code>table.remove()</code> supprime le tableau du document.</p>
+<p>mais si vous l'exécutez, vous pouvez voir que le texte <code>&quot;aaa&quot;</code> est toujours visible.</p>
+<p>Pourquoi cela se produit-il ?</p>
+<div class="code" data-lang="html" data-run data-height="100"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">table</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;table&quot;</span>&gt;</span>
+  aaa
+  <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Test<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">table</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-title function_">alert</span>(table); <span class="hljs-comment">// la table, comme il se doit</span>
+
+  table.<span class="hljs-title function_">remove</span>();
+  <span class="hljs-comment">// pourquoi y a-t-il encore &quot;aaa&quot; dans le document ?</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Le code HTML de cette tâche est incorrect. Voilà la raison de la chose étrange.</p>
+<p>Le navigateur doit le réparer automatiquement. Mais il peut ne pas y avoir de texte à l'intérieur de la <code>&lt;table&gt;</code> : selon la spécification, seules les balises spécifiques à la table sont autorisées. Le navigateur ajoute donc <code>&quot;aaa&quot;</code> <em>avant</em> la <code>&lt;table&gt;</code>.</p>
+<p>Maintenant, il est évident que lorsque nous retirons la <code>table</code>, la chaîne de caractères reste.</p>
+<p>La question peut être facilement répondue en explorant le DOM à l'aide des outils du navigateur. Vous verrez <code>&quot;aaa&quot;</code> avant la <code>&lt;table&gt;</code>.</p>
+<p>Le standard HTML spécifie en détail comment traiter un mauvais HTML, et un tel comportement du navigateur est correct.</p>
+</details></div><div class="task" id="task-create-list"><div class="task-h"><h3><a href="#task-create-list">Créer une liste</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Écrivez une interface pour créer une liste à partir des entrées utilisateur.</p>
+<p>Pour chaque élément de la liste :</p>
+<ol>
+<li>Interrogez un utilisateur sur son contenu en utilisant <code>prompt</code>.</li>
+<li>Créez le <code>&lt;li&gt;</code> avec et ajoutez-le à <code>&lt;ul&gt;</code>.</li>
+<li>Continuez jusqu'à ce que l'utilisateur annule l'entrée (en appuyant sur la touche <kbd>Esc</kbd> ou une entrée vide).</li>
+</ol>
+<p>Tous les éléments doivent être créés dynamiquement.</p>
+<p>Si un utilisateur tape des balises HTML, elles doivent être traitées comme un texte.</p>
+<p><a class="btn" href="a/modifying-document/6-create-list/solution.view/index.html" target="_blank">▶ Voir la démo</a></p>
+<details class="solution"><summary>Solution</summary><p>Veuillez noter l'utilisation de <code>textContent</code> pour attribuer le contenu <code>&lt;li&gt;</code>.</p>
+</details></div><div class="task" id="task-create-object-tree"><div class="task-h"><h3><a href="#task-create-object-tree">Créer un arbre à partir de l'objet</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Écrivez une fonction <code>createTree</code> qui crée une liste imbriquée <code>ul/li</code> à partir de l'objet imbriqué.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> data = {
+  <span class="hljs-string">&quot;Fish&quot;</span>: {
+    <span class="hljs-string">&quot;trout&quot;</span>: {},
+    <span class="hljs-string">&quot;salmon&quot;</span>: {}
+  },
+
+  <span class="hljs-string">&quot;Tree&quot;</span>: {
+    <span class="hljs-string">&quot;Huge&quot;</span>: {
+      <span class="hljs-string">&quot;sequoia&quot;</span>: {},
+      <span class="hljs-string">&quot;oak&quot;</span>: {}
+    },
+    <span class="hljs-string">&quot;Flowering&quot;</span>: {
+      <span class="hljs-string">&quot;apple tree&quot;</span>: {},
+      <span class="hljs-string">&quot;magnolia&quot;</span>: {}
+    }
+  }
+};</code></pre></div>
+<p>La syntaxe :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> container = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;container&#x27;</span>);
+<mark><span class="hljs-title function_">createTree</span>(container, data); <span class="hljs-comment">// crée l&#x27;arbre dans le conteneur</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Le résultat (arbre) devrait ressembler à ceci :</p>
+<figure class="frame bordered"><iframe src="a/modifying-document/7-create-object-tree/build-tree-dom.view/index.html" style="height:300px" loading="lazy"></iframe><figcaption><a href="a/modifying-document/7-create-object-tree/build-tree-dom.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Choisissez l'une des deux façons de résoudre cette tâche :</p>
+<ol>
+<li>Créez le code HTML de l'arborescence, puis attribuez-le à <code>container.innerHTML</code>.</li>
+<li>Créez des nœuds d'arbre et ajoutez-les avec les méthodes DOM.</li>
+</ol>
+<p>Ce serait génial si vous pouviez faire les deux.</p>
+<p>P.S. L'arbre ne doit pas avoir d'éléments &quot;supplémentaires&quot; comme des <code>&lt;ul&gt;&lt;/ul&gt;</code> vides pour les feuilles (de l'arbre).</p>
+<details class="solution"><summary>Solution</summary><p>La façon la plus simple de parcourir l'objet est d'utiliser la récursivité.</p>
+<ol>
+<li><a href="https://plnkr.co/edit/PzjPAk9yKHeKkT36?p=preview" target="_blank" rel="noopener">La solution avec innerHTML</a>.</li>
+<li><a href="https://plnkr.co/edit/e3TEVqQrm7ZqZkn6?p=preview" target="_blank" rel="noopener">La solution avec DOM</a>.</li>
+</ol>
+</details></div><div class="task" id="task-tree-count"><div class="task-h"><h3><a href="#task-tree-count">Afficher les descendants dans un arbre</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Il y a un arbre organisé comme un <code>ul/li</code> imbriqué.</p>
+<p>Écrivez le code qui ajoute à chaque <code>&lt;li&gt;</code> le nombre de ses descendants. Sautez les feuilles (nœuds sans enfants).</p>
+<p>Le resultat :</p>
+<figure class="frame bordered"><iframe src="a/modifying-document/8-tree-count/solution.view/index.html" style="height:300px" loading="lazy"></iframe><figcaption><a href="a/modifying-document/8-tree-count/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<details class="solution"><summary>Solution</summary><p>Pour ajouter du texte à chaque <code>&lt;li&gt;</code>, nous pouvons modifier le nœud texte <code>data</code>.</p>
+</details></div><div class="task" id="task-calendar-table"><div class="task-h"><h3><a href="#task-calendar-table">Créer un calendrier</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Écrivez une fonction <code>createCalendar(elem, year, month)</code>.</p>
+<p>L'appel doit créer un calendrier pour l'année/le mois donné et le mettre dans <code>elem</code>.</p>
+<p>Le calendrier doit être un tableau, où une semaine est un <code>&lt;tr&gt;</code> et un jour est un <code>&lt;td&gt;</code>. Le dessus du tableau doit être un <code>&lt;th&gt;</code> avec les noms des jours de la semaine : le premier jour doit être le lundi, et ainsi de suite jusqu'au dimanche.</p>
+<p>Par exemple, <code>createCalendar(cal, 2012, 9)</code> devrait générer dans l'élément <code>cal</code> le calendrier suivant :</p>
+<figure class="frame"><iframe src="a/modifying-document/9-calendar-table/solution.view/index.html" style="height:210px" loading="lazy"></iframe><figcaption><a href="a/modifying-document/9-calendar-table/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>P.S. Pour cette tâche, il suffit de générer le calendrier, il ne doit pas encore être cliquable.</p>
+<details class="solution"><summary>Solution</summary><p>Nous allons créer le tableau sous forme de chaîne de caractères : <code>&quot;&lt;table&gt;...&lt;/table&gt;&quot;</code>, puis l'affecter à <code>innerHTML</code>.</p>
+<p>L'algorithme :</p>
+<ol>
+<li>Créer l'en-tête du tableau avec les noms <code>&lt;th&gt;</code> et les jours de la semaine.</li>
+<li>Créez l'objet de date <code>d = new Date(year, month-1)</code>. C'est le premier jour de <code>month</code> (en tenant compte du fait que les mois en JavaScript commencent à <code>0</code>, pas à <code>1</code>).</li>
+<li>Les premières cellules jusqu'au premier jour du mois <code>d.getDay()</code> peuvent être vides. Remplissons-les avec <code>&lt;td&gt;&lt;/td&gt;</code>.</li>
+<li>Augmentez le jour en <code>d</code>: <code>d.setDate(d.getDate()+1)</code>. Si <code>d.getMonth()</code> n'est pas encore le mois suivant, alors ajoutez la nouvelle cellule <code>&lt;td&gt;</code> au calendrier. Si c'est un dimanche, ajoutez une nouvelle ligne <code>&quot;&lt;/tr&gt;&lt;tr&gt;&quot;</code>.</li>
+<li>Si le mois est terminé, mais que la ligne du tableau n'est pas encore pleine, ajoutez-y un <code>&lt;td&gt;</code> vide pour le rendre carré.</li>
+</ol>
+</details></div><div class="task" id="task-clock-setinterval"><div class="task-h"><h3><a href="#task-clock-setinterval">Horloge colorée avec setInterval</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Créez une horloge colorée comme ici :</p>
+<figure class="frame"><iframe src="a/modifying-document/10-clock-setinterval/solution.view/index.html" style="height:60px" loading="lazy"></iframe><figcaption><a href="a/modifying-document/10-clock-setinterval/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Utilisez HTML/CSS pour le style, JavaScript ne met à jour que le temps dans les éléments.</p>
+<details class="solution"><summary>Solution</summary><p>Tout d'abord, créons notre HTML/CSS.</p>
+<p>Chaque composante du temps aurait fière allure dans son propre <code>&lt;span&gt;</code> :</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;clock&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;hour&quot;</span>&gt;</span>hh<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>:<span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;min&quot;</span>&gt;</span>mm<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>:<span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sec&quot;</span>&gt;</span>ss<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>Nous aurons également besoin de CSS pour les colorer.</p>
+<p>La fonction <code>update</code> rafraîchira l'horloge, qui sera appelée par <code>setInterval</code> toutes les secondes :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">update</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> clock = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;clock&#x27;</span>);
+<mark>  <span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(); <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+  <span class="hljs-keyword">let</span> hours = date.<span class="hljs-title function_">getHours</span>();
+  <span class="hljs-keyword">if</span> (hours &lt; <span class="hljs-number">10</span>) hours = <span class="hljs-string">&#x27;0&#x27;</span> + hours;
+  clock.<span class="hljs-property">children</span>[<span class="hljs-number">0</span>].<span class="hljs-property">innerHTML</span> = hours;
+
+  <span class="hljs-keyword">let</span> minutes = date.<span class="hljs-title function_">getMinutes</span>();
+  <span class="hljs-keyword">if</span> (minutes &lt; <span class="hljs-number">10</span>) minutes = <span class="hljs-string">&#x27;0&#x27;</span> + minutes;
+  clock.<span class="hljs-property">children</span>[<span class="hljs-number">1</span>].<span class="hljs-property">innerHTML</span> = minutes;
+
+  <span class="hljs-keyword">let</span> seconds = date.<span class="hljs-title function_">getSeconds</span>();
+  <span class="hljs-keyword">if</span> (seconds &lt; <span class="hljs-number">10</span>) seconds = <span class="hljs-string">&#x27;0&#x27;</span> + seconds;
+  clock.<span class="hljs-property">children</span>[<span class="hljs-number">2</span>].<span class="hljs-property">innerHTML</span> = seconds;
+}</code></pre></div>
+<p>Dans la ligne <code>(*)</code> nous vérifions à chaque fois la date actuelle. Les appels à <code>setInterval</code> ne sont pas fiables : ils peuvent survenir avec des retards.</p>
+<p>Les fonctions de gestion d'horloge :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> timerId;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">clockStart</span>(<span class="hljs-params"></span>) { <span class="hljs-comment">// exécute l&#x27;horloge</span>
+  <span class="hljs-keyword">if</span> (!timerId) { <span class="hljs-comment">// défini un nouvel intervalle uniquement si l&#x27;horloge ne fonctionne pas</span>
+    timerId = <span class="hljs-built_in">setInterval</span>(update, <span class="hljs-number">1000</span>);
+  }
+  <span class="hljs-title function_">update</span>(); <span class="hljs-comment">// (*)</span>
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">clockStop</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-built_in">clearInterval</span>(timerId);
+  timerId = <span class="hljs-literal">null</span>; <span class="hljs-comment">// (**)</span>
+}</code></pre></div>
+<p>Veuillez noter que l'appel à <code>update()</code> est non seulement planifié dans <code>clockStart()</code>, mais s'exécute immédiatement dans la ligne <code>(*)</code>. Sinon, le visiteur devra attendre la première exécution de <code>setInterval</code>. Et l'horloge serait vide jusque-là.</p>
+<p>Il est également important de définir un nouvel intervalle dans <code>clockStart()</code> uniquement lorsque l'horloge ne fonctionne pas. Sinon, cliquer plusieurs fois sur le bouton de démarrage définirait plusieurs intervalles simultanés. Pire encore, nous ne garderions que le <code>timerID</code> du dernier intervalle, perdant ainsi les références à tous les autres. Alors nous ne pourrions plus jamais arrêter le chronomètre! Notez que nous devons effacer le <code>timerID</code> lorsque l'horloge est arrêtée dans la ligne <code>(**)</code>, afin qu'elle puisse être redémarrée en exécutant <code>clockStart()</code>.</p>
+</details></div><div class="task" id="task-append-to-list"><div class="task-h"><h3><a href="#task-append-to-list">Insérez le HTML dans la liste</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Écrivez le code pour insérer <code>&lt;li&gt;2&lt;/li&gt;&lt;li&gt;3&lt;/li&gt;</code> entre deux <code>&lt;li&gt;</code> ici :</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ul&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;one&quot;</span>&gt;</span>1<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">li</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;two&quot;</span>&gt;</span>4<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Lorsque nous devons insérer un morceau de HTML quelque part, <code>insertAdjacentHTML</code> est le meilleur choix.</p>
+<p>La solution :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">one.<span class="hljs-title function_">insertAdjacentHTML</span>(<span class="hljs-string">&#x27;afterend&#x27;</span>, <span class="hljs-string">&#x27;&lt;li&gt;2&lt;/li&gt;&lt;li&gt;3&lt;/li&gt;&#x27;</span>);</code></pre></div>
+</details></div><div class="task" id="task-sort-table"><div class="task-h"><h3><a href="#task-sort-table">Trier le tableau</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Il y a un tableau :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">table</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">thead</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">th</span>&gt;</span>Name<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">th</span>&gt;</span>Surname<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">th</span>&gt;</span>Age<span class="hljs-tag">&lt;/<span class="hljs-name">th</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">thead</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">tbody</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>John<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Smith<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>10<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Pete<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Brown<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>15<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Ann<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>Lee<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>5<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">tr</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">td</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">td</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">tr</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">tbody</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">table</span>&gt;</span></code></pre></div>
+<p>Il peut y avoir plus de lignes.</p>
+<p>Écrivez le code pour le trier par la colonne <code>&quot;name&quot;</code>.</p>
+<details class="solution"><summary>Solution</summary><p>La solution est courte, mais peut sembler un peu délicate, alors ici je la présente avec de nombreux commentaires :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> sortedRows = <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(table.<span class="hljs-property">tBodies</span>[<span class="hljs-number">0</span>].<span class="hljs-property">rows</span>) <span class="hljs-comment">// 1</span>
+  .<span class="hljs-title function_">sort</span>(<span class="hljs-function">(<span class="hljs-params">rowA, rowB</span>) =&gt;</span> rowA.<span class="hljs-property">cells</span>[<span class="hljs-number">0</span>].<span class="hljs-property">innerHTML</span>.<span class="hljs-title function_">localeCompare</span>(rowB.<span class="hljs-property">cells</span>[<span class="hljs-number">0</span>].<span class="hljs-property">innerHTML</span>));
+
+table.<span class="hljs-property">tBodies</span>[<span class="hljs-number">0</span>].<span class="hljs-title function_">append</span>(...sortedRows); <span class="hljs-comment">// (3)</span></code></pre></div>
+<p>L'algorithme pas à pas :</p>
+<ol>
+<li>Obtenez tous les <code>&lt;tr&gt;</code> de <code>&lt;tbody&gt;</code>.</li>
+<li>Triez-les ensuite en les comparant au contenu du premier <code>&lt;td&gt;</code> (le champ du nom).</li>
+<li>Insérez maintenant les nœuds dans le bon ordre par <code>.append(...sortedRows)</code>.</li>
+</ol>
+<p>Nous n'avons pas à supprimer les éléments de ligne, il suffit de les &quot;réinsérer&quot;, ils quittent automatiquement l'ancien emplacement.</p>
+<p>P.S. Dans notre cas, il y a un <code>&lt;tbody&gt;</code> explicite dans le tableau, mais même si le tableau HTML n'a pas de <code>&lt;tbody&gt;</code>, la structure DOM l'a toujours.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="dom-attributes-and-properties.html" rel="prev"><small>← Précédent</small><span>Attributs et propriétés</span></a><a class="next" href="styles-and-classes.html" rel="next"><small>Suivant →</small><span>Styles et classes</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/modifying-document" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

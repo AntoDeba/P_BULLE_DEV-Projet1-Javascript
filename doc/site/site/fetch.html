@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fetch — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details open><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html" class="current"><span class="num">1</span><span>Fetch</span></a><ul class="toc"><li><a href="#en-tetes-de-reponse">En-têtes de réponse</a></li><li><a href="#en-tetes-de-requetes">En-têtes de requêtes</a></li><li><a href="#requetes-post">Requêtes POST</a></li><li><a href="#envoi-d-une-image">Envoi d'une image</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="network.html">Requêtes réseau</a></nav>
+<h1>Fetch</h1>
+<p>JavaScript peut envoyer des requêtes réseau au serveur et charger de nouvelles informations chaque fois que nécessaire.</p>
+<p>Par exemple, nous pouvons utiliser une requête réseau pour :</p>
+<ul>
+<li>Soumettre une commande,</li>
+<li>Charger des informations utilisateur,</li>
+<li>Recevoir les dernières mises à jour du serveur,</li>
+<li>...etc.</li>
+</ul>
+<p>... Et tout cela sans recharger la page !</p>
+<p>Il y a un terme générique &quot;AJAX&quot; (abrégé de <b>A</b>synchronous <b>J</b>avaScript <b>A</b>nd <b>X</b>ML) pour les requêtes réseau à partir de JavaScript. Cependant nous n'avons pas besoin d'utiliser XML : le terme vient de l'ancien temps, c'est pourquoi ce mot est là. Vous avez peut-être déjà entendu ce terme.</p>
+<p>Il existe plusieurs façons d'envoyer une requête réseau et d'obtenir des informations du serveur.</p>
+<p>La méthode <code>fetch()</code> est moderne et polyvalente, nous allons donc commencer avec celle-ci. Elle n'est pas prise en charge par les anciens navigateurs (peut être polyfilled), mais très bien prise en charge par les navigateurs modernes.</p>
+<p>La syntaxe de base est :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> promise = <span class="hljs-title function_">fetch</span>(url, [options])</code></pre></div>
+<ul>
+<li><strong><code>url</code></strong> -- l'URL cible.</li>
+<li><strong><code>options</code></strong> -- paramètres facultatifs : méthode, en-têtes, etc...</li>
+</ul>
+<p>Sans <code>options</code>, c'est une simple requête GET, téléchargeant le contenu de l'<code>url</code>.</p>
+<p>Le navigateur démarre la requête immédiatement et renvoie une promesse que le code appelant devrait utiliser pour obtenir le résultat.</p>
+<p>Obtenir une réponse est généralement un processus en deux étapes.</p>
+<p><strong>Premièrement, la <code>promise</code>, renvoyée par <code>fetch</code>, se résout avec un objet de la classe intégrée <a href="https://fetch.spec.whatwg.org/#response-class" target="_blank" rel="noopener">Response</a> dès que le serveur répond avec des en-têtes.</strong></p>
+<p>À ce stade, nous pouvons vérifier l'état HTTP, pour voir s'il est réussi ou non, vérifier les en-têtes, mais nous ne disposons pas encore du corps.</p>
+<p>La promesse rejette si le <code>fetch</code> n'a pas pu faire de requête HTTP, par exemple problèmes de réseau, ou si l'adresse n'existe pas. Les statuts HTTP anormaux, tels que 404 ou 500, ne provoquent pas d'erreur.</p>
+<p>Nous pouvons voir l'état HTTP dans les propriétés de réponse :</p>
+<ul>
+<li><strong><code>status</code></strong> -- Code d'état HTTP, par exemple 200.</li>
+<li><strong><code>ok</code></strong> -- booléen, <code>true</code> si le code d'état HTTP est 200-299.</li>
+</ul>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(url);
+
+<span class="hljs-keyword">if</span> (response.<span class="hljs-property">ok</span>) { <span class="hljs-comment">// if HTTP-status is 200-299</span>
+  <span class="hljs-comment">// obtenir le corps de réponse (la méthode expliquée ci-dessous)</span>
+  <span class="hljs-keyword">let</span> json = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+} <span class="hljs-keyword">else</span> {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;HTTP-Error: &quot;</span> + response.<span class="hljs-property">status</span>);
+}</code></pre></div>
+<p><strong>Deuxièmement, pour obtenir le corps de la réponse, nous devons utiliser un appel de méthode supplémentaire.</strong></p>
+<p><code>Response</code> fournit plusieurs méthodes basées sur les promesses pour accéder au corps dans différents formats :</p>
+<ul>
+<li><strong><code>response.text()</code></strong> -- lit la réponse et retourne sous forme de texte,</li>
+<li><strong><code>response.json()</code></strong> -- analyse la réponse en JSON,</li>
+<li><strong><code>response.formData()</code></strong> -- retourne la réponse en tant que objet <code>FormData</code> (expliqué dans le <a href="formdata.html">chapitre suivant</a>),</li>
+<li><strong><code>response.blob()</code></strong> -- retourne la réponse en tant que <a href="blob.html">Blob</a> (donnée binaire avec type),</li>
+<li><strong><code>response.arrayBuffer()</code></strong> -- retourne la réponse en tant que <a href="arraybuffer-binary-arrays.html">ArrayBuffer</a> (représentation de bas niveau de donnée binaire),</li>
+<li>aditionellement, <code>response.body</code> est un objet <a href="https://streams.spec.whatwg.org/#rs-class" target="_blank" rel="noopener">ReadableStream</a>, qui permet de lire le corps morceau par morceau, nous verrons un exemple plus tard.</li>
+</ul>
+<p>Par exemple, obtenons un objet JSON avec les derniers commits de GitHub :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> url = <span class="hljs-string">&#x27;https://api.github.com/repos/javascript-tutorial/en.javascript.info/commits&#x27;</span>;
+<span class="hljs-keyword">let</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(url);
+
+<mark><span class="hljs-keyword">let</span> commits = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>(); <span class="hljs-comment">// lire le corps de réponse et analyser en JSON</span></mark><span class="hljs-comment"></span>
+
+<span class="hljs-title function_">alert</span>(commits[<span class="hljs-number">0</span>].<span class="hljs-property">author</span>.<span class="hljs-property">login</span>);</code></pre></div>
+<p>Ou, la même chose sans <code>await</code>, en utilisant la syntaxe des promesses pures :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;https://api.github.com/repos/javascript-tutorial/en.javascript.info/commits&#x27;</span>)
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> response.<span class="hljs-title function_">json</span>())
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">commits</span> =&gt;</span> <span class="hljs-title function_">alert</span>(commits[<span class="hljs-number">0</span>].<span class="hljs-property">author</span>.<span class="hljs-property">login</span>));</code></pre></div>
+<p>Pour obtenir la réponse en texte, <code>await response.text()</code> au lieu de <code>.json()</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;https://api.github.com/repos/javascript-tutorial/en.javascript.info/commits&#x27;</span>);
+
+<span class="hljs-keyword">let</span> text = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">text</span>(); <span class="hljs-comment">// lire le corps de la réponse sous forme de texte</span>
+
+<span class="hljs-title function_">alert</span>(text.<span class="hljs-title function_">slice</span>(<span class="hljs-number">0</span>, <span class="hljs-number">80</span>) + <span class="hljs-string">&#x27;...&#x27;</span>);</code></pre></div>
+<p>En tant que vitrine pour la lecture au format binaire, récupérons et affichons une image du logo de <a href="https://fetch.spec.whatwg.org" target="_blank" rel="noopener">&quot;fetch&quot; specification</a> (voir le chapitre <a href="blob.html">Blob</a> pour plus de détails sur les opérations de <code>Blob</code>):</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/article/fetch/logo-fetch.svg&#x27;</span>);
+
+<mark><span class="hljs-keyword">let</span> blob = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">blob</span>(); <span class="hljs-comment">// télécharger en tant qu&#x27;objet Blob</span></mark><span class="hljs-comment"></span>
+
+<span class="hljs-comment">// create &lt;img&gt; for it</span>
+<span class="hljs-keyword">let</span> img = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;img&#x27;</span>);
+img.<span class="hljs-property">style</span> = <span class="hljs-string">&#x27;position:fixed;top:10px;left:10px;width:100px&#x27;</span>;
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">append</span>(img);
+
+<span class="hljs-comment">// l&#x27;afficher</span>
+img.<span class="hljs-property">src</span> = <span class="hljs-variable constant_">URL</span>.<span class="hljs-title function_">createObjectURL</span>(blob);
+
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> { <span class="hljs-comment">// le cacher après 3 secondes</span>
+  img.<span class="hljs-title function_">remove</span>();
+  <span class="hljs-variable constant_">URL</span>.<span class="hljs-title function_">revokeObjectURL</span>(img.<span class="hljs-property">src</span>);
+}, <span class="hljs-number">3000</span>);</code></pre></div>
+<div class="note warn"><p>Nous ne pouvons choisir qu'une seule méthode de lecture du corps.</p>
+<p>Si nous avons déjà la réponse avec <code>response.text()</code>, alors <code>response.json()</code> ne fonctionnera pas, car le contenu du corps a déjà été traité.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> text = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">text</span>(); <span class="hljs-comment">// corps de la réponse consommé</span>
+<span class="hljs-keyword">let</span> parsed = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>(); <span class="hljs-comment">// echec (déjà consommé)</span></code></pre></div>
+<h2 id="en-tetes-de-reponse">En-têtes de réponse</h2>
+<p>Les en-têtes de réponse sont disponibles dans un objet d'en-têtes de type Map-like <code>response.headers</code>.</p>
+<p>Ce n'est pas exactement un Map, mais il a des méthodes similaires pour obtenir des en-têtes individuels par nom ou les parcourir :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;https://api.github.com/repos/javascript-tutorial/en.javascript.info/commits&#x27;</span>);
+
+<span class="hljs-comment">// get one header</span>
+<span class="hljs-title function_">alert</span>(response.<span class="hljs-property">headers</span>.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;Content-Type&#x27;</span>)); <span class="hljs-comment">// application/json; charset=utf-8</span>
+
+<span class="hljs-comment">// iterate over all headers</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> [key, value] <span class="hljs-keyword">of</span> response.<span class="hljs-property">headers</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${key}</span> = <span class="hljs-subst">${value}</span>`</span>);
+}</code></pre></div>
+<h2 id="en-tetes-de-requetes">En-têtes de requêtes</h2>
+<p>Pour définir un en-tête de requête dans <code>fetch</code>, nous pouvons utiliser l'option <code>headers</code>. Il a un objet avec des en-têtes sortants, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> response = <span class="hljs-title function_">fetch</span>(protectedUrl, {
+  <span class="hljs-attr">headers</span>: {
+    <span class="hljs-title class_">Authentication</span>: <span class="hljs-string">&#x27;secret&#x27;</span>
+  }
+});</code></pre></div>
+<p>... Mais il y a une liste d'<a href="https://fetch.spec.whatwg.org/#forbidden-header-name" target="_blank" rel="noopener">en-têtes HTTP interdits</a> que nous ne pouvons pas définir :</p>
+<ul>
+<li><code>Accept-Charset</code>, <code>Accept-Encoding</code></li>
+<li><code>Access-Control-Request-Headers</code></li>
+<li><code>Access-Control-Request-Method</code></li>
+<li><code>Connection</code></li>
+<li><code>Content-Length</code></li>
+<li><code>Cookie</code>, <code>Cookie2</code></li>
+<li><code>Date</code></li>
+<li><code>DNT</code></li>
+<li><code>Expect</code></li>
+<li><code>Host</code></li>
+<li><code>Keep-Alive</code></li>
+<li><code>Origin</code></li>
+<li><code>Referer</code></li>
+<li><code>TE</code></li>
+<li><code>Trailer</code></li>
+<li><code>Transfer-Encoding</code></li>
+<li><code>Upgrade</code></li>
+<li><code>Via</code></li>
+<li><code>Proxy-*</code></li>
+<li><code>Sec-*</code></li>
+</ul>
+<p>Ces en-têtes assurent un HTTP correct et sûr, ils sont donc contrôlés exclusivement par le navigateur.</p>
+<h2 id="requetes-post">Requêtes POST</h2>
+<p>Pour faire une requête <code>POST</code>, ou une requête avec une autre méthode, nous devons utiliser les options <code>fetch</code> :</p>
+<ul>
+<li><strong><code>method</code></strong> -- HTTP-method, par exemple <code>POST</code>,</li>
+<li><strong><code>body</code></strong> -- le corps de la requête, un parmi ceux-ci :
+<ul>
+<li>une chaîne de caractères (par exemple encodé en JSON),</li>
+<li>un objet <code>FormData</code>, pour soumettre les données en tant que <code>multipart/form-data</code>,</li>
+<li><code>Blob</code>/<code>BufferSource</code> pour envoyer des données binaires,</li>
+<li><a href="url.html">URLSearchParams</a>, pour soumettre les données au format <code>x-www-form-urlencoded</code>, rarement utilisé.</li>
+</ul>
+</li>
+</ul>
+<p>Le format JSON est utilisé la plupart du temps.</p>
+<p>Par exemple, ce code soumet l'objet <code>user</code> en JSON :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;John&#x27;</span>,
+  <span class="hljs-attr">surname</span>: <span class="hljs-string">&#x27;Smith&#x27;</span>
+};
+
+<mark><span class="hljs-keyword">let</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/article/fetch/post/user&#x27;</span>, {
+  <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span>,
+  <span class="hljs-attr">headers</span>: {
+    <span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;application/json;charset=utf-8&#x27;</span>
+  },
+  <span class="hljs-attr">body</span>: <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(user)
+});</mark>
+
+<span class="hljs-keyword">let</span> result = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+<span class="hljs-title function_">alert</span>(result.<span class="hljs-property">message</span>);</code></pre></div>
+<p>Veuillez noter que si la requête <code>body</code> est une chaîne de caractères, alors l'en-tête <code>Content-Type</code> est défini sur <code>text/plain;charset=UTF-8</code> par défaut.</p>
+<p>Mais, si nous envoyons du JSON, nous utiliserons à la place l'option <code>headers</code> pour envoyer <code>application/json</code>, le bon <code>Content-Type</code> pour les données encodées en JSON.</p>
+<h2 id="envoi-d-une-image">Envoi d'une image</h2>
+<p>Nous pouvons également soumettre des données binaires avec <code>fetch</code> en utilisant des objets <code>Blob</code> ou <code>BufferSource</code>.</p>
+<p>Dans cet exemple, il y a un <code>&lt;canvas&gt;</code> où nous pouvons dessiner en déplaçant une souris dessus. Un clic sur le bouton &quot;submit&quot; envoie l'image au serveur :</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="90"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">body</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;margin:0&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">canvas</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;canvasElem&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;100&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;80&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;border:1px solid&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">canvas</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;button&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Submit&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;submit()&quot;</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    canvasElem.<span class="hljs-property">onmousemove</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">e</span>) {
+      <span class="hljs-keyword">let</span> ctx = canvasElem.<span class="hljs-title function_">getContext</span>(<span class="hljs-string">&#x27;2d&#x27;</span>);
+      ctx.<span class="hljs-title function_">lineTo</span>(e.<span class="hljs-property">clientX</span>, e.<span class="hljs-property">clientY</span>);
+      ctx.<span class="hljs-title function_">stroke</span>();
+    };
+
+    <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">submit</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-keyword">let</span> blob = <span class="hljs-keyword">await</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function"><span class="hljs-params">resolve</span> =&gt;</span> canvasElem.<span class="hljs-title function_">toBlob</span>(resolve, <span class="hljs-string">&#x27;image/png&#x27;</span>));
+      <span class="hljs-keyword">let</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/article/fetch/post/image&#x27;</span>, {
+        <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span>,
+        <span class="hljs-attr">body</span>: blob
+      });
+
+      <span class="hljs-comment">// le serveur répond avec confirmation et la taille de l&#x27;image</span>
+      <span class="hljs-keyword">let</span> result = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+      <span class="hljs-title function_">alert</span>(result.<span class="hljs-property">message</span>);
+    }
+
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span></code></pre></div>
+<p>Veuillez noter qu'ici, nous ne définissons pas l'en-tête <code>Content-Type</code> manuellement, car un objet <code>Blob</code> a un type intégré (ici <code>image/png</code>, tel que généré par <code>toBlob</code>). Pour les objets <code>Blob</code>, ce type devient la valeur de <code>Content-Type</code>.</p>
+<p>La fonction <code>submit()</code> peut être réécrite sans <code>async/await</code> comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">submit</span>(<span class="hljs-params"></span>) {
+  canvasElem.<span class="hljs-title function_">toBlob</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">blob</span>) {        
+    <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/article/fetch/post/image&#x27;</span>, {
+      <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span>,
+      <span class="hljs-attr">body</span>: blob
+    })
+      .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> response.<span class="hljs-title function_">json</span>())
+      .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">result</span> =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(result, <span class="hljs-literal">null</span>, <span class="hljs-number">2</span>)))
+  }, <span class="hljs-string">&#x27;image/png&#x27;</span>);
+}</code></pre></div>
+<h2 id="resume">Résumé</h2>
+<p>Une requête fetch typique se compose de deux appels <code>await</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(url, options); <span class="hljs-comment">// se résout avec des en-têtes de réponse</span>
+<span class="hljs-keyword">let</span> result = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>(); <span class="hljs-comment">// lit le corps en tant que JSON</span></code></pre></div>
+<p>Ou, sans <code>await</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">fetch</span>(url, options)
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> response.<span class="hljs-title function_">json</span>())
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">result</span> =&gt;</span> <span class="hljs-comment">/* process result */</span>)</code></pre></div>
+<p>Propriétés de réponse :</p>
+<ul>
+<li><code>response.status</code> -- Code HTTP de la réponse,</li>
+<li><code>response.ok</code> -- <code>true</code> est le statut 200-299.</li>
+<li><code>response.headers</code> -- objet Map-like avec en-têtes HTTP.</li>
+</ul>
+<p>Méthodes pour obtenir le corps de réponse :</p>
+<ul>
+<li><strong><code>response.text()</code></strong> -- retourne la réponse sous forme de texte,</li>
+<li><strong><code>response.json()</code></strong> -- analyse la réponse en tant qu'objet JSON,</li>
+<li><strong><code>response.formData()</code></strong> -- retourne la réponse en tant qu'objet <code>FormData</code> (encodage <code>multipart/form-data</code>, voir le chapitre suivant),</li>
+<li><strong><code>response.blob()</code></strong> -- retourne la réponse en tant que <a href="blob.html">Blob</a> (données binaires avec type),</li>
+<li><strong><code>response.arrayBuffer()</code></strong> -- retourne la réponse en tant que <a href="arraybuffer-binary-arrays.html">ArrayBuffer</a> (données binaires de bas niveau),</li>
+</ul>
+<p>Options de fetch jusque là :</p>
+<ul>
+<li><code>method</code> -- Méthode HTTP,</li>
+<li><code>headers</code> -- un objet avec en-têtes de requête (aucun en-tête n'est autorisé),</li>
+<li><code>body</code> -- les données à envoyer (corps de la demande) en tant que <code>string</code>, <code>FormData</code>, <code>BufferSource</code>, <code>Blob</code> ou objet <code>UrlSearchParams</code>.</li>
+</ul>
+<p>Dans les chapitres suivants, nous verrons plus d'options et de cas d'utilisation de <code>fetch</code>.</p>
+</div>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-fetch-users"><div class="task-h"><h3><a href="#task-fetch-users">Récupérer des utilisateurs depuis GitHub</a></h3></div><p>Créez une fonction asynchrone <code>getUsers(names)</code>, qui obtient un tableau de connexions GitHub, récupère les utilisateurs de GitHub et renvoie un tableau d'utilisateurs GitHub.</p>
+<p>L'URL GitHub avec les informations utilisateur pour la donnée <code>USERNAME</code> est : <code>https://api.github.com/users/USERNAME</code>.</p>
+<p>Il y a un exemple de test dans la sandbox.</p>
+<p>Détails importants :</p>
+<ol>
+<li>Il devrait y avoir une requête <code>fetch</code> par utilisateur.</li>
+<li>Les demandes ne doivent pas s’attendre les unes les autres. Pour que les données arrivent le plus tôt possible.</li>
+<li>Si une requête échoue, ou si l'utilisateur n'existe pas, la fonction doit retourner <code>null</code> dans le tableau de résultats.</li>
+</ol>
+<details class="solution"><summary>Solution</summary><p>Pour récupérer un utilisateur, nous avons besoin de : <code>fetch('https://api.github.com/users/USERNAME')</code>.</p>
+<p>Si la réponse a le statut <code>200</code>, appelons <code>.json()</code> pour lire l'objet JS.</p>
+<p>Sinon, si un <code>fetch</code> échoue, ou si la réponse a un statut différent de 200, nous renvoyons simplement <code>null</code> dans le tableau de résutats.</p>
+<p>Voici donc le code :</p>
+<div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getUsers</span>(<span class="hljs-params">names</span>) {
+  <span class="hljs-keyword">let</span> jobs = [];
+
+  <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> name <span class="hljs-keyword">of</span> names) {
+    <span class="hljs-keyword">let</span> job = <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`https://api.github.com/users/<span class="hljs-subst">${name}</span>`</span>).<span class="hljs-title function_">then</span>(
+      <span class="hljs-function"><span class="hljs-params">successResponse</span> =&gt;</span> {
+        <span class="hljs-keyword">if</span> (successResponse.<span class="hljs-property">status</span> != <span class="hljs-number">200</span>) {
+          <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+        } <span class="hljs-keyword">else</span> {
+          <span class="hljs-keyword">return</span> successResponse.<span class="hljs-title function_">json</span>();
+        }
+      },
+      <span class="hljs-function"><span class="hljs-params">failResponse</span> =&gt;</span> {
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+      }
+    );
+    jobs.<span class="hljs-title function_">push</span>(job);
+  }
+
+  <span class="hljs-keyword">let</span> results = <span class="hljs-keyword">await</span> <span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">all</span>(jobs);
+
+  <span class="hljs-keyword">return</span> results;
+}</code></pre></div>
+<p>Veuillez noter : l'appel <code>.then</code> est directement attaché à <code>fetch</code>, de sorte que lorsque nous avons la réponse, il n'attend pas d'autres fetches, mais commence à lire <code>.json()</code> immédiatement.</p>
+<p>Si nous avions utilisé <code>await Promise.all(names.map(name =&gt; fetch(...)))</code>, et appelé <code>.json()</code> sur les résultats, il aurait attendu que tous les fetches répondent. En ajoutant <code>.json()</code> directement à chaque <code>fetch</code>, nous nous assurons que les fetches individuels commencent à lire les données en JSON sans s'attendre les uns les autres.</p>
+<p>C'est un exemple de la façon dont l'API Promise de bas niveau peut toujours être utile même si nous utilisons principalement <code>async/wait</code>.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="network.html" rel="prev"><small>← Précédent</small><span>Requêtes réseau</span></a><a class="next" href="formdata.html" rel="next"><small>Suivant →</small><span>FormData</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/fetch" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

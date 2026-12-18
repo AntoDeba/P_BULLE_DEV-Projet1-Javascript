@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communication entre les fenêtres — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details open><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html" class="current"><span class="num">2</span><span>Communication entre les fenêtres</span></a><ul class="toc"><li><a href="#same-origin">Same Origin <a id="same-origin"></a></a></li><li><a href="#fenetre-en-sous-domaine-document-domain">Fenêtre en sous-domaine: document.domain</a></li><li><a href="#iframe-le-piege-du-mauvais-document">Iframe: le piège du mauvais document</a></li><li><a href="#collection-window-frames">Collection: window.frames</a></li><li><a href="#l-attribut-iframe-sandbox">L'attribut iframe &quot;sandbox&quot;</a></li><li><a href="#messagerie-entre-fenetres">Messagerie entre fenêtres</a></li><li><a href="#resume">Résumé</a></li></ul></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="frames-and-windows.html">Cadres et fenêtres</a></nav>
+<h1>Communication entre les fenêtres</h1>
+<p>La politique &quot;Same Origin&quot; (même site) limite l'accès des fenêtres et des iframe les uns aux autres.</p>
+<p>L'idée est que si un utilisateur a deux pages ouvertes : une de <code>john-smith.com</code>, et une autre de <code>gmail.com</code>, alors il ne voudra pas d'un script de <code>john-smith.com</code> pour lire son courrier de <code>gmail.com</code>. L'objectif de la politique &quot;Same origin&quot; est donc de protéger les utilisateurs contre le vol d'informations.</p>
+<h2 id="same-origin">Same Origin <a id="same-origin"></a></h2>
+<p>Deux URLs sont dites de &quot;Same origin&quot; si elles ont le mêmes protocole, domaine et port.</p>
+<p>Ces URLs partagent toutes la même origine (&quot;Same origin&quot;):</p>
+<ul>
+<li><code>http://site.com</code></li>
+<li><code>http://site.com/</code></li>
+<li><code>http://site.com/my/page.html</code></li>
+</ul>
+<p>Ce n'est pas le cas de celles ci:</p>
+<ul>
+<li><code>http://<b>www.</b>site.com</code> (différent domaine: <code>www.</code> importe)</li>
+<li><code>http://<b>site.org</b></code> (différent domaine: <code>.org</code> importe)</li>
+<li><code><b>https://</b>site.com</code> (différent protocole: <code>https</code>)</li>
+<li><code>http://site.com:<b>8080</b></code> (différent port: <code>8080</code>)</li>
+</ul>
+<p>La politique &quot;Same Origin&quot; indique que:</p>
+<ul>
+<li>si nous avons une référence à une autre fenêtre, par exemple un popup créé par <code>window.open</code> ou une fenêtre à l'intérieur de <code>&lt;iframe&gt;</code>, et que cette fenêtre provient de la même origine, alors nous avons un accès complet à cette fenêtre.</li>
+<li>sinon, s'il provient d'une autre origine, alors nous ne pouvons pas accéder au contenu de cette fenêtre : variables, document, quoi que ce soit. La seule exception est la <code>location</code>:nous pouvons la modifier (et donc rediriger l'utilisateur). Mais nous ne pouvons pas <em>lire</em> la localisation (donc nous ne pouvons pas voir où se trouve l'utilisateur, pas de fuite d'information).</li>
+</ul>
+<h3 id="en-action-iframe">En action: iframe</h3>
+<p>Une balise <code>&lt;iframe&gt;</code> héberge une fenêtre intégrée séparée, avec ses propres objets <code>document</code> et <code>window</code> séparés.</p>
+<p>Nous pouvons y accèder en utilisant ces propriétés:</p>
+<ul>
+<li><code>iframe.contentWindow</code> pour accèder à la fenêtre à l'intérieur de <code>&lt;iframe&gt;</code>.</li>
+<li><code>iframe.contentDocument</code> pour accèder au document à l'intérieur de <code>&lt;iframe&gt;</code>, abréviation de <code>iframe.contentWindow.document</code>.</li>
+</ul>
+<p>Lorsque nous accédons à quelque chose à l'intérieur de la fenêtre intégrée, le navigateur vérifie si l'iframe a la même origine. Si ce n'est pas le cas, l'accès est refusé  (<code>location</code> est une exception, c'est toujours autorisé).</p>
+<p>Par exemple, essayons de lire et d'écrire dans un <code>&lt;iframe&gt;</code> d'une autre origine :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://example.com&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;iframe&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  iframe.<span class="hljs-property">onload</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-comment">// nous pouvons obtenir la référence de la fenêtre intérieure</span>
+</span><mark><span class="language-javascript">    <span class="hljs-keyword">let</span> iframeWindow = iframe.<span class="hljs-property">contentWindow</span>; <span class="hljs-comment">// OK</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+    <span class="hljs-keyword">try</span> {
+      <span class="hljs-comment">// ...mais pas du document à l&#x27;intérieur</span>
+</span><mark><span class="language-javascript">      <span class="hljs-keyword">let</span> doc = iframe.<span class="hljs-property">contentDocument</span>; <span class="hljs-comment">// ERREUR</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+    } <span class="hljs-keyword">catch</span>(e) {
+      <span class="hljs-title function_">alert</span>(e); <span class="hljs-comment">// Erreur de sécurité (origine différente)</span>
+    }
+
+    <span class="hljs-comment">// Nous ne pouvons pas non plus LIRE l&#x27;URL de la page dans l&#x27;iframe</span>
+    <span class="hljs-keyword">try</span> {
+      <span class="hljs-comment">// impossible de lire l&#x27;URL de l&#x27;objet Location</span>
+</span><mark><span class="language-javascript">      <span class="hljs-keyword">let</span> href = iframe.<span class="hljs-property">contentWindow</span>.<span class="hljs-property">location</span>.<span class="hljs-property">href</span>; <span class="hljs-comment">// ERREUR</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+    } <span class="hljs-keyword">catch</span>(e) {
+      <span class="hljs-title function_">alert</span>(e); <span class="hljs-comment">// Erreur de sécurité</span>
+    }
+
+    <span class="hljs-comment">// ...nous pouvons ECRIRE dans l&#x27;objet Location (et ainsi charger quelque chose d&#x27;autre dans l&#x27;iframe)!</span>
+</span><mark><span class="language-javascript">    iframe.<span class="hljs-property">contentWindow</span>.<span class="hljs-property">location</span> = <span class="hljs-string">&#x27;/&#x27;</span>; <span class="hljs-comment">// OK</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+
+    iframe.<span class="hljs-property">onload</span> = <span class="hljs-literal">null</span>; <span class="hljs-comment">// libère le gestionnaire, ne pas l&#x27;exécuter après le changement de Location</span>
+  };
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Le code ci-dessus indique les erreurs pour toutes les opérations sauf:</p>
+<ul>
+<li>Obtenir la référence de la fenêtre intérieure <code>iframe.contentWindow</code> - c'est autorisé.</li>
+<li>Ecrire dans <code>location</code>.</li>
+</ul>
+<p>Au contraire, si <code>&lt;iframe&gt;</code> possède la même origine, nous pouvons tout faire avec:</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-comment">&lt;!-- iframe venant du même site --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;iframe&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  iframe.<span class="hljs-property">onload</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-comment">// faites tout ce que vous voulez</span>
+    iframe.<span class="hljs-property">contentDocument</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">prepend</span>(<span class="hljs-string">&quot;Hello, world!&quot;</span>);
+  };
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<div class="note smart"><div class="note-h">iframe.onload vs iframe.contentWindow.onload</div><p>L'évènement <code>iframe.onload</code> (dans la balise <code>&lt;iframe&gt;</code>) est essentiellement la même chose que <code>iframe.contentWindow.onload</code> (sur l'objet fenêtre intégré). Il se déclenche lorsque la fenêtre intégrée se charge complètement avec toutes les ressources.</p>
+<p>...Mais nous ne pouvons pas accéder à <code>iframe.contentWindow.onload</code> pour une iframe provenant d'une autre origine, donc il faut utiliser <code>iframe.onload</code>.</p>
+</div>
+<h2 id="fenetre-en-sous-domaine-document-domain">Fenêtre en sous-domaine: document.domain</h2>
+<p>Par définition, deux URLs avec des domaines différents ont des origines différentes.</p>
+<p>Mais si des fenêtres partagent le même domaine de second niveau, par exemple <code>john.site.com</code>, <code>peter.site.com</code> et <code>site.com</code> (de sorte que leur domaine de second niveau commun est <code>site.com</code>), nous pouvons faire en sorte que le navigateur ignore cette différence, afin qu'elles puissent être considérées comme provenant de la &quot;même origine&quot; pour utiliser la communication entre fenêtres.</p>
+<p>Pour que cela fonctionne, chacune de ces fenêtres doit exécuter le code:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-variable language_">document</span>.<span class="hljs-property">domain</span> = <span class="hljs-string">&#x27;site.com&#x27;</span>;</code></pre></div>
+<p>C'est tout. Ils peuvent maintenant interagir sans limites. Encore une fois, cela n'est possible que pour les pages ayant le même domaine de second niveau.</p>
+<div class="note warn"><div class="note-h">Obsolète, mais fonctionne toujours</div><p>La propriété <code>document.domain</code> est en cours de suppression de la <a href="https://html.spec.whatwg.org/multipage/origin.html#relaxing-the-same-origin-restriction" target="_blank" rel="noopener">spécification</a>. La messagerie inter-fenêtres (expliquée ci-dessous) est le remplacement suggéré.</p>
+<p>Cela dit, actuellement tous les navigateurs le supportent. Et le support sera conservé pour l'avenir, pour ne pas casser l'ancien code qui repose sur <code>document.domain</code>.</p>
+</div>
+<h2 id="iframe-le-piege-du-mauvais-document">Iframe: le piège du mauvais document</h2>
+<p>Lorsqu'une iframe provient de la même origine, et que nous pouvons accéder à son  <code>document</code>, il y a un piège. Ce n'est pas lié à des questions d'origine croisée, mais il est important de le savoir.</p>
+<p>Dès sa création, une iframe dispose immédiatement d'un document. Mais ce document est différent de celui qui s'y charge !</p>
+<p>Donc, si nous faisons quelque chose avec le document immédiatement, il sera probablement perdu.</p>
+<p>Voici par exemple:</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;iframe&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> oldDoc = iframe.<span class="hljs-property">contentDocument</span>;
+  iframe.<span class="hljs-property">onload</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">let</span> newDoc = iframe.<span class="hljs-property">contentDocument</span>;
+</span><mark><span class="language-javascript">    <span class="hljs-comment">// le document chargé est différent du document initial !</span>
+    <span class="hljs-title function_">alert</span>(oldDoc == newDoc); <span class="hljs-comment">// false</span></span></mark><span class="language-javascript"><span class="hljs-comment"></span>
+  };
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Nous ne devrions pas travailler avec le document d'une iframe qui n'a pas finis de charger, car c'est le <em>mauvais document</em>. Si nous y plaçons des gestionnaires d'événements, ils seront ignorés.</p>
+<p>Comment détecter le moment où le bon document est là ?</p>
+<p>Le bon document est définitivement présent quand  <code>iframe.onload</code> se déclenche. Mais il ne se déclenche que lorsque toute l'iframe avec toutes les ressources est chargée.</p>
+<p>Nous pouvons essayer de saisir le moment plus tôt en utilisant <code>setInterval</code>:</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;iframe&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> oldDoc = iframe.<span class="hljs-property">contentDocument</span>;
+
+  <span class="hljs-comment">// toutes les 100ms on vérifie que le document est le nouveau</span>
+  <span class="hljs-keyword">let</span> timer = <span class="hljs-built_in">setInterval</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-keyword">let</span> newDoc = iframe.<span class="hljs-property">contentDocument</span>;
+    <span class="hljs-keyword">if</span> (newDoc == oldDoc) <span class="hljs-keyword">return</span>;
+
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;New document is here!&quot;</span>);
+
+    <span class="hljs-built_in">clearInterval</span>(timer); <span class="hljs-comment">// annule setInterval, nous n&#x27;en n&#x27;avons plus besoin</span>
+  }, <span class="hljs-number">100</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="collection-window-frames">Collection: window.frames</h2>
+<p>Une autre façon d'obtenir l'objet fenêtre (window) de <code>&lt;iframe&gt;</code> -- est de l'obtenir à partir de la collection nommée <code>window.frames</code> :</p>
+<ul>
+<li>Par nombre: <code>window.frames[0]</code> -- l'objet fenêtre pour la première frame du document.</li>
+<li>Par nom: <code>window.frames.iframeName</code> -- l'objet fenêtre pour la frame avec  <code>name=&quot;iframeName&quot;</code>.</li>
+</ul>
+<p>Par exemple:</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;height:80px&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;win&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;iframe&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-title function_">alert</span>(iframe.<span class="hljs-property">contentWindow</span> == frames[<span class="hljs-number">0</span>]); <span class="hljs-comment">// true</span>
+  <span class="hljs-title function_">alert</span>(iframe.<span class="hljs-property">contentWindow</span> == frames.<span class="hljs-property">win</span>); <span class="hljs-comment">// true</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Une iframe peut contenir d'autres iframes. Les objets <code>window</code> correspondants forment une hiérarchie.</p>
+<p>Les liens de navigation sont:</p>
+<ul>
+<li><code>window.frames</code> -- la collection de fenêtres &quot;enfants&quot; (pour les cadres emboîtés).</li>
+<li><code>window.parent</code> -- la référence à la fenêtre &quot;parent&quot; (extérieure).</li>
+<li><code>window.top</code> -- la référence à la fenêtre parentale la plus élevée.</li>
+</ul>
+<p>Par exemple:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-variable language_">window</span>.<span class="hljs-property">frames</span>[<span class="hljs-number">0</span>].<span class="hljs-property">parent</span> === <span class="hljs-variable language_">window</span>; <span class="hljs-comment">// true</span></code></pre></div>
+<p>Nous pouvons utiliser la propriété <code>top</code> pour vérifier si le document actuel est ouvert à l'intérieur d'un cadre ou non:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">if</span> (<span class="hljs-variable language_">window</span> == top) { <span class="hljs-comment">// fenêtre actuelle == window.top?</span>
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;The script is in the topmost window, not in a frame&#x27;</span>);
+} <span class="hljs-keyword">else</span> {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;The script runs in a frame!&#x27;</span>);
+}</code></pre></div>
+<h2 id="l-attribut-iframe-sandbox">L'attribut iframe &quot;sandbox&quot;</h2>
+<p>L'attribut <code>sandbox</code> permet d'exclure certaines actions à l'intérieur d'une <code>&lt;iframe&gt;</code> afin d'empêcher l'exécution de code non fiable. Il &quot;sandboxe&quot; l'iframe en la traitant comme provenant d'une autre origine et/ou en lui appliquant d'autres limitations.</p>
+<p>Il y a un &quot;ensemble par défaut&quot; de restrictions appliquées pour <code>&lt;iframe sandbox src=&quot;...&quot;&gt;</code>. Mais il peut être assoupli si nous fournissons une liste de restrictions séparées par des espaces qui ne doivent pas être appliquées comme valeur de l'attribut, comme ceci : <code>&lt;iframe sandbox=&quot;allow-forms allow-popups&quot;&gt;</code>.</p>
+<p>En d'autres termes, un attribut <code>&quot;sandbox&quot;</code> vide pose les limites les plus strictes possibles, mais nous pouvons mettre une liste délimitée par des espaces de celles que nous voulons lever.</p>
+<p>Voici la liste des limitations:</p>
+<p><code>allow-same-origin</code>
+: Par défaut <code>&quot;sandbox&quot;</code> impose la politique des &quot;origines différentes&quot; pour l'iframe. En d'autres termes, elle oblige le navigateur à traiter l' <code>iframe</code> comme provenant d'une autre origine, même si sa <code>src</code>  pointe vers le même site. Avec toutes les restrictions implicites pour les scripts. Cette option supprime cette fonctionnalité.</p>
+<p><code>allow-top-navigation</code>
+: Permet à l'<code>iframe</code> de changer <code>parent.location</code>.</p>
+<p><code>allow-forms</code>
+: Permet de soumettre des formulaires à partir de l'<code>iframe</code>.</p>
+<p><code>allow-scripts</code>
+: Permet d'exécuter des scripts à partir de l'<code>iframe</code>.</p>
+<p><code>allow-popups</code>
+: Permet de <code>window.open</code> des pop-up depuis l'<code>iframe</code></p>
+<p>Voir <a href="https://developer.mozilla.org/fr/docs/Web//HTML/Element/iframe" target="_blank" rel="noopener">le manuel</a> pour plus de détails.</p>
+<p>L'exemple ci-dessous montre une iframe en &quot;sandbox&quot; avec l'ensemble des restrictions par défaut : <code>&lt;iframe sandbox src=&quot;...&quot;&gt;</code>. Il contient du JavaScript et un formulaire.</p>
+<p>Nous pouvons noter que rien ne fonctionne. Le réglage par défaut est donc très sévère :</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">sandboxed.html</button><a href="a/cross-window-communication/sandbox.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/cross-window-communication/sandbox.view/index.html" style="height:140px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>The iframe below has the <span class="hljs-tag">&lt;<span class="hljs-name">code</span>&gt;</span>sandbox<span class="hljs-tag">&lt;/<span class="hljs-name">code</span>&gt;</span> attribute.<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">sandbox</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;sandboxed.html&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;height:60px;width:90%&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;alert(123)&quot;</span>&gt;</span>Click to run a script (doesn&#x27;t work)<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">action</span>=<span class="hljs-string">&quot;http://google.com&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Submit (doesn&#x27;t work)&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div></div>
+<div class="note smart"><p>Le but de l'attribut <code>&quot;sandbox&quot;</code> est uniquement <em>d'ajouter</em> des restrictions. Il ne peut pas les supprimer. En particulier, il ne peut pas assouplir les restrictions de même origine si l'iframe provient d'une autre origine.</p>
+</div>
+<h2 id="messagerie-entre-fenetres">Messagerie entre fenêtres</h2>
+<p>L'interface <code>postMessage</code> permet aux fenêtres de se parler, quelle que soit leur origine.</p>
+<p>C'est donc un moyen de contourner la politique de &quot;Same Origin&quot;  Elle permet à une fenêtre de <code>john-smith.com</code> de parler à <code>gmail.com</code> et d'échanger des informations, mais seulement si les deux parties sont d'accord et appellent les fonctions JavaScript correspondantes. Cela rend le système sûr pour les utilisateurs.</p>
+<p>L'interface comporte deux parties.</p>
+<h3 id="postmessage">postMessage</h3>
+<p>La fenêtre qui veut envoyer un message appelle la méthode <a href="https://developer.mozilla.org/fr/docs/Web/API/Window.postMessage" target="_blank" rel="noopener">postMessage</a> de la fenêtre de réception. En d'autres termes, si nous voulons envoyer le message à <code>win</code>, nous devons appeler <code>win.postMessage(data, targetOrigin)</code>.</p>
+<p>Arguments:</p>
+<p><code>data</code>
+: Les données à envoyer. Peut être n'importe quel objet, les données sont clonées à l'aide de l'&quot;algorithme de clonage structuré&quot;. IE ne supporte que les chaînes de caractères, nous devrions donc <code>JSON.stringify</code> des objets complexes pour ce navigateur.</p>
+<p><code>targetOrigin</code>
+: Spécifie l'origine de la fenêtre cible, de sorte que seule une fenêtre de l'origine donnée recevra le message.</p>
+<p>Le <code>targetOrigin</code> est une mesure de sécurité. Rappelez-vous que si la fenêtre cible provient d'une autre origine, nous ne pouvons pas lire sa <code>location</code> dans la fenêtre de l'expéditeur. Nous ne pouvons donc pas savoir quel site est ouvert dans la fenêtre cible à l'heure actuelle : l'utilisateur pourrait naviguer ailleurs, et la fenêtre émettrice n'en aurais aucune idée.</p>
+<p>En spécifiant <code>targetOrigin</code> , on s'assure que la fenêtre ne reçoit les données que si elle se trouve toujours au bon endroit. C'est important lorsque les données sont sensibles.</p>
+<p>Par exemple, ici <code>win</code> ne recevra le message que s'il possède un document de l'origine <code>http://example.com</code> :</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;http://example.com&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;example&quot;</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> win = <span class="hljs-variable language_">window</span>.<span class="hljs-property">frames</span>.<span class="hljs-property">example</span>;
+
+  win.<span class="hljs-title function_">postMessage</span>(<span class="hljs-string">&quot;message&quot;</span>, <span class="hljs-string">&quot;http://example.com&quot;</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Si nous ne voulons pas de ce contrôle, nous pouvons régler <code>targetOrigin</code> sur <code>*</code>.</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;http://example.com&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;example&quot;</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> win = <span class="hljs-variable language_">window</span>.<span class="hljs-property">frames</span>.<span class="hljs-property">example</span>;
+
+</span><mark><span class="language-javascript">  win.<span class="hljs-title function_">postMessage</span>(<span class="hljs-string">&quot;message&quot;</span>, <span class="hljs-string">&quot;*&quot;</span>);</span></mark><span class="language-javascript">
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h3 id="onmessage">onmessage</h3>
+<p>Pour recevoir un message, la fenêtre cible doit avoir un gestionnaire sur l'événement <code>message</code>.  Il se déclenche lorsque <code>postMessage</code> est appelé (et que la vérification <code>targetOrigin</code> est réussie).</p>
+<p>L'objet de l'événement a des propriétés particulières :</p>
+<p><code>data</code>
+: Les données de <code>postMessage</code>.</p>
+<p><code>origin</code>
+: L'origine de l'expéditeur, par exemple <code>http://javascript.info</code>.</p>
+<p><code>source</code>
+: La référence à la fenêtre de l'expéditeur. Nous pouvons immédiatement faire revenir <code>source.postMessage(...)</code> si nous le voulons.</p>
+<p>Pour assigner ce gestionnaire, nous devrions utiliser <code>addEventListener</code>, la courte syntaxe <code>window.onmessage</code> ne fonctionne pas.</p>
+<p>Voici un exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-variable language_">window</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;message&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-keyword">if</span> (event.<span class="hljs-property">origin</span> != <span class="hljs-string">&#x27;http://javascript.info&#x27;</span>) {
+    <span class="hljs-comment">// quelque chose d&#x27;un domaine inconnu, ignorons-le</span>
+    <span class="hljs-keyword">return</span>;
+  }
+
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;received: &quot;</span> + event.<span class="hljs-property">data</span> );
+
+  <span class="hljs-comment">// peut envoyer un message en retour en utilisant event.source.postMessage(...)</span>
+});</code></pre></div>
+<p>L'exemple complet:</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">iframe.html</button><a href="a/cross-window-communication/postmessage.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/cross-window-communication/postmessage.view/index.html" style="height:120px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;form&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text&quot;</span> <span class="hljs-attr">placeholder</span>=<span class="hljs-string">&quot;Enter message&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;message&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Click to send&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;iframe.html&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;iframe&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;display:block;height:60px&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    form.<span class="hljs-property">onsubmit</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+      iframe.<span class="hljs-property">contentWindow</span>.<span class="hljs-title function_">postMessage</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">message</span>.<span class="hljs-property">value</span>, <span class="hljs-string">&#x27;*&#x27;</span>);
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    };
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  Receiving iframe.
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    <span class="hljs-variable language_">window</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+      <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Received <span class="hljs-subst">${event.data}</span> from <span class="hljs-subst">${event.origin}</span>`</span>);
+    });
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div></div>
+<h2 id="resume">Résumé</h2>
+<p>Pour appeler des méthodes et accéder au contenu d'une autre fenêtre, nous devons d'abord en avoir une référence.</p>
+<p>Pour les pop-ups, nous avons ces références:</p>
+<ul>
+<li>De la fenêtre ouvrante : <code>window.open</code> -- ouvre une nouvelle fenêtre et renvoie une référence à celle-ci,</li>
+<li>From the popup: <code>window.opener</code> -- is a reference to the opener window from a popup.</li>
+</ul>
+<p>Pour les iframes, nous pouvons accéder aux fenêtres parents/enfants en utilisant :</p>
+<ul>
+<li><code>window.frames</code> -- une collection d'objets de fenêtres emboîtées,</li>
+<li><code>window.parent</code>, <code>window.top</code> sont les références aux fenêtres parents et supérieures,</li>
+<li><code>iframe.contentWindow</code> est la fenêtre à l'intérieur d'une balise <code>&lt;iframe&gt;</code> .</li>
+</ul>
+<p>Si les fenêtres partagent la même origine (hôte, port, protocole), alors les fenêtres peuvent faire ce qu'elles veulent les unes avec les autres.</p>
+<p>Sinon, les seules actions possibles sont:</p>
+<ul>
+<li>Modifier la <code>location</code> d'une autre fenêtre (accès en écriture uniquement)..</li>
+<li>Poster un message.</li>
+</ul>
+<p>Les exceptions sont:</p>
+<ul>
+<li>Les fenêtres qui partagent le même domaine de second niveau : <code>a.site.com</code> et <code>b.site.com</code>. Le fait de mettre <code>document.domain='site.com'</code> dans les deux les met dans l'état &quot;same origin&quot;.</li>
+<li>Si une iframe possède un attribut <code>sandbox</code> elle est mise de force dans l'état &quot;different origin&quot; à moins que la valeur de l'attribut ne spécifie <code>allow-same-origin</code>. Cela peut être utilisé pour exécuter du code non fiable dans les iframes du même site.</li>
+</ul>
+<p>L'interface <code>postMessage</code> permet à deux fenêtres, quelle que soit leur origine, de dialoguer:</p>
+<ol>
+<li>
+<p>L'expéditeur appelle <code>targetWin.postMessage(data, targetOrigin)</code>.</p>
+</li>
+<li>
+<p>Si <code>targetOrigin</code> n'est pas <code>'*'</code>, alors le navigateur vérifie si la fenêtre <code>targetWin</code> possède l'origine <code>targetOrigin</code>.</p>
+</li>
+<li>
+<p>Si c'est le cas, alors <code>targetWin</code> déclenche l'événement <code>message</code> avec des propriétés spéciales:</p>
+<ul>
+<li><code>origin</code> -- l'origine de la fenêtre de l'expéditeur (comme <code>http://my.site.com</code>)</li>
+<li><code>source</code> -- la référence à la fenêtre de l'expéditeur.</li>
+<li><code>data</code> -- les données, tout objet partout sauf dans IE qui ne supporte que des chaînes de caractères.</li>
+</ul>
+<p>Nous devrions utiliser <code>addEventListener</code> pour définir le gestionnaire de cet événement à l'intérieur de la fenêtre cible.</p>
+</li>
+</ol>
+
+</article>
+<nav class="pager"><a class="prev" href="popup-windows.html" rel="prev"><small>← Précédent</small><span>Les méthodes de pop-ups et fenêtres</span></a><a class="next" href="clickjacking.html" rel="next"><small>Suivant →</small><span>L'attaque par clickjacking</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/cross-window-communication" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

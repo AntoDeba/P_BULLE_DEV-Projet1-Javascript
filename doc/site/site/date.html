@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Date et Temps — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details open><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html" class="current"><span class="num">5.11</span><span>Date et Temps</span></a><ul class="toc"><li><a href="#creation">Creation</a></li><li><a href="#composants-de-date-d-acces">Composants de date d'accès</a></li><li><a href="#reglage-des-composants-de-date">Réglage des composants de date</a></li><li><a href="#auto-correction">Auto-correction</a></li><li><a href="#de-date-a-numero-difference-de-date">De Date à numéro, différence de date</a></li><li><a href="#date-now">Date.now()</a></li><li><a href="#benchmarking">Benchmarking</a></li><li><a href="#date-parse-d-une-chaine-de-caractere">Date.parse d'une chaîne de caractère</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="data-types.html">Types de données</a></nav>
+<h1>Date et Temps</h1>
+<p>Faisons connaissance avec un nouvel objet intégré : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Date" target="_blank" rel="noopener">Date</a>. Il stocke la date, l'heure et fournit des méthodes pour la gestion de la date et de l'heure.</p>
+<p>Par exemple, nous pouvons l'utiliser pour enregistrer les heures de création / modification, pour mesurer l'heure ou simplement pour imprimer la date du jour.</p>
+<h2 id="creation">Creation</h2>
+<p>Pour créer un nouvel objet <code>Date</code>, appelez <code>new Date()</code> avec l'un des arguments suivants :</p>
+<p><code>new Date()</code>
+: Sans arguments - crée un objet <code>Date</code> pour la date et l'heure actuelles.</p>
+<pre><code>```js run
+let now = new Date();
+alert( now ); // affiche la date/heure actuelle
+```
+</code></pre>
+<p><code>new Date(millisecondes)</code>
+: Crée un objet <code>Date</code> avec l'heure correspondant au nombre de millisecondes (1/1000 de seconde) écoulée après le 1er janvier 1970 UTC.</p>
+<pre><code>```js run
+// 0 signifie 01.01.1970 UTC+0
+let Jan01_1970 = new Date(0);
+alert( Jan01_1970 );
+
+// maintenant, ajoutez 24 heures, cela devient 02.01.1970 UTC+0
+let Jan02_1970 = new Date(24 * 3600 * 1000);
+alert( Jan02_1970 );
+```
+
+Un nombre entier représentant le nombre de millisecondes écoulées depuis le début de 1970 est appelé un *timestamp* (horodatage).
+
+C’est une représentation numérique d’une date. Nous pouvons toujours créer une date à partir d'un *horodatage* à l'aide de `new Date(*horodatage*)` et convertir l'objet `Date` existant en un *horodatage* à l'aide de la méthode `date.getTime()` (voir ci-dessous).
+
+Les dates antérieures au 01.01.1970 ont des horodatages négatifs, par exemple :
+```js run
+// 31 Dec 1969
+let Dec31_1969 = new Date(-24 * 3600 * 1000);
+alert( Dec31_1969 );
+```
+</code></pre>
+<p><code>new Date(datestring)</code>
+: S'il existe un seul argument, et qu'il s'agit d'une chaîne, il est automatiquement analysé. L'algorithme est le même que celui utilisé par <code>Date.parse</code>, nous le couvrirons plus tard.</p>
+<pre><code>```js run
+let date = new Date(&quot;2017-01-26&quot;);
+alert(date);
+// La partie heure de la date est supposée être minuit GMT et
+// est ajusté en fonction du fuseau horaire dans lequel le code est exécuté
+// Donc, le résultat pourrait être
+// jeu. 26 janv. 2017 11:00:00 GMT + 1100 (heure avancée de l'Est)
+// ou
+// mer. 25 janv. 2017 16:00:00 GMT-0800 (Heure standard du Pacifique)
+```
+</code></pre>
+<p><code>new Date(année, mois, date, heures, minutes, secondes, ms)</code>
+: Crée la date avec les composants donnés dans le fuseau horaire local. Seul le premier argument est obligatoire.</p>
+<pre><code>Note :
+
+- L'année `year` doit avoir 4 chiffres. Pour des raisons de compatibilité, 2 chiffres sont également acceptés et considérés comme `19xx`, par ex. `98` est identique à `1998` ici, mais il est fortement recommandé d'utiliser toujours 4 chiffres.
+- Le décompte des mois `month` commence par `0` (Janvier) jusqu'à `11` (Décembre).
+- Le paramètre `date` est en fait le jour du mois, s'il est absent alors `1` est supposé.
+- Si `heures`/`minutes`/`seconds`/`ms` est absent, elles sont supposées égales à `0`.
+
+Par exemple :
+
+```js
+new Date(2011, 0, 1, 0, 0, 0, 0); // // 1 Jan 2011, 00:00:00
+new Date(2011, 0, 1); // la même chose car les heures etc sont égales à 0 par défaut
+```
+
+La précision maximale est de 1 ms (1/1000 sec) :
+
+```js run
+let date = new Date(2011, 0, 1, 2, 3, 4, 567);
+alert( date ); // 1.01.2011, 02:03:04.567
+```
+</code></pre>
+<h2 id="composants-de-date-d-acces">Composants de date d'accès</h2>
+<p>Il existe de nombreuses méthodes pour accéder à l'année, au mois, etc. à partir de l'objet Date.</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Date/getFullYear" target="_blank" rel="noopener">getFullYear()</a>
+: Obtenir l'année (4 chiffres)</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Date/getMonth" target="_blank" rel="noopener">getMonth()</a>
+: Obtenir le mois, <strong>de 0 à 11</strong>.</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Date/getDate" target="_blank" rel="noopener">getDate()</a>
+: Obtenir le jour du mois, de 1 à 31.</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Date/getHours" target="_blank" rel="noopener">getHours()</a>, <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Date/getMinutes" target="_blank" rel="noopener">getMinutes()</a>, <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Date/getSeconds" target="_blank" rel="noopener">getSeconds()</a>, <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Date/getMilliseconds" target="_blank" rel="noopener">getMilliseconds()</a>
+: Obtenir l'heures / les minutes / les secondes / les millisecondes.</p>
+<div class="note warn"><div class="note-h">Pas <code>getYear()</code>, mais <code>getFullYear()</code></div><p>De nombreux moteurs JavaScript implémentent une méthode non standard <code>getYear()</code>. Cette méthode est obsolète. Elle retourne parfois l'année à 2 chiffres. S'il vous plaît ne l'utilisez jamais. Il y a <code>getFullYear()</code> pour l'année.</p>
+</div>
+<p>De plus, nous pouvons obtenir un jour de la semaine :</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/getDay" target="_blank" rel="noopener">getDay()</a>
+: Obtenir le jour de la semaine, de <code>0</code> (dimanche) à <code>6</code> (samedi). Le premier jour est toujours le dimanche, dans certains pays ce n’est pas le cas, mais ça ne peut pas être changé.</p>
+<p><strong>Toutes les méthodes ci-dessus renvoient les composants par rapport au fuseau horaire local.</strong></p>
+<p>Il existe également leurs homologues UTC, qui renvoient jour, mois, année, etc. pour le fuseau horaire UTC + 0 : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Date/getUTCFullYear" target="_blank" rel="noopener">getUTCFullYear()</a>, <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Date/getUTCMonth" target="_blank" rel="noopener">getUTCMonth()</a>, <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Date/getUTCDay" target="_blank" rel="noopener">getUTCDay()</a>. Il suffit d'insérer le <code>UTC</code> juste après <code>get</code>.</p>
+<p>Si votre fuseau horaire local est décalé par rapport à UTC, le code ci-dessous indique différentes heures :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// date actuel</span>
+<span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+
+<span class="hljs-comment">// l&#x27;heure dans votre fuseau horaire actuel</span>
+<span class="hljs-title function_">alert</span>( date.<span class="hljs-title function_">getHours</span>() );
+
+<span class="hljs-comment">// l&#x27;heure dans le fuseau horaire UTC + 0 (heure de Londres sans heure avancée)</span>
+<span class="hljs-title function_">alert</span>( date.<span class="hljs-title function_">getUTCHours</span>() );</code></pre></div>
+<p>Outre les méthodes indiquées, il existe deux méthodes spéciales qui ne possèdent pas de variante UTC :</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Date/getTime" target="_blank" rel="noopener">getTime()</a>
+: Renvoie l'horodatage de la date - nombre de millisecondes écoulées à partir du 1er janvier 1970 UTC + 0.</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/getTimezoneOffset" target="_blank" rel="noopener">getTimezoneOffset()</a>
+: Renvoie la différence entre le fuseau horaire local et l'heure UTC, en minutes :</p>
+<pre><code>```js run
+// si vous êtes dans le fuseau horaire UTC-1, génère 60
+// si vous êtes dans le fuseau horaire UTC + 3, les sorties -180
+alert( new Date().getTimezoneOffset() );
+
+```
+</code></pre>
+<h2 id="reglage-des-composants-de-date">Réglage des composants de date</h2>
+<p>Les méthodes suivantes permettent de définir des composants date / heure :</p>
+<ul>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/setFullYear" target="_blank" rel="noopener"><code>setFullYear(year, [month], [date])</code></a></li>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/setMonth" target="_blank" rel="noopener"><code>setMonth(month, [date])</code></a></li>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/setDate" target="_blank" rel="noopener"><code>setDate(date)</code></a></li>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/setHours" target="_blank" rel="noopener"><code>setHours(hour, [min], [sec], [ms])</code></a></li>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/setMinutes" target="_blank" rel="noopener"><code>setMinutes(min, [sec], [ms])</code></a></li>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/setSeconds" target="_blank" rel="noopener"><code>setSeconds(sec, [ms])</code></a></li>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/setMilliseconds" target="_blank" rel="noopener"><code>setMilliseconds(ms)</code></a></li>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Date/setTime" target="_blank" rel="noopener"><code>setTime(milliseconds)</code></a> (définit la date entière en millisecondes depuis 01.01.1970 UTC)</li>
+</ul>
+<p>Comme nous pouvons le constater, certaines méthodes peuvent définir plusieurs composants à la fois, par exemple <code>setHours</code>. Les composants non mentionnés ne sont pas modifiés.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> today = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+
+today.<span class="hljs-title function_">setHours</span>(<span class="hljs-number">0</span>);
+<span class="hljs-title function_">alert</span>(today); <span class="hljs-comment">// encore aujourd&#x27;hui, mais l&#x27;heure est changée à 0</span>
+
+today.<span class="hljs-title function_">setHours</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>);
+<span class="hljs-title function_">alert</span>(today); <span class="hljs-comment">// toujours aujourd&#x27;hui, maintenant 00:00:00 pile.</span></code></pre></div>
+<h2 id="auto-correction">Auto-correction</h2>
+<p>L'<em>auto-correction</em> est une fonctionnalité très pratique des objets Date. Nous pouvons définir des valeurs hors limites et le système s'ajustera automatiquement.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-number">2013</span>, <span class="hljs-number">0</span>, <mark><span class="hljs-number">32</span></mark>); <span class="hljs-comment">// 32 Jan 2013 ?!?</span>
+<span class="hljs-title function_">alert</span>(date); <span class="hljs-comment">// ...c&#x27;est le 1st Feb 2013!</span></code></pre></div>
+<p>Les composants de date hors limites sont traités automatiquement.</p>
+<p>Supposons que nous devions augmenter la date «28 février 2016» de 2 jours. Ce peut être «2 mars» ou «1 mars» dans le cas d'une année bissextile. Nous n’avons pas besoin d’y penser. Il suffit d'ajouter 2 jours. L'objet <code>Date</code> fera le reste :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-number">2016</span>, <span class="hljs-number">1</span>, <span class="hljs-number">28</span>);
+<mark>date.<span class="hljs-title function_">setDate</span>(date.<span class="hljs-title function_">getDate</span>() + <span class="hljs-number">2</span>);</mark>
+
+<span class="hljs-title function_">alert</span>( date ); <span class="hljs-comment">// 1 Mar 2016</span></code></pre></div>
+<p>Cette fonctionnalité est souvent utilisée pour obtenir la date après la période donnée. Par exemple, obtenons la date «70 secondes après maintenant» :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+date.<span class="hljs-title function_">setSeconds</span>(date.<span class="hljs-title function_">getSeconds</span>() + <span class="hljs-number">70</span>);
+
+<span class="hljs-title function_">alert</span>( date ); <span class="hljs-comment">// montre la date correcte</span></code></pre></div>
+<p>Nous pouvons également définir zéro ou même des valeurs négatives. Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-number">2016</span>, <span class="hljs-number">0</span>, <span class="hljs-number">2</span>); <span class="hljs-comment">// 2 Jan 2016</span>
+
+date.<span class="hljs-title function_">setDate</span>(<span class="hljs-number">1</span>); <span class="hljs-comment">// met le jour 1 du mois</span>
+<span class="hljs-title function_">alert</span>( date );
+
+date.<span class="hljs-title function_">setDate</span>(<span class="hljs-number">0</span>); <span class="hljs-comment">// la date minimum est le 1, le dernier jour du mois précédent devient alors la date</span>
+<span class="hljs-title function_">alert</span>( date ); <span class="hljs-comment">// 31 Dec 2015</span></code></pre></div>
+<h2 id="de-date-a-numero-difference-de-date">De Date à numéro, différence de date</h2>
+<p>Lorsqu'un objet <code>Date</code> est converti en nombre, il devient l'horodatage identique à <code>date.getTime()</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+<span class="hljs-title function_">alert</span>(+date); <span class="hljs-comment">// le nombre de millisecondes, identique à date.getTime()</span></code></pre></div>
+<p>L'effet secondaire important : les dates peuvent être soustraites, le résultat est leur différence en ms.</p>
+<p>Cela peut être utilisé pour les mesures de temps :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> start = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(); <span class="hljs-comment">// démarre le compteur</span>
+
+<span class="hljs-comment">// fait le travail</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">100000</span>; i++) {
+  <span class="hljs-keyword">let</span> doSomething = i * i * i;
+}
+
+<span class="hljs-keyword">let</span> end = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(); <span class="hljs-comment">// fin</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">`The loop took <span class="hljs-subst">${end - start}</span> ms`</span> );</code></pre></div>
+<h2 id="date-now">Date.now()</h2>
+<p>Si nous voulons seulement mesurer la différence, nous n’avons pas besoin de l’objet Date.</p>
+<p>Il existe une méthode spéciale <code>Date.now()</code> qui renvoie l’horodatage actuel.</p>
+<p>Il est sémantiquement équivalent à <code>new Date().getTime()</code>, mais il ne crée pas d’objet <code>Date</code> intermédiaire. Donc, c’est plus rapide et cela n’exerce aucune pression sur le ramasse-miettes.</p>
+<p>Il est principalement utilisé pour des raisons de commodité ou lorsque les performances sont importantes, comme dans les jeux en JavaScript ou dans d'autres applications spécialisées.</p>
+<p>Donc c'est probablement mieux :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><mark><span class="hljs-keyword">let</span> start = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>(); <span class="hljs-comment">// compteur en millisecondes depuis le 1 Jan 1970</span></mark><span class="hljs-comment"></span>
+
+<span class="hljs-comment">// fait le travail</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">100000</span>; i++) {
+  <span class="hljs-keyword">let</span> doSomething = i * i * i;
+}
+
+<mark><span class="hljs-keyword">let</span> end = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>(); <span class="hljs-comment">// fin</span></mark><span class="hljs-comment"></span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">`The loop took <span class="hljs-subst">${end - start}</span> ms`</span> ); <span class="hljs-comment">// soustrait des nombres, pas des dates</span></code></pre></div>
+<h2 id="benchmarking">Benchmarking</h2>
+<p>Si nous voulons une référence fiable en matière de fonction gourmande en ressources processeur, nous devons être prudents.</p>
+<p>Par exemple, mesurons deux fonctions qui calculent la différence entre deux dates : laquelle est la plus rapide ?</p>
+<p>Ces mesures de performance sont souvent appelées &quot;benchmarks&quot;.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// nous avons date1 et date2, quelle fonction retourne plus rapidement leur différence en ms ?</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">diffSubtract</span>(<span class="hljs-params">date1, date2</span>) {
+  <span class="hljs-keyword">return</span> date2 - date1;
+}
+
+<span class="hljs-comment">// ou</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">diffGetTime</span>(<span class="hljs-params">date1, date2</span>) {
+  <span class="hljs-keyword">return</span> date2.<span class="hljs-title function_">getTime</span>() - date1.<span class="hljs-title function_">getTime</span>();
+}</code></pre></div>
+<p>Ces deux font exactement la même chose, mais l’un d’eux utilise un <code>date.getTime()</code> explicite pour obtenir la date en ms, et l’autre repose sur une transformation date à nombre. Leur résultat est toujours le même.</p>
+<p>Alors, lequel est le plus rapide ?</p>
+<p>La première idée peut être de les exécuter plusieurs fois de suite et de mesurer le décalage horaire. Pour notre cas, les fonctions sont très simples, nous devons donc le faire environ 100 000 fois.</p>
+<p>Mesurons :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">diffSubtract</span>(<span class="hljs-params">date1, date2</span>) {
+  <span class="hljs-keyword">return</span> date2 - date1;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">diffGetTime</span>(<span class="hljs-params">date1, date2</span>) {
+  <span class="hljs-keyword">return</span> date2.<span class="hljs-title function_">getTime</span>() - date1.<span class="hljs-title function_">getTime</span>();
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">bench</span>(<span class="hljs-params">f</span>) {
+  <span class="hljs-keyword">let</span> date1 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-number">0</span>);
+  <span class="hljs-keyword">let</span> date2 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+
+  <span class="hljs-keyword">let</span> start = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">100000</span>; i++) <span class="hljs-title function_">f</span>(date1, date2);
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>() - start;
+}
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;Time of diffSubtract: &#x27;</span> + <span class="hljs-title function_">bench</span>(diffSubtract) + <span class="hljs-string">&#x27;ms&#x27;</span> );
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;Time of diffGetTime: &#x27;</span> + <span class="hljs-title function_">bench</span>(diffGetTime) + <span class="hljs-string">&#x27;ms&#x27;</span> );</code></pre></div>
+<p>Wow! Utiliser <code>getTime()</code> est beaucoup plus rapide ! C’est parce qu’il n’y a pas de conversion de type, il est beaucoup plus facile pour JavaScript de faire le calcul.</p>
+<p>Ok, nous avons quelque chose. Mais ce n’est pas encore une bonne référence.</p>
+<p>Imaginons qu’au moment de l’exécution du processeur <code>bench(diffSubtract)</code>, on faisait quelque chose en parallèle et que cela prenait des ressources. Et au moment de l'exécution du <code>bench(diffGetTime)</code>, le travail est terminé.</p>
+<p>Un scénario assez réel pour un système d'exploitation moderne multi-processus.</p>
+<p>En conséquence, le premier test aura moins de ressources de processeur que le second. Cela peut conduire à des résultats erronés.</p>
+<p><strong>Pour un benchmarking plus fiable, l'ensemble des tests doit être réexécuté plusieurs fois.</strong></p>
+<p>Par exemple, comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">diffSubtract</span>(<span class="hljs-params">date1, date2</span>) {
+  <span class="hljs-keyword">return</span> date2 - date1;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">diffGetTime</span>(<span class="hljs-params">date1, date2</span>) {
+  <span class="hljs-keyword">return</span> date2.<span class="hljs-title function_">getTime</span>() - date1.<span class="hljs-title function_">getTime</span>();
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">bench</span>(<span class="hljs-params">f</span>) {
+  <span class="hljs-keyword">let</span> date1 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-number">0</span>);
+  <span class="hljs-keyword">let</span> date2 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+
+  <span class="hljs-keyword">let</span> start = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">100000</span>; i++) <span class="hljs-title function_">f</span>(date1, date2);
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>() - start;
+}
+
+<span class="hljs-keyword">let</span> time1 = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">let</span> time2 = <span class="hljs-number">0</span>;
+
+<mark><span class="hljs-comment">// exécute bench(diffSubtract) et bench(diffGetTime) chacune 10 fois en alternance</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++) {
+  time1 += <span class="hljs-title function_">bench</span>(diffSubtract);
+  time2 += <span class="hljs-title function_">bench</span>(diffGetTime);
+}</mark>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;Total time for diffSubtract: &#x27;</span> + time1 );
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;Total time for diffGetTime: &#x27;</span> + time2 );</code></pre></div>
+<p>Les moteurs JavaScript modernes commencent à appliquer des optimisations avancées uniquement au «code dynamique» qui s'exécute plusieurs fois (inutile d'optimiser les tâches rarement exécutées). Ainsi, dans l'exemple ci-dessus, les premières exécutions ne sont pas bien optimisées. Nous voudrons peut-être ajouter un test pour s'échauffer :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// ajouté pour &quot;s&#x27;échauffer&quot; avant la boucle principale</span>
+<span class="hljs-title function_">bench</span>(diffSubtract);
+<span class="hljs-title function_">bench</span>(diffGetTime);
+
+<span class="hljs-comment">// maintenant comparons</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++) {
+  time1 += <span class="hljs-title function_">bench</span>(diffSubtract);
+  time2 += <span class="hljs-title function_">bench</span>(diffGetTime);
+}</code></pre></div>
+<div class="note warn"><div class="note-h">Faites attention au micro-benchmarking</div><p>Les moteurs JavaScript modernes effectuent de nombreuses optimisations. Ils peuvent modifier les résultats des «tests artificiels» par rapport à «l'utilisation normale», en particulier lorsque nous comparons quelque chose de très petit. Donc, si vous voulez sérieusement comprendre les performances, alors étudiez le fonctionnement du moteur JavaScript. Et puis vous n’aurez probablement pas besoin de micro-points de repère.</p>
+<p>Un bon paquet d'article a propos de V8 se trouve ici <a href="https://mrale.ph" target="_blank" rel="noopener">https://mrale.ph</a>.</p>
+</div>
+<h2 id="date-parse-d-une-chaine-de-caractere">Date.parse d'une chaîne de caractère</h2>
+<p>La methode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Date/parse" target="_blank" rel="noopener">Date.parse(str)</a> peut lire une date provenant d'une chaîne de caractères.</p>
+<p>Le format de la chaîne de caractères doit être : <code>YYYY-MM-DDTHH:mm:ss.sssZ</code>, où :</p>
+<ul>
+<li><code>YYYY-MM-DD</code> -- est la date : année-mois-jour.</li>
+<li>Le caractère <code>&quot;T&quot;</code> est utilisé comme délimiteur.</li>
+<li><code>HH:mm:ss.sss</code> - correspond à l'heure : heures, minutes, secondes et millisecondes.</li>
+<li>La partie optionnelle <code>Z</code> indique le fuseau horaire au format <code>+-hh:mm</code>. Une seule lettre <code>Z</code> qui signifierait UTC + 0.</li>
+</ul>
+<p>Des variantes plus courtes sont également possibles, telles que <code>YYYY-MM-DD</code> ou <code>YYYY-MM</code> ou même <code>YYYY</code>.</p>
+<p>L'appel à <code>Date.parse(str)</code> analyse la chaîne au format indiqué et renvoie l'horodatage (nombre de millisecondes à compter du 1er janvier 1970 UTC + 0). Si le format n'est pas valide, renvoie <code>NaN</code>.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> ms = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">parse</span>(<span class="hljs-string">&#x27;2012-01-26T13:51:50.417-07:00&#x27;</span>);
+
+<span class="hljs-title function_">alert</span>(ms); <span class="hljs-comment">// 1327611110417  (horodatage)</span></code></pre></div>
+<p>Nous pouvons créer instantanément un nouvel objet <code>Date</code> à partir de l'horodatage :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>( <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">parse</span>(<span class="hljs-string">&#x27;2012-01-26T13:51:50.417-07:00&#x27;</span>) );
+
+<span class="hljs-title function_">alert</span>(date);</code></pre></div>
+<h2 id="resume">Résumé</h2>
+<ul>
+<li>La date et l'heure en JavaScript sont représentées avec l'objet <code>Date</code>. Nous ne pouvons pas créer une date «seule» ou une heure «seule» : les objets <code>Date</code> comportent toujours les deux.</li>
+<li>Les mois sont comptés à partir de zéro (janvier est le mois zéro).</li>
+<li>Les jours de la semaine dans <code>getDay()</code> sont également comptés à partir de zéro (c’est le dimanche).</li>
+<li>L'objet <code>Date</code> se corrige automatiquement lorsque des composants hors plage sont définis. C'est pratique pour ajouter / soustraire des jours / mois / heures.</li>
+<li>Les dates peuvent être soustraites, ce qui donne leur différence en millisecondes. En effet, une date devient un horodatage lorsqu'elle est convertie en nombre.</li>
+<li>Utilisez <code>Date.now()</code> pour obtenir l’horodatage actuel rapidement.</li>
+</ul>
+<p>Notez que contrairement à de nombreux autres systèmes, les horodatages JavaScript sont exprimés en millisecondes et non en secondes.</p>
+<p>De plus, nous avons parfois besoin de mesures de temps plus précises. JavaScript lui-même ne permet pas de mesurer le temps en microsecondes (un millionième de seconde), mais la plupart des environnements le fournissent. Par exemple, le navigateur a <a href="https://developer.mozilla.org/fr/docs/Web/API/Performance/now" target="_blank" rel="noopener">performance.now()</a> qui donne le nombre de millisecondes à partir du début du chargement de la page avec une précision de l'ordre de la microseconde (3 chiffres après le point) :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>(<span class="hljs-string">`Loading started <span class="hljs-subst">${performance.now()}</span>ms ago`</span>);
+<span class="hljs-comment">// Quelque chose comme : &quot;Le chargement a commencé il y a 34731.26000000001ms&quot;</span>
+<span class="hljs-comment">// .26 indique les microsecondes (260 microsecondes)</span>
+<span class="hljs-comment">// plus de 3 chiffres après le point décimal sont des erreurs de précision, seuls les 3 premiers sont corrects</span></code></pre></div>
+<p>Node.js a un module <code>microtime</code> et d'autres moyens. Techniquement, presque tous les appareils et environnements permettent d'obtenir plus de précision, ce n'est pas seulement dans <code>Date</code>.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-new-date"><div class="task-h"><h3><a href="#task-new-date">Créer une date</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Créez un objet <code>Date</code> pour la date: 20 février 2012, 3h12. Le fuseau horaire est local.</p>
+<p>Montrez-le en utilisant <code>alert</code>.</p>
+<details class="solution"><summary>Solution</summary><p>The <code>new Date</code> constructor uses the local time zone. So the only important thing to remember is that months start from zero.</p>
+<p>So February has number 1.</p>
+<p>Here's an example with numbers as date components:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">//new Date(year, month, date, hour, minute, second, millisecond)</span>
+<span class="hljs-keyword">let</span> d1 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-number">2012</span>, <span class="hljs-number">1</span>, <span class="hljs-number">20</span>, <span class="hljs-number">3</span>, <span class="hljs-number">12</span>);
+<span class="hljs-title function_">alert</span>( d1 );</code></pre></div>
+<p>We could also create a date from a string, like this:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">//new Date(datastring)</span>
+<span class="hljs-keyword">let</span> d2 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-string">&quot;2012-02-20T03:12&quot;</span>);
+<span class="hljs-title function_">alert</span>( d2 );</code></pre></div>
+</details></div><div class="task" id="task-get-week-day"><div class="task-h"><h3><a href="#task-get-week-day">Montrer un jour de la semaine</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Ecrivez une fonction <code>getWeekDay(date)</code> pour afficher le jour de la semaine sous forme abrégée: 'MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU'.</p>
+<p>Par exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-number">2012</span>, <span class="hljs-number">0</span>, <span class="hljs-number">3</span>);  <span class="hljs-comment">// 3 Janvier 2012</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getWeekDay</span>(date) );        <span class="hljs-comment">// devrait afficher &quot;TU&quot;</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>La méthode <code>date.getDay()</code> renvoie le numéro du jour de la semaine à partir du dimanche.</p>
+<p>Faisons un tableau des jours de la semaine afin d’obtenir le nom du jour par son numéro:</p>
+<div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">getWeekDay</span>(<span class="hljs-params">date</span>) {
+  <span class="hljs-keyword">let</span> days = [<span class="hljs-string">&#x27;SU&#x27;</span>, <span class="hljs-string">&#x27;MO&#x27;</span>, <span class="hljs-string">&#x27;TU&#x27;</span>, <span class="hljs-string">&#x27;WE&#x27;</span>, <span class="hljs-string">&#x27;TH&#x27;</span>, <span class="hljs-string">&#x27;FR&#x27;</span>, <span class="hljs-string">&#x27;SA&#x27;</span>];
+
+  <span class="hljs-keyword">return</span> days[date.<span class="hljs-title function_">getDay</span>()];
+}
+
+<span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-number">2014</span>, <span class="hljs-number">0</span>, <span class="hljs-number">3</span>); <span class="hljs-comment">// 3 Jan 2014</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getWeekDay</span>(date) ); <span class="hljs-comment">// FR</span></code></pre></div>
+</details></div><div class="task" id="task-weekday"><div class="task-h"><h3><a href="#task-weekday">Jour de la semaine européenne</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Les pays européens ont des jours de la semaine commençant par lundi (numéro 1), puis mardi (numéro 2) et jusqu'au dimanche (numéro 7). Ecrivez une fonction <code>getLocalDay(date)</code> qui renvoie le jour de la semaine &quot;européen&quot; pour <code>date</code>.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-number">2012</span>, <span class="hljs-number">0</span>, <span class="hljs-number">3</span>);  <span class="hljs-comment">// 3 Janvier 2012</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getLocalDay</span>(date) );       <span class="hljs-comment">// mardi, devrait afficher 2</span></code></pre></div>
+</div><div class="task" id="task-get-date-ago"><div class="task-h"><h3><a href="#task-get-date-ago">Quel jour du mois était il y a plusieurs jours ?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Créez une fonction <code>getDateAgo(date, days)</code> pour renvoyer le <code>days</code> précédent la date <code>date</code>.</p>
+<p>Par exemple, si aujourd'hui on est le 20, alors <code>getDateAgo(new Date(), 1)</code> doit être le 19 et <code>getDateAgo(new Date(), 2)</code> doit être le 18.</p>
+<p>elle doit fonctionner de manière fiable sur plus de 365 jours.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-number">2015</span>, <span class="hljs-number">0</span>, <span class="hljs-number">2</span>);
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getDateAgo</span>(date, <span class="hljs-number">1</span>) ); <span class="hljs-comment">// 1, (1 Jan 2015)</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getDateAgo</span>(date, <span class="hljs-number">2</span>) ); <span class="hljs-comment">// 31, (31 Dec 2014)</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getDateAgo</span>(date, <span class="hljs-number">365</span>) ); <span class="hljs-comment">// 2, (2 Jan 2014)</span></code></pre></div>
+<p>P.S. La fonction ne doit pas modifier la <code>date</code> donnée.</p>
+<details class="solution"><summary>Solution</summary><p>L'idée est simple: soustraire un nombre donné de jours à partir de la <code>date</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">getDateAgo</span>(<span class="hljs-params">date, days</span>) {
+  date.<span class="hljs-title function_">setDate</span>(date.<span class="hljs-title function_">getDate</span>() - days);
+  <span class="hljs-keyword">return</span> date.<span class="hljs-title function_">getDate</span>();
+}</code></pre></div>
+<p>...Mais la fonction ne doit pas changer la <code>date</code>. C'est une chose importante, car le code externe qui nous donne la date ne s'attend pas à ce qu'il change.</p>
+<p>Pour le mettre en oeuvre, clonons la date, comme ceci:</p>
+<div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">getDateAgo</span>(<span class="hljs-params">date, days</span>) {
+  <span class="hljs-keyword">let</span> dateCopy = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(date);
+
+  dateCopy.<span class="hljs-title function_">setDate</span>(date.<span class="hljs-title function_">getDate</span>() - days);
+  <span class="hljs-keyword">return</span> dateCopy.<span class="hljs-title function_">getDate</span>();
+}
+
+<span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-number">2015</span>, <span class="hljs-number">0</span>, <span class="hljs-number">2</span>);
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getDateAgo</span>(date, <span class="hljs-number">1</span>) ); <span class="hljs-comment">// 1, (1 Jan 2015)</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getDateAgo</span>(date, <span class="hljs-number">2</span>) ); <span class="hljs-comment">// 31, (31 Dec 2014)</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getDateAgo</span>(date, <span class="hljs-number">365</span>) ); <span class="hljs-comment">// 2, (2 Jan 2014)</span></code></pre></div>
+</details></div><div class="task" id="task-last-day-of-month"><div class="task-h"><h3><a href="#task-last-day-of-month">Dernier jour du mois ?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Ecrivez une fonction <code>getLastDayOfMonth(year, month)</code> qui renvoie le dernier jour du mois. Parfois, c'est 30, 31 ou même 28/29 février.</p>
+<p>Paramètres:</p>
+<ul>
+<li><code>year</code> -- année à quatre chiffres, par exemple 2012.</li>
+<li><code>month</code> -- mois, de 0 à 11.</li>
+</ul>
+<p>Par exemple, <code>getLastDayOfMonth(2012, 1) = 29</code> (année bissextile, février).</p>
+<details class="solution"><summary>Solution</summary><p>Créons une date en utilisant le mois suivant, mais passons zéro comme jour:</p>
+<div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">getLastDayOfMonth</span>(<span class="hljs-params">year, month</span>) {
+  <span class="hljs-keyword">let</span> date = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(year, month + <span class="hljs-number">1</span>, <span class="hljs-number">0</span>);
+  <span class="hljs-keyword">return</span> date.<span class="hljs-title function_">getDate</span>();
+}
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getLastDayOfMonth</span>(<span class="hljs-number">2012</span>, <span class="hljs-number">0</span>) ); <span class="hljs-comment">// 31</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getLastDayOfMonth</span>(<span class="hljs-number">2012</span>, <span class="hljs-number">1</span>) ); <span class="hljs-comment">// 29</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getLastDayOfMonth</span>(<span class="hljs-number">2013</span>, <span class="hljs-number">1</span>) ); <span class="hljs-comment">// 28</span></code></pre></div>
+<p>Normalement, les dates commencent à 1, mais techniquement, nous pouvons passer n'importe quel nombre, la date s'ajustera automatiquement. Ainsi, lorsque nous passons 0, cela signifie &quot;un jour avant le 1er jour du mois&quot;, autrement dit: &quot;le dernier jour du mois précédent&quot;.</p>
+</details></div><div class="task" id="task-get-seconds-today"><div class="task-h"><h3><a href="#task-get-seconds-today">Combien de secondes se sont écoulées aujourd'hui ?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Ecrivez une fonction <code>getSecondsToday()</code> qui renvoie le nombre de secondes depuis le début de la journée.</p>
+<p>Par exemple, s'il est maintenant <code>10:00 am</code>, et qu'il n'y a pas de décalage de l'heure d'été, alors :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">getSecondsToday</span>() == <span class="hljs-number">36000</span> <span class="hljs-comment">// (3600 * 10)</span></code></pre></div>
+<p>La fonction devrait fonctionner dans n'importe quel jour. Autrement dit, il ne devrait pas avoir de valeur &quot;aujourd'hui&quot; codée en dur.</p>
+<details class="solution"><summary>Solution</summary><p>Pour obtenir le nombre de secondes, nous pouvons générer une date à l'aide du jour et de l'heure en cours 00:00:00, puis la soustraire de &quot;maintenant&quot;.</p>
+<p>La différence est le nombre de millisecondes à partir du début de la journée, qu'il faut diviser par 1000 pour obtenir les secondes:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">getSecondsToday</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> now = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+
+  <span class="hljs-comment">// crée un objet en utilisant le jour / mois / année en cours</span>
+  <span class="hljs-keyword">let</span> today = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(now.<span class="hljs-title function_">getFullYear</span>(), now.<span class="hljs-title function_">getMonth</span>(), now.<span class="hljs-title function_">getDate</span>());
+
+  <span class="hljs-keyword">let</span> diff = now - today; <span class="hljs-comment">// ms difference</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>(diff / <span class="hljs-number">1000</span>); <span class="hljs-comment">// arrondir en secondes</span>
+}
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getSecondsToday</span>() );</code></pre></div>
+<p>Une autre solution serait d’obtenir les heures / minutes / secondes et de les convertir en secondes:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">getSecondsToday</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> d = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+  <span class="hljs-keyword">return</span> d.<span class="hljs-title function_">getHours</span>() * <span class="hljs-number">3600</span> + d.<span class="hljs-title function_">getMinutes</span>() * <span class="hljs-number">60</span> + d.<span class="hljs-title function_">getSeconds</span>();
+}
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getSecondsToday</span>() );</code></pre></div>
+</details></div><div class="task" id="task-get-seconds-to-tomorrow"><div class="task-h"><h3><a href="#task-get-seconds-to-tomorrow">Combien de secondes jusqu'à demain ?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Créez une focntion <code>getSecondsToTomorrow()</code> qui renvoie le nombre de secondes jusqu'à demain.</p>
+<p>Par exemple, s'il est maintenant <code>23:00</code>, alors:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">getSecondsToTomorrow</span>() == <span class="hljs-number">3600</span></code></pre></div>
+<p>P.S. La fonction devrait fonctionner à tout moment, le «aujourd'hui» n'est pas codé en dur.</p>
+<details class="solution"><summary>Solution</summary><p>Pour obtenir le nombre de millisecondes jusqu'à demain, nous pouvons, à partir de &quot;demain 00:00:00&quot;, soustraire la date actuelle.</p>
+<p>Tout d'abord, nous générons ce &quot;demain&quot;, puis nous le faisons:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">getSecondsToTomorrow</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> now = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+
+  <span class="hljs-comment">// date de demain</span>
+  <span class="hljs-keyword">let</span> tomorrow = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(now.<span class="hljs-title function_">getFullYear</span>(), now.<span class="hljs-title function_">getMonth</span>(), <mark>now.<span class="hljs-title function_">getDate</span>()+<span class="hljs-number">1</span></mark>);
+
+  <span class="hljs-keyword">let</span> diff = tomorrow - now; <span class="hljs-comment">// difference in ms</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>(diff / <span class="hljs-number">1000</span>); <span class="hljs-comment">// convert to seconds</span>
+}</code></pre></div>
+<p>solution alternative:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">getSecondsToTomorrow</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> now = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>();
+  <span class="hljs-keyword">let</span> hour = now.<span class="hljs-title function_">getHours</span>();
+  <span class="hljs-keyword">let</span> minutes = now.<span class="hljs-title function_">getMinutes</span>();
+  <span class="hljs-keyword">let</span> seconds = now.<span class="hljs-title function_">getSeconds</span>();
+  <span class="hljs-keyword">let</span> totalSecondsToday = (hour * <span class="hljs-number">60</span> + minutes) * <span class="hljs-number">60</span> + seconds;
+  <span class="hljs-keyword">let</span> totalSecondsInADay = <span class="hljs-number">86400</span>;
+
+  <span class="hljs-keyword">return</span> totalSecondsInADay - totalSecondsToday;
+}</code></pre></div>
+<p>Veuillez noter que de nombreux pays ont l'heure d'été (DST), il peut donc y avoir des jours avec 23 ou 25 heures. Nous voudrons peut-être traiter ces jours séparément.</p>
+</details></div><div class="task" id="task-format-date-relative"><div class="task-h"><h3><a href="#task-format-date-relative">Formater la date relative</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Créez une fonction <code>formatDate(date)</code> qui devrait formater la <code>date</code> comme ceci:</p>
+<ul>
+<li>Si depuis la <code>date</code> il s'est passé moins de 1 seconde, alors <code>&quot;right now&quot;</code>.</li>
+<li>Sinon, si il s'est passé moins d'une minute, alors <code>&quot;n sec. ago&quot;</code>.</li>
+<li>Sinon, si c'est moins d'une heure, alors <code>&quot;m min. ago&quot;</code>.</li>
+<li>Sinon, la date complète au format <code>&quot;DD.MM.YY HH:mm&quot;</code>. C'est à dire: <code>&quot;day.month.year hours:minutes&quot;</code>, le tout au format 2 chiffres, par exemple. <code>31.12.16 10:00</code>.</li>
+</ul>
+<p>Par exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-title function_">formatDate</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span> - <span class="hljs-number">1</span>)) ); <span class="hljs-comment">// &quot;right now&quot;</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">formatDate</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span> - <span class="hljs-number">30</span> * <span class="hljs-number">1000</span>)) ); <span class="hljs-comment">// &quot;30 sec. ago&quot;</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">formatDate</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span> - <span class="hljs-number">5</span> * <span class="hljs-number">60</span> * <span class="hljs-number">1000</span>)) ); <span class="hljs-comment">// &quot;5 min. ago&quot;</span>
+
+<span class="hljs-comment">// date d&#x27;hier comme ceci 31.12.16 20:00</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">formatDate</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span> - <span class="hljs-number">86400</span> * <span class="hljs-number">1000</span>)) );</code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Pour obtenir l'heure à partir de la <code>date</code> jusqu'à maintenant -- allons soutraire les dates.</p>
+<div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">formatDate</span>(<span class="hljs-params">date</span>) {
+  <span class="hljs-keyword">let</span> diff = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>() - date; <span class="hljs-comment">// la différence en millisecondes</span>
+
+  <span class="hljs-keyword">if</span> (diff &lt; <span class="hljs-number">1000</span>) { <span class="hljs-comment">// moins d&#x27;une seconde</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;right now&#x27;</span>;
+  }
+
+  <span class="hljs-keyword">let</span> sec = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">floor</span>(diff / <span class="hljs-number">1000</span>); <span class="hljs-comment">// convertir la différence en secondes</span>
+
+  <span class="hljs-keyword">if</span> (sec &lt; <span class="hljs-number">60</span>) {
+    <span class="hljs-keyword">return</span> sec + <span class="hljs-string">&#x27; sec. ago&#x27;</span>;
+  }
+
+  <span class="hljs-keyword">let</span> min = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">floor</span>(diff / <span class="hljs-number">60000</span>); <span class="hljs-comment">// convertir la différence en minutes</span>
+  <span class="hljs-keyword">if</span> (min &lt; <span class="hljs-number">60</span>) {
+    <span class="hljs-keyword">return</span> min + <span class="hljs-string">&#x27; min. ago&#x27;</span>;
+  }
+
+  <span class="hljs-comment">// formater la date</span>
+  <span class="hljs-comment">// ajoute des zéros au premier jour / mois / heure / minutes</span>
+  <span class="hljs-keyword">let</span> d = date;
+  d = [
+    <span class="hljs-string">&#x27;0&#x27;</span> + d.<span class="hljs-title function_">getDate</span>(),
+    <span class="hljs-string">&#x27;0&#x27;</span> + (d.<span class="hljs-title function_">getMonth</span>() + <span class="hljs-number">1</span>),
+    <span class="hljs-string">&#x27;&#x27;</span> + d.<span class="hljs-title function_">getFullYear</span>(),
+    <span class="hljs-string">&#x27;0&#x27;</span> + d.<span class="hljs-title function_">getHours</span>(),
+    <span class="hljs-string">&#x27;0&#x27;</span> + d.<span class="hljs-title function_">getMinutes</span>()
+  ].<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">component</span> =&gt;</span> component.<span class="hljs-title function_">slice</span>(-<span class="hljs-number">2</span>)); <span class="hljs-comment">// prend les 2 derniers chiffres de chaque composant</span>
+
+  <span class="hljs-comment">// joindre les composants en date</span>
+  <span class="hljs-keyword">return</span> d.<span class="hljs-title function_">slice</span>(<span class="hljs-number">0</span>, <span class="hljs-number">3</span>).<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27;.&#x27;</span>) + <span class="hljs-string">&#x27; &#x27;</span> + d.<span class="hljs-title function_">slice</span>(<span class="hljs-number">3</span>).<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27;:&#x27;</span>);
+}
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">formatDate</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span> - <span class="hljs-number">1</span>)) ); <span class="hljs-comment">// &quot;right now&quot;</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">formatDate</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span> - <span class="hljs-number">30</span> * <span class="hljs-number">1000</span>)) ); <span class="hljs-comment">// &quot;30 sec. ago&quot;</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">formatDate</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span> - <span class="hljs-number">5</span> * <span class="hljs-number">60</span> * <span class="hljs-number">1000</span>)) ); <span class="hljs-comment">// &quot;5 min. ago&quot;</span>
+
+<span class="hljs-comment">// date d&#x27;hier comme ceci 31.12.2016 20:00</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">formatDate</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span> - <span class="hljs-number">86400</span> * <span class="hljs-number">1000</span>)) );</code></pre></div>
+<p>solution alternative:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">formatDate</span>(<span class="hljs-params">date</span>) {
+  <span class="hljs-keyword">let</span> dayOfMonth = date.<span class="hljs-title function_">getDate</span>();
+  <span class="hljs-keyword">let</span> month = date.<span class="hljs-title function_">getMonth</span>() + <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">let</span> year = date.<span class="hljs-title function_">getFullYear</span>();
+  <span class="hljs-keyword">let</span> hour = date.<span class="hljs-title function_">getHours</span>();
+  <span class="hljs-keyword">let</span> minutes = date.<span class="hljs-title function_">getMinutes</span>();
+  <span class="hljs-keyword">let</span> diffMs = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>() - date;
+  <span class="hljs-keyword">let</span> diffSec = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">round</span>(diffMs / <span class="hljs-number">1000</span>);
+  <span class="hljs-keyword">let</span> diffMin = diffSec / <span class="hljs-number">60</span>;
+  <span class="hljs-keyword">let</span> diffHour = diffMin / <span class="hljs-number">60</span>;
+
+  <span class="hljs-comment">// formatage</span>
+  year = year.<span class="hljs-title function_">toString</span>().<span class="hljs-title function_">slice</span>(-<span class="hljs-number">2</span>);
+  month = month &lt; <span class="hljs-number">10</span> ? <span class="hljs-string">&#x27;0&#x27;</span> + month : month;
+  dayOfMonth = dayOfMonth &lt; <span class="hljs-number">10</span> ? <span class="hljs-string">&#x27;0&#x27;</span> + dayOfMonth : dayOfMonth;
+  hour = hour &lt; <span class="hljs-number">10</span> ? <span class="hljs-string">&#x27;0&#x27;</span> + hour : hour;
+  minutes = minutes &lt; <span class="hljs-number">10</span> ? <span class="hljs-string">&#x27;0&#x27;</span> + minutes : minutes;
+
+  <span class="hljs-keyword">if</span> (diffSec &lt; <span class="hljs-number">1</span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;right now&#x27;</span>;  
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (diffMin &lt; <span class="hljs-number">1</span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${diffSec}</span> sec. ago`</span>
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (diffHour &lt; <span class="hljs-number">1</span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${diffMin}</span> min. ago`</span>
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-keyword">return</span> <span class="hljs-string">`<span class="hljs-subst">${dayOfMonth}</span>.<span class="hljs-subst">${month}</span>.<span class="hljs-subst">${year}</span> <span class="hljs-subst">${hour}</span>:<span class="hljs-subst">${minutes}</span>`</span>
+  }
+}</code></pre></div>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="destructuring-assignment.html" rel="prev"><small>← Précédent</small><span>L'affectation par décomposition</span></a><a class="next" href="json.html" rel="next"><small>Suivant →</small><span>JSON methods, toJSON</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/date" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

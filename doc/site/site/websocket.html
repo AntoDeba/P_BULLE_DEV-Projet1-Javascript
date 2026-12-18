@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebSocket — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details open><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html" class="current"><span class="num">11</span><span>WebSocket</span></a><ul class="toc"><li><a href="#un-exemple-simple">Un exemple simple</a></li><li><a href="#ouvrir-un-websocket">Ouvrir un websocket</a></li><li><a href="#transfert-de-donnees">Transfert de données</a></li><li><a href="#limitation-de-debit">Limitation de débit</a></li><li><a href="#connexion-fermee">Connexion fermée</a></li><li><a href="#etat-de-connexion">État de connexion</a></li><li><a href="#exemple-de-tchat">Exemple de tchat</a></li><li><a href="#resume">Résumé</a></li></ul></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="network.html">Requêtes réseau</a></nav>
+<h1>WebSocket</h1>
+<p>Le protocole <code>WebSocket</code>, décrit dans la spécification <a href="https://datatracker.ietf.org/doc/html/rfc6455" target="_blank" rel="noopener">RFC 6455</a> fournit un moyen d'échanger des données entre le navigateur et le serveur via une connexion persistante. Les données peuvent être transmises dans les deux sens sous forme de &quot;paquets&quot;, sans interrompre la connexion et de requêtes HTTP supplémentaires.</p>
+<p>WebSocket est particulièrement adapté aux services qui nécessitent un échange de données continu, par exemple jeux en ligne, systèmes de trading en temps réel, etc.</p>
+<h2 id="un-exemple-simple">Un exemple simple</h2>
+<p>Pour ouvrir une connexion websocket, nous devons créer <code>new WebSocket</code> en utilisant le protocole spécial <code>ws</code> dans l'url :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> socket = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocket</span>(<span class="hljs-string">&quot;</span><mark><span class="hljs-string">ws</span></mark><span class="hljs-string">://javascript.info&quot;</span>);</code></pre></div>
+<p>Il existe également un protocole chiffré <code>wss://</code>. C'est comme HTTPS mais pour les websockets.</p>
+<div class="note smart"><div class="note-h">Toujours préférer <code>wss://</code></div><p>Le protocole <code>wss://</code> est non seulement chiffré, mais également plus fiable.</p>
+<p>C'est parce que les données <code>ws://</code> ne sont pas chiffrées, par conséquent visibles pour tout intermédiaire. Les anciens serveurs proxy ne connaissent pas WebSocket, ils peuvent voir des en-têtes &quot;étranges&quot; et abandonner la connexion.</p>
+<p>D'un autre côté, <code>wss://</code> est WebSocket sur TLS, (comme HTTPS est HTTP sur TLS), la couche de sécurité de transport chiffre les données à l'expéditeur et déchiffre au récepteur. Les paquets de données sont donc transmis chiffrés via des proxys. Ils ne peuvent pas voir ce qu'il y a à l'intérieur et les laisser passer.</p>
+</div>
+<p>Une fois le socket créé, nous devons écouter les événements qu'il contient. Il y a au total 4 événements :</p>
+<ul>
+<li><strong><code>open</code></strong> -- Connection établie,</li>
+<li><strong><code>message</code></strong> -- Donnée reçue,</li>
+<li><strong><code>error</code></strong> -- erreur websocket,</li>
+<li><strong><code>close</code></strong> -- connexion fermée.</li>
+</ul>
+<p>… Et si nous souhaitons envoyer quelque chose, alors <code>socket.send(data)</code> fera cela.</p>
+<p>Voici un exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> socket = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocket</span>(<span class="hljs-string">&quot;wss://javascript.info/article/websocket/demo/hello&quot;</span>);
+
+socket.<span class="hljs-property">onopen</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">e</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;[open] Connection established&quot;</span>);
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Sending to server&quot;</span>);
+  socket.<span class="hljs-title function_">send</span>(<span class="hljs-string">&quot;My name is John&quot;</span>);
+};
+
+socket.<span class="hljs-property">onmessage</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`[message] Data received from server: <span class="hljs-subst">${event.data}</span>`</span>);
+};
+
+socket.<span class="hljs-property">onclose</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-keyword">if</span> (event.<span class="hljs-property">wasClean</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`[close] Connection closed cleanly, code=<span class="hljs-subst">${event.code}</span> reason=<span class="hljs-subst">${event.reason}</span>`</span>);
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-comment">// par exemple : processus serveur arrêté ou réseau en panne</span>
+    <span class="hljs-comment">// event.code est généralement 1006 dans ce cas</span>
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;[close] Connection died&#x27;</span>);
+  }
+};
+
+socket.<span class="hljs-property">onerror</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">error</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`[error]`</span>);
+};</code></pre></div>
+<p>À des fins de démonstration, il y a un petit serveur <a href="a/websocket/demo/server.js">server.js</a> écrit en Node.js, pour l'exemple ci-dessus, en cours d'exécution. Il répond par &quot;Bonjour du serveur, John&quot;, puis attend 5 secondes et ferme la connexion.</p>
+<p>Vous verrez donc les événements <code>open</code> -&gt; <code>message</code> -&gt; <code>close</code>.</p>
+<p>On peut déjà parler de WebSocket. C'est assez simple, non ?</p>
+<p>Approfondissont maintenant.</p>
+<h2 id="ouvrir-un-websocket">Ouvrir un websocket</h2>
+<p>Lorsque <code>new WebSocket(url)</code> est créé, il se connecte immédiatement.</p>
+<p>Lors de la connexion, le navigateur (à l'aide des en-têtes) demande au serveur: &quot;Prenez-vous en charge Websocket ?&quot; Et si le serveur répond &quot;oui&quot;, alors la conversation se poursuit dans le protocole WebSocket, qui n'est pas du tout HTTP.</p>
+<p><img src="a/websocket/websocket-handshake.svg" alt=""></p>
+<p>Voici un exemple d'en-têtes de navigateur pour une demande faite par <code>new WebSocket(&quot;wss://javascript.info/chat&quot;)</code>.</p>
+<div class="code" data-lang=""><pre><code class="hljs">GET /chat
+Host: javascript.info
+Origin: https://javascript.info
+Connection: Upgrade
+Upgrade: websocket
+Sec-WebSocket-Key: Iv8io/9s+lYFgZWcXczP8Q==
+Sec-WebSocket-Version: 13</code></pre></div>
+<ul>
+<li><code>Origin</code> -- l'origine de la page client, par exemple <code>https://javascript.info</code>. Les objets WebSocket sont cross-origin par nature. Il n'y a pas d'en-têtes spéciaux ou d'autres limitations. Les anciens serveurs ne sont pas en mesure de gérer WebSocket de toute façon, il n'y a donc pas de problème de compatibilité. Mais l'en-tête <code>Origin</code> est important, car il permet au serveur de décider de discuter ou non en WebSocket avec ce site Web.</li>
+<li><code>Connection: Upgrade</code> -- indique que le client souhaite modifier le protocole.</li>
+<li><code>Upgrade: websocket</code> -- le protocole demandé est &quot;websocket&quot;.</li>
+<li><code>Sec-WebSocket-Key</code> -- une clé générée aléatoirement par le navigateur pour la sécurité.</li>
+<li><code>Sec-WebSocket-Version</code> -- Version du protocole WebSocket, 13 est la version actuelle.</li>
+</ul>
+<div class="note smart"><div class="note-h">Le handshake WebSocket ne peut pas être émulé</div><p>Nous ne pouvons pas utiliser <code>XMLHttpRequest</code> ou <code>fetch</code> pour effectuer ce type de requête HTTP, car JavaScript n'est pas autorisé à définir ces en-têtes.</p>
+</div>
+<p>Si le serveur accepte de passer à WebSocket, il doit envoyer le code de réponse 101 :</p>
+<div class="code" data-lang=""><pre><code class="hljs">101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: hsBlbuDTkk24srzEOTBUlZAlC2g=</code></pre></div>
+<p>Ici <code>Sec-WebSocket-Accept</code> est <code>Sec-WebSocket-Key</code>, recodé à l'aide d'un algorithme spécial. En le voyant, le navigateur comprend que le serveur prend réellement en charge le protocole WebSocket.</p>
+<p>Ensuite, les données sont transférées en utilisant le protocole WebSocket, nous verrons bientôt sa structure (&quot;frames&quot;). Et ce n'est pas du tout HTTP.</p>
+<h3 id="extensions-et-sous-protocoles">Extensions et sous-protocoles</h3>
+<p>Il peut y avoir des en-têtes supplémentaires <code>Sec-WebSocket-Extensions</code> et <code>Sec-WebSocket-Protocol</code> qui décrivent les extensions et les sous-protocoles.</p>
+<p>Par exemple :</p>
+<ul>
+<li>
+<p><code>Sec-WebSocket-Extensions: deflate-frame</code> signifie que le navigateur prend en charge la compression des données. Une extension est liée au transfert des données, c'est une fonctionnalité qui étend le protocole WebSocket. L'en-tête <code>Sec-WebSocket-Extensions</code> est envoyé automatiquement par le navigateur, avec la liste de toutes les extensions qu'il prend en charge.</p>
+</li>
+<li>
+<p><code>Sec-WebSocket-Protocol: soap, wamp</code> signifie que nous aimerions transférer non seulement toutes les données, mais les données <a href="http://en.wikipedia.org/wiki/SOAP" target="_blank" rel="noopener">SOAP</a> ou les protocoles WAMP (&quot;The WebSocket Application Messaging Protocol&quot;). Les sous-protocoles WebSocket sont enregistrés dans le <a href="http://www.iana.org/assignments/websocket/websocket.xml" target="_blank" rel="noopener">catalogue IANA</a>. Donc, cet en-tête décrit les formats de données que nous allons utiliser.</p>
+<p>Cet en-tête facultatif est défini à l'aide du deuxième paramètre de <code>new WebSocket</code>. C'est le tableau des sous-protocoles, par exemple si nous souhaitons utiliser SOAP ou WAMP :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> socket = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocket</span>(<span class="hljs-string">&quot;wss://javascript.info/chat&quot;</span>, [<span class="hljs-string">&quot;soap&quot;</span>, <span class="hljs-string">&quot;wamp&quot;</span>]);</code></pre></div>
+</li>
+</ul>
+<p>Le serveur doit répondre avec une liste de protocoles et d'extensions qu'il accepte d'utiliser.</p>
+<p>Par exemple, la requête :</p>
+<div class="code" data-lang=""><pre><code class="hljs">GET /chat
+Host: javascript.info
+Upgrade: websocket
+Connection: Upgrade
+Origin: https://javascript.info
+Sec-WebSocket-Key: Iv8io/9s+lYFgZWcXczP8Q==
+Sec-WebSocket-Version: 13
+<mark>Sec-WebSocket-Extensions: deflate-frame
+Sec-WebSocket-Protocol: soap, wamp</mark></code></pre></div>
+<p>Réponse :</p>
+<div class="code" data-lang=""><pre><code class="hljs">101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+Sec-WebSocket-Accept: hsBlbuDTkk24srzEOTBUlZAlC2g=
+<mark>Sec-WebSocket-Extensions: deflate-frame
+Sec-WebSocket-Protocol: soap</mark></code></pre></div>
+<p>Ici, le serveur répond qu'il prend en charge l'extension &quot;deflate-frame&quot;, et uniquement SOAP des sous-protocoles demandés.</p>
+<h2 id="transfert-de-donnees">Transfert de données</h2>
+<p>La communication WebSocket se compose de &quot;frames&quot; -- des fragments de données, qui peuvent être envoyés de chaque côté et peuvent être de plusieurs types :</p>
+<ul>
+<li>&quot;text frames&quot; -- contiennent des données textuelles que les parties s'envoient mutuellement.</li>
+<li>&quot;binary data frames&quot; -- contiennent des données binaires que les parties s'envoient mutuellement.</li>
+<li>&quot;ping/pong frames&quot; sont utilisés pour vérifier la connexion, envoyée par le serveur, le navigateur y répond automatiquement.</li>
+<li>il y a aussi la &quot;connection close frame&quot; et quelques autres frames de service.</li>
+</ul>
+<p>Dans le navigateur, nous travaillons directement uniquement avec du texte ou des frames binaires.</p>
+<p><strong>La méthode WebSocket <code>.send()</code> peut envoyer du texte ou des données binaires.</strong></p>
+<p>Un appel <code>socket.send(body)</code> autorise <code>body</code> dans une chaîne de caractères ou un format binaire, y compris <code>Blob</code>, <code>ArrayBuffer</code>, etc. Aucun paramètre requis : il suffit de l'envoyer dans n'importe quel format.</p>
+<p><strong>Lorsque nous recevons les données, le texte vient toujours sous forme de chaîne de caractères. Et pour les données binaires, nous pouvons choisir entre les formats <code>Blob</code> et <code>ArrayBuffer</code>.</strong></p>
+<p>Cela est défini par la propriété <code>socket.binaryType</code>, c'est <code>&quot;blob&quot;</code> par défaut, donc les données binaires viennent en tant qu'objets <code>Blob</code>.</p>
+<p><a href="blob.html">Blob</a> est un objet binaire de haut niveau, il s'intègre directement avec <code>&lt;a&gt;</code>, <code>&lt;img&gt;</code> et d'autres balises, c'est donc un défaut sain. Mais pour le traitement binaire, pour accéder aux octets de données individuels, nous pouvons le changer en <code>&quot;arraybuffer&quot;</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">socket.<span class="hljs-property">binaryType</span> = <span class="hljs-string">&quot;arraybuffer&quot;</span>;
+socket.<span class="hljs-property">onmessage</span> = <span class="hljs-function">(<span class="hljs-params">event</span>) =&gt;</span> {
+  <span class="hljs-comment">// event.data est soit une chaîne de caractères (si du texte), soit un arraybuffer (si binaire)</span>
+};</code></pre></div>
+<h2 id="limitation-de-debit">Limitation de débit</h2>
+<p>Imaginez, notre application génère beaucoup de données à envoyer. Mais l'utilisateur a une connexion réseau lente, peut-être sur un Internet mobile, en dehors d'une ville.</p>
+<p>Nous pouvons appeler <code>socket.send (data)</code> encore et encore. Mais les données seront mises en mémoire tampon (stockées) en mémoire et envoyées uniquement aussi rapidement que la vitesse du réseau le permet.</p>
+<p>La propriété <code>socket.bufferedAmount</code> stocke le nombre d'octets qui sont mis en mémoire tampon à ce moment, en attente d'être envoyés sur le réseau.</p>
+<p>Nous pouvons l'examiner pour voir si le socket est réellement disponible pour la transmission.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// toutes les 100 ms examine le socket et envoi plus de données</span>
+<span class="hljs-comment">// uniquement si toutes les données existantes ont été envoyées</span>
+<span class="hljs-built_in">setInterval</span>(<span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">if</span> (socket.<span class="hljs-property">bufferedAmount</span> == <span class="hljs-number">0</span>) {
+    socket.<span class="hljs-title function_">send</span>(<span class="hljs-title function_">moreData</span>());
+  }
+}, <span class="hljs-number">100</span>);</code></pre></div>
+<h2 id="connexion-fermee">Connexion fermée</h2>
+<p>Normalement, lorsqu'une partie souhaite fermer la connexion (le navigateur et le serveur ont les mêmes droits), ils envoient un &quot;connection close frame&quot; avec un code numérique et une raison textuelle.</p>
+<p>La méthode pour cela est :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">socket.<span class="hljs-title function_">close</span>([code], [reason]);</code></pre></div>
+<ul>
+<li><code>code</code> est un code de fermeture WebSocket spécial (facultatif)</li>
+<li><code>reason</code> est une chaîne de caractères qui décrit la raison de la fermeture (facultatif)</li>
+</ul>
+<p>Ensuite, l'autre partie du gestionnaire d'événements <code>close</code> obtient le code et la raison, par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// partie fermante :</span>
+socket.<span class="hljs-title function_">close</span>(<span class="hljs-number">1000</span>, <span class="hljs-string">&quot;Work complete&quot;</span>);
+
+<span class="hljs-comment">// l&#x27;autre partie</span>
+socket.<span class="hljs-property">onclose</span> = <span class="hljs-function"><span class="hljs-params">event</span> =&gt;</span> {
+  <span class="hljs-comment">// event.code === 1000</span>
+  <span class="hljs-comment">// event.reason === &quot;Work complete&quot;</span>
+  <span class="hljs-comment">// event.wasClean === true (clean close)</span>
+};</code></pre></div>
+<p>Valeurs de code les plus courantes :</p>
+<ul>
+<li><code>1000</code> -- la closure normale par défaut (utilisée si aucun <code>code</code> n'est fourni),</li>
+<li><code>1006</code> -- aucun moyen pour utiliser ce code manuellement, indique que la connexion a été perdue (pas de frame de fermeture).</li>
+</ul>
+<p>Il existe d'autres codes comme :</p>
+<ul>
+<li><code>1001</code> -- la partie s'en va, par exemple le serveur s'arrête ou un navigateur quitte la page,</li>
+<li><code>1009</code> -- le message est trop gros pour être traité,</li>
+<li><code>1011</code> -- erreur inattendue sur le serveur,</li>
+<li>… etc.</li>
+</ul>
+<p>La liste complète se trouve dans le <a href="https://tools.ietf.org/html/rfc6455#section-7.4.1" target="_blank" rel="noopener">RFC6455, §7.4.1</a>.</p>
+<p>Les codes WebSocket sont un peu comme les codes HTTP, mais différents. En particulier, tous les codes inférieurs à <code>1000</code> sont réservés, il y aura une erreur si nous essayons de définir un tel code.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// en cas de rupture de connexion</span>
+socket.<span class="hljs-property">onclose</span> = <span class="hljs-function"><span class="hljs-params">event</span> =&gt;</span> {
+  <span class="hljs-comment">// event.code === 1006</span>
+  <span class="hljs-comment">// event.reason === &quot;&quot;</span>
+  <span class="hljs-comment">// event.wasClean === false (no closing frame)</span>
+};</code></pre></div>
+<h2 id="etat-de-connexion">État de connexion</h2>
+<p>Pour obtenir l'état de la connexion, il existe en outre la propriété <code>socket.readyState</code> avec des valeurs :</p>
+<ul>
+<li><strong><code>0</code></strong> -- &quot;CONNECTING&quot;: la connexion n'a pas encore été établie,</li>
+<li><strong><code>1</code></strong> -- &quot;OPEN&quot;: communicante,</li>
+<li><strong><code>2</code></strong> -- &quot;CLOSING&quot;: la connexion se ferme,</li>
+<li><strong><code>3</code></strong> -- &quot;CLOSED&quot;: la connexion est fermée.</li>
+</ul>
+<h2 id="exemple-de-tchat">Exemple de tchat</h2>
+<p>Passons en revue un exemple de discussion à l'aide de l'API WebSocket du navigateur et du module Node.js WebSocket <a href="https://github.com/websockets/ws" target="_blank" rel="noopener">https://github.com/websockets/ws</a>. Nous porterons notre attention principalement sur le côté client, mais le serveur est également simple.</p>
+<p>HTML: nous avons besoin d'un <code>&lt;form&gt;</code> pour envoyer des messages et d'un <code>&lt;div&gt;</code> pour les messages entrants :</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-comment">&lt;!-- message form --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;publish&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;message&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Send&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- div with messages --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;messages&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>De JavaScript, nous voulons trois choses :</p>
+<ol>
+<li>Ouvrir la connexion.</li>
+<li>Lors de la soumission du formulaire - <code>socket.send(message)</code> pour le message.</li>
+<li>Sur le message entrant - l'ajouter à <code>div#messages</code>.</li>
+</ol>
+<p>Voici le code :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> socket = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocket</span>(<span class="hljs-string">&quot;wss://javascript.info/article/websocket/chat/ws&quot;</span>);
+
+<span class="hljs-comment">// envoyer un message depuis le formulaire</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">forms</span>.<span class="hljs-property">publish</span>.<span class="hljs-property">onsubmit</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> outgoingMessage = <span class="hljs-variable language_">this</span>.<span class="hljs-property">message</span>.<span class="hljs-property">value</span>;
+
+  socket.<span class="hljs-title function_">send</span>(outgoingMessage);
+  <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+};
+
+<span class="hljs-comment">// message reçu - affiche le message dans div#messages</span>
+socket.<span class="hljs-property">onmessage</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-keyword">let</span> message = event.<span class="hljs-property">data</span>;
+
+  <span class="hljs-keyword">let</span> messageElem = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;div&#x27;</span>);
+  messageElem.<span class="hljs-property">textContent</span> = message;
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;messages&#x27;</span>).<span class="hljs-title function_">prepend</span>(messageElem);
+}</code></pre></div>
+<p>Le code côté serveur dépasse un peu notre portée. Ici, nous utiliserons Node.js, mais ce n'est pas obligatoire. D'autres plateformes ont également leurs moyens de travailler avec WebSocket.</p>
+<p>L'algorithme côté serveur sera :</p>
+<ol>
+<li>Créer <code>clients = new Set()</code> -- un ensemble de sockets.</li>
+<li>Pour chaque websocket accepté, l'ajouter à l'ensemble <code>clients.add (socket)</code> et configurer l'écouteur d'événements <code>message</code> pour obtenir ses messages.</li>
+<li>Lorsqu'un message est reçu : parcourir les clients et l'envoyer à tout le monde.</li>
+<li>Lorsqu'une connexion est fermée : <code>clients.delete(socket)</code>.</li>
+</ol>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">const</span> ws = <span class="hljs-keyword">new</span> <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;ws&#x27;</span>);
+<span class="hljs-keyword">const</span> wss = <span class="hljs-keyword">new</span> ws.<span class="hljs-title class_">Server</span>({<span class="hljs-attr">noServer</span>: <span class="hljs-literal">true</span>});
+
+<span class="hljs-keyword">const</span> clients = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>();
+
+http.<span class="hljs-title function_">createServer</span>(<span class="hljs-function">(<span class="hljs-params">req, res</span>) =&gt;</span> {
+  <span class="hljs-comment">// ici, nous ne gérons que les connexions websocket</span>
+  <span class="hljs-comment">// dans un projet réel, nous aurions un autre code ici pour gérer les demandes non Websocket</span>
+  wss.<span class="hljs-title function_">handleUpgrade</span>(req, req.<span class="hljs-property">socket</span>, <span class="hljs-title class_">Buffer</span>.<span class="hljs-title function_">alloc</span>(<span class="hljs-number">0</span>), onSocketConnect);
+});
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">onSocketConnect</span>(<span class="hljs-params">ws</span>) {
+  clients.<span class="hljs-title function_">add</span>(ws);
+
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">message</span>) {
+    message = message.<span class="hljs-title function_">slice</span>(<span class="hljs-number">0</span>, <span class="hljs-number">50</span>); <span class="hljs-comment">// la longueur maximale des messages sera de 50</span>
+
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> client <span class="hljs-keyword">of</span> clients) {
+      client.<span class="hljs-title function_">send</span>(message);
+    }
+  });
+
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;close&#x27;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    clients.<span class="hljs-title function_">delete</span>(ws);
+  });
+}</code></pre></div>
+<p>Voici l'exemple fonctionnel :</p>
+<figure class="frame"><iframe src="a/websocket/chat.view/index.html" style="height:100px" loading="lazy"></iframe><figcaption><a href="a/websocket/chat.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Vous pouvez également le télécharger (bouton en haut à droite dans l'iframe) et l'exécuter localement. N'oubliez pas d'installer <a href="https://nodejs.org/en/" target="_blank" rel="noopener">Node.js</a> et <code>npm install ws</code> avant l'exécution.</p>
+<h2 id="resume">Résumé</h2>
+<p>WebSocket est un moyen moderne d'avoir des connexions navigateur-serveur persistantes.</p>
+<ul>
+<li>WebSockets n'ont pas de limites cross-origin.</li>
+<li>Ils sont bien pris en charge dans les navigateurs.</li>
+<li>Peut envoyer/recevoir des chaînes de caractères et des données binaires.</li>
+</ul>
+<p>L'API est simple.</p>
+<p>Les méthodes :</p>
+<ul>
+<li><code>socket.send(data)</code>,</li>
+<li><code>socket.close([code], [reason])</code>.</li>
+</ul>
+<p>Les événements :</p>
+<ul>
+<li><code>open</code>,</li>
+<li><code>message</code>,</li>
+<li><code>error</code>,</li>
+<li><code>close</code>.</li>
+</ul>
+<p>WebSocket ne comprend pas à lui seul la reconnexion, l'authentification et de nombreux autres mécanismes de haut niveau. Il existe donc des bibliothèques client / serveur pour cela, et il est également possible d'implémenter ces capacités manuellement.</p>
+<p>Parfois, pour intégrer WebSocket dans un projet existant, les gens exécutent le serveur WebSocket en parallèle avec le serveur HTTP principal et partagent une seule base de données. Les requêtes à WebSocket utilisent <code>wss://ws.site.com</code>, un sous-domaine qui mène au serveur WebSocket, tandis que <code>https://site.com</code> va au serveur HTTP principal.</p>
+<p>Certes, d'autres modes d'intégration sont également possibles.</p>
+
+</article>
+<nav class="pager"><a class="prev" href="long-polling.html" rel="prev"><small>← Précédent</small><span>L'interrogation longue</span></a><a class="next" href="server-sent-events.html" rel="next"><small>Suivant →</small><span>Server Sent Events</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/websocket" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

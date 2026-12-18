@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strings — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details open><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html" class="current"><span class="num">5.3</span><span>Strings</span></a><ul class="toc"><li><a href="#quotes">Quotes</a></li><li><a href="#caracteres-speciaux">Caractères spéciaux</a></li><li><a href="#longueur-de-chaine-de-caracteres">Longueur de chaîne de caractères</a></li><li><a href="#acceder-aux-caracteres">Accéder aux caractères</a></li><li><a href="#les-chaines-de-caracteres-sont-immuables">Les chaînes de caractères sont immuables</a></li><li><a href="#modifier-la-casse">Modifier la casse</a></li><li><a href="#rechercher-un-substring-partie-de-la-chaine-de-caracteres">Rechercher un substring (partie de la chaîne de caractères)</a></li><li><a href="#obtenir-un-substring-sous-chaine-de-caracteres">Obtenir un substring (sous-chaîne de caractères)</a></li><li><a href="#comparer-les-strings">Comparer les strings</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="data-types.html">Types de données</a></nav>
+<h1>Strings</h1>
+<p>En JavaScript, les données de type texte sont stockées sous forme de chaînes de caractères. Il n'y a pas de type séparé pour un seul caractère.</p>
+<p>Le format interne des chaînes de caractères est toujours <a href="https://en.wikipedia.org/wiki/UTF-16" target="_blank" rel="noopener">UTF-16</a>, il n'est pas lié au codage de la page.</p>
+<h2 id="quotes">Quotes</h2>
+<p>Rappelons les types de quotes.</p>
+<p>Les chaînes de caractères peuvent être placées entre guillemets simples, doubles ou backticks :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> single = <span class="hljs-string">&#x27;single-quoted&#x27;</span>;
+<span class="hljs-keyword">let</span> double = <span class="hljs-string">&quot;double-quoted&quot;</span>;
+
+<span class="hljs-keyword">let</span> backticks = <span class="hljs-string">`backticks`</span>;</code></pre></div>
+<p>Les guillemets simples et doubles sont essentiellement les mêmes. Les backticks nous permettent toutefois d’incorporer n’importe quelle expression dans la chaîne de caractères, en l'enveloppant dans <code>${…}</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">sum</span>(<span class="hljs-params">a, b</span>) {
+  <span class="hljs-keyword">return</span> a + b;
+}
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-string">`1 + 2 = <span class="hljs-subst">${sum(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>)}</span>.`</span>); <span class="hljs-comment">// 1 + 2 = 3.</span></code></pre></div>
+<p>L’utilisation des backticks présente également l’avantage de permettre à une chaîne de caractères de couvrir plusieurs lignes :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> guestList = <span class="hljs-string">`Guests:
+ * John
+ * Pete
+ * Mary
+`</span>;
+
+<span class="hljs-title function_">alert</span>(guestList); <span class="hljs-comment">// une liste d&#x27;invités sur plusieurs lignes</span></code></pre></div>
+<p>Ça a l'air naturel, non? Mais les guillemets simples ou doubles ne fonctionnent pas de cette façon.</p>
+<p>Si nous les utilisons et essayons d'utiliser plusieurs lignes, il y aura une erreur :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> guestList = <span class="hljs-string">&quot;Guests: // Error: Unexpected token ILLEGAL
+  * John&quot;</span>;</code></pre></div>
+<p>Les guillemets simples et doubles proviennent d'anciens temps de la création linguistique lorsque la nécessité de chaînes multilignes n'était pas prise en compte. Les backticks sont apparus beaucoup plus tard et sont donc plus polyvalents.</p>
+<p>Les backticks nous permettent également de spécifier un &quot;modèle de fonction&quot; avant le premier backtick. La syntaxe est la suivante : <code>func`string`</code>. La fonction <code>func</code> est appelée automatiquement, elle reçoit la chaîne de caractères et les expressions incorporées et peut les traiter. Cette fonctionnalité est appelée &quot;tagged templates&quot;, elle est rarement vue, mais vous pouvez en savoir plus à ce sujet dans la doc MDN : <a href="https://developer.mozilla.org/fr/docs/Web//JavaScript/Reference/Template_literals#Tagged_templates" target="_blank" rel="noopener">Template literals</a>.</p>
+<h2 id="caracteres-speciaux">Caractères spéciaux</h2>
+<p>Il est encore possible de créer des chaînes de caractères multilignes avec des guillemets simples et doubles en utilisant un &quot;caractère de nouvelle ligne&quot;, écrit comme ceci <code>\n</code>, qui spécifie un saut de ligne :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> guestList = <span class="hljs-string">&quot;Guests:\n * John\n * Pete\n * Mary&quot;</span>;
+
+<span class="hljs-title function_">alert</span>(guestList); <span class="hljs-comment">// une liste d&#x27;invités multiligne, pareil qu&#x27;au dessus</span></code></pre></div>
+<p>Comme exemple plus simple, ces deux lignes sont égales, juste écrites différemment :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str1 = <span class="hljs-string">&quot;Hello\nWorld&quot;</span>; <span class="hljs-comment">// deux lignes utilisant un &quot;symbole de nouvelle ligne&quot;</span>
+
+<span class="hljs-comment">// deux lignes utilisant une nouvelle ligne normale et des backticks</span>
+<span class="hljs-keyword">let</span> str2 = <span class="hljs-string">`Hello
+World`</span>;
+
+<span class="hljs-title function_">alert</span>(str1 == str2); <span class="hljs-comment">// true</span></code></pre></div>
+<p>Il existe d'autres caractères &quot;spéciaux&quot; moins courants.</p>
+<p>Voici la liste complète :</p>
+<table>
+<thead>
+<tr>
+<th>Caractère</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\n</code></td>
+<td>Nouvelle ligne</td>
+</tr>
+<tr>
+<td><code>\r</code></td>
+<td>Dans les fichiers texte Windows, une combinaison de deux caractères <code>\r\n</code> représente une nouvelle pause, tandis que sur un système d'exploitation non Windows, il s'agit simplement de <code>\n</code>. C'est pour des raisons historiques, la plupart des logiciels Windows comprennent également <code>\n</code>.</td>
+</tr>
+<tr>
+<td><code>\'</code>, <code>\&quot;</code></td>
+<td>Quotes</td>
+</tr>
+<tr>
+<td><code>\\</code></td>
+<td>Backslash</td>
+</tr>
+<tr>
+<td><code>\t</code></td>
+<td>Tab</td>
+</tr>
+<tr>
+<td><code>\b</code>, <code>\f</code>, <code>\v</code></td>
+<td>Backspace, Form Feed, Vertical Tab -- conservés pour compatibilité, non utilisés de nos jours.</td>
+</tr>
+</tbody>
+</table>
+<p>Comme vous pouvez le voir, tous les caractères spéciaux commencent par un backslash (barre oblique inversée) <code>\</code>. On l'appelle aussi &quot;caractère d'échappement&quot;.</p>
+<p>Parce que c'est si spécial, si nous devons afficher une véritable barre oblique inverse <code>\</code> dans la chaîne, nous devons la doubler :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">`The backslash: \\`</span> ); <span class="hljs-comment">// The backslash: \</span></code></pre></div>
+<p>Les guillemets dits &quot;échappés&quot; <code>\'</code>, <code>\&quot;</code>, <code>\`</code> sont utilisés pour insérer un guillemet dans la même chaîne entre guillemets.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;I</span><mark><span class="hljs-string">\&#x27;</span></mark><span class="hljs-string">m the Walrus!&#x27;</span> ); <span class="hljs-comment">// </span><mark><span class="hljs-comment">I&#x27;m</span></mark><span class="hljs-comment"> the Walrus!</span></code></pre></div>
+<p>Comme vous pouvez le constater, nous devons précéder le simple quote intérieure du backslash <code>\'</code>, sinon, cela indiquerait la fin de la chaîne de caractères.</p>
+<p>Bien sûr, il ne faut échapper que les guillemets identiques à ceux qui les entourent. Donc, comme solution plus élégante, nous pourrions passer aux guillemets doubles ou aux backticks :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;I&#x27;m the Walrus!&quot;</span> ); <span class="hljs-comment">// I&#x27;m the Walrus!</span></code></pre></div>
+<p>Outre ces caractères spéciaux, il existe également une notation spéciale pour les codes Unicode <code>\u…</code>, elle est rarement utilisée et est couverte dans le chapitre facultatif sur <a href="unicode.html">Unicode</a>.</p>
+<h2 id="longueur-de-chaine-de-caracteres">Longueur de chaîne de caractères</h2>
+<p>La propriété <code>length</code> indique la longueur de la chaîne de caractères :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">`My\n`</span>.<span class="hljs-property">length</span> ); <span class="hljs-comment">// 3</span></code></pre></div>
+<p>Notez que <code>\n</code> est un seul caractère &quot;spécial&quot;, la longueur est donc bien <code>3</code>.</p>
+<div class="note warn"><div class="note-h"><code>length</code> est une propriété</div><p>Les personnes ayant des connaissances dans d'autres langages peuvent parfois commettre des erreurs en l'appelant <code>str.length()</code> au lieu de <code>str.length</code>. Cela ne fonctionne pas.</p>
+<p>Veuillez noter que <code>str.length</code> est une propriété numérique et non une fonction. Il n'est pas nécessaire d'ajouter des parenthèses après. Pas <code>.length()</code>, mais <code>.length</code>.</p>
+</div>
+<h2 id="acceder-aux-caracteres">Accéder aux caractères</h2>
+<p>Pour obtenir un caractère à la position <code>pos</code>, utilisez des crochets <code>[pos]</code> ou appelez la méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/at" target="_blank" rel="noopener">str.at(pos)</a>. Le premier caractère commence à la position zéro :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">`Hello`</span>;
+
+<span class="hljs-comment">// le premier caractère</span>
+<span class="hljs-title function_">alert</span>( str[<span class="hljs-number">0</span>] ); <span class="hljs-comment">// H</span>
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">at</span>(<span class="hljs-number">0</span>) ); <span class="hljs-comment">// H</span>
+
+<span class="hljs-comment">// le dernier caractère</span>
+<span class="hljs-title function_">alert</span>( str[str.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>] ); <span class="hljs-comment">// o</span>
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">at</span>(-<span class="hljs-number">1</span>) ); <span class="hljs-comment">// o</span></code></pre></div>
+<p>Comme vous pouvez le voir, la méthode <code>.at(pos)</code> a l'avantage de permettre une position négative. Si <code>pos</code> est négatif, alors il est compté à partir de la fin de la chaîne de caractères.</p>
+<p>Donc <code>.at(-1)</code> signifie le dernier caractère, et <code>.at(-2)</code> est celui qui le précède, etc.</p>
+<p>Les crochets renvoient toujours <code>undefined</code> pour les index négatifs, par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">`Hello`</span>;
+
+<span class="hljs-title function_">alert</span>( str[-<span class="hljs-number">2</span>] ); <span class="hljs-comment">// undefined</span>
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">at</span>(-<span class="hljs-number">2</span>) ); <span class="hljs-comment">// l</span></code></pre></div>
+<p>Nous pouvons également parcourir les caractères en utilisant un <code>for..of</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> char <span class="hljs-keyword">of</span> <span class="hljs-string">&quot;Hello&quot;</span>) {
+  <span class="hljs-title function_">alert</span>(char); <span class="hljs-comment">// H,e,l,l,o (char devient &quot;H&quot;, ensuite &quot;e&quot;, ensuite &quot;l&quot;, etc.)</span>
+}</code></pre></div>
+<h2 id="les-chaines-de-caracteres-sont-immuables">Les chaînes de caractères sont immuables</h2>
+<p>Les chaînes de caractères ne peuvent pas être changées en JavaScript. Il est impossible de modifier un caractère.</p>
+<p>Essayons de démontrer que cela ne fonctionne pas :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;Hi&#x27;</span>;
+
+str[<span class="hljs-number">0</span>] = <span class="hljs-string">&#x27;h&#x27;</span>; <span class="hljs-comment">// error</span>
+<span class="hljs-title function_">alert</span>( str[<span class="hljs-number">0</span>] ); <span class="hljs-comment">// ne fonctionne pas</span></code></pre></div>
+<p>La solution habituelle consiste à créer une nouvelle chaîne et à l’affecter à <code>str</code> au lieu de l’ancienne.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;Hi&#x27;</span>;
+
+str = <span class="hljs-string">&#x27;h&#x27;</span> + str[<span class="hljs-number">1</span>];  <span class="hljs-comment">// remplace la haine de caractères</span>
+
+<span class="hljs-title function_">alert</span>( str ); <span class="hljs-comment">// hi</span></code></pre></div>
+<p>Nous verrons plus d'exemples dans les sections suivantes.</p>
+<h2 id="modifier-la-casse">Modifier la casse</h2>
+<p>Les méthodes <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/String/toLowerCase" target="_blank" rel="noopener">toLowerCase()</a> et <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/String/toUpperCase" target="_blank" rel="noopener">toUpperCase()</a> modifient la casse :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;Interface&#x27;</span>.<span class="hljs-title function_">toUpperCase</span>() ); <span class="hljs-comment">// INTERFACE</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;Interface&#x27;</span>.<span class="hljs-title function_">toLowerCase</span>() ); <span class="hljs-comment">// interface</span></code></pre></div>
+<p>Ou, si nous voulons un seul caractère minuscule :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;Interface&#x27;</span>[<span class="hljs-number">0</span>].<span class="hljs-title function_">toLowerCase</span>() ); <span class="hljs-comment">// &#x27;i&#x27;</span></code></pre></div>
+<h2 id="rechercher-un-substring-partie-de-la-chaine-de-caracteres">Rechercher un substring (partie de la chaîne de caractères)</h2>
+<p>Il existe plusieurs façons de rechercher une partie d'une chaîne de caractères.</p>
+<h3 id="str-indexof">str.indexOf</h3>
+<p>La première méthode est <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/String/indexOf" target="_blank" rel="noopener">str.indexOf(substr, pos)</a>.</p>
+<p>Il cherche le <code>substr</code> dans <code>str</code>, en partant de la position donnée <code>pos</code>, et retourne la position où la correspondance a été trouvée ou <code>-1</code> si rien ne peut être trouvé.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;Widget with id&#x27;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">indexOf</span>(<span class="hljs-string">&#x27;Widget&#x27;</span>) ); <span class="hljs-comment">// 0, parce que &#x27;Widget&#x27; est trouvé au début</span>
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">indexOf</span>(<span class="hljs-string">&#x27;widget&#x27;</span>) ); <span class="hljs-comment">// -1, pas trouvé, la recherche est sensible à la casse</span>
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">indexOf</span>(<span class="hljs-string">&quot;id&quot;</span>) ); <span class="hljs-comment">// 1, &quot;id&quot; est trouvé à la position 1 (..idget avec id)</span></code></pre></div>
+<p>Le second paramètre optionnel nous permet de rechercher à partir de la position donnée.</p>
+<p>Par exemple, la première occurrence de <code>&quot;id&quot;</code> est à la position <code>1</code>. Pour rechercher l’occurrence suivante, commençons la recherche à partir de la position <code>2</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;Widget with id&#x27;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">indexOf</span>(<span class="hljs-string">&#x27;id&#x27;</span>, <span class="hljs-number">2</span>) ) <span class="hljs-comment">// 12</span></code></pre></div>
+<p>Si toutes les occurrences nous intéressent, nous pouvons exécuter <code>indexOf</code> dans une boucle. Chaque nouvel appel est passé avec la position après le match précédent :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;As sly as a fox, as strong as an ox&#x27;</span>;
+
+<span class="hljs-keyword">let</span> target = <span class="hljs-string">&#x27;as&#x27;</span>; <span class="hljs-comment">// cherchons le</span>
+
+<span class="hljs-keyword">let</span> pos = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) {
+  <span class="hljs-keyword">let</span> foundPos = str.<span class="hljs-title function_">indexOf</span>(target, pos);
+  <span class="hljs-keyword">if</span> (foundPos == -<span class="hljs-number">1</span>) <span class="hljs-keyword">break</span>;
+
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">`Found at <span class="hljs-subst">${foundPos}</span>`</span> );
+  pos = foundPos + <span class="hljs-number">1</span>; <span class="hljs-comment">// continue la recherche à partir de la position suivante</span>
+}</code></pre></div>
+<p>Le même algorithme peut être raccourci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;As sly as a fox, as strong as an ox&quot;</span>;
+<span class="hljs-keyword">let</span> target = <span class="hljs-string">&quot;as&quot;</span>;
+
+<mark><span class="hljs-keyword">let</span> pos = -<span class="hljs-number">1</span>;
+<span class="hljs-keyword">while</span> ((pos = str.<span class="hljs-title function_">indexOf</span>(target, pos + <span class="hljs-number">1</span>)) != -<span class="hljs-number">1</span>) {
+  <span class="hljs-title function_">alert</span>( pos );
+}</mark></code></pre></div>
+<div class="note smart"><div class="note-h"><code>str.lastIndexOf(pos)</code></div><p>Il y a aussi une méthode similaire <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/lastIndexOf" target="_blank" rel="noopener">str.lastIndexOf(pos)</a> qui cherche de la fin d'une chaîne de caractères à son début.</p>
+<p>Elle liste les occurrences dans l'ordre inverse.</p>
+</div>
+<p>Il y a un léger inconvénient avec <code>indexOf</code> dans le test <code>if</code>. On ne peut pas le mettre dans le <code>if</code> comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;Widget with id&quot;</span>;
+
+<span class="hljs-keyword">if</span> (str.<span class="hljs-title function_">indexOf</span>(<span class="hljs-string">&quot;Widget&quot;</span>)) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;We found it&quot;</span>); <span class="hljs-comment">// ne fonctionne pas !</span>
+}</code></pre></div>
+<p>L’<code>alert</code> dans l’exemple ci-dessus ne s’affiche pas parce que <code>str.indexOf(&quot;Widget&quot;)</code> retourne <code>0</code> (ce qui signifie qu'il a trouvé la correspondance à la position de départ). Oui, mais <code>if</code> considère que <code>0</code> est <code>false</code>.</p>
+<p>Nous devrions donc effectuer la vérification avec <code>-1</code>, comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;Widget with id&quot;</span>;
+
+<mark><span class="hljs-keyword">if</span> (str.<span class="hljs-title function_">indexOf</span>(<span class="hljs-string">&quot;Widget&quot;</span>) != -<span class="hljs-number">1</span>) {</mark>
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;We found it&quot;</span>); <span class="hljs-comment">// fonctionne maintenant !</span>
+}</code></pre></div>
+<h3 id="includes-startswith-endswith">includes, startsWith, endsWith</h3>
+<p>La méthode plus moderne <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/includes" target="_blank" rel="noopener">str.includes(substr, pos)</a> retourne <code>true</code>/<code>false</code> en fonction de si <code>str</code> contient <code>substr</code>.</p>
+<p>C’est le bon choix si nous devons tester la présence, mais n’avons pas besoin de sa position :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;Widget with id&quot;</span>.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&quot;Widget&quot;</span>) ); <span class="hljs-comment">// true</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;Hello&quot;</span>.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&quot;Bye&quot;</span>) ); <span class="hljs-comment">// false</span></code></pre></div>
+<p>Le deuxième argument optionnel de <code>str.includes</code> est la position de départ de la recherche :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;Widget&quot;</span>.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&quot;id&quot;</span>) ); <span class="hljs-comment">// true</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;Widget&quot;</span>.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&quot;id&quot;</span>, <span class="hljs-number">3</span>) ); <span class="hljs-comment">// false, à partir de la position 3, il n&#x27;y a pas de &quot;id&quot;</span></code></pre></div>
+<p>Les méthodes <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/startsWith" target="_blank" rel="noopener">str.startsWith</a> et <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/endsWith" target="_blank" rel="noopener">str.endsWith</a> font exactement ce qu'elle disent :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;</span><mark><span class="hljs-string">Wid</span></mark><span class="hljs-string">get&quot;</span>.<span class="hljs-title function_">startsWith</span>(<span class="hljs-string">&quot;Wid&quot;</span>) ); <span class="hljs-comment">// true, &quot;Widget&quot; démarre avec &quot;Wid&quot;</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;Wid</span><mark><span class="hljs-string">get</span></mark><span class="hljs-string">&quot;</span>.<span class="hljs-title function_">endsWith</span>(<span class="hljs-string">&quot;get&quot;</span>) ); <span class="hljs-comment">// true, &quot;Widget&quot; fini avec &quot;get&quot;</span></code></pre></div>
+<h2 id="obtenir-un-substring-sous-chaine-de-caracteres">Obtenir un substring (sous-chaîne de caractères)</h2>
+<p>Il existe 3 méthodes en JavaScript pour obtenir un substring : <code>substring</code>, <code>substr</code> et <code>slice</code>.</p>
+<p><code>str.slice(start [, end])</code>
+: Renvoie la partie de la chaîne de caractères de <code>start</code> jusqu'à (sans l'inclure) <code>end</code>.</p>
+<pre><code>Par exemple :
+
+```js run
+let str = &quot;stringify&quot;;
+alert( str.slice(0, 5) ); // 'strin', le substring de 0 à 5 (sans inclure 5)
+alert( str.slice(0, 1) ); // 's', de 0 à 1, mais sans inclure 1, donc uniquement le caractère à l'index 0
+```
+
+S'il n'y a pas de second argument, `slice` va jusqu'à la fin de la chaîne de caractères :
+
+```js run
+let str = &quot;st*!*ringify*/!*&quot;;
+alert( str.slice(2) ); // 'ringify', à partir de la 2e position jusqu'à la fin
+```
+
+Des valeurs négatives pour `start`/`end` sont également possibles. Elles veulent dire que la position est comptée à partir de la fin de la chaîne de caractères :
+
+```js run
+let str = &quot;strin*!*gif*/!*y&quot;;
+
+// commence à la 4ème position à partir de la droite, se termine au 1er à partir de la droite
+alert( str.slice(-4, -1) ); // 'gif'
+```
+</code></pre>
+<p><code>str.substring(start [, end])</code>
+: Renvoie la partie de la chaîne de caractères <em>entre</em> <code>start</code> et <code>end</code> (<code>end</code> non inclus).</p>
+<pre><code>C'est presque la même chose que `slice`, mais cela permet à `start` d'être supérieur à `end` (dans ce cas, il échange simplement les valeurs `start` et `end`).
+
+Par exemple :
+
+```js run
+let str = &quot;st*!*ring*/!*ify&quot;;
+
+// ce sont les mêmes pour substring
+alert( str.substring(2, 6) ); // &quot;ring&quot;
+alert( str.substring(6, 2) ); // &quot;ring&quot;
+
+// ...mais pas pour slice :
+alert( str.slice(2, 6) ); // &quot;ring&quot; (le même résultat)
+alert( str.slice(6, 2) ); // &quot;&quot; (une chaîne de caractères vide)
+
+```
+
+Les arguments négatifs ne sont pas supportés (contrairement à slice), ils sont traités comme `0`.
+</code></pre>
+<p><code>str.substr(start [, length])</code>
+: Renvoie la partie de la chaîne de caractères à partir de <code>start</code>, avec le <code>length</code> (longueur) donné.</p>
+<pre><code>Contrairement aux méthodes précédentes, celle-ci nous permet de spécifier la longueur `length` au lieu de la position finale :
+
+```js run
+let str = &quot;st*!*ring*/!*ify&quot;;
+alert( str.substr(2, 4) ); // 'ring', à partir de la 2ème position on obtient 4 caractères
+```
+
+Le premier argument peut être négatif, pour compter à partir de la fin :
+
+```js run
+let str = &quot;strin*!*gi*/!*fy&quot;;
+alert( str.substr(-4, 2) ); // 'gi', à partir de la 4ème position on obtient 2 caractères
+```
+</code></pre>
+<p>Cette méthode réside dans l'<a href="https://tc39.es/ecma262/#sec-string.prototype.substr" target="_blank" rel="noopener">Annexe B</a> de la spécification du langage. Cela signifie que seuls les moteurs JavaScript hébergés par un navigateur doivent le prendre en charge et qu'il n'est pas recommandé de l'utiliser. En pratique, il est supporté partout.</p>
+<p>Récapitulons ces méthodes pour éviter toute confusion :</p>
+<table>
+<thead>
+<tr>
+<th>méthodes</th>
+<th>séléction ...</th>
+<th>valeurs negatives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>slice(start, end)</code></td>
+<td>de <code>start</code> à <code>end</code> (n'inclue pas <code>end</code>)</td>
+<td>permet les négatifs</td>
+</tr>
+<tr>
+<td><code>substring(start, end)</code></td>
+<td>entre <code>start</code> et <code>end</code></td>
+<td>les valeurs négatives signifient <code>0</code></td>
+</tr>
+<tr>
+<td><code>substr(start, length)</code></td>
+<td>de <code>start</code> obtient <code>length</code> caractères</td>
+<td>permet un <code>start</code> negatif</td>
+</tr>
+</tbody>
+</table>
+<div class="note smart"><div class="note-h">Lequel choisir ?</div><p>Tous peuvent faire le travail. Formellement, <code>substr</code> présente un inconvénient mineur : il n’est pas décrit dans la spécification JavaScript principale, mais dans l’Annexe B, qui couvre les fonctionnalités réservées au navigateur qui existent principalement pour des raisons historiques. Ainsi, les environnements autres que les navigateurs peuvent ne pas le prendre en charge. Mais dans la pratique, cela fonctionne partout.</p>
+<p>Parmi les deux autres variantes, <code>slice</code> est un peu plus flexible, il permet des arguments négatifs et une écriture plus courte.</p>
+<p>Donc, pour une utilisation pratique, il suffit de ne retenir que &quot;slice&quot;.</p>
+</div>
+<h2 id="comparer-les-strings">Comparer les strings</h2>
+<p>Comme nous le savons du chapitre <a href="comparison.html">Comparaisons</a>, les strings sont comparées caractère par caractère dans l'ordre alphabétique.</p>
+<p>Bien que, il y a quelques bizarreries.</p>
+<ol>
+<li>
+<p>Une lettre minuscule est toujours plus grande qu'une majuscule :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;a&#x27;</span> &gt; <span class="hljs-string">&#x27;Z&#x27;</span> ); <span class="hljs-comment">// true</span></code></pre></div>
+</li>
+<li>
+<p>Les lettres avec des signes diacritiques sont &quot;hors d'usage&quot; :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;Österreich&#x27;</span> &gt; <span class="hljs-string">&#x27;Zealand&#x27;</span> ); <span class="hljs-comment">// true</span></code></pre></div>
+<p>Cela peut conduire à des résultats étranges si nous trions ces noms de pays. Habituellement, les gens s'attendent à trouver <code>Zealand</code> après <code>Österreich</code> dans la liste.</p>
+</li>
+</ol>
+<p>Pour comprendre ce qui se passe, nous devons être conscients que les chaînes de caractères en JavaScript sont encodées en utilisant <a href="https://en.wikipedia.org/wiki/UTF-16" target="_blank" rel="noopener">UTF-16</a>. C'est-à-dire que chaque caractère a un code numérique correspondant.</p>
+<p>Il existe des méthodes spéciales qui permettent d'obtenir le caractère pour le code et inversement :</p>
+<p><code>str.codePointAt(pos)</code>
+: Renvoie un nombre décimal représentant le code du caractère à la position <code>pos</code> :</p>
+<pre><code>```js run
+// différentes lettres majuscules ont des codes différents
+alert( &quot;Z&quot;.codePointAt(0) ); // 90
+alert( &quot;z&quot;.codePointAt(0) ); // 122
+alert( &quot;z&quot;.codePointAt(0).toString(16) ); // 7a (si nous avons besoin d'une valeur hexadécimale)
+```
+</code></pre>
+<p><code>String.fromCodePoint(code)</code>
+: Crée un caractère par son <code>code</code> chiffre</p>
+<pre><code>```js run
+alert( String.fromCodePoint(90) ); // Z
+alert( String.fromCodePoint(0x5a) ); // Z (nous pouvons également utiliser une valeur hexadécimale comme argument)
+```
+</code></pre>
+<p>Voyons maintenant les caractères avec les codes <code>65..220</code> (l’alphabet latin et un peu plus) en créant une chaîne de caractères de ceux-ci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;&#x27;</span>;
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">65</span>; i &lt;= <span class="hljs-number">220</span>; i++) {
+  str += <span class="hljs-title class_">String</span>.<span class="hljs-title function_">fromCodePoint</span>(i);
+}
+<span class="hljs-title function_">alert</span>( str );
+<span class="hljs-comment">// Output:</span>
+<span class="hljs-comment">// ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~</span>
+<span class="hljs-comment">// ¡¢£¤¥¦§¨©ª«¬­®¯°±²³´µ¶·¸¹º»¼½¾¿ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜ</span></code></pre></div>
+<p>Vous voyez ? Les caractères majuscules sont les premiers, puis quelques spéciaux, puis les minuscules, et <code>Ö</code> vers la fin de la sortie.</p>
+<p>Maintenant, cela devient évident pourquoi <code>a &gt; Z</code>.</p>
+<p>Les caractères sont comparés par leur code numérique. Le plus grand code signifie que le caractère est plus grand. Le code pour <code>a</code> (97) est supérieur au code pour <code>Z</code> (90).</p>
+<ul>
+<li>Toutes les lettres minuscules vont après les lettres majuscules car leurs codes sont plus grands.</li>
+<li>Certaines lettres comme <code>Ö</code> se distinguent de l'alphabet principal. Ici, le code est supérieur à tout ce qui va de <code>a</code> à <code>z</code>.</li>
+</ul>
+<h3 id="les-comparaisons-correctes">Les comparaisons correctes <a id="comparaisons-correctes"></a></h3>
+<p>L'algorithme &quot;approprié&quot; pour effectuer des comparaisons de chaînes est plus complexe qu'il n'y paraît, car les alphabets diffèrent d'une langue à l'autre.</p>
+<p>Le navigateur doit donc connaître la langue à comparer.</p>
+<p>Heureusement, les navigateurs modernes prennent en charge la norme d'internationalisation <a href="https://www.ecma-international.org/publications-and-standards/standards/ecma-402/" target="_blank" rel="noopener">ECMA-402</a>.</p>
+<p>Elle fournit une méthode spéciale pour comparer des chaînes de caractères dans différentes langues, en respectant leurs règles.</p>
+<p>L'appel <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/localeCompare" target="_blank" rel="noopener">str.localeCompare(str2)</a> renvoie un entier indiquant si <code>str</code> est inférieur, égal ou supérieur à <code>str2</code> selon les règles du langage :</p>
+<ul>
+<li>Renvoie un nombre négatif si <code>str</code> est inférieur à <code>str2</code></li>
+<li>Renvoie un nombre positif si <code>str</code> est supérieur à <code>str2</code></li>
+<li>Renvoie <code>0</code> s'ils sont équivalents.</li>
+</ul>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;Österreich&#x27;</span>.<span class="hljs-title function_">localeCompare</span>(<span class="hljs-string">&#x27;Zealand&#x27;</span>) ); <span class="hljs-comment">// -1</span></code></pre></div>
+<p>Cette méthode a en fait deux arguments supplémentaires spécifiés dans <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/String/localeCompare" target="_blank" rel="noopener">la documentation</a>, ce qui lui permet de spécifier la langue (par défaut, pris dans l'environnement, l'ordre des lettres dépend de la langue) et de définir des règles supplémentaires telles que la sensibilité à la casse ou doit-on traiter <code>&quot;a&quot;</code> et <code>&quot;á&quot;</code> de la même manière, etc.</p>
+<h2 id="resume">Résumé</h2>
+<ul>
+<li>Il existe 3 types de quotes. Les backticks permettent à une chaîne de caractères de s'étendre sur plusieurs lignes et d'intégrer des expressions <code>${…}</code>.</li>
+<li>Nous pouvons utiliser des caractères spéciaux, comme un saut de ligne <code>\n</code>.</li>
+<li>Pour obtenir un caractère d'une string, utilisez <code>[]</code> ou la méthode <code>at</code>.</li>
+<li>Pour obtenir un substring, utilisez <code>slice</code> ou <code>substring</code>.</li>
+<li>Pour mettre une chaîne de caractères en minuscule ou en majuscule, utilisez <code>toLowerCase</code> ou <code>toUpperCase</code>.</li>
+<li>Pour rechercher un substring, utilisez <code>indexOf</code>, ou <code>includes</code> / <code>startsWith</code> / <code>endsWith</code> pour de simple vérifications.</li>
+<li>Pour comparer les chaînes de caractères en fonction de la langue, utilisez la méthode <code>localeCompare</code>, si non ils sont comparés par les codes de caractères.</li>
+</ul>
+<p>Il existe plusieurs autres méthodes utiles dans les strings :</p>
+<ul>
+<li><code>str.trim()</code> -- retire les espaces (&quot;trims&quot;) du début et de la fin de la chaîne de caractères.</li>
+<li><code>str.repeat(n)</code> -- répète la chaîne de caractères <code>n</code> fois.</li>
+<li>… et plus. Voir le <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/String" target="_blank" rel="noopener">manuel</a> pour plus de détails.</li>
+</ul>
+<p>Les strings ont aussi des méthodes pour rechercher / remplacer avec des expressions régulières. Mais c’est un sujet important, il est donc expliqué dans une autre section de ce tutoriel <a href="regular-expressions.html">Expressions régulières</a>.</p>
+<p>De plus, à partir de maintenant, il est important de savoir que les chaînes de caractères sont basées sur l'encodage Unicode, et donc il y a des problèmes avec les comparaisons. Il y a plus d'informations sur Unicode dans le chapitre <a href="unicode.html">Unicode et fonctionnement des chaînes de caractères</a>.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-ucfirst"><div class="task-h"><h3><a href="#task-ucfirst">Mettre en majuscule le premier caractère</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Écrire une fonction <code>ucFirst(str)</code> qui retourne la chaîne de caractères <code>str</code> avec le premier caractère majuscule, par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">ucFirst</span>(<span class="hljs-string">&quot;john&quot;</span>) == <span class="hljs-string">&quot;John&quot;</span>;</code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Nous ne pouvons pas &quot;remplacer&quot; le premier caractère, car les chaînes de caractères en JavaScript sont immuables.</p>
+<p>Mais nous pouvons créer une nouvelle chaîne de caractères basée sur celle existante, avec le premier caractère majuscule :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> newStr = str[<span class="hljs-number">0</span>].<span class="hljs-title function_">toUpperCase</span>() + str.<span class="hljs-title function_">slice</span>(<span class="hljs-number">1</span>);</code></pre></div>
+<p>Il y a un petit problème cependant. Si <code>str</code> est vide, alors <code>str[0]</code> est <code>undefined</code>, et comme <code>undefined</code> n’a pas la méthode <code>toUpperCase()</code>, nous aurons une erreur.</p>
+<p>La solution la plus simple consiste à ajouter un test pour une chaîne vide, comme ceci :</p>
+<div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">ucFirst</span>(<span class="hljs-params">str</span>) {
+  <span class="hljs-keyword">if</span> (!str) <span class="hljs-keyword">return</span> str;
+
+  <span class="hljs-keyword">return</span> str[<span class="hljs-number">0</span>].<span class="hljs-title function_">toUpperCase</span>() + str.<span class="hljs-title function_">slice</span>(<span class="hljs-number">1</span>);
+}
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">ucFirst</span>(<span class="hljs-string">&quot;john&quot;</span>) ); <span class="hljs-comment">// John</span></code></pre></div>
+</details></div><div class="task" id="task-check-spam"><div class="task-h"><h3><a href="#task-check-spam">Vérifier le spam</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Écrire une fonction <code>checkSpam(str)</code> qui retourne <code>true</code> si <code>str</code> contient 'viagra' ou 'XXX', sinon <code>false</code>.</p>
+<p>La fonction doit être sensible à la casse :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">checkSpam</span>(<span class="hljs-string">&#x27;buy ViAgRA now&#x27;</span>) == <span class="hljs-literal">true</span>
+<span class="hljs-title function_">checkSpam</span>(<span class="hljs-string">&#x27;free xxxxx&#x27;</span>) == <span class="hljs-literal">true</span>
+<span class="hljs-title function_">checkSpam</span>(<span class="hljs-string">&quot;innocent rabbit&quot;</span>) == <span class="hljs-literal">false</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Pour rendre la recherche insensible à la casse, transformons la chaîne de caractères en minuscule, puis recherchons :</p>
+<div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">checkSpam</span>(<span class="hljs-params">str</span>) {
+  <span class="hljs-keyword">let</span> lowerStr = str.<span class="hljs-title function_">toLowerCase</span>();
+
+  <span class="hljs-keyword">return</span> lowerStr.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&#x27;viagra&#x27;</span>) || lowerStr.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&#x27;xxx&#x27;</span>);
+}
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">checkSpam</span>(<span class="hljs-string">&#x27;buy ViAgRA now&#x27;</span>) );
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">checkSpam</span>(<span class="hljs-string">&#x27;free xxxxx&#x27;</span>) );
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">checkSpam</span>(<span class="hljs-string">&quot;innocent rabbit&quot;</span>) );</code></pre></div>
+</details></div><div class="task" id="task-truncate"><div class="task-h"><h3><a href="#task-truncate">Tronquer le texte</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Créer une fonction <code>truncate(str, maxlength)</code> qui vérifie la longueur de <code>str</code> et, si elle dépasse <code>maxlength</code>, remplace la fin de <code>str</code> avec le caractère des ellipses <code>&quot;…&quot;</code> pour rendre sa longueur égale à <code>maxlength</code>.</p>
+<p>Le résultat de la fonction doit être la chaîne de caractères tronquée (si nécessaire).</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">truncate</span>(<span class="hljs-string">&quot;What I&#x27;d like to tell on this topic is:&quot;</span>, <span class="hljs-number">20</span>) = <span class="hljs-string">&quot;What I&#x27;d like to te…&quot;</span>
+
+<span class="hljs-title function_">truncate</span>(<span class="hljs-string">&quot;Hi everyone!&quot;</span>, <span class="hljs-number">20</span>) = <span class="hljs-string">&quot;Hi everyone!&quot;</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>La longueur maximale doit être <code>maxlength</code>, il faut donc la couper un peu plus courte pour laisser de la place aux ellipses.</p>
+<p>Notez qu'il existe en réalité un seul caractère Unicode pour une ellipse. Ce n’est pas trois points.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">truncate</span>(<span class="hljs-params">str, maxlength</span>) {
+  <span class="hljs-keyword">return</span> (str.<span class="hljs-property">length</span> &gt; maxlength) ? 
+    str.<span class="hljs-title function_">slice</span>(<span class="hljs-number">0</span>, maxlength - <span class="hljs-number">1</span>) + <span class="hljs-string">&#x27;…&#x27;</span> : str;
+}</code></pre></div>
+</details></div><div class="task" id="task-extract-currency"><div class="task-h"><h3><a href="#task-extract-currency">Extraire l'argent</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Nous avons un coût sous la forme <code>&quot;$120&quot;</code>. C'est-à-dire que le signe dollar commence, puis le nombre.</p>
+<p>Créer une fonction <code>extractCurrencyValue(str)</code> qui extrait la valeur numérique d'une telle chaîne de caractères et la renvoit.</p>
+<p>L'exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-title function_">extractCurrencyValue</span>(<span class="hljs-string">&#x27;$120&#x27;</span>) === <span class="hljs-number">120</span> ); <span class="hljs-comment">// true</span></code></pre></div>
+</div></section>
+</article>
+<nav class="pager"><a class="prev" href="number.html" rel="prev"><small>← Précédent</small><span>Nombres</span></a><a class="next" href="array.html" rel="next"><small>Suivant →</small><span>Arrays</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/string" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

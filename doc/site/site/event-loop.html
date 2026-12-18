@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La boucle d'événement: les microtâches et les macrotâches — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details open><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details open><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html" class="current"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a><ul class="toc"><li><a href="#la-boucle-d-evenement">La boucle d'événement</a></li><li><a href="#cas-d-utilisation-1-fractionnement-des-taches-consommatrices-de-cpu">Cas d'utilisation 1: fractionnement des tâches consommatrices de CPU</a></li><li><a href="#cas-d-utilisation-2-indicateur-de-progression">Cas d'utilisation 2: indicateur de progression</a></li><li><a href="#cas-d-utilisation-3-faire-quelque-chose-apres-l-evenement">Cas d'utilisation 3: faire quelque chose après l'événement</a></li><li><a href="#les-macrotaches-et-les-microtaches">Les Macrotâches et les Microtâches</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="ui.html">Navigateur : Document, Évènements, Interfaces</a> <span>›</span> <a href="ui-misc.html">Miscellaneous</a></nav>
+<h1>La boucle d'événement: les microtâches et les macrotâches</h1>
+<p>Le flux d'exécution JavaScript dans un navigateur, de même que dans Node.js, est basé sur la <em>boucle d'événement</em>.</p>
+<p>Comprendre comment fonctionne la boucle d'événement est important pour les optimisations, et parfois pour le bon choix d'une architecture.</p>
+<p>Dans ce chapitre, nous couvrons d'abord les détails théoriques sur le fonctionnement des choses, puis nous verrons les applications pratiques de ces connaissances.</p>
+<h2 id="la-boucle-d-evenement">La boucle d'événement</h2>
+<p>Le concept de <em>boucle d'événement</em> est très simple. Il y a une boucle sans fin, où le moteur JavaScript attend les tâches, les exécute puis dort, en attendant plus de tâches.</p>
+<p>L'algorithme général du moteur:</p>
+<ol>
+<li>Tant qu'il y a des tâches:
+<ul>
+<li>il les exécute, en commençant par la tâche la plus ancienne.</li>
+</ul>
+</li>
+<li>Dort jusqu'à ce qu'une tâche apparaisse, puis repasse à 1.</li>
+</ol>
+<p>C'est une formalisation de ce que nous voyons lors de la navigation sur une page. Le moteur JavaScript ne fait rien la plupart du temps, il ne fonctionne que si un script / gestionnaire / événement s'active.</p>
+<p>Exemples de tâches:</p>
+<ul>
+<li>Lorsqu'un script externe <code>&lt; script src = &quot;...&quot;&gt;</code> charge, la tâche consiste à l'exécuter.</li>
+<li>Lorsqu'un utilisateur déplace sa souris, la tâche consiste à envoyer un événement <code>mousemove</code> et à exécuter des gestionnaires.</li>
+<li>Lorsque le temps est écoulé pour un <code>setTimeout</code> planifié, la tâche consiste à exécuter la fonction de callback.</li>
+<li>...et ainsi de suite.</li>
+</ul>
+<p>Les tâches sont définies -- le moteur les gère -- puis attend plus de tâches (tout en dormant et en consommant près de zéro CPU).</p>
+<p>Il peut arriver qu'une tâche arrive pendant que le moteur est occupé, il est alors mis en file d'attente.</p>
+<p>Les tâches forment une file d'attente, dite &quot;file d'attente des macrotâches&quot; (terme v8) :</p>
+<p><img src="a/event-loop/eventLoop.svg" alt=""></p>
+<p>Par exemple, alors que le moteur est occupé à exécuter un <code>script</code>, un utilisateur peut déplacer sa souris provoquant un <code>mousemove</code>, et un <code>setTimeout</code> peut être écoulé, et ainsi de suite, ces tâches forment une file d'attente, comme illustré sur l'image ci-dessus.</p>
+<p>Les tâches de la file d'attente sont traitées sur la base du «premier arrivé - premier servi». Lorsque le navigateur du moteur en a fini avec le <code>script</code>, il gère l'événement <code>mousemove</code>, puis le gestionnaire <code>setTimeout</code>, etc.</p>
+<p>Jusqu'à présent, c'est assez simple, n'est-ce pas ?</p>
+<p>Deux détails supplémentaires:</p>
+<ol>
+<li>Le rendu ne se produit jamais pendant que le moteur exécute une tâche. Peu importe que la tâche prenne beaucoup de temps. Les modifications apportées au DOM ne sont peintes qu'après la fin de la tâche.</li>
+<li>Si une tâche prend trop de temps, le navigateur ne peut pas effectuer d'autres tâches, telles que le traitement des événements utilisateur. Donc, après un certain temps, cela soulève une alerte du type &quot;La page ne répond plus&quot;, suggérant de tuer la tâche avec toute la page. Cela se produit lorsqu'il y a beaucoup de calculs complexes ou une erreur de programmation conduisant à une boucle infinie.</li>
+</ol>
+<p>C'était la théorie. Voyons maintenant comment nous pouvons appliquer ces connaissances.</p>
+<h2 id="cas-d-utilisation-1-fractionnement-des-taches-consommatrices-de-cpu">Cas d'utilisation 1: fractionnement des tâches consommatrices de CPU</h2>
+<p>Supposons que nous avons une tâche gourmande en CPU.</p>
+<p>Par exemple, la mise en évidence de la syntaxe (utilisée pour coloriser des exemples de code sur cette page) est assez lourde en termes de CPU. Pour mettre en évidence le code, il effectue l'analyse, crée de nombreux éléments colorés, les ajoute au document - pour une grande quantité de texte qui prend beaucoup de temps.</p>
+<p>Bien que le moteur soit occupé à mettre en évidence la syntaxe, il ne peut pas faire d'autres trucs liés au DOM, traiter les événements utilisateur, etc. Cela peut même amener le navigateur à &quot;saccader&quot; ou même à &quot;figer&quot; un peu, ce qui est inacceptable.</p>
+<p>Nous pouvons éviter les problèmes en divisant la grande tâche en morceaux. Mettez en surbrillance les 100 premières lignes, puis planifiez un <code>setTimeout</code> (avec un délai à 0) pour les 100 lignes suivantes, etc.</p>
+<p>Pour démontrer cette approche, par souci de simplicité, au lieu de la colorisation du texte, prenons une fonction qui compte de <code>1</code> à <code>1000000000</code>.</p>
+<p>Si vous exécutez le code ci-dessous, le moteur va se &quot;figer&quot; pendant un certain temps. Pour du JS côté serveur, c'est clairement perceptible, et si vous l'exécutez dans le navigateur, essayez de cliquer sur d'autres boutons de la page - vous verrez qu'aucun autre événement n'est géré jusqu'à la fin du comptage.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+
+<span class="hljs-keyword">let</span> start = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">count</span>(<span class="hljs-params"></span>) {
+
+  <span class="hljs-comment">// réalise un gros job</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> j = <span class="hljs-number">0</span>; j &lt; <span class="hljs-number">1e9</span>; j++) {
+    i++;
+  }
+
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Effectué en &quot;</span> + (<span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>() - start) + <span class="hljs-string">&#x27;ms&#x27;</span>);
+}
+
+<span class="hljs-title function_">count</span>();</code></pre></div>
+<p>Le navigateur peut même afficher un avertissement &quot;le script prend trop de temps&quot;.</p>
+<p>Divisons le travail en utilisant des appels de <code>setTimeout</code> imbriqués :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+
+<span class="hljs-keyword">let</span> start = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">count</span>(<span class="hljs-params"></span>) {
+
+  <span class="hljs-comment">// réalise un morceau du gros job (*)</span>
+  <span class="hljs-keyword">do</span> {
+    i++;
+  } <span class="hljs-keyword">while</span> (i % <span class="hljs-number">1e6</span> != <span class="hljs-number">0</span>);
+
+  <span class="hljs-keyword">if</span> (i == <span class="hljs-number">1e9</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Effectué en &quot;</span> + (<span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>() - start) + <span class="hljs-string">&#x27;ms&#x27;</span>);
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-built_in">setTimeout</span>(count); <span class="hljs-comment">// planifie un nouvel appel (**)</span>
+  }
+
+}
+
+<span class="hljs-title function_">count</span>();</code></pre></div>
+<p>Désormais, l'interface du navigateur est pleinement fonctionnelle pendant le processus de &quot;comptage&quot;.</p>
+<p>Une seule exécution de <code>count</code> fait une partie du travail <code>(*)</code>, puis se re-calcule <code>(**)</code> si nécessaire:</p>
+<ol>
+<li>La première manche compte : <code>i=1...1000000</code>.</li>
+<li>La deuxième manche compte : <code>i=1000001..2000000</code>.</li>
+<li>...et ainsi de suite.</li>
+</ol>
+<p>Maintenant, si une nouvelle tâche secondaire (par ex. un événement <code>onclick</code>) apparaît pendant que le moteur est occupé à exécuter la partie 1, elle est mise en file d'attente, puis s'exécute lorsque la partie 1 est terminée, avant la partie suivante. Les retours périodiques à la boucle d'événement entre les exécutions «count» fournissent juste assez d '«air» pour que le moteur JavaScript fasse autre chose, pour réagir à d'autres actions de l'utilisateur.</p>
+<p>La chose notable est que les deux variantes - avec et sans diviser le travail par <code>setTimeout</code> - sont comparables en vitesse. Il n'y a pas beaucoup de différence dans le temps de comptage global.</p>
+<p>Pour les minimiser, faisons une amélioration.</p>
+<p>Nous déplacerons la planification au début du <code>count()</code>:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+
+<span class="hljs-keyword">let</span> start = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">count</span>(<span class="hljs-params"></span>) {
+
+  <span class="hljs-comment">// déplace la planification au début</span>
+  <span class="hljs-keyword">if</span> (i &lt; <span class="hljs-number">1e9</span> - <span class="hljs-number">1e6</span>) {
+    <span class="hljs-built_in">setTimeout</span>(count); <span class="hljs-comment">// planifie le nouvel appel</span>
+  }
+
+  <span class="hljs-keyword">do</span> {
+    i++;
+  } <span class="hljs-keyword">while</span> (i % <span class="hljs-number">1e6</span> != <span class="hljs-number">0</span>);
+
+  <span class="hljs-keyword">if</span> (i == <span class="hljs-number">1e9</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Effectué en &quot;</span> + (<span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>() - start) + <span class="hljs-string">&#x27;ms&#x27;</span>);
+  }
+
+}
+
+<span class="hljs-title function_">count</span>();</code></pre></div>
+<p>Maintenant, quand nous commençons à <code>count()</code> et voyons que nous aurons besoin de <code>count()</code> supplémentaires, nous planifions cela immédiatement, avant de faire le travail.</p>
+<p>Si vous l'exécutez, il est facile de remarquer que cela prend beaucoup moins de temps.</p>
+<p>Pourquoi ?</p>
+<p>C'est simple: comme vous vous en souvenez, il y a le retard minimal dans le navigateur de 4 ms pour de nombreux appels de <code>setTimeout</code> imbriqués. Même si nous définissons un délai à <code>0</code>, c'est 4ms (ou un peu plus). Donc, plus nous les planifions tôt - plus ils s'exécuteront rapidement.</p>
+<p>Voilà, nous avons divisé une tâche gourmande en CPU en morceaux - maintenant elle ne bloque pas l'interface utilisateur. Et son temps d'exécution global n'est pas beaucoup plus long.</p>
+<h2 id="cas-d-utilisation-2-indicateur-de-progression">Cas d'utilisation 2: indicateur de progression</h2>
+<p>Un autre avantage de la division de tâches lourdes pour les scripts de navigateur est que nous pouvons afficher un indicateur de progression.</p>
+<p>Comme mentionné précédemment, les modifications apportées au DOM ne sont peintes qu'après la fin de la tâche en cours d'exécution, quel que soit le temps nécessaire.</p>
+<p>D'une part, c'est génial, car notre fonction peut créer de nombreux éléments, les ajouter un par un au document et changer leurs styles - le visiteur ne verra aucun état &quot;intermédiaire&quot; et inachevé. Une chose importante, non?</p>
+<p>Voici la démo, les modifications apportées à <code>i</code> n'apparaîtront pas avant la fin de la fonction, nous ne verrons donc que la dernière valeur :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;progress&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">count</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">1e6</span>; i++) {
+      i++;
+      progress.<span class="hljs-property">innerHTML</span> = i;
+    }
+  }
+
+  <span class="hljs-title function_">count</span>();
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>...Mais nous pouvons également vouloir afficher quelque chose pendant la tâche, par exemple une barre de progression.</p>
+<p>Si nous divisons la tâche lourde en morceaux à l'aide d'un <code>setTimeout</code>, les modifications sont peintes entre elles.</p>
+<p>Cela semble plus joli :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;progress&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">count</span>(<span class="hljs-params"></span>) {
+
+    <span class="hljs-comment">// réalise un morceau du travail lourd (*)</span>
+    <span class="hljs-keyword">do</span> {
+      i++;
+      progress.<span class="hljs-property">innerHTML</span> = i;
+    } <span class="hljs-keyword">while</span> (i % <span class="hljs-number">1e3</span> != <span class="hljs-number">0</span>);
+
+    <span class="hljs-keyword">if</span> (i &lt; <span class="hljs-number">1e7</span>) {
+      <span class="hljs-built_in">setTimeout</span>(count);
+    }
+
+  }
+
+  <span class="hljs-title function_">count</span>();
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Maintenant, la <code>&lt;div&gt;</code> montre des valeurs croissantes de <code>i</code>, une sorte de barre de progression.</p>
+<h2 id="cas-d-utilisation-3-faire-quelque-chose-apres-l-evenement">Cas d'utilisation 3: faire quelque chose après l'événement</h2>
+<p>Dans un gestionnaire d'événements, nous pouvons décider de reporter certaines actions jusqu'à ce que l'événement &quot;bouillonne&quot; (bubble up) et soit géré à tous les niveaux. Nous pouvons le faire en enveloppant le code dans un <code>setTimeout</code> avec un délai nul.</p>
+<p>Dans le chapitre <a href="dispatch-events.html">Distribution d'événements personnalisés</a>, nous avons vu un exemple: l'événement personnalisé <code>menu-open</code> est envoyé dans un <code>setTimeout</code>, de sorte qu'il se produit après que l'événement &quot;clic&quot; soit entièrement géré.</p>
+<div class="code" data-lang="js"><pre><code class="hljs">menu.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-comment">// ...</span>
+
+  <span class="hljs-comment">// crée un événement personnalisé avec les données de l&#x27;élément de menu cliqué</span>
+  <span class="hljs-keyword">let</span> customEvent = <span class="hljs-keyword">new</span> <span class="hljs-title class_">CustomEvent</span>(<span class="hljs-string">&quot;menu-open&quot;</span>, {
+    <span class="hljs-attr">bubbles</span>: <span class="hljs-literal">true</span>
+  });
+
+  <span class="hljs-comment">// dispatche l&#x27;événement personnalisé de manière asynchrone</span>
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> menu.<span class="hljs-title function_">dispatchEvent</span>(customEvent));
+};</code></pre></div>
+<h2 id="les-macrotaches-et-les-microtaches">Les Macrotâches et les Microtâches</h2>
+<p>Avec les <em>macrotâches</em>, décrits dans ce chapitre, il y a les <em>microtâches</em>, mentionnés dans le chapitre <a href="microtask-queue.html">Les micro-tâches</a>.</p>
+<p>Les microtâches proviennent uniquement de notre code. Ils sont généralement créés par des Promesses: une exécution du gestionnaire <code>.then / catch / finally</code> devient une microtâche. Les microtâches sont également utilisées &quot;sous la couverture&quot; d'un <code>await</code>, car c'est une autre forme de gestion des Promesses.</p>
+<p>Il existe également une fonction spéciale <code>queueMicrotask(func)</code> qui met en file d'attente <code>func</code> pour l'exécution dans la file d'attente des microtâches.</p>
+<p><strong>Immédiatement après chaque <em>macrotâche</em>, le moteur exécute toutes les tâches à partir de la file d'attente des <em>microtâches</em>, avant d'exécuter d'autres macrotâches, ou rendu, ou quoi que ce soit d'autre.</strong></p>
+<p>Par exemple, jetez un œil là-dessus:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;timeout&quot;</span>));
+
+<span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>()
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;promise&quot;</span>));
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;code&quot;</span>);</code></pre></div>
+<p>Quel sera l'ordre ici?</p>
+<ol>
+<li><code>code</code> s'affiche en premier, car il s'agit d'un appel synchrone régulier.</li>
+<li><code>promise</code> s'affiche en second, car <code>.then</code> passe par la file d'attente des microtâches et s'exécute après le code actuel.</li>
+<li><code>timeout</code> s'affiche en dernier, car c'est une macrotâche.</li>
+</ol>
+<p>Une image, plus parlante, de la boucle d'événements ressemble à ceci (l'ordre est de haut en bas, c'est-à-dire: le script d'abord, puis les microtâches, le rendu, etc.):</p>
+<p><img src="a/event-loop/eventLoop-full.svg" alt=""></p>
+<p>Toutes les microtâches sont terminées avant toute autre gestion ou rendu d'événement ou toute autre macrotâche.</p>
+<p>C'est important, car cela garantit que l'environnement de l'application est fondamentalement le même (pas de changement de coordonnées de souris, pas de nouvelles données réseau, etc.) entre les microtâches.</p>
+<p>Si nous souhaitons exécuter une fonction de manière asynchrone (après le code actuel), mais avant que les modifications ne soient rendues ou que de nouveaux événements ne soient traités, nous pouvons la planifier avec un <code>queueMicrotask</code>.</p>
+<p>Voici un exemple avec le &quot;calcul de la barre de progression&quot;, similaire à celui illustré précédemment, mais &quot;queueMicrotask&quot; est utilisé à la place de &quot;setTimeout&quot;. Vous pouvez voir que cela se produit à la toute fin. Tout comme le code synchrone :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;progress&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">count</span>(<span class="hljs-params"></span>) {
+
+    <span class="hljs-comment">// réalise un morceau du travail lourd (*)</span>
+    <span class="hljs-keyword">do</span> {
+      i++;
+      progress.<span class="hljs-property">innerHTML</span> = i;
+    } <span class="hljs-keyword">while</span> (i % <span class="hljs-number">1e3</span> != <span class="hljs-number">0</span>);
+
+    <span class="hljs-keyword">if</span> (i &lt; <span class="hljs-number">1e6</span>) {
+</span><mark><span class="language-javascript">      <span class="hljs-title function_">queueMicrotask</span>(count);</span></mark><span class="language-javascript">
+    }
+
+  }
+
+  <span class="hljs-title function_">count</span>();
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="resume">Résumé</h2>
+<p>Un algorithme de boucle d'événement plus détaillé (bien que toujours simplifié par rapport à la <a href="https://html.spec.whatwg.org/multipage/webappapis.html#event-loop-processing-model" target="_blank" rel="noopener">spécification</a>):</p>
+<ol>
+<li>Dépile et exécute la tâche la plus ancienne de la file d'attente <em>macrotâches</em> (par ex. &quot;script&quot;).</li>
+<li>Exécute toutes les <em>microtâches</em> :
+<ul>
+<li>Tant que la file d'attente des microtâches n'est pas vide :
+<ul>
+<li>Dépile et exécute la plus ancienne microtâche.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Le rendu change le cas échéant.</li>
+<li>Si la file d'attente des macrotâches est vide, attend qu'une macrotâche apparaisse.</li>
+<li>Passez à l'étape 1.</li>
+</ol>
+<p>Pour planifier une nouvelle <em>macrotâche</em>:</p>
+<ul>
+<li>Utilisez un <code>setTimeout(f)</code> avec un délai de 0.</li>
+</ul>
+<p>Cela peut être utilisé pour fractionner en morceaux une grande tâche de calcul lourd, pour que le navigateur puisse réagir aux événements utilisateur et afficher une progression entre eux.</p>
+<p>Également, c'est utilisé dans les gestionnaires d'événements pour planifier une action après que l'événement ait été entièrement géré (&quot;bubbling&quot; terminé).</p>
+<p>Pour planifier une nouvelle <em>microtâche</em></p>
+<ul>
+<li>Utilisez un <code>queueMicrotask(f)</code>.</li>
+<li>Les gestionnaires de Promesses passent également par la file d'attente des microtâches.</li>
+</ul>
+<p>Il n'y a pas de gestion d'interface utilisateur ou d'événement réseau entre les microtâches: elles fonctionnent immédiatement l'une après l'autre.</p>
+<p>On peut donc vouloir utiliser un <code>queueMicrotask</code> pour exécuter une fonction de manière asynchrone, mais dans l'état de l'environnement.</p>
+<div class="note smart"><div class="note-h">Web Workers</div><p>Pour les calculs longs et lourds qui ne devraient pas bloquer la boucle d'événement, nous pouvons utiliser les <a href="https://html.spec.whatwg.org/multipage/workers.html" target="_blank" rel="noopener">Web Workers</a>.</p>
+<p>C'est une façon d'exécuter du code dans un autre thread parallèle.</p>
+<p>Les Web Workers peuvent échanger des messages avec le processus principal, mais ils ont leurs propres variables et leur propre boucle d'événements.</p>
+<p>Les Web Workers n'ont pas accès au DOM, ils sont donc utiles, principalement, pour les calculs, pour utiliser simultanément plusieurs cœurs CPU.</p>
+</div>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-micro-macro-queue"><div class="task-h"><h3><a href="#task-micro-macro-queue">Quelle sera la sortie de ce code?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">1</span>);
+
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">2</span>));
+
+<span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>().<span class="hljs-title function_">then</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">3</span>));
+
+<span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>().<span class="hljs-title function_">then</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">4</span>)));
+
+<span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>().<span class="hljs-title function_">then</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">5</span>));
+
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">6</span>));
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">7</span>);</code></pre></div>
+<details class="solution"><summary>Solution</summary><p>La sortie console est : 1 7 3 5 2 6 4.</p>
+<p>La tâche est assez simple, nous avons juste besoin de savoir comment fonctionnent les files d'attente pour microtâches et macrotâches.</p>
+<p>Voyons ce qui se passe, étape par étape.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">1</span>);
+<span class="hljs-comment">// La première ligne s&#x27;exécute immédiatement, elle sort `1`.</span>
+<span class="hljs-comment">// Les files d&#x27;attente Macrotask et Microtask sont vides, pour l&#x27;instant.</span>
+
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">2</span>));
+<span class="hljs-comment">// `setTimeout` ajoute la callback à la file d&#x27;attente macrotask.</span>
+<span class="hljs-comment">// - la file d&#x27;attente macrotask contient:</span>
+<span class="hljs-comment">//   `console.log(2)`</span>
+
+<span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>().<span class="hljs-title function_">then</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">3</span>));
+<span class="hljs-comment">// La callback est ajoutée à la file d&#x27;attente des microtâches.</span>
+<span class="hljs-comment">// - contenu de la file d&#x27;attente des microtâches:</span>
+<span class="hljs-comment">//   `console.log(3)`</span>
+
+<span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>().<span class="hljs-title function_">then</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">4</span>)));
+<span class="hljs-comment">// La callback avec `setTimeout (...4) `est ajoutée aux microtâche</span>
+<span class="hljs-comment">// - contenu de la file d&#x27;attente des microtâches:</span>
+<span class="hljs-comment">//   `console.log(3); setTimeout(...4)`</span>
+
+<span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>().<span class="hljs-title function_">then</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">5</span>));
+<span class="hljs-comment">// La callback est ajoutée à la file d&#x27;attente des microtâches</span>
+<span class="hljs-comment">// - contenu de la file d&#x27;attente des microtâches:</span>
+<span class="hljs-comment">//   `console.log(3); setTimeout(...4); console.log(5)`</span>
+
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">6</span>));
+<span class="hljs-comment">// `setTimeout` ajoute la callback aux macrotasks</span>
+<span class="hljs-comment">// - contenu de la file d&#x27;attente macrotask:</span>
+<span class="hljs-comment">//   `console.log(2); console.log(6)`</span>
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">7</span>);
+<span class="hljs-comment">// Affiche 7 immédiatement.</span></code></pre></div>
+<p>Pour résumer,</p>
+<ol>
+<li>Les numéros <code>1</code> &amp; <code>7</code> apparaissent immédiatement, car les appels simples <code>console.log</code> n'utilisent aucune file d'attente.</li>
+<li>Ensuite, une fois le flux de code principal terminé, la file d'attente des microtâches s'exécute.
+   - Il possède les commandes: <code>console.log(3); setTimeout(...4); console.log(5) </code>.
+   - Les nombres <code>3</code> &amp; <code>5</code> apparaissent, tandis que <code>setTimeout(() =&gt; console.log(4))</code> ajoute l'appel <code>console.log(4)</code> à la fin de la file d'attente macrotask.
+   - La file d'attente macrotask est maintenant: <code>console.log(2); console.log(6); console.log(4) </code>.</li>
+<li>Une fois la file d'attente des microtâches vide, la file d'attente des macrotasques s'exécute. Il sort <code>2</code>, <code>6</code>, <code>4</code>.</li>
+</ol>
+<p>Au final, nous avons la sortie: <code>1 7 3 5 2 6 4</code>.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="selection-range.html" rel="prev"><small>← Précédent</small><span>Selection et Range</span></a><a class="next" href="frames-and-windows.html" rel="next"><small>Suivant →</small><span>Cadres et fenêtres</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/event-loop" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

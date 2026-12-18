@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selection et Range — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details open><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details open><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html" class="current"><span class="num">6.2</span><span>Selection et Range</span></a><ul class="toc"><li><a href="#range">Range</a></li><li><a href="#proprietes-de-la-plage">Propriétés de la plage</a></li><li><a href="#methodes-de-selection-de-plages">Méthodes de sélection de plages</a></li><li><a href="#methodes-d-edition-des-plages">Méthodes d'édition des plages</a></li><li><a href="#selection">Sélection</a></li><li><a href="#proprietes-de-selection">Propriétés de Selection</a></li><li><a href="#evenements-de-selection">Événements de sélection</a></li><li><a href="#methodes-de-selection">Méthodes de sélection</a></li><li><a href="#selection-dans-les-controles-de-formulaires">Sélection dans les contrôles de formulaires</a></li><li><a href="#rendre-un-element-non-selectionnable">Rendre un élément non sélectionnable</a></li><li><a href="#quelques-references">Quelques références</a></li><li><a href="#resume">Résumé</a></li></ul></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="ui.html">Navigateur : Document, Évènements, Interfaces</a> <span>›</span> <a href="ui-misc.html">Miscellaneous</a></nav>
+<h1>Selection et Range</h1>
+<p>Dans ce chapitre, nous aborderons la sélection dans le document, ainsi que la sélection dans les champs de formulaire, tels que <code>&lt;input&gt;</code>.</p>
+<p>JavaScript peut accéder à une sélection existante, sélectionner/désélectionner des nœuds du DOM dans leur ensemble ou partiellement, supprimer le contenu sélectionné du document, l'envelopper dans une balise, etc.</p>
+<p>Vous pouvez trouver quelques recettes de tâches courantes à la fin du chapitre, dans la section &quot;Résumé&quot;. Peut-être que cela couvre vos besoins actuels, mais vous obtiendrez beaucoup plus si vous lisez le texte en entier.</p>
+<p>Les objets <code>Range</code> et <code>Selection</code> sont faciles à comprendre, et vous n'aurez besoin d'aucune recette pour les faire faire ce que vous voulez.</p>
+<h2 id="range">Range</h2>
+<p>Le concept de base de la sélection est la <a href="https://dom.spec.whatwg.org/#ranges" target="_blank" rel="noopener">plage</a> (Range), qui est essentiellement une paire de &quot;points limites&quot;: le début et la fin de la plage.</p>
+<p>Un objet <code>Range</code> est créé sans paramètres :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> range = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Range</span>();</code></pre></div>
+<p>Ensuite, nous pouvons définir les limites de la sélection en utilisant <code>range.setStart(node, offset)</code> et <code>range.setEnd(node, offset)</code>.</p>
+<p>Comme vous pouvez le deviner, nous allons utiliser les objets <code>Range</code> pour la sélection, mais créons d'abord quelques-uns de ces objets.</p>
+<h3 id="selection-partielle-du-texte">Sélection partielle du texte</h3>
+<p>La chose intéressante est que le premier argument <code>node</code> dans les deux méthodes peut être soit un noeud de texte ou un noeud d'élément, et la signification du deuxième argument dépend de cela.</p>
+<p><strong>Si <code>node</code> est un noeud de texte, alors <code>offset</code> doit être la position dans son texte.</strong></p>
+<p>Par exemple, étant donné l'élément <code>&lt;p&gt;Hello&lt;/p&gt;</code>, nous pouvons créer la plage contenant les lettres &quot;ll&quot; comme suit :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;p&quot;</span>&gt;</span>Hello<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> range = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Range</span>();
+  range.<span class="hljs-title function_">setStart</span>(p.<span class="hljs-property">firstChild</span>, <span class="hljs-number">2</span>);
+  range.<span class="hljs-title function_">setEnd</span>(p.<span class="hljs-property">firstChild</span>, <span class="hljs-number">4</span>);
+
+  <span class="hljs-comment">// toString d&#x27;une plage renvoie son contenu sous forme de texte</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(range); <span class="hljs-comment">// ll</span>
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Ici, nous prenons le premier enfant de <code>&lt;p&gt;</code> (c'est le noeud texte) et nous spécifions les positions du texte à l'intérieur de celui-ci :</p>
+<p><img src="a/selection-range/range-hello-1.svg" alt=""></p>
+<h3 id="selection-des-noeuds-d-elements">Sélection des noeuds d'éléments</h3>
+<p><strong>Alternativement, si <code>node</code> est un noeud d'élément, alors <code>offset</code> doit être le numéro de l'enfant.</strong></p>
+<p>C'est pratique pour faire des plages qui contiennent les noeuds dans leur ensemble, et non pas s'arrêter quelque part dans leur texte.</p>
+<p>Par exemple, nous avons un fragment de document plus complexe :</p>
+<div class="code" data-lang="html" data-run data-autorun><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;p&quot;</span>&gt;</span>Example: <span class="hljs-tag">&lt;<span class="hljs-name">i</span>&gt;</span>italic<span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span> and <span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>bold<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre></div>
+<p>Voici sa structure DOM avec les nœuds d'élément et de texte :</p>
+<div class="select-p-domtree"></div>
+<script>
+let selectPDomtree = {
+  "name": "P",
+  "nodeType": 1,
+  "children": [{
+    "name": "#text",
+    "nodeType": 3,
+    "content": "Example: "
+  }, {
+    "name": "I",
+    "nodeType": 1,
+    "children": [{
+      "name": "#text",
+      "nodeType": 3,
+      "content": "italic"
+    }]
+  }, {
+    "name": "#text",
+    "nodeType": 3,
+    "content": " and "
+  }, {
+    "name": "B",
+    "nodeType": 1,
+    "children": [{
+      "name": "#text",
+      "nodeType": 3,
+      "content": "bold"
+    }]
+  }]
+}
+
+drawHtmlTree(selectPDomtree, 'div.select-p-domtree', 690, 320);
+</script>
+<p>Créons une plage pour <code>&quot;Example: &lt;i&gt;italic&lt;/i&gt;&quot;</code>.</p>
+<p>Comme nous pouvons le voir, cette phrase est composée d'exactement deux enfants de <code>&lt;p&gt;</code>, avec les indices <code>0</code> et <code>1</code> :</p>
+<p><img src="a/selection-range/range-example-p-0-1.svg" alt=""></p>
+<ul>
+<li>
+<p>Le point de départ a <code>&lt;p&gt;</code> comme <code>node</code> parent, et <code>0</code> comme décalage (offset).</p>
+<p>On peut donc le définir comme <code>range.setStart(p, 0)</code>.</p>
+</li>
+<li>
+<p>Le point de fin a aussi <code>&lt;p&gt;</code> comme <code>node</code> parent, mais <code>2</code> comme décalage (il spécifie la plage jusqu'à, mais sans inclure <code>offset</code>).</p>
+<p>On peut donc le définir comme <code>range.setEnd(p, 2)</code>.</p>
+</li>
+</ul>
+<p>Voici la démo. Si vous l'exécutez, vous pouvez voir que le texte est sélectionné :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;p&quot;</span>&gt;</span>Example: <span class="hljs-tag">&lt;<span class="hljs-name">i</span>&gt;</span>italic<span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span> and <span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>bold<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+</span><mark><span class="language-javascript">  <span class="hljs-keyword">let</span> range = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Range</span>();
+
+  range.<span class="hljs-title function_">setStart</span>(p, <span class="hljs-number">0</span>);
+  range.<span class="hljs-title function_">setEnd</span>(p, <span class="hljs-number">2</span>);</span></mark><span class="language-javascript">
+
+  <span class="hljs-comment">// toString d&#x27;une plage renvoie son contenu sous forme de texte, sans balises</span>
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(range); <span class="hljs-comment">// Example: italic</span>
+
+  <span class="hljs-comment">// appliquer cette plage pour la sélection du document (expliqué plus loin)</span>
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getSelection</span>().<span class="hljs-title function_">addRange</span>(range);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Voici un banc d'essai plus flexible dans lequel vous pouvez définir des valeurs de début et de fin de plage et explorer d'autres variantes :</p>
+<div class="code" data-lang="html" data-run data-autorun><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;p&quot;</span>&gt;</span>Example: <span class="hljs-tag">&lt;<span class="hljs-name">i</span>&gt;</span>italic<span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span> and <span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>bold<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+From <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;start&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;number&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">1</span>&gt;</span> – To <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;end&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;number&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">4</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;button&quot;</span>&gt;</span>Click to select<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  button.<span class="hljs-property">onclick</span> = <span class="hljs-function">() =&gt;</span> {
+</span><mark><span class="language-javascript">    <span class="hljs-keyword">let</span> range = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Range</span>();
+
+    range.<span class="hljs-title function_">setStart</span>(p, start.<span class="hljs-property">value</span>);
+    range.<span class="hljs-title function_">setEnd</span>(p, end.<span class="hljs-property">value</span>);</span></mark><span class="language-javascript">
+
+    <span class="hljs-comment">// appliquer la sélection, expliquée plus loin</span>
+    <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getSelection</span>().<span class="hljs-title function_">removeAllRanges</span>();
+    <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getSelection</span>().<span class="hljs-title function_">addRange</span>(range);
+  };
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>E.g. en sélectionnant dans le même <code>&lt;p&gt;</code> de l'offset <code>1</code> à <code>4</code> on obtient <code>&lt;i&gt;italic&lt;/i&gt; and &lt;b&gt;bold&lt;/b&gt;</code>:</p>
+<p><img src="a/selection-range/range-example-p-1-3.svg" alt=""></p>
+<div class="note smart"><div class="note-h">Les nœuds de début et de fin peuvent être différents</div><p>Nous ne sommes pas obligés d'utiliser le même noeud dans <code>setStart</code> et <code>setEnd</code>. Une plage peut s'étendre sur de nombreux noeuds non liés. Il est seulement important que la fin soit après le début dans le document.</p>
+</div>
+<h3 id="selection-d-un-plus-grand-fragment">Sélection d'un plus grand fragment</h3>
+<p>Faisons une sélection plus grande dans notre exemple, comme ceci :</p>
+<p><img src="a/selection-range/range-example-p-2-b-3.svg" alt=""></p>
+<p>Nous savons déjà comment faire. Nous devons juste définir le début et la fin comme un offset relatif dans les nœuds de texte.</p>
+<p>Nous devons créer une plage, qui :</p>
+<ul>
+<li>commence à la position 2 dans <code>&lt;p&gt;</code> firstChild (en prenant toutes les lettres sauf les deux premières de &quot;Ex<b>ample:</b> &quot;).</li>
+<li>se termine à la position 3 dans <code>&lt;b&gt;</code> firstChild (en prenant les trois premières lettres de &quot;<b>bol</b>d&quot;, mais pas plus) :</li>
+</ul>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;p&quot;</span>&gt;</span>Example: <span class="hljs-tag">&lt;<span class="hljs-name">i</span>&gt;</span>italic<span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span> and <span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>bold<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> range = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Range</span>();
+
+  range.<span class="hljs-title function_">setStart</span>(p.<span class="hljs-property">firstChild</span>, <span class="hljs-number">2</span>);
+  range.<span class="hljs-title function_">setEnd</span>(p.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;b&#x27;</span>).<span class="hljs-property">firstChild</span>, <span class="hljs-number">3</span>);
+
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(range); <span class="hljs-comment">// ample: italic and bol</span>
+
+  <span class="hljs-comment">// utiliser cette plage pour la sélection (expliqué plus loin)</span>
+  <span class="hljs-variable language_">window</span>.<span class="hljs-title function_">getSelection</span>().<span class="hljs-title function_">addRange</span>(range);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Comme vous pouvez le voir, il est assez facile de créer une plage de ce que l'on veut.</p>
+<p>Si nous voulons prendre les noeuds dans leur ensemble, nous pouvons passer des éléments dans <code>setStart/setEnd</code>. Sinon, nous pouvons travailler au niveau du texte.</p>
+<h2 id="proprietes-de-la-plage">Propriétés de la plage</h2>
+<p>L'objet range que nous avons créé dans l'exemple ci-dessus a les propriétés suivantes :</p>
+<p><img src="a/selection-range/range-example-p-2-b-3-range.svg" alt=""></p>
+<ul>
+<li><code>startContainer</code>, <code>startOffset</code> -- nœud et offset du début,
+<ul>
+<li>dans l'exemple ci-dessus : premier noeud de texte à l'intérieur de <code>&lt;p&gt;</code> et <code>2</code>.</li>
+</ul>
+</li>
+<li><code>endContainer</code>, <code>endOffset</code> -- noeud et offset de la fin,
+<ul>
+<li>dans l'exemple ci-dessus : premier noeud de texte dans <code>&lt;b&gt;</code> et <code>3</code>.</li>
+</ul>
+</li>
+<li><code>collapsed</code> -- booléen, <code>true</code> si la plage commence et se termine sur le même point (donc il n'y a pas de contenu à l'intérieur de la plage),
+<ul>
+<li>dans l'exemple ci-dessus : <code>false</code>.</li>
+</ul>
+</li>
+<li><code>commonAncestorContainer</code> -- l'ancêtre commun le plus proche de tous les noeuds de la plage,
+<ul>
+<li>dans l'exemple ci-dessus : <code>&lt;p&gt;</code>.</li>
+</ul>
+</li>
+</ul>
+<h2 id="methodes-de-selection-de-plages">Méthodes de sélection de plages</h2>
+<p>Il existe de nombreuses méthodes pratiques pour manipuler les plages.</p>
+<p>Nous avons déjà vu <code>setStart</code> et <code>setEnd</code>, voici d'autres méthodes similaires.</p>
+<p>Définir le début de la plage :</p>
+<ul>
+<li><code>setStart(node, offset)</code> définit le début à : position <code>offset</code> dans <code>node</code>.</li>
+<li><code>setStartBefore(node)</code> définit le début à : juste avant <code>node</code>.</li>
+<li><code>setStartAfter(node)</code> définit le début à : juste après <code>node</code>.</li>
+</ul>
+<p>Définir la fin de la plage (méthodes similaires) :</p>
+<ul>
+<li><code>setEnd(node, offset)</code> définit la fin à : position <code>offset</code> dans <code>node</code>.</li>
+<li><code>setEndBefore(node)</code> définit la fin à : juste avant <code>node</code>.</li>
+<li><code>setEndAfter(node)</code> définit la fin à : juste après <code>node</code>.</li>
+</ul>
+<p>Techniquement, <code>setStart/setEnd</code> peuvent faire n'importe quoi, mais plus de méthodes fournissent plus de commodité.</p>
+<p>Dans toutes ces méthodes, <code>node</code> peut être un noeud de texte ou d'élément : pour les noeuds de texte, <code>offset</code> saute autant de caractères, tandis que pour les noeuds d'éléments, autant de noeuds enfants.</p>
+<p>Encore plus de méthodes pour créer des plages :</p>
+<ul>
+<li><code>selectNode(node)</code> définit la plage pour sélectionner le <code>node</code> entier.</li>
+<li><code>selectNodeContents(node)</code> sélectionne le contenu du <code>node</code> dans son intégralité.</li>
+<li><code>collapse(toStart)</code> si <code>toStart=true</code>, définissez end=start, sinon définissez start=end, ce qui réduit la plage de sélection.</li>
+<li><code>cloneRange()</code> crée une nouvelle plage avec le même début et la même fin.</li>
+</ul>
+<h2 id="methodes-d-edition-des-plages">Méthodes d'édition des plages</h2>
+<p>Une fois que la plage est créée, nous pouvons manipuler son contenu en utilisant ces méthodes :</p>
+<ul>
+<li><code>deleteContents()</code> -- supprime le contenu de la plage du document.</li>
+<li><code>extractContents()</code> -- supprime le contenu de la plage du document et le retourne en tant que <a href="modifying-document.html#document-fragment">DocumentFragment</a>.</li>
+<li><code>cloneContents()</code> -- clone le contenu d'une plage et le renvoie en tant que <a href="modifying-document.html#document-fragment">DocumentFragment</a>.</li>
+<li><code>insertNode(node)</code> -- Insère <code>node</code> dans le document au début de la plage.</li>
+<li><code>surroundContents(node)</code> -- entoure <code>node</code> du contenu de la plage. Pour que cela fonctionne, la plage doit contenir à la fois des balises d'ouverture et de fermeture pour tous les éléments qu'elle contient : pas de plages partielles comme <code>&lt;i&gt;abc</code>.</li>
+</ul>
+<p>Avec ces méthodes, nous pouvons faire pratiquement n'importe quoi avec les noeuds sélectionnés.</p>
+<p>Voici le banc d'essai pour les voir en action :</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="260"><pre><code class="hljs">Cliquez sur les boutons pour exécuter des méthodes sur la sélection, &quot;resetExample&quot; pour la réinitialiser.
+
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;p&quot;</span>&gt;</span>Example: <span class="hljs-tag">&lt;<span class="hljs-name">i</span>&gt;</span>italic<span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span> and <span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>bold<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;result&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> range = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Range</span>();
+
+  <span class="hljs-comment">// Chaque méthode démontrée est représentée ici :</span>
+  <span class="hljs-keyword">let</span> methods = {
+    <span class="hljs-title function_">deleteContents</span>(<span class="hljs-params"></span>) {
+      range.<span class="hljs-title function_">deleteContents</span>()
+    },
+    <span class="hljs-title function_">extractContents</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-keyword">let</span> content = range.<span class="hljs-title function_">extractContents</span>();
+      result.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;&quot;</span>;
+      result.<span class="hljs-title function_">append</span>(<span class="hljs-string">&quot;extracted: &quot;</span>, content);
+    },
+    <span class="hljs-title function_">cloneContents</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-keyword">let</span> content = range.<span class="hljs-title function_">cloneContents</span>();
+      result.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;&quot;</span>;
+      result.<span class="hljs-title function_">append</span>(<span class="hljs-string">&quot;cloned: &quot;</span>, content);
+    },
+    <span class="hljs-title function_">insertNode</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-keyword">let</span> newNode = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;u&#x27;</span>);
+      newNode.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;NEW NODE&quot;</span>;
+      range.<span class="hljs-title function_">insertNode</span>(newNode);
+    },
+    <span class="hljs-title function_">surroundContents</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-keyword">let</span> newNode = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;u&#x27;</span>);
+      <span class="hljs-keyword">try</span> {
+        range.<span class="hljs-title function_">surroundContents</span>(newNode);
+      } <span class="hljs-keyword">catch</span>(e) { <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(e) }
+    },
+    <span class="hljs-title function_">resetExample</span>(<span class="hljs-params"></span>) {
+      p.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">`Example: &lt;i&gt;italic&lt;/i&gt; and &lt;b&gt;bold&lt;/b&gt;`</span>;
+      result.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;&quot;</span>;
+
+      range.<span class="hljs-title function_">setStart</span>(p.<span class="hljs-property">firstChild</span>, <span class="hljs-number">2</span>);
+      range.<span class="hljs-title function_">setEnd</span>(p.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;b&#x27;</span>).<span class="hljs-property">firstChild</span>, <span class="hljs-number">3</span>);
+
+      <span class="hljs-variable language_">window</span>.<span class="hljs-title function_">getSelection</span>().<span class="hljs-title function_">removeAllRanges</span>();
+      <span class="hljs-variable language_">window</span>.<span class="hljs-title function_">getSelection</span>().<span class="hljs-title function_">addRange</span>(range);
+    }
+  };
+
+  <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> method <span class="hljs-keyword">in</span> methods) {
+    <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">write</span>(<span class="hljs-string">`&lt;div&gt;&lt;button onclick=&quot;methods.<span class="hljs-subst">${method}</span>()&quot;&gt;<span class="hljs-subst">${method}</span>&lt;/button&gt;&lt;/div&gt;`</span>);
+  }
+
+  methods.<span class="hljs-title function_">resetExample</span>();
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Il existe également des méthodes permettant de comparer des plages, mais elles sont rarement utilisées. Si vous en avez besoin, veuillez vous reporter à la <a href="https://dom.spec.whatwg.org/#interface-range" target="_blank" rel="noopener">spec</a> ou au <a href="https://developer.mozilla.org/fr/docs/Web//api/Range" target="_blank" rel="noopener">manuel MDN</a>.</p>
+<h2 id="selection">Sélection</h2>
+<p><code>Range</code> est un objet générique pour gérer les plages de sélection. Bien que la création d'une <code>Range</code> ne signifie pas que nous voyons une sélection à l'écran.</p>
+<p>Nous pouvons créer des objets <code>Range</code>, les faire circuler - ils ne sélectionnent rien visuellement par eux-mêmes.</p>
+<p>La sélection du document est représentée par un objet <code>Selection</code>, qui peut être obtenu par <code>window.getSelection()</code> ou <code>document.getSelection()</code>. Une sélection peut inclure zéro ou plusieurs plages. C'est du moins ce que dit la <a href="https://www.w3.org/TR/selection-api/" target="_blank" rel="noopener">spécification de Selection API</a>. En pratique cependant, seul Firefox permet de sélectionner plusieurs plages dans le document en utilisant <kbd>Ctrl+click</kbd> (<kbd>Cmd+click</kbd> pour Mac).</p>
+<p>Voici une capture d'écran d'une sélection avec 3 plages, réalisée dans Firefox :</p>
+<p><img src="a/selection-range/s%C3%A9lection-firefox.svg" alt=""></p>
+<p>Les autres navigateurs prennent en charge au maximum 1 plage. Comme nous allons le voir, certaines méthodes de <code>Selection</code> impliquent qu'il peut y avoir plusieurs plages, mais là encore, dans tous les navigateurs sauf Firefox, il y a au maximum 1 plage.</p>
+<p>Voici une petite démo qui montre la sélection actuelle (sélectionner quelque chose et cliquer) sous forme de texte :</p>
+<p><button onclick="alert(document.getSelection())">alert(document.getSelection())</button></p>
+<h2 id="proprietes-de-selection">Propriétés de Selection</h2>
+<p>Comme nous l'avons dit, une sélection peut en théorie contenir plusieurs plages. Nous pouvons obtenir ces objets range en utilisant la méthode :</p>
+<ul>
+<li><code>getRangeAt(i)</code> -- obtient la i-ième plage, en commençant par <code>0</code>. Dans tous les navigateurs sauf Firefox, seul <code>0</code> est utilisé.</li>
+</ul>
+<p>Il existe également des propriétés qui sont souvent plus pratiques.</p>
+<p>Comme pour une plage, un objet selection a un début, appelé &quot;anchor&quot;, et une fin, appelée &quot;focus&quot;.</p>
+<p>Les principales propriétés de selection sont :</p>
+<ul>
+<li><code>anchorNode</code> -- le noeud où la sélection commence.</li>
+<li><code>anchorOffset</code> -- le décalage (offset) dans <code>anchorNode</code> où la sélection commence.</li>
+<li><code>focusNode</code> -- le noeud où la sélection se termine.</li>
+<li><code>focusOffset</code> -- le décalage dans <code>focusNode</code> où la sélection se termine.</li>
+<li><code>isCollapsed</code> -- <code>true</code> si la sélection ne sélectionne rien (plage vide), ou si elle n'existe pas.</li>
+<li><code>rangeCount</code> -- nombre de plages dans la sélection, maximum <code>1</code> dans tous les navigateurs sauf Firefox.</li>
+</ul>
+<div class="note smart"><div class="note-h">end/start de selection vs Range</div><p>Il y a une différence importante entre anchor/focus d'une sélection et start/end d'un objet <code>Range</code>.</p>
+<p>Comme nous le savons, les objets <code>Range</code> ont toujours leur début avant leur fin.</p>
+<p>Pour les sélections, ce n'est pas toujours le cas.</p>
+<p>La sélection d'un objet avec une souris peut se faire dans les deux sens : de gauche à droite ou de droite à gauche.</p>
+<p>En d'autres termes, lorsque le bouton de la souris est enfoncé, puis qu'il avance dans le document, sa fin (focus) se trouvera après son début (anchor).</p>
+<p>E.g. si l'utilisateur commence à sélectionner avec la souris et passe de &quot;Example&quot; à &quot;italic&quot; :</p>
+<p><img src="a/selection-range/selection-direction-forward.svg" alt=""></p>
+<p>...Mais la même sélection pourrait être faite en sens inverse : en partant de &quot;italic&quot; vers &quot;Example&quot; (sens inverse), alors sa fin (focus) sera avant le début (anchor) :</p>
+<p><img src="a/selection-range/selection-direction-backward.svg" alt=""></p>
+</div>
+<h2 id="evenements-de-selection">Événements de sélection</h2>
+<p>Il y a des événements pour suivre la trace de la sélection :</p>
+<ul>
+<li><code>elem.onselectstart</code> -- quand une sélection <em>débute</em> spécifiquement sur l'élément <code>elem</code> (ou à l'intérieur de celui-ci). Par exemple, lorsque l'utilisateur appuie sur le bouton de la souris sur cet élément et commence à déplacer le pointeur.
+<ul>
+<li>En empêchant l'action par défaut, on annule le démarrage de la sélection. Le démarrage d'une sélection à partir de cet élément devient donc impossible, mais l'élément reste tout de même sélectionnable. Le visiteur doit simplement démarrer la sélection à partir d'un autre endroit.</li>
+</ul>
+</li>
+<li><code>document.onselectionchange</code> -- quand une sélection change ou commence.
+<ul>
+<li>Attention : ce gestionnaire ne peut être défini que sur <code>document</code>, il suit toutes les sélections qu'il contient.</li>
+</ul>
+</li>
+</ul>
+<h3 id="demonstration-du-suivi-des-selections">Démonstration du suivi des sélections</h3>
+<p>Voici une petite démo. Elle suit la sélection courante sur le <code>document</code> et montre ses limites :</p>
+<div class="code" data-lang="html" data-run data-height="80"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;p&quot;</span>&gt;</span>Select me: <span class="hljs-tag">&lt;<span class="hljs-name">i</span>&gt;</span>italic<span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span> and <span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>bold<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+From <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;from&quot;</span> <span class="hljs-attr">disabled</span>&gt;</span> – To <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;to&quot;</span> <span class="hljs-attr">disabled</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-variable language_">document</span>.<span class="hljs-property">onselectionchange</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">let</span> selection = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getSelection</span>();
+
+    <span class="hljs-keyword">let</span> {anchorNode, anchorOffset, focusNode, focusOffset} = selection;
+
+    <span class="hljs-comment">// anchorNode et focusNode sont des nœuds de texte habituellement</span>
+    <span class="hljs-keyword">from</span>.<span class="hljs-property">value</span> = <span class="hljs-string">`<span class="hljs-subst">${anchorNode?.data}</span>, offset <span class="hljs-subst">${anchorOffset}</span>`</span>;
+    to.<span class="hljs-property">value</span> = <span class="hljs-string">`<span class="hljs-subst">${focusNode?.data}</span>, offset <span class="hljs-subst">${focusOffset}</span>`</span>;
+  };
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h3 id="demonstration-de-la-copie-d-une-selection">Démonstration de la copie d'une sélection</h3>
+<p>Il existe deux approches pour copier le contenu sélectionné :</p>
+<ol>
+<li>Nous pouvons utiliser <code>document.getSelection().toString()</code> pour le récupérer sous forme de texte.</li>
+<li>Sinon, pour copier le DOM complet, par exemple si nous devons garder le formatage, nous pouvons obtenir les plages sous-jacentes avec <code>getRangesAt(...)</code>. Un objet <code>Range</code>, à son tour, a la méthode <code>cloneContents()</code> qui clone son contenu et retourne un objet <code>DocumentFragment</code>, que nous pouvons insérer ailleurs.</li>
+</ol>
+<p>Voici la démonstration de la copie du contenu sélectionné à la fois comme texte et comme noeuds DOM :</p>
+<div class="code" data-lang="html" data-run data-height="100"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;p&quot;</span>&gt;</span>Select me: <span class="hljs-tag">&lt;<span class="hljs-name">i</span>&gt;</span>italic<span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span> and <span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>bold<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+Cloned: <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;cloned&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>
+As text: <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;astext&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-variable language_">document</span>.<span class="hljs-property">onselectionchange</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">let</span> selection = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getSelection</span>();
+
+    cloned.<span class="hljs-property">innerHTML</span> = astext.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;&quot;</span>;
+
+    <span class="hljs-comment">// Cloner les noeuds du DOM à partir de plages (nous supportons le multiselect ici)</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; selection.<span class="hljs-property">rangeCount</span>; i++) {
+      cloned.<span class="hljs-title function_">append</span>(selection.<span class="hljs-title function_">getRangeAt</span>(i).<span class="hljs-title function_">cloneContents</span>());
+    }
+
+    <span class="hljs-comment">// Obtenir sous forme de texte</span>
+    astext.<span class="hljs-property">innerHTML</span> += selection;
+  };
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="methodes-de-selection">Méthodes de sélection</h2>
+<p>Nous pouvons travailler avec la sélection en ajoutant/supprimant (add/remove) des plages :</p>
+<ul>
+<li><code>getRangeAt(i)</code> -- obtient la i-ième plage, en commençant par <code>0</code>. Dans tous les navigateurs sauf Firefox, seul <code>0</code> est utilisé.</li>
+<li><code>addRange(range)</code> -- ajoute <code>range</code> à la sélection. Tous les navigateurs, à l'exception de Firefox, ignorent l'appel, si la sélection a déjà une plage associée.</li>
+<li><code>removeRange(range)</code> -- supprime <code>range</code> de la sélection.</li>
+<li><code>removeAllRanges()</code> -- supprime toutes les plages.</li>
+<li><code>empty()</code> -- alias de <code>removeAllRanges</code>.</li>
+</ul>
+<p>Il y a aussi des méthodes pratiques pour manipuler directement la plage de sélection, sans appels intermédiaires à <code>Range</code> :</p>
+<ul>
+<li><code>collapse(node, offset)</code> -- remplace la plage sélectionnée par une nouvelle qui commence et se termine au <code>node</code> donné, à la position <code>offset</code>.</li>
+<li><code>setPosition(node, offset)</code> -- alias de <code>collapse</code>.</li>
+<li><code>collapseToStart()</code> - réduit (remplace par une plage vide) au début de la sélection.</li>
+<li><code>collapseToEnd()</code> - réduit à la fin de la sélection.</li>
+<li><code>extend(node, offset)</code> - déplace le focus de la sélection vers le <code>node</code> et la position <code>offset</code> donnés.</li>
+<li><code>setBaseAndExtent(anchorNode, anchorOffset, focusNode, focusOffset)</code> - remplace la plage de sélection avec les valeurs de début <code>anchorNode/anchorOffset</code> et de fin <code>focusNode/focusOffset</code>. Tout le contenu situé entre les deux est sélectionné.</li>
+<li><code>selectAllChildren(node)</code> -- sélectionne tous les enfants du <code>node</code>.</li>
+<li><code>deleteFromDocument()</code> -- supprime le contenu sélectionné du document.</li>
+<li><code>containsNode(node, allowPartialContainment = false)</code> -- vérifie si la sélection contient <code>node</code> (partiellement si le second argument est <code>true</code>).</li>
+</ul>
+<p>Pour la plupart des tâches, ces méthodes sont suffisantes, il n'y a pas besoin d'accéder à l'objet <code>Range</code> sous-jacent.</p>
+<p>Par exemple, sélectionner le contenu entier du paragraphe <code>&lt;p&gt;</code> :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;p&quot;</span>&gt;</span>Select me: <span class="hljs-tag">&lt;<span class="hljs-name">i</span>&gt;</span>italic<span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span> and <span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>bold<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// sélectionnez du 0-ème enfant de &lt;p&gt; au dernier element fils</span>
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getSelection</span>().<span class="hljs-title function_">setBaseAndExtent</span>(p, <span class="hljs-number">0</span>, p, p.<span class="hljs-property">childNodes</span>.<span class="hljs-property">length</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>La même chose en utilisant Range :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;p&quot;</span>&gt;</span>Select me: <span class="hljs-tag">&lt;<span class="hljs-name">i</span>&gt;</span>italic<span class="hljs-tag">&lt;/<span class="hljs-name">i</span>&gt;</span> and <span class="hljs-tag">&lt;<span class="hljs-name">b</span>&gt;</span>bold<span class="hljs-tag">&lt;/<span class="hljs-name">b</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">let</span> range = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Range</span>();
+  range.<span class="hljs-title function_">selectNodeContents</span>(p); <span class="hljs-comment">// ou selectNode(p) pour sélectionner également la balise &lt;p&gt;</span>
+
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getSelection</span>().<span class="hljs-title function_">removeAllRanges</span>(); <span class="hljs-comment">// effacer la sélection existante s&#x27;il y en a une</span>
+  <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getSelection</span>().<span class="hljs-title function_">addRange</span>(range);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<div class="note smart"><div class="note-h">Pour sélectionner quelque chose, il faut d'abord supprimer la sélection existante</div><p>Si une sélection du document existe déjà, videz-la d'abord avec <code>removeAllRanges()</code>. Puis ajoutez des plages. Sinon, tous les navigateurs, sauf Firefox, ignorent les nouvelles plages.</p>
+<p>L'exception est certaines méthodes de sélection, qui remplacent la sélection existante, comme <code>setBaseAndExtent</code>.</p>
+</div>
+<h2 id="selection-dans-les-controles-de-formulaires">Sélection dans les contrôles de formulaires</h2>
+<p>Les éléments de formulaire, tels que <code>input</code> et <code>textarea</code> fournissent <a href="https://html.spec.whatwg.org/#textFieldSelection" target="_blank" rel="noopener">une API spéciale pour la sélection</a>, sans objets <code>Selection</code> ou <code>Range</code>. Comme une valeur d'entrée est un texte pur, pas du HTML, il n'y a pas besoin de tels objets, tout est beaucoup plus simple.</p>
+<p>Propriétés :</p>
+<ul>
+<li><code>input.selectionStart</code> -- position du début de la sélection (accessible en écriture).</li>
+<li><code>input.selectionEnd</code> -- position de la fin de la sélection (accessible en écriture).</li>
+<li><code>input.selectionDirection</code> -- direction de la sélection, une parmi : &quot;forward&quot;, &quot;backward&quot; ou &quot;none&quot; (si, par exemple, la sélection est effectuée par un double clic de souris).</li>
+</ul>
+<p>les événements :</p>
+<ul>
+<li><code>input.onselect</code> -- se déclenche lorsque quelque chose est sélectionné.</li>
+</ul>
+<p>Méthodes :</p>
+<ul>
+<li>
+<p><code>input.select()</code> -- sélectionne tout dans le contrôle de texte (peut être <code>textarea</code> au lieu de <code>input</code>).</p>
+</li>
+<li>
+<p><code>input.setSelectionRange(start, end, [direction])</code> -- modifie la sélection pour qu'elle s'étende de la position <code>start</code> à <code>end</code>, dans la direction donnée (facultatif).</p>
+</li>
+<li>
+<p><code>input.setRangeText(replacement, [start], [end], [selectionMode])</code> -- remplace une plage de texte par le nouveau texte.</p>
+<p>Les arguments facultatifs <code>start</code> et <code>end</code>, s'ils sont fournis, définissent le début et la fin de la plage, sinon la sélection de l'utilisateur est utilisée.</p>
+<p>Le dernier argument, <code>selectionMode</code>, détermine comment la sélection sera définie après que le texte ait été remplacé. Les valeurs possibles sont :</p>
+<ul>
+<li><code>&quot;select&quot;</code> -- le texte nouvellement inséré sera sélectionné.</li>
+<li><code>&quot;start&quot;</code> -- la plage de sélection se réduit juste avant le texte inséré (le curseur sera immédiatement devant).</li>
+<li><code>&quot;end&quot;</code> -- la plage de sélection se réduit juste après le texte inséré (le curseur sera juste après).</li>
+<li><code>&quot;preserve&quot;</code> -- tente de préserver la sélection. C'est la valeur par défaut.</li>
+</ul>
+</li>
+</ul>
+<p>Voyons maintenant ces méthodes en action.</p>
+<h3 id="exemple-suivi-de-selection">Exemple : suivi de sélection</h3>
+<p>Par exemple, ce code utilise l'événement <code>onselect</code> pour suivre la sélection :</p>
+<div class="code" data-lang="html" data-run data-autorun><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;area&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width:80%;height:60px&quot;</span>&gt;</span>
+Selecting in this text updates values below.
+<span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>
+From <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;from&quot;</span> <span class="hljs-attr">disabled</span>&gt;</span> – To <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;to&quot;</span> <span class="hljs-attr">disabled</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  area.<span class="hljs-property">onselect</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">from</span>.<span class="hljs-property">value</span> = area.<span class="hljs-property">selectionStart</span>;
+    to.<span class="hljs-property">value</span> = area.<span class="hljs-property">selectionEnd</span>;
+  };
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Veuillez noter :</p>
+<ul>
+<li><code>onselect</code> se déclenche lorsque quelque chose est sélectionné, mais pas lorsque la sélection est supprimée.</li>
+<li>L'événement <code>document.onselectionchange</code> ne devrait pas se déclencher pour les sélections à l'intérieur d'un contrôle de formulaire, selon la <a href="https://w3c.github.io/selection-api/#dfn-selectionchange" target="_blank" rel="noopener">spec</a>, car il n'est pas lié à la sélection et aux plages du <code>document</code>. Certains navigateurs le génèrent, mais il ne faut pas s'y fier.</li>
+</ul>
+<h3 id="exemple-deplacement-du-curseur">Exemple : déplacement du curseur</h3>
+<p>Nous pouvons changer <code>selectionStart</code> et <code>selectionEnd</code>, cela définit la sélection.</p>
+<p>Un cas particulier important est celui où <code>selectionStart</code> et <code>selectionEnd</code> sont égaux. Dans ce cas, il s'agit exactement de la position du curseur. Ou, pour le dire autrement, lorsque rien n'est sélectionné, la sélection est réduite à la position du curseur.</p>
+<p>Donc, en mettant <code>selectionStart</code> et <code>selectionEnd</code> à la même valeur, on déplace le curseur.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="html" data-run data-autorun><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;area&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width:80%;height:60px&quot;</span>&gt;</span>
+Focus on me, the cursor will be at position 10.
+<span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  area.<span class="hljs-property">onfocus</span> = <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-comment">// setTimeout de délai zéro à exécuter après la fin de l&#x27;action &quot;focus&quot; du navigateur</span>
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
+      <span class="hljs-comment">// nous pouvons définir n&#x27;importe quelle sélection</span>
+      <span class="hljs-comment">// si start=end, le curseur se trouve exactement à cet endroit</span>
+      area.<span class="hljs-property">selectionStart</span> = area.<span class="hljs-property">selectionEnd</span> = <span class="hljs-number">10</span>;
+    });
+  };
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h3 id="exemple-modifier-la-selection">Exemple : modifier la sélection</h3>
+<p>Pour modifier le contenu de la sélection, on peut utiliser la méthode <code>input.setRangeText()</code>. Bien sûr, nous pouvons lire <code>selectionStart/End</code> et, avec la connaissance de la sélection, modifier la chaîne partielle (substring) correspondante de <code>value</code>, mais <code>setRangeText</code> est plus puissant et souvent plus pratique.</p>
+<p>C'est une méthode plus ou moins complexe. Dans sa forme la plus simple à un argument, elle remplace la plage sélectionnée par l'utilisateur et supprime la sélection.</p>
+<p>Par exemple, ici la sélection de l'utilisateur sera entourée de <code>*...*</code> :</p>
+<div class="code" data-lang="html" data-run data-autorun><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;input&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width:200px&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Select here and click the button&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;button&quot;</span>&gt;</span>Wrap selection in stars *...*<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+button.<span class="hljs-property">onclick</span> = <span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">if</span> (input.<span class="hljs-property">selectionStart</span> == input.<span class="hljs-property">selectionEnd</span>) {
+    <span class="hljs-keyword">return</span>; <span class="hljs-comment">// rien n&#x27;est sélectionné</span>
+  }
+
+  <span class="hljs-keyword">let</span> selected = input.<span class="hljs-property">value</span>.<span class="hljs-title function_">slice</span>(input.<span class="hljs-property">selectionStart</span>, input.<span class="hljs-property">selectionEnd</span>);
+  input.<span class="hljs-title function_">setRangeText</span>(<span class="hljs-string">`*<span class="hljs-subst">${selected}</span>*`</span>);
+};
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Avec plus d'arguments, nous pouvons définir <code>start</code> et <code>end</code> de range.</p>
+<p>Dans cet exemple, nous trouvons <code>&quot;THIS&quot;</code> dans le texte de saisie, le remplaçons et gardons le remplacement sélectionné :</p>
+<div class="code" data-lang="html" data-run data-autorun><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;input&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width:200px&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Replace THIS in text&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;button&quot;</span>&gt;</span>Replace THIS<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+button.<span class="hljs-property">onclick</span> = <span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">let</span> pos = input.<span class="hljs-property">value</span>.<span class="hljs-title function_">indexOf</span>(<span class="hljs-string">&quot;THIS&quot;</span>);
+  <span class="hljs-keyword">if</span> (pos &gt;= <span class="hljs-number">0</span>) {
+    input.<span class="hljs-title function_">setRangeText</span>(<span class="hljs-string">&quot;*THIS*&quot;</span>, pos, pos + <span class="hljs-number">4</span>, <span class="hljs-string">&quot;select&quot;</span>);
+    input.<span class="hljs-title function_">focus</span>(); <span class="hljs-comment">// focus pour rendre la sélection visible</span>
+  }
+};
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h3 id="exemple-inserer-au-curseur">Exemple : insérer au curseur</h3>
+<p>Si rien n'est sélectionné, ou si nous utilisons des <code>start</code> et <code>end</code> égaux dans <code>setRangeText</code>, alors le nouveau texte est juste inséré, rien n'est supprimé.</p>
+<p>On peut aussi insérer quelque chose &quot;au curseur&quot; en utilisant <code>setRangeText</code>.</p>
+<p>Voici un bouton qui insère <code>&quot;HELLO&quot;</code> à la position du curseur et place le curseur immédiatement après. Si la sélection n'est pas vide, elle est remplacée (nous pouvons le détecter en comparant <code>selectionStart!=selectionEnd</code> et faire autre chose à la place) :</p>
+<div class="code" data-lang="html" data-run data-autorun><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;input&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width:200px&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Text Text Text Text Text&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;button&quot;</span>&gt;</span>Insert &quot;HELLO&quot; at cursor<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  button.<span class="hljs-property">onclick</span> = <span class="hljs-function">() =&gt;</span> {
+    input.<span class="hljs-title function_">setRangeText</span>(<span class="hljs-string">&quot;HELLO&quot;</span>, input.<span class="hljs-property">selectionStart</span>, input.<span class="hljs-property">selectionEnd</span>, <span class="hljs-string">&quot;end&quot;</span>);
+    input.<span class="hljs-title function_">focus</span>();
+  };
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="rendre-un-element-non-selectionnable">Rendre un élément non sélectionnable</h2>
+<p>Pour rendre quelque chose non sélectionnable, il y a trois approches :</p>
+<ol>
+<li>
+<p>Utiliser la propriété CSS <code>user-select: none</code>.</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+<span class="hljs-selector-id">#elem</span> {
+  <span class="hljs-attribute">user-select</span>: none;
+}
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>Selectable <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span>&gt;</span>Unselectable<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span> Selectable<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>Cela ne permet pas à la sélection de commencer à <code>elem</code>. Mais l'utilisateur peut commencer la sélection ailleurs et inclure <code>elem</code> dans celle-ci.</p>
+<p>Dans ce cas, <code>elem</code> deviendra une partie de <code>document.getSelection()</code>, et la sélection aura bien lieu, mais son contenu sera généralement ignoré dans le copier-coller.</p>
+</li>
+<li>
+<p>Empêcher l'action par défaut dans les événements <code>onselectstart</code> ou <code>mousedown</code>.</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span>&gt;</span>Selectable <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;elem&quot;</span>&gt;</span>Unselectable<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span> Selectable<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  elem.<span class="hljs-property">onselectstart</span> = <span class="hljs-function">() =&gt;</span> <span class="hljs-literal">false</span>;
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Cela empêche de commencer la sélection sur <code>elem</code>, mais le visiteur peut la commencer sur un autre élément, puis l'étendre à <code>elem</code>.</p>
+<p>C'est pratique quand il y a un autre gestionnaire d'événement sur la même action qui déclenche la sélection (par exemple <code>mousedown</code>). Nous désactivons donc la sélection pour éviter tout conflit, tout en permettant au contenu de <code>elem</code> d'être copié.</p>
+</li>
+<li>
+<p>On peut aussi effacer la sélection après le fait avec <code>document.getSelection().empty()</code>. C'est rarement utilisé, car cela provoque un clignotement indésirable lorsque la sélection apparaît-disparaît.</p>
+</li>
+</ol>
+<h2 id="quelques-references">Quelques références</h2>
+<ul>
+<li><a href="https://dom.spec.whatwg.org/#ranges" target="_blank" rel="noopener">DOM spec: Range</a></li>
+<li><a href="https://www.w3.org/TR/selection-api/#dom-globaleventhandlers-onselectstart" target="_blank" rel="noopener">Selection API</a></li>
+<li><a href="https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#textFieldSelection" target="_blank" rel="noopener">HTML spec: APIs for the text control selections</a></li>
+</ul>
+<h2 id="resume">Résumé</h2>
+<p>Nous avons couvert deux API différentes pour les sélections :</p>
+<ol>
+<li>Pour le document : objets <code>Selection</code> et <code>Range</code>.</li>
+<li>Pour <code>input</code>, <code>textarea</code> : méthodes et propriétés supplémentaires.</li>
+</ol>
+<p>La deuxième API est très simple, puisqu'elle fonctionne avec du texte.</p>
+<p>Les recettes les plus utilisées sont probablement :</p>
+<ol>
+<li>Obtenir la sélection :<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> selection = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getSelection</span>();
+
+<span class="hljs-keyword">let</span> cloned = <span class="hljs-comment">/* élément pour cloner les nœuds sélectionnés vers */</span>;
+
+<span class="hljs-comment">// puis appliquer les méthodes Range à selection.getRangeAt(0)</span>
+<span class="hljs-comment">// ou, comme ici, à toutes les plages (range) pour supporter la sélection multiple.</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; selection.<span class="hljs-property">rangeCount</span>; i++) {
+  cloned.<span class="hljs-title function_">append</span>(selection.<span class="hljs-title function_">getRangeAt</span>(i).<span class="hljs-title function_">cloneContents</span>());
+}</code></pre></div>
+</li>
+<li>Mise en place de la sélection :<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> selection = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getSelection</span>();
+
+<span class="hljs-comment">// directement:</span>
+selection.<span class="hljs-title function_">setBaseAndExtent</span>(...<span class="hljs-keyword">from</span>...to...);
+
+<span class="hljs-comment">// ou nous pouvons créer une plage et :</span>
+selection.<span class="hljs-title function_">removeAllRanges</span>();
+selection.<span class="hljs-title function_">addRange</span>(range);</code></pre></div>
+</li>
+</ol>
+<p>Et enfin, à propos du curseur. La position du curseur dans les éléments modifiables, comme <code>&lt;textarea&gt;</code> est toujours au début ou à la fin de la sélection. Nous pouvons l'utiliser pour obtenir la position du curseur ou pour le déplacer en définissant <code>elem.selectionStart</code> et <code>elem.selectionEnd</code>.</p>
+
+</article>
+<nav class="pager"><a class="prev" href="mutation-observer.html" rel="prev"><small>← Précédent</small><span>Mutation observer</span></a><a class="next" href="event-loop.html" rel="next"><small>Suivant →</small><span>La boucle d'événement: les microtâches et les macrotâches</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/selection-range" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

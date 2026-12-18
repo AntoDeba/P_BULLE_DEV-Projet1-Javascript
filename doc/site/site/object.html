@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Objets — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details open><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html" class="current"><span class="num">4.1</span><span>Objets</span></a><ul class="toc"><li><a href="#litteraux-et-proprietes">Littéraux et propriétés</a></li><li><a href="#crochets">Crochets</a></li><li><a href="#valeur-de-propriete-abregee-property-value-shorthand">Valeur de propriété abrégée (Property value shorthand)</a></li><li><a href="#limitations-des-noms-de-propriete">Limitations des noms de propriété</a></li><li><a href="#test-d-existence-de-propriete-operateur-in">Test d'existence de propriété, opérateur &quot;in&quot;</a></li><li><a href="#la-boucle-for-in">La boucle &quot;for..in&quot; <a id="forin"></a></a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="object-basics.html">Objets: les bases</a></nav>
+<h1>Objets</h1>
+<p>Comme nous le savons du chapitre <a href="types.html">Les types de données</a>, il existe huit types de données dans le langage JavaScript. Sept d'entre elles sont appelées &quot;primitives&quot;, car leurs valeurs ne contiennent qu'une seule chose (que ce soit une chaîne, un nombre ou autre).</p>
+<p>En revanche, les objets sont utilisés pour stocker des collections de données variées et d’entités plus complexes. En JavaScript, les objets pénètrent dans presque tous les aspects du langage. Nous devons donc d'abord les comprendre avant d'aller plus loin.</p>
+<p>Un objet peut être créé avec des accolades <code>{…}</code>, avec une liste optionnelle de <em>propriétés</em>. Une propriété est une paire &quot;clé: valeur&quot;, dans laquelle la clé (<code>key</code>) est une chaîne de caractères (également appelée &quot;nom de la propriété&quot;), et la valeur (<code>value</code>) peut être n'importe quoi.</p>
+<p>Nous pouvons imaginer un objet comme une armoire avec des fichiers signés. Chaque donnée est stockée dans son fichier par la clé. Il est facile de trouver un fichier par son nom ou d’ajouter/supprimer un fichier.</p>
+<p><img src="a/object/object.svg" alt=""></p>
+<p>Un objet vide (&quot;armoire vide&quot;) peut être créé en utilisant l'une des deux syntaxes suivantes :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> user = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Object</span>(); <span class="hljs-comment">// syntaxe &quot;constructeur d&#x27;objet&quot;</span>
+<span class="hljs-keyword">let</span> user = {};  <span class="hljs-comment">// syntaxe &quot;littéral objet&quot;</span></code></pre></div>
+<p><img src="a/object/object-user-empty.svg" alt=""></p>
+<p>Habituellement, les accolades <code>{...}</code> sont utilisées. Cette déclaration s'appelle un littéral objet (<em>object literal</em>).</p>
+<h2 id="litteraux-et-proprietes">Littéraux et propriétés</h2>
+<p>Nous pouvons immédiatement inclure certaines propriétés dans <code>{...}</code> sous forme de paires &quot;clé: valeur&quot; :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {     <span class="hljs-comment">// un objet</span>
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,  <span class="hljs-comment">// par clé &quot;nom&quot; valeur de stockage &quot;John&quot;</span>
+  <span class="hljs-attr">age</span>: <span class="hljs-number">30</span>        <span class="hljs-comment">// par clé &quot;age&quot; valeur de stockage 30</span>
+};</code></pre></div>
+<p>Une propriété a une clé (également appelée &quot;nom&quot; ou &quot;identifiant&quot;) avant les deux points <code>&quot;:&quot;</code> et une valeur à sa droite.</p>
+<p>Dans l'objet <code>user</code>, il y a deux propriétés :</p>
+<ol>
+<li>La première propriété porte le nom <code>&quot;name&quot;</code> et la valeur <code>&quot;John&quot;</code>.</li>
+<li>La seconde a le nom <code>&quot;age&quot;</code> et la valeur <code>30</code>.</li>
+</ol>
+<p>L'objet <code>user</code> résultant peut être imaginé comme une armoire avec deux fichiers signés intitulés &quot;nom&quot; et &quot;âge&quot;.</p>
+<p><img src="a/object/object-user.svg" alt="user object"></p>
+<p>Nous pouvons ajouter, supprimer et lire des fichiers à tout moment.</p>
+<p>Les valeurs de propriété sont accessibles à l'aide de la notation par points :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// récupère les valeurs de propriété de l&#x27;objet :</span>
+<span class="hljs-title function_">alert</span>( user.<span class="hljs-property">name</span> ); <span class="hljs-comment">// John</span>
+<span class="hljs-title function_">alert</span>( user.<span class="hljs-property">age</span> ); <span class="hljs-comment">// 30</span></code></pre></div>
+<p>La valeur peut être de tout type. Ajoutons un booléen :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">user.<span class="hljs-property">isAdmin</span> = <span class="hljs-literal">true</span>;</code></pre></div>
+<p><img src="a/object/object-user-isadmin.svg" alt="user object 2"></p>
+<p>Pour supprimer une propriété, nous pouvons utiliser l'opérateur <code>delete</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">delete</span> user.<span class="hljs-property">age</span>;</code></pre></div>
+<p><img src="a/object/object-user-delete.svg" alt="user object 3"></p>
+<p>Nous pouvons également utiliser des noms de propriété multi-mots, mais ils doivent ensuite être entourés de quotes :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">30</span>,
+  <span class="hljs-string">&quot;likes birds&quot;</span>: <span class="hljs-literal">true</span>  <span class="hljs-comment">// le nom de la propriété multi-mots doit être entourée de quotes</span>
+};</code></pre></div>
+<p><img src="a/object/object-user-props.svg" alt=""></p>
+<p>La dernière propriété de la liste peut se terminer par une virgule :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">30</span><mark>,</mark>
+}</code></pre></div>
+<p>Cela s'appelle une virgule  &quot;trailing&quot; ou &quot;hanging&quot;. Elle facilite l'ajout/suppression/déplacement des propriétés, car toutes les lignes se ressemblent.</p>
+<h2 id="crochets">Crochets</h2>
+<p>Pour les propriétés multi-mots, l’accès par points ne fonctionne pas :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// cela donnerait une erreur de syntaxe</span>
+user.<span class="hljs-property">likes</span> birds = <span class="hljs-literal">true</span></code></pre></div>
+<p>JavaScript ne comprend pas cela. Il pense que nous adressons <code>user.likes</code>, ensuite il donne une erreur de syntaxe lorsqu'il rencontre des <code>birds</code> inattendus.</p>
+<p>Le point nécessite que la clé soit un identificateur de variable valide. Cela implique qu'elle ne contient aucun espace, ne commence pas par un chiffre et n'inclut pas de caractères spéciaux (<code>$</code> et <code>_</code> sont autorisés).</p>
+<p>Il existe une autre “notation entre crochets” qui fonctionne avec n’importe quelle chaîne :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {};
+
+<span class="hljs-comment">// set</span>
+user[<span class="hljs-string">&quot;likes birds&quot;</span>] = <span class="hljs-literal">true</span>;
+
+<span class="hljs-comment">// get</span>
+<span class="hljs-title function_">alert</span>(user[<span class="hljs-string">&quot;likes birds&quot;</span>]); <span class="hljs-comment">// true</span>
+
+<span class="hljs-comment">// delete</span>
+<span class="hljs-keyword">delete</span> user[<span class="hljs-string">&quot;likes birds&quot;</span>];</code></pre></div>
+<p>Maintenant tout va bien. Veuillez noter que la chaîne de caractères entre crochets est correctement entourée de quotes (tout type de guillemets fera l'affaire).</p>
+<p>Les crochets fournissent également un moyen d'obtenir le nom de la propriété comme résultat de toute expression (par opposition à une chaîne de caractères littérale), semblable à une variable, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> key = <span class="hljs-string">&quot;likes birds&quot;</span>;
+
+<span class="hljs-comment">// pareil que user[&quot;likes birds&quot;] = true;</span>
+user[key] = <span class="hljs-literal">true</span>;</code></pre></div>
+<p>Ici, la variable <code>key</code> peut être calculée au moment de l'exécution ou dépendre de la saisie de l'utilisateur. Et ensuite, nous l'utilisons pour accéder à la propriété. Cela nous donne beaucoup de flexibilité.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">30</span>
+};
+
+<span class="hljs-keyword">let</span> key = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;What do you want to know about the user?&quot;</span>, <span class="hljs-string">&quot;name&quot;</span>);
+
+<span class="hljs-comment">// accès par variable</span>
+<span class="hljs-title function_">alert</span>( user[key] ); <span class="hljs-comment">// John (si entré &quot;name&quot;)</span></code></pre></div>
+<p>La notation par points ne peut pas être utilisée de la même manière :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">30</span>
+};
+
+<span class="hljs-keyword">let</span> key = <span class="hljs-string">&quot;name&quot;</span>;
+<span class="hljs-title function_">alert</span>( user.<span class="hljs-property">key</span> ) <span class="hljs-comment">// undefined</span></code></pre></div>
+<h3 id="proprietes-calculees">Propriétés calculées</h3>
+<p>Nous pouvons utiliser des crochets dans un objet littéral, lorsqu'on crée un objet. Cela s'appelle des propriétés calculées (<em>computed propertie</em>).</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> fruit = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;Which fruit to buy?&quot;</span>, <span class="hljs-string">&quot;apple&quot;</span>);
+
+<span class="hljs-keyword">let</span> bag = {
+<mark>  [fruit]: <span class="hljs-number">5</span>, <span class="hljs-comment">// le nom de la propriété est tiré de la variable fruit</span></mark><span class="hljs-comment"></span>
+};
+
+<span class="hljs-title function_">alert</span>( bag.<span class="hljs-property">apple</span> ); <span class="hljs-comment">// 5 si fruit=&quot;apple&quot;</span></code></pre></div>
+<p>La signification d'une propriété calculée est simple: <code>[fruit]</code> signifie que le nom de la propriété doit être extrait de <code>fruit</code>.</p>
+<p>Ainsi, si un visiteur entre <code>&quot;apple&quot;</code>, <code>bag</code> deviendra <code>{apple: 5}</code>.</p>
+<p>Essentiellement, cela fonctionne de la même façon que :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> fruit = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;Which fruit to buy?&quot;</span>, <span class="hljs-string">&quot;apple&quot;</span>);
+<span class="hljs-keyword">let</span> bag = {};
+
+<span class="hljs-comment">// prendre le nom de la propriété de la variable fruit</span>
+bag[fruit] = <span class="hljs-number">5</span>;</code></pre></div>
+<p>… Mais a une meilleure apparence.</p>
+<p>Nous pouvons utiliser des expressions plus complexes entre crochets :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> fruit = <span class="hljs-string">&#x27;apple&#x27;</span>;
+<span class="hljs-keyword">let</span> bag = {
+  [fruit + <span class="hljs-string">&#x27;Computers&#x27;</span>]: <span class="hljs-number">5</span> <span class="hljs-comment">// bag.appleComputers = 5</span>
+};</code></pre></div>
+<p>Les crochets sont beaucoup plus puissants que la notation par points. Ils autorisent tous les noms de propriété et variables. Mais ils sont aussi plus lourds à écrire.</p>
+<p>Ainsi, la plupart du temps, lorsque les noms de propriété sont connus et simples, le point est utilisé. Et si nous avons besoin de quelque chose de plus complexe, nous passons aux crochets.</p>
+<h2 id="valeur-de-propriete-abregee-property-value-shorthand">Valeur de propriété abrégée (Property value shorthand)</h2>
+<p>Dans du code réel, nous utilisons souvent des variables existantes en tant que valeurs pour les noms de propriétés.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">makeUser</span>(<span class="hljs-params">name, age</span>) {
+  <span class="hljs-keyword">return</span> {
+    <span class="hljs-attr">name</span>: name,
+    <span class="hljs-attr">age</span>: age,
+    <span class="hljs-comment">// ...autres propriétés</span>
+  };
+}
+
+<span class="hljs-keyword">let</span> user = <span class="hljs-title function_">makeUser</span>(<span class="hljs-string">&quot;John&quot;</span>, <span class="hljs-number">30</span>);
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-property">name</span>); <span class="hljs-comment">// John</span></code></pre></div>
+<p>Dans l'exemple ci-dessus, les propriétés portent les mêmes noms que les variables. Le cas d’utilisation de la création d’une propriété à partir d’une variable est si courant qu’il existe une valeur spéciale de propriété abrégée (<em>property value shorthand</em>) pour la rendre plus courte.</p>
+<p>Au lieu de <code>name:name</code>, nous pouvons simplement écrire <code>name</code>, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">makeUser</span>(<span class="hljs-params">name, age</span>) {
+<mark>  <span class="hljs-keyword">return</span> {
+    name, <span class="hljs-comment">// pareil que name: name</span>
+    age,  <span class="hljs-comment">// pareil que age: age</span>
+    <span class="hljs-comment">// ...</span>
+  };</mark>
+}</code></pre></div>
+<p>Nous pouvons utiliser à la fois des propriétés normales et des raccourcis dans le même objet :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  name,  <span class="hljs-comment">// pareil que name:name</span>
+  <span class="hljs-attr">age</span>: <span class="hljs-number">30</span>
+};</code></pre></div>
+<h2 id="limitations-des-noms-de-propriete">Limitations des noms de propriété</h2>
+<p>Comme nous le savons déjà, une variable ne peut pas avoir un nom égal à l'un des mots réservés au langage comme &quot;for&quot;, &quot;let&quot;, &quot;return&quot; etc.</p>
+<p>Mais pour une propriété d'objet, il n'y a pas de telle restriction :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// ces propriétés sont toutes correctes</span>
+<span class="hljs-keyword">let</span> obj = {
+  <span class="hljs-attr">for</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">let</span>: <span class="hljs-number">2</span>,
+  <span class="hljs-attr">return</span>: <span class="hljs-number">3</span>
+};
+
+<span class="hljs-title function_">alert</span>( obj.<span class="hljs-property">for</span> + obj.<span class="hljs-property">let</span> + obj.<span class="hljs-property">return</span> );  <span class="hljs-comment">// 6</span></code></pre></div>
+<p>En bref, il n'y a aucune limitation sur les noms de propriété. Il peut s'agir de n'importe quelle chaîne de caractères ou symbole (un type spécial pour les identifiants, qui sera traité plus tard).</p>
+<p>Les autres types sont automatiquement convertis en chaînes de caractères.</p>
+<p>Par exemple, un nombre <code>0</code> devient une chaîne <code>&quot;0&quot;</code> lorsqu'il est utilisé comme clé de propriété :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> obj = {
+  <span class="hljs-number">0</span>: <span class="hljs-string">&quot;test&quot;</span> <span class="hljs-comment">// identique à &quot;0&quot;: &quot;test&quot;</span>
+};
+
+<span class="hljs-comment">// les 2 alertes accèdent à la même propriété (le chiffre 0 est converti en string &quot;0&quot;)</span>
+<span class="hljs-title function_">alert</span>( obj[<span class="hljs-string">&quot;0&quot;</span>] ); <span class="hljs-comment">// test</span>
+<span class="hljs-title function_">alert</span>( obj[<span class="hljs-number">0</span>] ); <span class="hljs-comment">// test (same property)</span></code></pre></div>
+<p>Il y a un problème mineur avec une propriété spéciale nommée <code>__proto__</code>. Nous ne pouvons pas le définir sur une valeur non-objet :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> obj = {};
+obj.<span class="hljs-property">__proto__</span> = <span class="hljs-number">5</span>; <span class="hljs-comment">// assignation d&#x27;un nombre</span>
+<span class="hljs-title function_">alert</span>(obj.<span class="hljs-property">__proto__</span>); <span class="hljs-comment">// [object Object] - la valeur est un objet, n&#x27;a pas fonctionné comme prévu</span></code></pre></div>
+<p>Comme nous le voyons dans le code, l'affectation à une primitive <code>5</code> est ignorée.</p>
+<p>Nous couvrirons la nature particulière de <code>__proto__</code> dans les <a href="prototype-inheritance.html">chapitres suivants</a>, et nous suggèrerons une <a href="prototype-methods.html">façon de corriger</a> ce genre de comportement.</p>
+<h2 id="test-d-existence-de-propriete-operateur-in">Test d'existence de propriété, opérateur &quot;in&quot;</h2>
+<p>Une caractéristique notable des objets en JavaScript, par rapport à de nombreux autres langages, est qu'il est possible d'accéder à n'importe quelle propriété. Il n'y aura pas d'erreur si la propriété n'existe pas !</p>
+<p>La lecture d'une propriété non existante renvoie simplement <code>undefined</code>. Nous pouvons donc facilement tester si la propriété existe :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {};
+
+<span class="hljs-title function_">alert</span>( user.<span class="hljs-property">noSuchProperty</span> === <span class="hljs-literal">undefined</span> ); <span class="hljs-comment">// true signifie &quot;pas une telle propriété&quot;</span></code></pre></div>
+<p>Il existe également un opérateur spécial <code>&quot;in&quot;</code> pour cela.</p>
+<p>La syntaxe est :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-string">&quot;key&quot;</span> <span class="hljs-keyword">in</span> object</code></pre></div>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">30</span> };
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;age&quot;</span> <span class="hljs-keyword">in</span> user ); <span class="hljs-comment">// true, user.age existe</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;blabla&quot;</span> <span class="hljs-keyword">in</span> user ); <span class="hljs-comment">// false, user.blabla n&#x27;existe pas</span></code></pre></div>
+<p>Veuillez noter que sur le côté gauche de <code>in</code>, il doit y avoir un <em>nom de propriété</em>. C’est généralement une chaîne de caractères entre guillemets.</p>
+<p>Si nous omettons les guillemets, cela signifie qu'une variable doit contenir le nom réel à tester. Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = { <span class="hljs-attr">age</span>: <span class="hljs-number">30</span> };
+
+<span class="hljs-keyword">let</span> key = <span class="hljs-string">&quot;age&quot;</span>;
+<span class="hljs-title function_">alert</span>( <mark>key</mark> <span class="hljs-keyword">in</span> user ); <span class="hljs-comment">// true, la propriété &quot;age&quot; existe</span></code></pre></div>
+<p>Pourquoi l'opérateur <code>in</code> existe-t-il ? N'est-ce pas suffisant de comparer avec <code>undefined</code> ?</p>
+<p>Eh bien, la plupart du temps, la comparaison avec <code>undefined</code> fonctionne bien. Mais il y a un cas particulier quand il échoue, mais <code>in</code> fonctionne correctement.</p>
+<p>C’est lorsque une propriété d’objet existe, mais qu'elle stocke undefined :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> obj = {
+  <span class="hljs-attr">test</span>: <span class="hljs-literal">undefined</span>
+};
+
+<span class="hljs-title function_">alert</span>( obj.<span class="hljs-property">test</span> ); <span class="hljs-comment">// c&#x27;est indéfini, donc - pas une telle propriété ?</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;test&quot;</span> <span class="hljs-keyword">in</span> obj ); <span class="hljs-comment">// true, la propriété existe !</span></code></pre></div>
+<p>Dans le code ci-dessus, la propriété <code>obj.test</code> existe techniquement. Donc, l'opérateur <code>in</code> fonctionne bien.</p>
+<p>Des situations comme celle-ci se produisent très rarement, parce que <code>undefined</code> n'est généralement pas attribué. Nous utilisons principalement <code>null</code> pour les valeurs &quot;inconnues&quot; ou &quot;vides&quot;. Ainsi, l'opérateur <code>in</code> est un invité exotique dans le code.</p>
+<h2 id="la-boucle-for-in">La boucle &quot;for..in&quot; <a id="forin"></a></h2>
+<p>Pour parcourir toutes les clés d'un objet, il existe une forme spéciale de boucle : <code>for..in</code>. C'est une chose complètement différente de la construction <code>for(;;)</code> que nous avons étudiée auparavant.</p>
+<p>La syntaxe :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">for</span> (key <span class="hljs-keyword">in</span> object) {
+  <span class="hljs-comment">// exécute le corps pour chaque clé parmi les propriétés de l&#x27;objet</span>
+}</code></pre></div>
+<p>Par exemple, affichons toutes les propriétés de <code>user</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">30</span>,
+  <span class="hljs-attr">isAdmin</span>: <span class="hljs-literal">true</span>
+};
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> user) {
+  <span class="hljs-comment">// keys</span>
+  <span class="hljs-title function_">alert</span>( key );  <span class="hljs-comment">// name, age, isAdmin</span>
+  <span class="hljs-comment">// valeurs pour les clés</span>
+  <span class="hljs-title function_">alert</span>( user[key] ); <span class="hljs-comment">// John, 30, true</span>
+}</code></pre></div>
+<p>Notez que toutes les constructions &quot;for&quot; nous permettent de déclarer la variable en boucle à l'intérieur de la boucle, comme <code>let key</code> ici.</p>
+<p>En outre, nous pourrions utiliser un autre nom de variable ici au lieu de <code>key</code>. Par exemple, <code>for(let prop in obj)</code> est également largement utilisé.</p>
+<h3 id="ordonne-comme-un-objet">Ordonné comme un objet</h3>
+<p>Les objets sont-ils ordonnés ? En d'autres termes, si nous parcourons un objet en boucle, obtenons-nous toutes les propriétés dans le même ordre où elles ont été ajoutées ? Pouvons-nous compter sur cela ?</p>
+<p>La réponse courte est : &quot;ordonné de manière spéciale&quot; : les propriétés des entiers sont triées, les autres apparaissent dans l'ordre de création. Nous allons voir cela en détails.</p>
+<p>Par exemple, considérons un objet avec les indicatifs de téléphone par pays :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> codes = {
+  <span class="hljs-string">&quot;49&quot;</span>: <span class="hljs-string">&quot;Germany&quot;</span>,
+  <span class="hljs-string">&quot;41&quot;</span>: <span class="hljs-string">&quot;Switzerland&quot;</span>,
+  <span class="hljs-string">&quot;44&quot;</span>: <span class="hljs-string">&quot;Great Britain&quot;</span>,
+  <span class="hljs-comment">// ..,</span>
+  <span class="hljs-string">&quot;1&quot;</span>: <span class="hljs-string">&quot;USA&quot;</span>
+};
+
+<mark><span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> code <span class="hljs-keyword">in</span> codes) {
+  <span class="hljs-title function_">alert</span>(code); <span class="hljs-comment">// 1, 41, 44, 49</span>
+}</mark></code></pre></div>
+<p>L'objet peut être utilisé pour suggérer une liste d'options à l'utilisateur. Si nous créons un site principalement pour le public allemand, nous voulons probablement que <code>49</code> soit le premier.</p>
+<p>Mais si nous exécutons ce code, nous voyons une image totalement différente :</p>
+<ul>
+<li>USA (1) passe en premier</li>
+<li>puis Switzerland (41) et ainsi de suite.</li>
+</ul>
+<p>Les indicatifs de téléphone sont classés par ordre croissant, car ce sont des entiers. Donc on voit <code>1, 41, 44, 49</code>.</p>
+<div class="note smart"><div class="note-h">Propriétés entier (integer properties) ? Qu'est-ce que c'est ?</div><p>Le terme &quot;propriété entier&quot; (integer properties) désigne ici une chaîne de caractères qui peut être convertie en un nombre entier ou inversement sans changement.</p>
+<p>Ainsi, <code>&quot;49&quot;</code> est un nom de propriété entier, parce que lorsqu'il est transformé en nombre entier et inversement, il reste identique. Mais <code>&quot;+49&quot;</code> et <code>&quot;1.2&quot;</code> ne le sont pas :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// Number(...) convertit explicitement en nombre</span>
+<span class="hljs-comment">// Math.trunc est une fonction intégrée qui supprime la partie décimale</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">String</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">trunc</span>(<span class="hljs-title class_">Number</span>(<span class="hljs-string">&quot;49&quot;</span>))) ); <span class="hljs-comment">// &quot;49&quot;, identique, propriété entière</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">String</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">trunc</span>(<span class="hljs-title class_">Number</span>(<span class="hljs-string">&quot;+49&quot;</span>))) ); <span class="hljs-comment">// &quot;49&quot;, non identique &quot;+49&quot; ⇒ propriété non entière</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">String</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">trunc</span>(<span class="hljs-title class_">Number</span>(<span class="hljs-string">&quot;1.2&quot;</span>))) ); <span class="hljs-comment">// &quot;1&quot;, non identique &quot;1.2&quot; ⇒ propriété non entière</span></code></pre></div>
+</div>
+<p>… Par contre, si les clés ne sont pas des entiers, elles sont listées dans l'ordre de création, par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">surname</span>: <span class="hljs-string">&quot;Smith&quot;</span>
+};
+user.<span class="hljs-property">age</span> = <span class="hljs-number">25</span>; <span class="hljs-comment">// Ajouter une clé de plus</span>
+
+<mark><span class="hljs-comment">// les propriétés non-entiers sont listées dans l&#x27;ordre de création</span></mark><span class="hljs-comment"></span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> prop <span class="hljs-keyword">in</span> user) {
+  <span class="hljs-title function_">alert</span>( prop ); <span class="hljs-comment">// name, surname, age</span>
+}</code></pre></div>
+<p>Donc, pour résoudre le problème avec les indicatifs de téléphone, nous pouvons &quot;tricher&quot; en rendant ces indicatifs non entiers. Ajouter un signe plus <code>&quot;+&quot;</code> avant chaque indicatif suffit.</p>
+<p>Comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> codes = {
+  <span class="hljs-string">&quot;+49&quot;</span>: <span class="hljs-string">&quot;Germany&quot;</span>,
+  <span class="hljs-string">&quot;+41&quot;</span>: <span class="hljs-string">&quot;Switzerland&quot;</span>,
+  <span class="hljs-string">&quot;+44&quot;</span>: <span class="hljs-string">&quot;Great Britain&quot;</span>,
+  <span class="hljs-comment">// ..,</span>
+  <span class="hljs-string">&quot;+1&quot;</span>: <span class="hljs-string">&quot;USA&quot;</span>
+};
+
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> code <span class="hljs-keyword">in</span> codes) {
+  <span class="hljs-title function_">alert</span>( +code ); <span class="hljs-comment">// 49, 41, 44, 1</span>
+}</code></pre></div>
+<p>Maintenant, cela fonctionne comme prévu.</p>
+<h2 id="resume">Résumé</h2>
+<p>Les objets sont des tableaux associatifs dotés de plusieurs fonctionnalités spéciales.</p>
+<p>Ils stockent des propriétés (paires clé-valeur), où :</p>
+<ul>
+<li>Les clés de propriété doivent être des chaînes de caractères ou des symboles (généralement des chaînes de caractères).</li>
+<li>Les valeurs peuvent être de tout type.</li>
+</ul>
+<p>Pour accéder à une propriété, nous pouvons utiliser :</p>
+<ul>
+<li>La notation par points : <code>obj.property</code>.</li>
+<li>Notation entre crochets <code>obj[&quot;property&quot;]</code>. Les crochets permettent de prendre la clé à partir d’une variable, comme <code>obj[varWithKey]</code>.</li>
+</ul>
+<p>Opérateurs supplémentaires :</p>
+<ul>
+<li>Pour supprimer une propriété : <code>delete obj.prop</code>.</li>
+<li>Pour vérifier si une propriété avec la clé donnée existe : <code>&quot;key&quot; in obj</code>.</li>
+<li>Pour parcourir un objet : la boucle <code>for (let key in obj)</code>.</li>
+</ul>
+<p>Ce que nous avons étudié dans ce chapitre s’appelle un &quot;objet simple&quot; (plain object) ou juste <code>Object</code>.
+Il existe de nombreux autres types d'objets en JavaScript :</p>
+<ul>
+<li><code>Array</code> pour stocker des collections de données ordonnées,</li>
+<li><code>Date</code> pour stocker des informations sur la date et l'heure,</li>
+<li><code>Error</code> pour stocker des informations sur une erreur.</li>
+<li>Etc.</li>
+</ul>
+<p>Ils ont leurs particularités que nous étudierons plus tard. Parfois, les gens disent quelque chose comme &quot;type Tableau&quot; ou &quot;type Date&quot;, mais ils ne sont pas formellement propres, mais appartiennent à un seul type de données &quot;objet&quot;. Et ils l'étendent de différentes manières.</p>
+<p>Les objets en JavaScript sont très puissants. Nous venons de gratter la surface d’un sujet vraiment énorme. Nous allons travailler étroitement avec les objets et en apprendre davantage à leur sujet dans d’autres parties du tutoriel.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-hello-object"><div class="task-h"><h3><a href="#task-hello-object">Bonjour objet</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Écrivez le code, une ligne pour chaque action :</p>
+<ol>
+<li>Créer un objet vide <code>user</code>.</li>
+<li>Ajoutez la propriété <code>name</code> avec la valeur <code>John</code>.</li>
+<li>Ajoutez la propriété <code>surname</code> avec la valeur <code>Smith</code>.</li>
+<li>Changer la valeur de <code>name</code> pour <code>Pete</code>.</li>
+<li>Supprimez la propriété <code>name</code> de l'objet.</li>
+</ol>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {};
+user.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;John&quot;</span>;
+user.<span class="hljs-property">surname</span> = <span class="hljs-string">&quot;Smith&quot;</span>;
+user.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;Pete&quot;</span>;
+<span class="hljs-keyword">delete</span> user.<span class="hljs-property">name</span>;</code></pre></div>
+</details></div><div class="task" id="task-is-empty"><div class="task-h"><h3><a href="#task-is-empty">Vérifier le vide</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Ecrivez la fonction <code>isEmpty(obj)</code> qui renvoie <code>true</code> si l'objet n'a pas de propriétés, sinon <code>false</code>.</p>
+<p>Devrait fonctionner comme ça :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> schedule = {};
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">isEmpty</span>(schedule) ); <span class="hljs-comment">// true</span>
+
+schedule[<span class="hljs-string">&quot;8:30&quot;</span>] = <span class="hljs-string">&quot;get up&quot;</span>;
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">isEmpty</span>(schedule) ); <span class="hljs-comment">// false</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Passez simplement une boucle sur l’objet et <code>return false</code> immédiatement s’il existe au moins une propriété.</p>
+</details></div><div class="task" id="task-const-object"><div class="task-h"><h3><a href="#task-const-object">Objets constants ?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Est-il possible de changer un objet déclaré avec <code>const</code>, comment ?</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">const</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>
+};
+
+<mark><span class="hljs-comment">// est-ce que ça fonctionne ?</span>
+user.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;Pete&quot;</span>;</mark></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Bien sûr, ça fonctionne, pas de problème.</p>
+<p>Le <code>const</code> ne protège que la variable elle-même du changement.</p>
+<p>En d'autres termes, <code>user</code> stocke une référence à l'objet. Et cela ne peut pas être changé. Mais le contenu de l'objet peut.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">const</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>
+};
+
+<mark><span class="hljs-comment">// fonctionne</span>
+user.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;Pete&quot;</span>;</mark>
+
+<span class="hljs-comment">// erreur</span>
+user = <span class="hljs-number">123</span>;</code></pre></div>
+</details></div><div class="task" id="task-sum-object"><div class="task-h"><h3><a href="#task-sum-object">Somme des propriétés de l'objet</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Nous avons un objet stockant les salaires de notre équipe :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> salaries = {
+  <span class="hljs-title class_">John</span>: <span class="hljs-number">100</span>,
+  <span class="hljs-title class_">Ann</span>: <span class="hljs-number">160</span>,
+  <span class="hljs-title class_">Pete</span>: <span class="hljs-number">130</span>
+}</code></pre></div>
+<p>Écrivez le code pour additionner tous les salaires et les enregistrer dans la variable <code>sum</code>. Devrait être égale à <code>390</code> dans l'exemple ci-dessus.</p>
+<p>Si <code>salaries</code> est vide, le résultat doit être <code>0</code>.</p>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> salaries = {
+  <span class="hljs-title class_">John</span>: <span class="hljs-number">100</span>,
+  <span class="hljs-title class_">Ann</span>: <span class="hljs-number">160</span>,
+  <span class="hljs-title class_">Pete</span>: <span class="hljs-number">130</span>
+};
+
+<span class="hljs-keyword">let</span> sum = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> salaries) {
+  sum += salaries[key];
+}
+
+<span class="hljs-title function_">alert</span>(sum); <span class="hljs-comment">// 390</span></code></pre></div>
+</details></div><div class="task" id="task-multiply-numeric"><div class="task-h"><h3><a href="#task-multiply-numeric">Multipliez les valeurs de propriétés numériques par 2</a></h3><span class="importance" title="Importance de 1 à 5">importance : 3</span></div><p>Créez une fonction <code>multiplyNumeric(obj)</code> qui multiplie toutes les valeurs de propriétés numériques de <code>obj</code> par <code>2</code>.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// before the call</span>
+<span class="hljs-keyword">let</span> menu = {
+  <span class="hljs-attr">width</span>: <span class="hljs-number">200</span>,
+  <span class="hljs-attr">height</span>: <span class="hljs-number">300</span>,
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;My menu&quot;</span>
+};
+
+<span class="hljs-title function_">multiplyNumeric</span>(menu);
+
+<span class="hljs-comment">// after the call</span>
+menu = {
+  <span class="hljs-attr">width</span>: <span class="hljs-number">400</span>,
+  <span class="hljs-attr">height</span>: <span class="hljs-number">600</span>,
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;My menu&quot;</span>
+};</code></pre></div>
+<p>Veuillez noter que <code>multiplyNumeric</code> n’a pas besoin de retourner quoi que ce soit. Il devrait modifier l'objet en place.</p>
+<p>P.S. Utilisez <code>typeof</code> pour rechercher un <code>number</code> ici.</p>
+</div></section>
+</article>
+<nav class="pager"><a class="prev" href="object-basics.html" rel="prev"><small>← Précédent</small><span>Objets: les bases</span></a><a class="next" href="object-copy.html" rel="next"><small>Suivant →</small><span>Les références d'objet et leur copie</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/object" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

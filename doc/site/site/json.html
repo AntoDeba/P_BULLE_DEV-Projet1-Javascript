@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON methods, toJSON — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details open><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html" class="current"><span class="num">5.12</span><span>JSON methods, toJSON</span></a><ul class="toc"><li><a href="#json-stringify">JSON.stringify</a></li><li><a href="#exclure-et-transformer-replacer">Exclure et transformer : replacer</a></li><li><a href="#formatage-space">Formatage : space</a></li><li><a href="#tojson-personnalise">&quot;toJSON&quot; personnalisé</a></li><li><a href="#json-parse">JSON.parse</a></li><li><a href="#utiliser-reviver">Utiliser Reviver</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="data-types.html">Types de données</a></nav>
+<h1>JSON methods, toJSON</h1>
+<p>Supposons que nous avons un objet complexe et que nous aimerions le convertir en chaîne, l'envoyer par le réseau ou simplement le rendre (l'output) à des fins de journalisation.</p>
+<p>Naturellement, une telle chaîne devrait inclure toutes les propriétés importantes.</p>
+<p>Nous pourrions implémenter la conversion comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">30</span>,
+
+<mark>  <span class="hljs-title function_">toString</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-string">`{name: &quot;<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.name}</span>&quot;, age: <span class="hljs-subst">${<span class="hljs-variable language_">this</span>.age}</span>}`</span>;
+  }</mark>
+};
+
+<span class="hljs-title function_">alert</span>(user); <span class="hljs-comment">// {name: &quot;John&quot;, age: 30}</span></code></pre></div>
+<p>... Mais au cours du développement, de nouvelles propriétés sont ajoutées, les anciennes propriétés sont renommées et supprimées. Mettre à jour un tel <code>toString</code> à chaque fois peut devenir pénible. Nous pourrions essayer de passer en boucle sur les propriétés qu'il contient, mais que se passe-t-il si l'objet est complexe et qu'il contient des objets imbriqués ? Nous aurions également besoin de mettre en œuvre leur conversion.</p>
+<p>Heureusement, il n'est pas nécessaire d'écrire le code pour gérer tout cela. La tâche a déjà été résolue.</p>
+<h2 id="json-stringify">JSON.stringify</h2>
+<p>Le <a href="http://en.wikipedia.org/wiki/JSON" target="_blank" rel="noopener">JSON</a> (JavaScript Object Notation) est un format général pour représenter les valeurs et les objets. Il est décrit comme tel dans le standard <a href="http://tools.ietf.org/html/rfc4627" target="_blank" rel="noopener">RFC 4627</a>. Initialement, il était conçu pour JavaScript, mais de nombreux autres langages disposent également de bibliothèques pour le gérer. Il est donc facile d’utiliser JSON pour l’échange de données lorsque le client utilise JavaScript et que le serveur est écrit sur Ruby/PHP/Java et bien d'autres.</p>
+<p>JavaScript fournit des méthodes :</p>
+<ul>
+<li><code>JSON.stringify</code> pour convertir des objets en JSON.</li>
+<li><code>JSON.parse</code> pour reconvertir JSON en objet.</li>
+</ul>
+<p>Par exemple, nous allons <code>JSON.stringify</code> un student (étudiant) :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> student = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;John&#x27;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">30</span>,
+  <span class="hljs-attr">isAdmin</span>: <span class="hljs-literal">false</span>,
+  <span class="hljs-attr">courses</span>: [<span class="hljs-string">&#x27;html&#x27;</span>, <span class="hljs-string">&#x27;css&#x27;</span>, <span class="hljs-string">&#x27;js&#x27;</span>],
+  <span class="hljs-attr">spouse</span>: <span class="hljs-literal">null</span>
+};
+
+<mark><span class="hljs-keyword">let</span> json = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(student);</mark>
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-keyword">typeof</span> json); <span class="hljs-comment">// nous avons une string !</span>
+
+<span class="hljs-title function_">alert</span>(json);
+<mark><span class="hljs-comment">/* Objet encodé en JSON :
+{
+  &quot;name&quot;: &quot;John&quot;,
+  &quot;age&quot;: 30,
+  &quot;isAdmin&quot;: false,
+  &quot;courses&quot;: [&quot;html&quot;, &quot;css&quot;, &quot;js&quot;],
+  &quot;spouse&quot;: null
+}
+*/</span></mark></code></pre></div>
+<p>La méthode <code>JSON.stringify(student)</code> prend l'objet et le convertit en une chaîne.</p>
+<p>La chaine <code>json</code> résultante est appelé un objet <em>JSON-encoded</em> ou <em>serialized</em> (sérialisé) ou <em>stringified</em> ou <em>marshalled</em>. Nous sommes prêts à l'envoyer par le câble ou à le placer dans un simple stockage de données.</p>
+<p>Veuillez noter qu'un objet JSON-encoded a plusieurs différences importantes par rapport au objet littéral :</p>
+<ul>
+<li>Les chaînes utilisent des guillemets doubles. Il n'y a pas de guillemets simples ni de backticks en JSON. Donc <code>'John'</code> deviendra <code>&quot;John&quot;</code>.</li>
+<li>Les propriété d'objet sont également en guillemets doubles. C'est obligatoire. Donc <code>age:30</code> deviendra <code>&quot;age&quot;:30</code>.</li>
+</ul>
+<p><code>JSON.stringify</code> peut aussi être appliqué aux primitives.</p>
+<p>JSON prend en charge les types de données suivants :</p>
+<ul>
+<li>Objets <code>{ ... }</code></li>
+<li>Tableaux <code>[ ... ]</code></li>
+<li>Primitives :
+<ul>
+<li>chaînes,</li>
+<li>nombres,</li>
+<li>valeurs booléennes <code>true</code>/<code>false</code>,</li>
+<li><code>null</code>.</li>
+</ul>
+</li>
+</ul>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// un nombre en JSON est juste un nombre</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(<span class="hljs-number">1</span>) ) <span class="hljs-comment">// 1</span>
+
+<span class="hljs-comment">// une chaîne en JSON est toujours une chaîne, mais entre guillemets</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(<span class="hljs-string">&#x27;test&#x27;</span>) ) <span class="hljs-comment">// &quot;test&quot;</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(<span class="hljs-literal">true</span>) ); <span class="hljs-comment">// true</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>]) ); <span class="hljs-comment">// [1,2,3]</span></code></pre></div>
+<p>JSON est une spécification indépendante du langage et ne contenant que des données. Par conséquent, certaines propriétés d'objet spécifiques à JavaScript sont ignorées par <code>JSON.stringify</code>.</p>
+<p>À savoir :</p>
+<ul>
+<li>Propriétés de fonction (méthodes).</li>
+<li>Clés et valeurs symboliques.</li>
+<li>Propriétés qui stockent <code>undefined</code>.</li>
+</ul>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-title function_">sayHi</span>(<span class="hljs-params"></span>) { <span class="hljs-comment">// ignorée</span>
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Hello&quot;</span>);
+  },
+  [<span class="hljs-title class_">Symbol</span>(<span class="hljs-string">&quot;id&quot;</span>)]: <span class="hljs-number">123</span>, <span class="hljs-comment">// ignorée</span>
+  <span class="hljs-attr">something</span>: <span class="hljs-literal">undefined</span> <span class="hljs-comment">// ignorée</span>
+};
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(user) ); <span class="hljs-comment">// {} (objet vide)</span></code></pre></div>
+<p>D'habitude ça va. Si ce n'est pas ce que nous souhaitons, nous verrons bientôt comment personnaliser le processus.</p>
+<p>Le grand avantage est que les objets imbriqués sont pris en charge et convertis automatiquement.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> meetup = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Conference&quot;</span>,
+<mark>  <span class="hljs-attr">room</span>: {
+    <span class="hljs-attr">number</span>: <span class="hljs-number">23</span>,
+    <span class="hljs-attr">participants</span>: [<span class="hljs-string">&quot;john&quot;</span>, <span class="hljs-string">&quot;ann&quot;</span>]
+  }</mark>
+};
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(meetup) );
+<span class="hljs-comment">/* La structure entière est stringified :
+{
+  &quot;title&quot;:&quot;Conference&quot;,
+  &quot;room&quot;:{&quot;number&quot;:23,&quot;participants&quot;:[&quot;john&quot;,&quot;ann&quot;]},
+}
+*/</span></code></pre></div>
+<p>La limitation importante est qu'il ne doit pas y avoir de références circulaires.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> room = {
+  <span class="hljs-attr">number</span>: <span class="hljs-number">23</span>
+};
+
+<span class="hljs-keyword">let</span> meetup = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Conference&quot;</span>,
+  <span class="hljs-attr">participants</span>: [<span class="hljs-string">&quot;john&quot;</span>, <span class="hljs-string">&quot;ann&quot;</span>]
+};
+
+meetup.<span class="hljs-property">place</span> = room;      <span class="hljs-comment">// meetup references room</span>
+room.<span class="hljs-property">occupiedBy</span> = meetup; <span class="hljs-comment">// room references meetup</span>
+
+<mark><span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(meetup); <span class="hljs-comment">// Erreur: Conversion d&#x27;une structure circulaire en JSON</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Ici, la conversion échoue à cause d'une référence circulaire : <code>room.occupiedBy</code> references <code>meetup</code>, et <code>meetup.place</code> references <code>room</code> :</p>
+<p><img src="a/json/json-meetup.svg" alt=""></p>
+<h2 id="exclure-et-transformer-replacer">Exclure et transformer : replacer</h2>
+<p>La syntaxe complète de <code>JSON.stringify</code> est :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> json = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(value[, replacer, space])</code></pre></div>
+<p>Value
+: Une valeur à encoder.</p>
+<p>Replacer
+: Tableau de propriétés à encoder ou une fonction de mapping <code>function(key, value)</code>.</p>
+<p>Space
+: Quantité d'espace à utiliser pour le formatage</p>
+<p>La plupart du temps, <code>JSON.stringify</code> est utilisé avec le premier argument uniquement. Mais si nous devons affiner le processus de remplacement, préférez filtrer les références circulaires, nous pouvons utiliser le deuxième argument de <code>JSON.stringify</code>.</p>
+<p>Si nous lui passons un tableau de propriétés, seules ces propriétés seront encodées.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> room = {
+  <span class="hljs-attr">number</span>: <span class="hljs-number">23</span>
+};
+
+<span class="hljs-keyword">let</span> meetup = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Conference&quot;</span>,
+  <span class="hljs-attr">participants</span>: [{<span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>}, {<span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Alice&quot;</span>}],
+  <span class="hljs-attr">place</span>: room <span class="hljs-comment">// meetup references room</span>
+};
+
+room.<span class="hljs-property">occupiedBy</span> = meetup; <span class="hljs-comment">// room references meetup</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(meetup, <mark>[<span class="hljs-string">&#x27;title&#x27;</span>, <span class="hljs-string">&#x27;participants&#x27;</span>]</mark>) );
+<span class="hljs-comment">// {&quot;title&quot;:&quot;Conference&quot;,&quot;participants&quot;:[{},{}]}</span></code></pre></div>
+<p>Ici, nous sommes probablement trop strictes. La liste de propriétés est appliquée à la structure entière de l'objet. Donc, les objets dans <code>participants</code> sont vides, parce que <code>name</code> n'est pas dans la liste.</p>
+<p>Incluons dans la liste toutes les propriétés sauf <code>room.occupiedBy</code> qui provoquerait la référence circulaire :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> room = {
+  <span class="hljs-attr">number</span>: <span class="hljs-number">23</span>
+};
+
+<span class="hljs-keyword">let</span> meetup = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Conference&quot;</span>,
+  <span class="hljs-attr">participants</span>: [{<span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>}, {<span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Alice&quot;</span>}],
+  <span class="hljs-attr">place</span>: room <span class="hljs-comment">// meetup references room</span>
+};
+
+room.<span class="hljs-property">occupiedBy</span> = meetup; <span class="hljs-comment">// room references meetup</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(meetup, <mark>[<span class="hljs-string">&#x27;title&#x27;</span>, <span class="hljs-string">&#x27;participants&#x27;</span>, <span class="hljs-string">&#x27;place&#x27;</span>, <span class="hljs-string">&#x27;name&#x27;</span>, <span class="hljs-string">&#x27;number&#x27;</span>]</mark>) );
+<span class="hljs-comment">/*
+{
+  &quot;title&quot;:&quot;Conference&quot;,
+  &quot;participants&quot;:[{&quot;name&quot;:&quot;John&quot;},{&quot;name&quot;:&quot;Alice&quot;}],
+  &quot;place&quot;:{&quot;number&quot;:23}
+}
+*/</span></code></pre></div>
+<p>Maintenant tout sauf <code>occupiedBy</code> est serialisé. Mais la liste des propriétés est assez longue.</p>
+<p>Heureusement, nous pouvons utiliser une fonction au lieu d'un tableau comme <code>replacer</code>.</p>
+<p>La fonction sera appelée pour chaque paire de <code>(key, value)</code> et devrait renvoyer la valeur &quot;remplacée&quot;, qui sera utilisée à la place de celle d'origine. Ou <code>undefined</code> si la valeur doit être ignorée.</p>
+<p>Dans notre cas, nous pouvons retourner une <code>value</code> &quot;en l'état&quot; pour tout sauf <code>occupiedBy</code>. Pour ignorer <code>occupiedBy</code>, le code ci-dessous retourne <code>undefined</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> room = {
+  <span class="hljs-attr">number</span>: <span class="hljs-number">23</span>
+};
+
+<span class="hljs-keyword">let</span> meetup = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Conference&quot;</span>,
+  <span class="hljs-attr">participants</span>: [{<span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>}, {<span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Alice&quot;</span>}],
+  <span class="hljs-attr">place</span>: room <span class="hljs-comment">// meetup references room</span>
+};
+
+room.<span class="hljs-property">occupiedBy</span> = meetup; <span class="hljs-comment">// room references meetup</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(meetup, <span class="hljs-keyword">function</span> <span class="hljs-title function_">replacer</span>(<span class="hljs-params">key, value</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${key}</span>: <span class="hljs-subst">${value}</span>`</span>);
+  <span class="hljs-keyword">return</span> (key == <span class="hljs-string">&#x27;occupiedBy&#x27;</span>) ? <span class="hljs-literal">undefined</span> : value;
+}));
+
+<span class="hljs-comment">/* key:value pairs that come to replacer:
+:             [object Object]
+title:        Conference
+participants: [object Object],[object Object]
+0:            [object Object]
+name:         John
+1:            [object Object]
+name:         Alice
+place:        [object Object]
+number:       23
+occupiedBy:   [object Object]
+*/</span></code></pre></div>
+<p>Veuillez noter que la fonction <code>replacer</code> récupère chaque paire clé/valeur, y compris les objets imbriqués et les éléments de tableau. Il est appliqué de manière récursive. La valeur <code>this</code> dans <code>replacer</code> est l'objet qui contient la propriété actuelle.</p>
+<p>Le premier appel est spécial. Il est fabriqué en utilisant un &quot;objet wrapper&quot; spécial: <code>{&quot;&quot;: meetup}</code>. En d'autres termes, la première paire <code>(key, value)</code> a une clé vide, et la valeur est l'objet cible dans son ensemble. C'est pourquoi la première ligne est <code>&quot;:[object Object]&quot;</code> dans l'exemple ci-dessus.</p>
+<p>L’idée est de fournir autant de puissance pour <code>replacer</code> que possible : il a une chance d'analyser et de remplacer/ignorer même l'objet entier si nécessaire.</p>
+<h2 id="formatage-space">Formatage : space</h2>
+<p>Le troisième argument de <code>JSON.stringify(value, replacer, space)</code> est le nombre d'espaces à utiliser pour un joli formatage.</p>
+<p>Auparavant, tous les objets stringifiés n’avaient pas d'indentation ni d’espace supplémentaire. C'est bien si nous voulons envoyer un objet sur un réseau. L'arguement <code>space</code> est utilisé exclusivement pour une belle sortie.</p>
+<p>Ici <code>space = 2</code> indique à JavaScript d'afficher des objets imbriqués sur plusieurs lignes, avec l'indentation de 2 espaces à l'intérieur d'un objet :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">25</span>,
+  <span class="hljs-attr">roles</span>: {
+    <span class="hljs-attr">isAdmin</span>: <span class="hljs-literal">false</span>,
+    <span class="hljs-attr">isEditor</span>: <span class="hljs-literal">true</span>
+  }
+};
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(user, <span class="hljs-literal">null</span>, <span class="hljs-number">2</span>));
+<span class="hljs-comment">/* indentation de 2 espaces :
+{
+  &quot;name&quot;: &quot;John&quot;,
+  &quot;age&quot;: 25,
+  &quot;roles&quot;: {
+    &quot;isAdmin&quot;: false,
+    &quot;isEditor&quot;: true
+  }
+}
+*/</span>
+
+<span class="hljs-comment">/* pour JSON.stringify(user, null, 4) le résultat serait plus indenté :
+{
+    &quot;name&quot;: &quot;John&quot;,
+    &quot;age&quot;: 25,
+    &quot;roles&quot;: {
+        &quot;isAdmin&quot;: false,
+        &quot;isEditor&quot;: true
+    }
+}
+*/</span></code></pre></div>
+<p>Le troisième argument peut également être une chaîne de caractères. Dans ce cas, la chaîne de caractères est utilisée pour l'indentation au lieu d'un certain nombre d'espaces.</p>
+<p>Le paramètre <code>space</code> est utilisé uniquement à des fins de journalisation et de sortie agréable.</p>
+<h2 id="tojson-personnalise">&quot;toJSON&quot; personnalisé</h2>
+<p>Comme <code>toString</code> pour la conversion de chaîne, un objet peut fournir une méthode <code>toJSON</code> pour une conversion en JSON. <code>JSON.stringify</code> appelle automatiquement si  il est disponible.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> room = {
+  <span class="hljs-attr">number</span>: <span class="hljs-number">23</span>
+};
+
+<span class="hljs-keyword">let</span> meetup = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Conference&quot;</span>,
+  <span class="hljs-attr">date</span>: <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(<span class="hljs-title class_">Date</span>.<span class="hljs-title function_">UTC</span>(<span class="hljs-number">2017</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>)),
+  room
+};
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(meetup) );
+<span class="hljs-comment">/*
+  {
+    &quot;title&quot;:&quot;Conference&quot;,
+</span><mark><span class="hljs-comment">    &quot;date&quot;:&quot;2017-01-01T00:00:00.000Z&quot;,  // (1)</span></mark><span class="hljs-comment">
+    &quot;room&quot;: {&quot;number&quot;:23}               // (2)
+  }
+*/</span></code></pre></div>
+<p>Ici on peut voir que <code>date</code> <code>(1)</code> est devenu une chaîne. C’est parce que toutes les dates ont une méthode <code>toJSON</code> intégrée qui retourne ce genre de chaîne.</p>
+<p>Ajoutons maintenant un <code>toJSON</code> personnalisé pour notre objet <code>room</code> <code>(2)</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> room = {
+  <span class="hljs-attr">number</span>: <span class="hljs-number">23</span>,
+<mark>  <span class="hljs-title function_">toJSON</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">number</span>;
+  }</mark>
+};
+
+<span class="hljs-keyword">let</span> meetup = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Conference&quot;</span>,
+  room
+};
+
+<mark><span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(room) ); <span class="hljs-comment">// 23</span></mark><span class="hljs-comment"></span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(meetup) );
+<span class="hljs-comment">/*
+  {
+    &quot;title&quot;:&quot;Conference&quot;,
+</span><mark><span class="hljs-comment">    &quot;room&quot;: 23</span></mark><span class="hljs-comment">
+  }
+*/</span></code></pre></div>
+<p>Comme on peut le voir, <code>toJSON</code> est utilisé à la fois pour l'appel direct <code>JSON.stringify(room)</code> et quand <code>room</code> est imbriqué dans un autre objet encodé.</p>
+<h2 id="json-parse">JSON.parse</h2>
+<p>Pour décoder une chaîne JSON, nous avons besoin d'une autre méthode nommée <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse" target="_blank" rel="noopener">JSON.parse</a>.</p>
+<p>La syntaxe :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> value = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(str, [reviver]);</code></pre></div>
+<p>str
+: La chaîne JSON à parse.</p>
+<p>reviver
+: Fonction optionnelle (clé, valeur) qui sera appelée pour chaque paire <code>(key, value)</code> et peut transformer la valeur.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// stringified array</span>
+<span class="hljs-keyword">let</span> numbers = <span class="hljs-string">&quot;[0, 1, 2, 3]&quot;</span>;
+
+numbers = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(numbers);
+
+<span class="hljs-title function_">alert</span>( numbers[<span class="hljs-number">1</span>] ); <span class="hljs-comment">// 1</span></code></pre></div>
+<p>Ou pour les objets imbriqués :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> userData = <span class="hljs-string">&#x27;{ &quot;name&quot;: &quot;John&quot;, &quot;age&quot;: 35, &quot;isAdmin&quot;: false, &quot;friends&quot;: [0,1,2,3] }&#x27;</span>;
+
+<span class="hljs-keyword">let</span> user = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(userData);
+
+<span class="hljs-title function_">alert</span>( user.<span class="hljs-property">friends</span>[<span class="hljs-number">1</span>] ); <span class="hljs-comment">// 1</span></code></pre></div>
+<p>Le JSON peut être aussi complexe que nécessaire, les objets et les tableaux peuvent inclure d'autres objets et tableaux. Mais ils doivent obéir au même format JSON.</p>
+<p>Voici des erreurs typiques dans JSON écrit à la main (nous devons parfois l'écrire à des fins de débogage) :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> json = <span class="hljs-string">`{
+  </span><mark><span class="hljs-string">name</span></mark><span class="hljs-string">: &quot;John&quot;,                     // Erreur: nom de propriété sans guillemets
+  &quot;surname&quot;: </span><mark><span class="hljs-string">&#x27;Smith&#x27;</span></mark><span class="hljs-string">,               // Erreur: guillemets simples en valeur (doit être double)
+  </span><mark><span class="hljs-string">&#x27;isAdmin&#x27;</span></mark><span class="hljs-string">: false                  // Erreur: guillemets simples dans la clé (doit être double)
+  &quot;birthday&quot;: </span><mark><span class="hljs-string">new Date(2000, 2, 3)</span></mark><span class="hljs-string">, // Erreur: aucun &quot;nouveau&quot; n&#x27;est autorisé, seules les valeurs nues
+  &quot;friends&quot;: [0,1,2,3]              // Ici tout va bien
+}`</span>;</code></pre></div>
+<p>En outre, JSON ne prend pas en charge les commentaires. L'ajout d'un commentaire à JSON le rend invalide.</p>
+<p>Il y a un autre format nommé <a href="https://json5.org/" target="_blank" rel="noopener">JSON5</a> qui autorise les clés non commentées, les commentaires, etc. Mais il s’agit d’une bibliothèque autonome, pas dans la spécification du langage.</p>
+<p>Le JSON standard est très strict, non pas parce que ses développeurs sont paresseux, mais pour permettre une implémentation facile, fiable et très rapide de l'algorithme de conversion.</p>
+<h2 id="utiliser-reviver">Utiliser Reviver</h2>
+<p>Imaginez, nous avons un objet stringified <code>meetup</code> sur le serveur.</p>
+<p>Cela ressemble à ça :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// title: (meetup title), date: (meetup date)</span>
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;{&quot;title&quot;:&quot;Conference&quot;,&quot;date&quot;:&quot;2017-11-30T12:00:00.000Z&quot;}&#x27;</span>;</code></pre></div>
+<p>... Et maintenant, nous devons le <em>deserialize</em>, pour le retourner en objet JavaScript.</p>
+<p>Faisons-le en appelant <code>JSON.parse</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;{&quot;title&quot;:&quot;Conference&quot;,&quot;date&quot;:&quot;2017-11-30T12:00:00.000Z&quot;}&#x27;</span>;
+
+<span class="hljs-keyword">let</span> meetup = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(str);
+
+<mark><span class="hljs-title function_">alert</span>( meetup.<span class="hljs-property">date</span>.<span class="hljs-title function_">getDate</span>() ); <span class="hljs-comment">// Error!</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Whoops ! Une erreur !</p>
+<p>La valeur de <code>meetup.date</code> est une chaîne et non un objet <code>Date</code>. Comment <code>JSON.parse</code> pourrait-il savoir qu'il devrait transformer cette chaîne en <code>Date</code> ?</p>
+<p>Passons à <code>JSON.parse</code> la fonction de réactivation en tant que second argument, qui renvoie toutes les valeurs &quot;en l'état&quot;, mais <code>date</code> deviendra une <code>Date</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;{&quot;title&quot;:&quot;Conference&quot;,&quot;date&quot;:&quot;2017-11-30T12:00:00.000Z&quot;}&#x27;</span>;
+
+<mark><span class="hljs-keyword">let</span> meetup = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(str, <span class="hljs-keyword">function</span>(<span class="hljs-params">key, value</span>) {
+  <span class="hljs-keyword">if</span> (key == <span class="hljs-string">&#x27;date&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(value);
+  <span class="hljs-keyword">return</span> value;
+});</mark>
+
+<span class="hljs-title function_">alert</span>( meetup.<span class="hljs-property">date</span>.<span class="hljs-title function_">getDate</span>() ); <span class="hljs-comment">// ça fonctionne maintenant !</span></code></pre></div>
+<p>À propos, cela fonctionne aussi pour les objets imbriqués :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> schedule = <span class="hljs-string">`{
+  &quot;meetups&quot;: [
+    {&quot;title&quot;:&quot;Conference&quot;,&quot;date&quot;:&quot;2017-11-30T12:00:00.000Z&quot;},
+    {&quot;title&quot;:&quot;Birthday&quot;,&quot;date&quot;:&quot;2017-04-18T12:00:00.000Z&quot;}
+  ]
+}`</span>;
+
+schedule = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(schedule, <span class="hljs-keyword">function</span>(<span class="hljs-params">key, value</span>) {
+  <span class="hljs-keyword">if</span> (key == <span class="hljs-string">&#x27;date&#x27;</span>) <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>(value);
+  <span class="hljs-keyword">return</span> value;
+});
+
+<mark><span class="hljs-title function_">alert</span>( schedule.<span class="hljs-property">meetups</span>[<span class="hljs-number">1</span>].<span class="hljs-property">date</span>.<span class="hljs-title function_">getDate</span>() ); <span class="hljs-comment">// ça fonctionne !</span></mark><span class="hljs-comment"></span></code></pre></div>
+<h2 id="resume">Résumé</h2>
+<ul>
+<li>JSON est un format de données qui possède son propre standard indépendant et ses propres bibliothèques pour la plupart des langages de programmation.</li>
+<li>JSON prend en charge les objets simples, les tableaux, les chaînes, les nombres, les booléens et <code>null</code>.</li>
+<li>JavaScript fournit des méthodes <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify" target="_blank" rel="noopener">JSON.stringify</a> pour sérialiser en JSON et <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse" target="_blank" rel="noopener">JSON.parse</a> pour lire depuis JSON.</li>
+<li>Les deux méthodes prennent en charge les fonctions du transformateur pour une lecture/écriture intelligente.</li>
+<li>Si un objet a <code>toJSON</code>, alors il est appelé par <code>JSON.stringify</code>.</li>
+</ul>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-serialize-object"><div class="task-h"><h3><a href="#task-serialize-object">Transforme l'objet en JSON et revenez en arrière</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Transformez <code>l’utilisateur</code> en JSON puis relisez-le dans une autre variable.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John Smith&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">35</span>
+};</code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John Smith&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">35</span>
+};
+
+<mark><span class="hljs-keyword">let</span> user2 = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(user));</mark></code></pre></div>
+</details></div><div class="task" id="task-serialize-event-circular"><div class="task-h"><h3><a href="#task-serialize-event-circular">Exclure les backreferences</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Dans les cas simples de références circulaires, nous pouvons exclure une propriété incriminée de la sérialisation par son nom.</p>
+<p>Mais parfois, nous ne pouvons pas simplement utiliser le nom, car il peut être utilisé à la fois dans les références circulaires et dans les propriétés normales. Ainsi, nous pouvons vérifier la propriété par sa valeur.</p>
+<p>Écrivez la fonction de <code>remplacement</code> pour tout stringify, mais supprimez les propriétés qui font référence à <code>meetup</code>:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> room = {
+  <span class="hljs-attr">number</span>: <span class="hljs-number">23</span>
+};
+
+<span class="hljs-keyword">let</span> meetup = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Conference&quot;</span>,
+  <span class="hljs-attr">occupiedBy</span>: [{<span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>}, {<span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Alice&quot;</span>}],
+  <span class="hljs-attr">place</span>: room
+};
+
+<mark><span class="hljs-comment">// circular references</span>
+room.<span class="hljs-property">occupiedBy</span> = meetup;
+meetup.<span class="hljs-property">self</span> = meetup;</mark>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(meetup, <span class="hljs-keyword">function</span> <span class="hljs-title function_">replacer</span>(<span class="hljs-params">key, value</span>) {
+  <span class="hljs-comment">/* your code */</span>
+}));
+
+<span class="hljs-comment">/* result should be:
+{
+  &quot;title&quot;:&quot;Conference&quot;,
+  &quot;occupiedBy&quot;:[{&quot;name&quot;:&quot;John&quot;},{&quot;name&quot;:&quot;Alice&quot;}],
+  &quot;place&quot;:{&quot;number&quot;:23}
+}
+*/</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> room = {
+  <span class="hljs-attr">number</span>: <span class="hljs-number">23</span>
+};
+
+<span class="hljs-keyword">let</span> meetup = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Conference&quot;</span>,
+  <span class="hljs-attr">occupiedBy</span>: [{<span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>}, {<span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Alice&quot;</span>}],
+  <span class="hljs-attr">place</span>: room
+};
+
+room.<span class="hljs-property">occupiedBy</span> = meetup;
+meetup.<span class="hljs-property">self</span> = meetup;
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(meetup, <span class="hljs-keyword">function</span> <span class="hljs-title function_">replacer</span>(<span class="hljs-params">key, value</span>) {
+  <span class="hljs-keyword">return</span> (key != <span class="hljs-string">&quot;&quot;</span> &amp;&amp; value == meetup) ? <span class="hljs-literal">undefined</span> : value;
+}));
+
+<span class="hljs-comment">/* 
+{
+  &quot;title&quot;:&quot;Conference&quot;,
+  &quot;occupiedBy&quot;:[{&quot;name&quot;:&quot;John&quot;},{&quot;name&quot;:&quot;Alice&quot;}],
+  &quot;place&quot;:{&quot;number&quot;:23}
+}
+*/</span></code></pre></div>
+<p>Ici, nous devons également tester la <code>key==&quot;&quot;</code> pour exclure le premier appel où il est normal que la <code>valeur</code> soit <code>meetup</code>.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="date.html" rel="prev"><small>← Précédent</small><span>Date et Temps</span></a><a class="next" href="advanced-functions.html" rel="next"><small>Suivant →</small><span>Travail avancé avec les fonctions</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/json" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

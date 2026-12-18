@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propriétés et méthodes privées et protégées — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details open><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html" class="current"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a><ul class="toc"><li><a href="#un-exemple-concret">Un exemple concret</a></li><li><a href="#interface-interne-et-externe">Interface interne et externe</a></li><li><a href="#protection-de-wateramount">Protection de &quot;waterAmount&quot;</a></li><li><a href="#power-en-lecture-seule">&quot;power&quot; en lecture seule</a></li><li><a href="#waterlimit-privee">&quot;#waterLimit&quot; privée</a></li><li><a href="#resume">Résumé</a></li></ul></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="classes.html">Classes</a></nav>
+<h1>Propriétés et méthodes privées et protégées</h1>
+<p>L'un des principes les plus importants de la programmation orientée objet - délimiter l'interface interne de l'interface externe.</p>
+<p>C’est une pratique «incontournable» dans le développement de quelque chose de plus complexe que l’application «hello world».</p>
+<p>Pour comprendre cela, écartons nous du développement et tournons nos yeux dans le monde réel.</p>
+<p>Habituellement, les appareils que nous utilisons sont assez complexes. Mais délimiter l'interface interne de l'interface externe permet de les utiliser sans problèmes.</p>
+<h2 id="un-exemple-concret">Un exemple concret</h2>
+<p>Par exemple, une machine à café. Simple de l'extérieur : un bouton, un écran, quelques trous... Et le résultat : du bon café ! :)</p>
+<p><img src="a/private-protected-properties-methods/coffee.jpg" alt=""></p>
+<p>Mais à l'intérieur... (une image du manuel de réparation)</p>
+<p><img src="a/private-protected-properties-methods/coffee-inside.jpg" alt=""></p>
+<p>Beaucoup de détails. Mais on peut l'utiliser sans rien savoir.</p>
+<p>Les machines à café sont assez fiables, n'est-ce pas ? Nous pouvons en utiliser une pendant des années, et seulement en cas de problème, la faire réparer.</p>
+<p>Le secret de la fiabilité et de la simplicité d'une machine à café - tous les détails sont bien réglés et cachés à l'intérieur.</p>
+<p>Si nous retirons le capot de protection de la machine à café, son utilisation sera beaucoup plus complexe (où appuyer ?) et dangereuse (elle peut électrocuter).</p>
+<p>Comme nous le verrons, les objets de programmation ressemblent à des machines à café.</p>
+<p>Mais pour masquer les détails intérieurs, nous n'utiliserons pas une couverture de protection, mais une syntaxe spéciale du langage et des conventions.</p>
+<h2 id="interface-interne-et-externe">Interface interne et externe</h2>
+<p>En programmation orientée objet, les propriétés et les méthodes sont divisées en deux groupes :</p>
+<ul>
+<li><em>Interface interne</em> - méthodes et propriétés, accessibles à partir d'autres méthodes de la classe, mais pas de l'extérieur.</li>
+<li><em>Interface externe</em> - méthodes et propriétés, accessibles aussi de l'extérieur de la classe.</li>
+</ul>
+<p>Si nous continuons l'analogie avec la machine à café - ce qui est caché à l'intérieur : un tube de chaudière, un élément chauffant, etc. -, c'est son interface interne.</p>
+<p>Une interface interne est utilisée pour que l’objet fonctionne, ses détails s’utilisent les uns les autres. Par exemple, un tube de chaudière est attaché à l'élément chauffant.</p>
+<p>Mais de l'extérieur, une machine à café est fermée par le capot de protection, de sorte que personne ne puisse y accéder. Les détails sont cachés et inaccessibles. Nous pouvons utiliser ses fonctionnalités via l'interface externe.</p>
+<p>Il suffit donc de connaître son interface externe pour utiliser un objet. Nous ne savons peut-être pas comment cela fonctionne à l'intérieur, et c'est très bien.</p>
+<p>C'était une introduction générale.</p>
+<p>En JavaScript, il existe deux types de champs d’objet (propriétés et méthodes) :</p>
+<ul>
+<li>Publique : accessible de n'importe où. Ils comprennent l'interface externe. Jusqu'à présent, nous utilisions uniquement des propriétés et méthodes publiques.</li>
+<li>Privée : accessible uniquement de l'intérieur de la classe. Ce sont pour l'interface interne.</li>
+</ul>
+<p>Dans de nombreux autres langages, il existe également des champs &quot;protégés&quot; : accessibles uniquement de l'intérieur de la classe et de ceux qui en héritent (comme privé, mais avec accès des classes héritées). Ils sont également utiles pour l'interface interne. En un sens, elles sont plus répandues que les méthodes privées, car nous souhaitons généralement que les classes héritées puissent y accéder.</p>
+<p>Les champs protégés ne sont pas implémentés en JavaScript au niveau du langage, mais dans la pratique, ils sont très pratiques, ils sont donc imités.</p>
+<p>Nous allons maintenant créer une machine à café en JavaScript avec tous ces types de propriétés. Une machine à café a beaucoup de détails, nous ne les modéliserons pas pour rester simples (bien que nous puissions).</p>
+<h2 id="protection-de-wateramount">Protection de &quot;waterAmount&quot;</h2>
+<p>Faisons d'abord une classe de machine à café simple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">CoffeeMachine</span> {
+  waterAmount = <span class="hljs-number">0</span>; <span class="hljs-comment">// la quantité d&#x27;eau à l&#x27;intérieur</span>
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">power</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">power</span> = power;
+    <span class="hljs-title function_">alert</span>( <span class="hljs-string">`Created a coffee-machine, power: <span class="hljs-subst">${power}</span>`</span> );
+  }
+
+}
+
+<span class="hljs-comment">// créer la machine à café</span>
+<span class="hljs-keyword">let</span> coffeeMachine = <span class="hljs-keyword">new</span> <span class="hljs-title class_">CoffeeMachine</span>(<span class="hljs-number">100</span>);
+
+<span class="hljs-comment">// ajoutez de l&#x27;eau</span>
+coffeeMachine.<span class="hljs-property">waterAmount</span> = <span class="hljs-number">200</span>;</code></pre></div>
+<p>À l'heure actuelle, les propriétés <code>waterAmount</code> et <code>power</code> sont publiques. Nous pouvons facilement les accéder/muter de l’extérieur à n’importe quelle valeur.</p>
+<p>Changeons la propriété <code>waterAmount</code> en protégée pour avoir plus de contrôle sur celle-ci. Par exemple, nous ne voulons pas que quiconque la règle en dessous de zéro.</p>
+<p><strong>Les propriétés protégées sont généralement précédées d'un trait de soulignement <code>_</code>.</strong></p>
+<p>Cela n'est pas appliqué au niveau du langage, mais il existe une convention bien connue entre les programmeurs selon laquelle ces propriétés et méthodes ne doivent pas être accessibles de l'extérieur.</p>
+<p>Donc notre propriété s'appellera <code>_waterAmount</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">CoffeeMachine</span> {
+  _waterAmount = <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">set</span> <span class="hljs-title function_">waterAmount</span>(<span class="hljs-params">value</span>) {
+    <span class="hljs-keyword">if</span> (value &lt; <span class="hljs-number">0</span>) {
+      value = <span class="hljs-number">0</span>;
+    }
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">_waterAmount</span> = value;
+  }
+
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">waterAmount</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">_waterAmount</span>;
+  }
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">power</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">_power</span> = power;
+  }
+
+}
+
+<span class="hljs-comment">// créer la machine à café</span>
+<span class="hljs-keyword">let</span> coffeeMachine = <span class="hljs-keyword">new</span> <span class="hljs-title class_">CoffeeMachine</span>(<span class="hljs-number">100</span>);
+
+<span class="hljs-comment">// ajoutez de l&#x27;eau</span>
+coffeeMachine.<span class="hljs-property">waterAmount</span> = -<span class="hljs-number">10</span>; <span class="hljs-comment">// _waterAmount va devenir 0, pas -10</span></code></pre></div>
+<p>Maintenant, l'accès est sous contrôle, donc le réglage de l'eau en dessous de zéro échoue.</p>
+<h2 id="power-en-lecture-seule">&quot;power&quot; en lecture seule</h2>
+<p>Pour la propriété <code>power</code>, rendons-la en lecture seule. Il arrive parfois qu'une propriété doive être définie au moment de la création, puis ne jamais être modifiée.</p>
+<p>C'est exactement le cas pour une machine à café : la puissance ne change jamais.</p>
+<p>Pour ce faire, il suffit de définir l'accesseur, mais pas le mutateur :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">CoffeeMachine</span> {
+  <span class="hljs-comment">// ...</span>
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">power</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">_power</span> = power;
+  }
+
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">power</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">_power</span>;
+  }
+
+}
+
+<span class="hljs-comment">// créer la machine à café</span>
+<span class="hljs-keyword">let</span> coffeeMachine = <span class="hljs-keyword">new</span> <span class="hljs-title class_">CoffeeMachine</span>(<span class="hljs-number">100</span>);
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-string">`Power is: <span class="hljs-subst">${coffeeMachine.power}</span>W`</span>); <span class="hljs-comment">// Power is: 100W</span>
+
+coffeeMachine.<span class="hljs-property">power</span> = <span class="hljs-number">25</span>; <span class="hljs-comment">// Error (no setter)</span></code></pre></div>
+<div class="note smart"><div class="note-h">Fonctions Accesseur/Mutateur</div><p>Ici, nous avons utilisé la syntaxe accesseur/mutateur.</p>
+<p>Mais la plupart du temps, les fonctions <code>get...</code> / <code>set...</code> sont préférées, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">CoffeeMachine</span> {
+  _waterAmount = <span class="hljs-number">0</span>;
+
+  <mark><span class="hljs-title function_">setWaterAmount</span>(value)</mark> {
+    <span class="hljs-keyword">if</span> (value &lt; <span class="hljs-number">0</span>) value = <span class="hljs-number">0</span>;
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">_waterAmount</span> = value;
+  }
+
+  <mark><span class="hljs-title function_">getWaterAmount</span>()</mark> {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">_waterAmount</span>;
+  }
+}
+
+<span class="hljs-keyword">new</span> <span class="hljs-title class_">CoffeeMachine</span>().<span class="hljs-title function_">setWaterAmount</span>(<span class="hljs-number">100</span>);</code></pre></div>
+<p>Cela semble un peu plus long, mais les fonctions sont plus flexibles. Elles peuvent accepter plusieurs arguments (même si nous n'en avons pas besoin maintenant).</p>
+<p>D'un autre côté, la syntaxe accesseur/mutateur est plus courte, donc il n'y a pas de règle stricte, c'est à vous de décider.</p>
+</div>
+<div class="note smart"><div class="note-h">Les champs protégés sont hérités</div><p>Si nous héritons de <code>classe MegaMachine extends CoffeeMachine</code>, rien ne nous empêche d'accéder à <code>this._waterAmount</code> ou <code>this._power</code> à partir des méthodes de la nouvelle classe.</p>
+<p>Les champs protégés sont donc naturellement héritables. Contrairement aux champs privés que nous verrons ci-dessous.</p>
+</div>
+<h2 id="waterlimit-privee">&quot;#waterLimit&quot; privée</h2>
+<div class="note recent"><div class="note-h">Ajout récent</div><p>Cette fonctionnalité a été ajoutée récemment au langage. Les anciens navigateurs peuvent nécessiter des <a href="polyfills.html">polyfills</a>.</p></div>
+<p>Il existe une proposition JavaScript finie, presque dans la norme, qui fournit une prise en charge au niveau du langage pour les propriétés et méthodes privées.</p>
+<p>Les propriétés privées devraient commencer par <code>#</code>. Elles ne sont accessibles que de l'intérieur de la classe.</p>
+<p>Par exemple, voici une propriété privée <code>#waterLimit</code> et la méthode privée de vérification du niveau de l'eau <code>#fixWaterAmount</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">CoffeeMachine</span> {
+<mark>  #waterLimit = <span class="hljs-number">200</span>;</mark>
+
+<mark>  #<span class="hljs-title function_">fixWaterAmount</span>(<span class="hljs-params">value</span>) {
+    <span class="hljs-keyword">if</span> (value &lt; <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">if</span> (value &gt; <span class="hljs-variable language_">this</span>.#waterLimit) <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#waterLimit;
+  }</mark>
+
+  <span class="hljs-title function_">setWaterAmount</span>(<span class="hljs-params">value</span>) {
+    <span class="hljs-variable language_">this</span>.#waterLimit = <span class="hljs-variable language_">this</span>.#<span class="hljs-title function_">fixWaterAmount</span>(value);
+  }
+
+}
+
+<span class="hljs-keyword">let</span> coffeeMachine = <span class="hljs-keyword">new</span> <span class="hljs-title class_">CoffeeMachine</span>();
+
+<mark><span class="hljs-comment">// ne peut pas accéder aux propriétés privées de l&#x27;extérieur de la classe</span>
+coffeeMachine.#<span class="hljs-title function_">fixWaterAmount</span>(<span class="hljs-number">123</span>); <span class="hljs-comment">// Error</span>
+coffeeMachine.#waterLimit = <span class="hljs-number">1000</span>; <span class="hljs-comment">// Error</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Au niveau du langage, <code>#</code> est un signe spécial spécifiant que le champ est privé. Nous ne pouvons pas y accéder de l'extérieur ou des classes héritées.</p>
+<p>Les champs privés n'entrent pas en conflit avec les champs publics. Nous pouvons avoir les champs privés <code>#waterAmount</code> et publics <code>waterAmount</code> en même temps.
+Pour l'exemple, faisons de <code>waterAmount</code> un accesseur pour <code>#waterAmount</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">CoffeeMachine</span> {
+
+  #waterAmount = <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">waterAmount</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#waterAmount;
+  }
+
+  <span class="hljs-keyword">set</span> <span class="hljs-title function_">waterAmount</span>(<span class="hljs-params">value</span>) {
+    <span class="hljs-keyword">if</span> (value &lt; <span class="hljs-number">0</span>) value = <span class="hljs-number">0</span>;
+    <span class="hljs-variable language_">this</span>.#waterAmount = value;
+  }
+}
+
+<span class="hljs-keyword">let</span> machine = <span class="hljs-keyword">new</span> <span class="hljs-title class_">CoffeeMachine</span>();
+
+machine.<span class="hljs-property">waterAmount</span> = <span class="hljs-number">100</span>;
+<span class="hljs-title function_">alert</span>(machine.#waterAmount); <span class="hljs-comment">// Error</span></code></pre></div>
+<p>Contrairement aux champs protégés, les champs privés sont imposés par le langage lui-même. C'est une bonne chose.</p>
+<p>Mais si nous héritons de <code>CoffeeMachine</code>, nous n’aurons aucun accès direct à <code>#waterAmount</code>. Nous aurons besoin de compter sur l'accesseur/mutateur <code>waterAmount</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">MegaCoffeeMachine</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_ inherited__">CoffeeMachine</span> {
+  <span class="hljs-title function_">method</span>(<span class="hljs-params"></span>) {
+<mark>    <span class="hljs-title function_">alert</span>( <span class="hljs-variable language_">this</span>.#waterAmount ); <span class="hljs-comment">// Error: can only access from CoffeeMachine</span></mark><span class="hljs-comment"></span>
+  }
+}</code></pre></div>
+<p>Dans de nombreux scénarios, une telle limitation est trop sévère. Si nous étendons une <code>CoffeeMachine</code>, nous pouvons avoir une raison légitime d’accéder à ses composants internes. C'est pourquoi les champs protégés sont utilisés plus souvent, même s'ils ne sont pas pris en charge par la syntaxe du langage.</p>
+<div class="note warn"><div class="note-h">Les champs privés ne sont pas disponibles par this[nom]</div><p>Les champs privés sont spéciaux.</p>
+<p>Comme nous le savons, nous pouvons généralement accéder aux champs en utilisant <code>this[name]</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">User</span> {
+  ...
+  <span class="hljs-title function_">sayHi</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">let</span> fieldName = <span class="hljs-string">&quot;name&quot;</span>;
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${</span></span><mark><span class="hljs-string"><span class="hljs-subst"><span class="hljs-variable language_">this</span>[fieldName]</span></span></mark><span class="hljs-string"><span class="hljs-subst">}</span>`</span>);
+  }
+}</code></pre></div>
+<p>C'est impossible avec les champs privés : <code>this['#name']</code> ne fonctionne pas. C'est une limitation de syntaxe pour assurer la confidentialité.</p>
+</div>
+<h2 id="resume">Résumé</h2>
+<p>En termes de POO, la délimitation de l'interface interne de l'interface externe est appelée <a href="a/private-protected-properties-methods/%22https://fr.wikipedia.org/wiki/Encapsulation_(programmation)%22">encapsulation</a>.</p>
+<p>Cela offre les avantages suivants :</p>
+<p>Protection des utilisateurs pour qu'ils ne se tirent pas une balle dans le pied
+: Imaginez, il y a une équipe de développeurs utilisant une machine à café. Elle a été fabriquée par la société &quot;Best CoffeeMachine&quot; et fonctionne parfaitement, mais une coque de protection a été retirée. Donc, l'interface interne est exposée.</p>
+<pre><code>Tous les développeurs sont civilisés - ils utilisent la machine à café comme prévu. Mais l'un d'entre eux, John, a décidé qu'il était le plus intelligent et a apporté quelques modifications aux éléments internes de la machine à café. La machine à café a donc échoué deux jours plus tard.
+
+Ce n’est sûrement pas la faute de John, mais bien de la personne qui a enlevé le capot de protection et laissé John manipuler.
+
+La même chose en programmation. Si un utilisateur d'une classe va changer des choses qui ne sont pas destinées à être modifiées de l'extérieur, les conséquences sont imprévisibles.
+</code></pre>
+<p>Maintenable
+: La programmation est plus complexe qu’une machine à café réelle, car nous ne l’achetons pas une seule fois. Le code est en constante évolution et amélioration.</p>
+<pre><code>**Si nous délimitons strictement l'interface interne, le développeur de la classe peut modifier librement ses propriétés et méthodes internes, même sans en informer les utilisateurs.**
+
+Si vous êtes développeur d'une telle classe, il est bon de savoir que les méthodes privées peuvent être renommées en toute sécurité, que leurs paramètres peuvent être modifiés, voire supprimés, car aucun code externe ne dépend d'eux.
+
+Pour les utilisateurs, lorsqu'une nouvelle version est disponible, il peut s'agir d'une refonte totale en interne, mais reste simple à mettre à niveau si l'interface externe est la même.
+</code></pre>
+<p>Cacher la complexité
+: Les gens adorent utiliser des choses simples. Au moins de l'extérieur. Ce qui est à l'intérieur est une chose différente.</p>
+<pre><code>Les programmeurs ne sont pas une exception.
+
+**C'est toujours pratique lorsque les détails de l'implémentation sont cachés et qu'une interface externe simple et bien documentée est disponible.**
+</code></pre>
+<p>Pour masquer l'interface interne, nous utilisons des propriétés protégées ou privées :</p>
+<ul>
+<li>Les champs protégés commencent par <code>_</code>. C'est une convention bien connue, non appliquée au niveau du langage. Les programmeurs doivent uniquement accéder à un champ commençant par <code>_</code> depuis sa classe et les classes qui en héritent.</li>
+<li>Les champs privés commencent par <code>#</code>. JavaScript garantit que nous ne pouvons accéder à ceux la que de l'intérieur de la classe.</li>
+</ul>
+<p>Pour le moment, les champs privés ne sont pas bien supportés par les navigateurs, mais peuvent être polyfilled.</p>
+
+</article>
+<nav class="pager"><a class="prev" href="static-properties-methods.html" rel="prev"><small>← Précédent</small><span>Propriétés et méthodes statiques</span></a><a class="next" href="extend-natives.html" rel="next"><small>Suivant →</small><span>Extension des classes intégrées</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/private-protected-properties-methods" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

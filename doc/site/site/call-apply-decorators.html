@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Décorateurs et transferts, call/apply — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details open><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html" class="current"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a><ul class="toc"><li><a href="#cache-transparent">Cache transparent</a></li><li><a href="#utilisation-de-func-call-pour-le-contexte">Utilisation de &quot;func.call&quot; pour le contexte</a></li><li><a href="#passer-plusieurs-arguments">Passer plusieurs arguments</a></li><li><a href="#func-apply">func.apply</a></li><li><a href="#emprunter-une-methode">Emprunter une méthode <a id="method-borrowing"></a></a></li><li><a href="#decorateurs-et-proprietes-fonctionnelles">Décorateurs et propriétés fonctionnelles</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="advanced-functions.html">Travail avancé avec les fonctions</a></nav>
+<h1>Décorateurs et transferts, call/apply</h1>
+<p>JavaScript offre une flexibilité exceptionnelle dans le traitement des fonctions. Elles peuvent être échangées, utilisés comme objets, et maintenant nous allons voir comment <em>transférer</em> les appels entre eux et <em>les décorer</em>.</p>
+<h2 id="cache-transparent">Cache transparent</h2>
+<p>Disons que nous avons une fonction <code>slow(x)</code> qui nécessite beaucoup de ressources processeur, mais ses résultats sont stables. En d'autres termes, pour le même <code>x</code>, le résultat est toujours le même.</p>
+<p>Si la fonction est appelée souvent, nous voudrons peut-être mettre en mémoire cache (mémoriser) les résultats pour éviter de passer plus de temps sur les re-calculs.</p>
+<p>Mais au lieu d’ajouter cette fonctionnalité à <code>slow()</code>, nous allons créer une fonction wrapper qui ajoute la mise en cache. Comme nous le verrons, cela présente de nombreux avantages.</p>
+<p>Voici le code, et les explications suivent :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">slow</span>(<span class="hljs-params">x</span>) {
+  <span class="hljs-comment">// il peut y avoir un travail gourmand en ressources processeur ici</span>
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Called with <span class="hljs-subst">${x}</span>`</span>);
+  <span class="hljs-keyword">return</span> x;
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">cachingDecorator</span>(<span class="hljs-params">func</span>) {
+  <span class="hljs-keyword">let</span> cache = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params">x</span>) {
+    <span class="hljs-keyword">if</span> (cache.<span class="hljs-title function_">has</span>(x)) {    <span class="hljs-comment">// s&#x27;il y a une telle clé dans le cache</span>
+      <span class="hljs-keyword">return</span> cache.<span class="hljs-title function_">get</span>(x); <span class="hljs-comment">// lire le résultat</span>
+    }
+
+    <span class="hljs-keyword">let</span> result = <span class="hljs-title function_">func</span>(x);  <span class="hljs-comment">// sinon appeler func</span>
+
+    cache.<span class="hljs-title function_">set</span>(x, result);  <span class="hljs-comment">// et mettre le résultat en cache</span>
+    <span class="hljs-keyword">return</span> result;
+  };
+}
+
+slow = <span class="hljs-title function_">cachingDecorator</span>(slow);
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">slow</span>(<span class="hljs-number">1</span>) ); <span class="hljs-comment">// slow(1) est mis en cache et le résultat est renvoyé</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;Again: &quot;</span> + <span class="hljs-title function_">slow</span>(<span class="hljs-number">1</span>) ); <span class="hljs-comment">// le résultat slow(1) est retourné à partir du cache</span>
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">slow</span>(<span class="hljs-number">2</span>) ); <span class="hljs-comment">// slow(2) est mis en cache et le résultat est renvoyé</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;Again: &quot;</span> + <span class="hljs-title function_">slow</span>(<span class="hljs-number">2</span>) ); <span class="hljs-comment">// le résultat slow(2) est retourné à partir du cache</span></code></pre></div>
+<p>Dans le code ci-dessus, <code>cachingDecorator</code> est un <em>décorateur</em> : une fonction spéciale qui prend une autre fonction et modifie son comportement.</p>
+<p>L'idée est que nous pouvons appeler <code>cachingDecorator</code> pour n'importe quelle fonction, ce qui renverra le wrapper de mise en cache. C'est formidable, car nous pouvons avoir de nombreuses fonctions qui pourraient utiliser une telle fonctionnalité, et tout ce que nous avons à faire est de leur appliquer <code>cachingDecorator</code>.</p>
+<p>En séparant la mise en cache du code de la fonction principale, nous simplifions également le code principal.</p>
+<p>Le résultat de <code>cachingDecorator(func)</code> est un &quot;wrapper&quot; : <code>function(x)</code> qui &quot;encapsule&quot; l'appel de <code>func(x)</code> dans la logique de mise en cache :</p>
+<p><img src="a/call-apply-decorators/decorator-makecaching-wrapper.svg" alt=""></p>
+<p>Depuis un code extérieur, la fonction encapsulée <code>slow</code> fait toujours la même chose. Un comportement de mise en cache vient d’être ajouté à son comportement.</p>
+<p>Pour résumer, il y a plusieurs avantages à utiliser un <code>cachingDecorator</code> distinct au lieu de modifier le code de <code>slow</code> lui-même :</p>
+<ul>
+<li>Le <code>cachingDecorator</code> est réutilisable. Nous pouvons l'appliquer à une autre fonction.</li>
+<li>La logique de mise en cache est séparée, elle n’a pas augmenté la complexité de <code>slow</code> lui-même (s’il en existait).</li>
+<li>Nous pouvons combiner plusieurs décorateurs si nécessaire (d'autres décorateurs suivront).</li>
+</ul>
+<h2 id="utilisation-de-func-call-pour-le-contexte">Utilisation de &quot;func.call&quot; pour le contexte</h2>
+<p>Le décorateur de mise en cache mentionné ci-dessus n'est pas adapté pour travailler avec des méthodes d'objet.</p>
+<p>Par exemple, dans le code ci-dessous <code>worker.slow()</code> cesse de fonctionner après la décoration :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// on ajoutera une fonctionalité de cache à worker.slow</span>
+<span class="hljs-keyword">let</span> worker = {
+  <span class="hljs-title function_">someMethod</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+  },
+
+  <span class="hljs-title function_">slow</span>(<span class="hljs-params">x</span>) {
+    <span class="hljs-comment">// tâche lourde et effrayante pour le CPU ici</span>
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Called with &quot;</span> + x);
+    <span class="hljs-keyword">return</span> x * <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">someMethod</span>(); <span class="hljs-comment">// (*)</span>
+  }
+};
+
+<span class="hljs-comment">// même code que précédemment</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">cachingDecorator</span>(<span class="hljs-params">func</span>) {
+  <span class="hljs-keyword">let</span> cache = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params">x</span>) {
+    <span class="hljs-keyword">if</span> (cache.<span class="hljs-title function_">has</span>(x)) {
+      <span class="hljs-keyword">return</span> cache.<span class="hljs-title function_">get</span>(x);
+    }
+<mark>    <span class="hljs-keyword">let</span> result = <span class="hljs-title function_">func</span>(x); <span class="hljs-comment">// (**)</span></mark><span class="hljs-comment"></span>
+    cache.<span class="hljs-title function_">set</span>(x, result);
+    <span class="hljs-keyword">return</span> result;
+  };
+}
+
+<span class="hljs-title function_">alert</span>( worker.<span class="hljs-title function_">slow</span>(<span class="hljs-number">1</span>) ); <span class="hljs-comment">// la méthode originale fonctionne</span>
+
+worker.<span class="hljs-property">slow</span> = <span class="hljs-title function_">cachingDecorator</span>(worker.<span class="hljs-property">slow</span>); <span class="hljs-comment">// ajoute la mise en cache</span>
+
+<mark><span class="hljs-title function_">alert</span>( worker.<span class="hljs-title function_">slow</span>(<span class="hljs-number">2</span>) ); <span class="hljs-comment">// Whoops! Error: Cannot read property &#x27;someMethod&#x27; of undefined</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>L'erreur se produit dans la ligne <code>(*)</code> qui tente d'accéder à <code>this.someMethod</code> et échoue. Pouvez-vous voir pourquoi ?</p>
+<p>La raison en est que le wrapper appelle la fonction d'origine sous la forme <code>func(x)</code> dans la ligne <code>(**)</code>. Et, lorsqu'elle est appelée comme ça, la fonction obtient <code>this = undefined</code>.</p>
+<p>Nous observerions un symptôme similaire si nous essayions d'executer :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> func = worker.<span class="hljs-property">slow</span>;
+<span class="hljs-title function_">func</span>(<span class="hljs-number">2</span>);</code></pre></div>
+<p>Ainsi, le wrapper passe l'appel à la méthode d'origine, mais sans le contexte <code>this</code>. D'où l'erreur.</p>
+<p>Réparons-le.</p>
+<p>Il existe une méthode de fonction intégrée spéciale <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Function/call" target="_blank" rel="noopener">func.call(context, ...args)</a> qui permet d'appeler explicitement une fonction en définissant <code>this</code>.</p>
+<p>La syntaxe est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">func.<span class="hljs-title function_">call</span>(context, arg1, arg2, ...)</code></pre></div>
+<p>Il exécute <code>func</code> en fournissant <code>this</code> comme le premier argument et les suivants en tant qu'arguments.</p>
+<p>Pour le dire simplement, ces deux appels font presque la même chose :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">func</span>(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>);
+func.<span class="hljs-title function_">call</span>(obj, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>)</code></pre></div>
+<p>Ils appellent tous les deux <code>func</code> avec les arguments <code>1</code>, <code>2</code> et <code>3</code>. La seule différence est que <code>func.call</code> définit également <code>this</code> sur <code>obj</code>.</p>
+<p>Par exemple, dans le code ci-dessous, nous appelons <code>sayHi</code> dans le contexte de différents objets : <code>sayHi.call(user)</code> exécute <code>sayHi</code> fournissant <code>this = user</code>, et la ligne suivante définit <code>this = admin</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span>);
+}
+
+<span class="hljs-keyword">let</span> user = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span> };
+<span class="hljs-keyword">let</span> admin = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Admin&quot;</span> };
+
+<span class="hljs-comment">// utilisons call pour passer différents objets en tant que &quot;this&quot;</span>
+sayHi.<span class="hljs-title function_">call</span>( user ); <span class="hljs-comment">// John</span>
+sayHi.<span class="hljs-title function_">call</span>( admin ); <span class="hljs-comment">// Admin</span></code></pre></div>
+<p>Et ici, nous utilisons <code>call</code> pour appeler <code>say</code> avec le contexte et la phrase donnés :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">say</span>(<span class="hljs-params">phrase</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> + <span class="hljs-string">&#x27;: &#x27;</span> + phrase);
+}
+
+<span class="hljs-keyword">let</span> user = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span> };
+
+<span class="hljs-comment">// user devient this, et &quot;Hello&quot; devient le premier argument</span>
+say.<span class="hljs-title function_">call</span>( user, <span class="hljs-string">&quot;Hello&quot;</span> ); <span class="hljs-comment">// John: Hello</span></code></pre></div>
+<p>Dans notre cas, nous pouvons utiliser <code>call</code> dans le wrapper pour passer le contexte à la fonction d'origine :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> worker = {
+  <span class="hljs-title function_">someMethod</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+  },
+
+  <span class="hljs-title function_">slow</span>(<span class="hljs-params">x</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Called with &quot;</span> + x);
+    <span class="hljs-keyword">return</span> x * <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">someMethod</span>(); <span class="hljs-comment">// (*)</span>
+  }
+};
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">cachingDecorator</span>(<span class="hljs-params">func</span>) {
+  <span class="hljs-keyword">let</span> cache = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params">x</span>) {
+    <span class="hljs-keyword">if</span> (cache.<span class="hljs-title function_">has</span>(x)) {
+      <span class="hljs-keyword">return</span> cache.<span class="hljs-title function_">get</span>(x);
+    }
+<mark>    <span class="hljs-keyword">let</span> result = func.<span class="hljs-title function_">call</span>(<span class="hljs-variable language_">this</span>, x); <span class="hljs-comment">// &quot;this&quot; est passé correctement maintenant</span></mark><span class="hljs-comment"></span>
+    cache.<span class="hljs-title function_">set</span>(x, result);
+    <span class="hljs-keyword">return</span> result;
+  };
+}
+
+worker.<span class="hljs-property">slow</span> = <span class="hljs-title function_">cachingDecorator</span>(worker.<span class="hljs-property">slow</span>); <span class="hljs-comment">// ajoute la mise en cache</span>
+
+<span class="hljs-title function_">alert</span>( worker.<span class="hljs-title function_">slow</span>(<span class="hljs-number">2</span>) ); <span class="hljs-comment">// ça fonctione</span>
+<span class="hljs-title function_">alert</span>( worker.<span class="hljs-title function_">slow</span>(<span class="hljs-number">2</span>) ); <span class="hljs-comment">// ça fonctionne, n&#x27;appelle pas l&#x27;original (mis en cache)</span></code></pre></div>
+<p>Maintenant, tout va bien.</p>
+<p>Pour que tout soit clair, voyons plus en détail comment <code>this</code> est passé :</p>
+<ol>
+<li>Après la décoration, <code>worker.slow</code> est désormais le wrapper <code>function(x) {...}</code>.</li>
+<li>Ainsi, lorsque <code>worker.slow(2)</code> est exécuté, le wrapper obtient <code>2</code> en argument et <code>this = worker</code> (c'est l'objet avant le point).</li>
+<li>Dans le wrapper, en supposant que le résultat ne soit pas encore mis en cache, <code>func.call(this, x)</code> passe le <code>this</code> (<code>= worker</code>) actuel et l'argument actuel (<code>= 2</code>) à la méthode d'origine.</li>
+</ol>
+<h2 id="passer-plusieurs-arguments">Passer plusieurs arguments</h2>
+<p>Rendons maintenant <code>cachingDecorator</code> encore plus universel. Jusqu'à présent, il ne travaillait qu'avec des fonctions à un seul argument.</p>
+<p>Maintenant, comment mettre en cache la méthode multi-argument <code>worker.slow</code> ?</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> worker = {
+  <span class="hljs-title function_">slow</span>(<span class="hljs-params">min, max</span>) {
+    <span class="hljs-keyword">return</span> min + max; <span class="hljs-comment">// la tâche est supposée lourde</span>
+  }
+};
+
+<span class="hljs-comment">// devrait se rappeler des appels au mêmes arguments</span>
+worker.<span class="hljs-property">slow</span> = <span class="hljs-title function_">cachingDecorator</span>(worker.<span class="hljs-property">slow</span>);</code></pre></div>
+<p>Auparavant, pour un seul argument, <code>x</code>, nous pouvions simplement <code>cache.set(x, result)</code> pour enregistrer le résultat et <code>cache.get(x)</code> pour le récupérer. Mais maintenant, nous devons nous rappeler le résultat pour une <em>combinaison d'arguments</em> <code>(min, max)</code>. Le <code>Map</code> natif prend une valeur unique en tant que clé.</p>
+<p>Il y a beaucoup de solutions possibles :</p>
+<ol>
+<li>Mettre en œuvre une nouvelle structure de données similaire à <code>Map</code> (ou utiliser une par une tierce partie) plus polyvalent et permetant l'utilisation de plusieurs clés.</li>
+<li>Utilisez des maps imbriquées : <code>cache.set(min)</code> sera un <code>Map</code> qui stocke la paire <code>(max, result)</code>. Donc, nous pouvons obtenir <code>result</code> avec <code>cache.get (min).get(max)</code>.</li>
+<li>Joignez deux valeurs en une. Dans notre cas particulier, nous pouvons simplement utiliser la chaîne <code>&quot;min, max&quot;</code> comme clé pour <code>Map</code>. Pour plus de flexibilité, nous pouvons permettre de fournir une <em>fonction de hachage</em> au décorateur, qui sait créer une valeur parmi plusieurs.</li>
+</ol>
+<p>Pour de nombreuses applications pratiques, la 3ème variante est suffisante, nous allons donc nous y tenir.</p>
+<p>Nous devons également transmettre non seulement <code>x</code>, mais tous les arguments dans <code>func.call</code>. Rappelons que dans une <code>function()</code> on peut obtenir un pseudo-tableau de ses arguments comme <code>arguments</code>, donc <code>func.call(this, x)</code> doit être remplacé par <code>func.call(this, ...arguments)</code>.</p>
+<p>Voici un <code>cachingDecorator</code> plus puissant :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> worker = {
+  <span class="hljs-title function_">slow</span>(<span class="hljs-params">min, max</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Called with <span class="hljs-subst">${min}</span>,<span class="hljs-subst">${max}</span>`</span>);
+    <span class="hljs-keyword">return</span> min + max;
+  }
+};
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">cachingDecorator</span>(<span class="hljs-params">func, hash</span>) {
+  <span class="hljs-keyword">let</span> cache = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+<mark>    <span class="hljs-keyword">let</span> key = <span class="hljs-title function_">hash</span>(<span class="hljs-variable language_">arguments</span>); <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+    <span class="hljs-keyword">if</span> (cache.<span class="hljs-title function_">has</span>(key)) {
+      <span class="hljs-keyword">return</span> cache.<span class="hljs-title function_">get</span>(key);
+    }
+
+<mark>    <span class="hljs-keyword">let</span> result = func.<span class="hljs-title function_">call</span>(<span class="hljs-variable language_">this</span>, ...<span class="hljs-variable language_">arguments</span>); <span class="hljs-comment">// (**)</span></mark><span class="hljs-comment"></span>
+
+    cache.<span class="hljs-title function_">set</span>(key, result);
+    <span class="hljs-keyword">return</span> result;
+  };
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">hash</span>(<span class="hljs-params">args</span>) {
+  <span class="hljs-keyword">return</span> args[<span class="hljs-number">0</span>] + <span class="hljs-string">&#x27;,&#x27;</span> + args[<span class="hljs-number">1</span>];
+}
+
+worker.<span class="hljs-property">slow</span> = <span class="hljs-title function_">cachingDecorator</span>(worker.<span class="hljs-property">slow</span>, hash);
+
+<span class="hljs-title function_">alert</span>( worker.<span class="hljs-title function_">slow</span>(<span class="hljs-number">3</span>, <span class="hljs-number">5</span>) ); <span class="hljs-comment">// ça marche</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;Again &quot;</span> + worker.<span class="hljs-title function_">slow</span>(<span class="hljs-number">3</span>, <span class="hljs-number">5</span>) ); <span class="hljs-comment">// pareil (mis en cache)</span></code></pre></div>
+<p>Maintenant, cela fonctionne avec n'importe quel nombre d'arguments (bien que la fonction de hachage doive également être ajustée pour permettre n'importe quel nombre d'arguments. Une façon intéressante de gérer cela sera traitée ci-dessous).</p>
+<p>Il y a deux changements :</p>
+<ul>
+<li>Dans la ligne <code>(*)</code>, il appelle <code>hash</code> pour créer une clé unique à partir de <code>arguments</code>. Ici, nous utilisons une simple fonction &quot;d'assemblage&quot; qui transforme les arguments <code>(3, 5)</code> en la clé <code>&quot;3,5&quot;</code>. Les cas plus complexes peuvent nécessiter d'autres fonctions de hachage.</li>
+<li>Ensuite <code>(**)</code> utilise <code>func.call(this, ...arguments)</code> pour transmettre le contexte et tous les arguments obtenus par le wrapper (pas seulement le premier) à la fonction d'origine.</li>
+</ul>
+<h2 id="func-apply">func.apply</h2>
+<p>Instead of <code>func.call(this, ...arguments)</code> we could use <code>func.apply(this, arguments)</code>.</p>
+<p>The syntax of built-in method <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Function/apply" target="_blank" rel="noopener">func.apply</a> is:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">func.<span class="hljs-title function_">apply</span>(context, args)</code></pre></div>
+<p>It runs the <code>func</code> setting <code>this=context</code> and using an array-like object <code>args</code> as the list of arguments.</p>
+<p>The only syntax difference between <code>call</code> and <code>apply</code> is that <code>call</code> expects a list of arguments, while <code>apply</code> takes an array-like object with them.</p>
+<p>So these two calls are almost equivalent:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">func.<span class="hljs-title function_">call</span>(context, ...args);
+func.<span class="hljs-title function_">apply</span>(context, args);</code></pre></div>
+<p>They perform the same call of <code>func</code> with given context and arguments.</p>
+<p>There's only a subtle difference regarding <code>args</code>:</p>
+<ul>
+<li>The spread syntax <code>...</code> allows to pass <em>iterable</em> <code>args</code> as the list to <code>call</code>.</li>
+<li>The <code>apply</code> accepts only <em>array-like</em> <code>args</code>.</li>
+</ul>
+<p>...And for objects that are both iterable and array-like, such as a real array, we can use any of them, but <code>apply</code> will probably be faster, because most JavaScript engines internally optimize it better.</p>
+<p>Passing all arguments along with the context to another function is called <em>call forwarding</em>.</p>
+<p>That's the simplest form of it:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> wrapper = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> func.<span class="hljs-title function_">apply</span>(<span class="hljs-variable language_">this</span>, <span class="hljs-variable language_">arguments</span>);
+};</code></pre></div>
+<p>When an external code calls such <code>wrapper</code>, it is indistinguishable from the call of the original function <code>func</code>.</p>
+<h2 id="emprunter-une-methode">Emprunter une méthode <a id="method-borrowing"></a></h2>
+<p>Maintenant, apportons une autre amélioration mineure à la fonction de hachage :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">hash</span>(<span class="hljs-params">args</span>) {
+  <span class="hljs-keyword">return</span> args[<span class="hljs-number">0</span>] + <span class="hljs-string">&#x27;,&#x27;</span> + args[<span class="hljs-number">1</span>];
+}</code></pre></div>
+<p>Pour l'instant, cela ne fonctionne que sur deux arguments. Ce serait mieux s'il pouvait coller un nombre quelconque de <code>args</code>.</p>
+<p>La solution naturelle serait d'utiliser la méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Array/join" target="_blank" rel="noopener">arr.join</a> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">hash</span>(<span class="hljs-params">args</span>) {
+  <span class="hljs-keyword">return</span> args.<span class="hljs-title function_">join</span>();
+}</code></pre></div>
+<p>... Malheureusement, ça ne marchera pas. Parce que nous appelons <code>hash(arguments)</code> et l’objet <code>arguments</code> est à la fois itérable et semblable à un tableau, mais pas un vrai tableau.</p>
+<p>Donc, appeler <code>join</code> échouerait, comme on peut le voir ci-dessous :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">hash</span>(<span class="hljs-params"></span>) {
+<mark>  <span class="hljs-title function_">alert</span>( <span class="hljs-variable language_">arguments</span>.<span class="hljs-title function_">join</span>() ); <span class="hljs-comment">// Error: arguments.join is not a function</span></mark><span class="hljs-comment"></span>
+}
+
+<span class="hljs-title function_">hash</span>(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>);</code></pre></div>
+<p>Néanmoins, il existe un moyen simple d’utiliser <code>join</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">hash</span>(<span class="hljs-params"></span>) {
+<mark>  <span class="hljs-title function_">alert</span>( [].<span class="hljs-property">join</span>.<span class="hljs-title function_">call</span>(<span class="hljs-variable language_">arguments</span>) ); <span class="hljs-comment">// 1,2</span></mark><span class="hljs-comment"></span>
+}
+
+<span class="hljs-title function_">hash</span>(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>);</code></pre></div>
+<p>L'astuce s'appelle <em>method borrowing</em> (empruntage de méthode).</p>
+<p>Nous prenons (empruntons) la méthode <code>join</code> d'un tableau régulier (<code>[].join</code>) et utilisons <code>[].join.call</code> pour l'exécuter dans le contexte des <code>arguments</code>.</p>
+<p>Pourquoi ça marche ?</p>
+<p>C'est parce que l'algorithme interne de la méthode native <code>arr.join(glue)</code> est très simple.</p>
+<p>Tiré de la spécification presque &quot;tel quel&quot; :</p>
+<ol>
+<li>Soit <code>glue</code> le premier argument ou, s’il n’ya pas d’argument, une virgule <code>&quot;,&quot;</code>.</li>
+<li>Soit <code>result</code> une chaîne de caractères vide.</li>
+<li>Ajoutez <code>this[0]</code> à <code>result</code>.</li>
+<li>Ajoutez <code>glue</code> et <code>this[1]</code>.</li>
+<li>Ajoutez <code>glue</code> et <code>this[2]</code>.</li>
+<li>... Faites-le jusqu'à ce que <code>this.length</code> éléments soient collés.</li>
+<li>Retournez <code>result</code>.</li>
+</ol>
+<p>Donc, techniquement, cela prend <code>this</code> et associe <code>this[0]</code>, <code>this[1]</code>... etc. Il est intentionnellement écrit de manière à permettre à tout type de tableau <code>this</code> (ce n'est pas une coïncidence, de nombreuses méthodes suivent cette pratique). C'est pourquoi cela fonctionne aussi avec <code>this = arguments</code>.</p>
+<h2 id="decorateurs-et-proprietes-fonctionnelles">Décorateurs et propriétés fonctionnelles</h2>
+<p>Il est généralement prudent de remplacer une fonction ou une méthode par une fonction décorée, à une exception près. Si la fonction d'origine comportait des propriétés, telles que <code>func.calledCount</code> ou autre, la fonction décorée ne les fournira pas. Parce que c'est un wrapper. Il faut donc faire attention si on les utilise.</p>
+<p>Dans l'exemple ci-dessus, si la fonction <code>slow</code> avait des propriétés, alors <code>cachingDecorator(slow)</code> est un wrapper sans elles.</p>
+<p>Certains décorateurs peuvent fournir leurs propres propriétés. Par exemple un décorateur peut compter le nombre de fois où une fonction a été appelée et combien de temps cela a pris, et exposer ces informations via les propriétés du wrapper.</p>
+<p>Il existe un moyen de créer des décorateurs qui conservent l'accès aux propriétés de la fonction, mais cela nécessite l'utilisation d'un objet <code>Proxy</code> spécial pour envelopper une fonction. Nous en discuterons plus tard dans l'article <a href="proxy.html#proxy-apply">Proxy et Reflect</a>.</p>
+<h2 id="resume">Résumé</h2>
+<p><em>Decorator</em> est un wrapper autour d'une fonction qui modifie son comportement. Le travail principal est toujours effectué par la fonction.</p>
+<p>Les décorateurs peuvent être considérés comme des &quot;caractéristiques&quot; ou des &quot;aspects&quot; pouvant être ajoutés à une fonction. Nous pouvons en ajouter un ou en ajouter plusieurs. Et tout ça sans changer son code !</p>
+<p>Pour implémenter <code>cachingDecorator</code>, nous avons étudié les méthodes :</p>
+<ul>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Function/call" target="_blank" rel="noopener">func.call(context, arg1, arg2...)</a> -- appelle <code>func</code> avec un contexte et des arguments donnés.</li>
+<li><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Function/apply" target="_blank" rel="noopener">func.apply(context, args)</a> -- appelle <code>func</code> en passant <code>context</code> comme <code>this</code> et <code>args</code> sous forme de tableau dans une liste d'arguments.</li>
+</ul>
+<p>Le renvoi d'appel, <em>call forwarding</em>, est généralement effectué avec <code>apply</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> wrapper = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> original.<span class="hljs-title function_">apply</span>(<span class="hljs-variable language_">this</span>, <span class="hljs-variable language_">arguments</span>);
+};</code></pre></div>
+<p>Nous avons également vu un exemple d'empruntage de méthode, <em>method borrowing</em>, lorsque nous prenons une méthode à partir d'un objet et que nous l'appelons dans le contexte d'un autre objet. Il est assez courant de prendre des méthodes de tableau et de les appliquer à <code>arguments</code>. L'alternative consiste à utiliser l'objet de paramètres du reste qui est un vrai tableau.</p>
+<p>Il y a beaucoup de décorateurs dans la nature. Vérifiez si vous les avez bien obtenus en résolvant les tâches de ce chapitre.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-spy-decorator"><div class="task-h"><h3><a href="#task-spy-decorator">Décorateur spy</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Créez un décorateur <code>spy(func)</code> qui devrait renvoyer un wrapper qui enregistre tous les appels à la fonction dans sa propriété <code>calls</code>.</p>
+<p>Chaque appel est enregistré sous la forme d'un tableau d'arguments.</p>
+<p>Par exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">work</span>(<span class="hljs-params">a, b</span>) {
+  <span class="hljs-title function_">alert</span>( a + b ); <span class="hljs-comment">// work est une fonction ou une méthode arbitraire</span>
+}
+
+<mark>work = <span class="hljs-title function_">spy</span>(work);</mark>
+
+<span class="hljs-title function_">work</span>(<span class="hljs-number">1</span>, <span class="hljs-number">2</span>); <span class="hljs-comment">// 3</span>
+<span class="hljs-title function_">work</span>(<span class="hljs-number">4</span>, <span class="hljs-number">5</span>); <span class="hljs-comment">// 9</span>
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> args <span class="hljs-keyword">of</span> work.<span class="hljs-property">calls</span>) {
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;call:&#x27;</span> + args.<span class="hljs-title function_">join</span>() ); <span class="hljs-comment">// &quot;call:1,2&quot;, &quot;call:4,5&quot;</span>
+}</code></pre></div>
+<p>P.S. Ce décorateur est parfois utile pour les tests unitaires. Sa forme avancée est <code>sinon.spy</code> dans la bibliothèque <a href="http://sinonjs.org/" target="_blank" rel="noopener">Sinon.JS</a>.</p>
+<details class="solution"><summary>Solution</summary><p>Le wrapper renvoyé par <code>spy(f)</code> doit stocker tous les arguments, puis utiliser <code>f.apply</code> pour transférer l'appel.</p>
+</details></div><div class="task" id="task-delay"><div class="task-h"><h3><a href="#task-delay">Décorateur de retardement</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Créez un décorateur <code>delay(f, ms)</code> qui retarde chaque appel de <code>f</code> de <code>ms</code> millisecondes.</p>
+<p>Par exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">x</span>) {
+  <span class="hljs-title function_">alert</span>(x);
+}
+
+<span class="hljs-comment">// créer des wrappers</span>
+<span class="hljs-keyword">let</span> f1000 = <span class="hljs-title function_">delay</span>(f, <span class="hljs-number">1000</span>);
+<span class="hljs-keyword">let</span> f1500 = <span class="hljs-title function_">delay</span>(f, <span class="hljs-number">1500</span>);
+
+<span class="hljs-title function_">f1000</span>(<span class="hljs-string">&quot;test&quot;</span>); <span class="hljs-comment">// montre &quot;test&quot; après 1000ms</span>
+<span class="hljs-title function_">f1500</span>(<span class="hljs-string">&quot;test&quot;</span>); <span class="hljs-comment">// montre &quot;test&quot; après 1500ms</span></code></pre></div>
+<p>En d'autres termes, <code>delay(f, ms)</code> renvoie une variante &quot;retardée de <code>ms</code>&quot; de <code>f</code>.</p>
+<p>Dans le code ci-dessus, <code>f</code> est une fonction d'un seul argument, mais votre solution doit transmettre tous les arguments et le contexte <code>this</code>.</p>
+<details class="solution"><summary>Solution</summary><p>La solution:</p>
+<div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">delay</span>(<span class="hljs-params">f, ms</span>) {
+
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> f.<span class="hljs-title function_">apply</span>(<span class="hljs-variable language_">this</span>, <span class="hljs-variable language_">arguments</span>), ms);
+  };
+
+}
+
+<span class="hljs-keyword">let</span> f1000 = <span class="hljs-title function_">delay</span>(alert, <span class="hljs-number">1000</span>);
+
+<span class="hljs-title function_">f1000</span>(<span class="hljs-string">&quot;test&quot;</span>); <span class="hljs-comment">// montre &quot;test&quot; après 1000ms</span></code></pre></div>
+<p>Veuillez noter comment une fonction fléchée est utilisée ici. Comme nous le savons, les fonctions fléchées ne possèdent pas leurs propres <code>this</code> et <code>arguments</code>, aussi <code>f.apply(this, arguments)</code> prend <code>this</code> et <code>arguments</code> du wrapper.</p>
+<p>Si nous passons une fonction régulière, <code>setTimeout</code> l'appellera sans arguments et <code>this = window</code> (en supposant que nous sommes dans le navigateur).</p>
+<p>Nous pouvons toujours passer le bon <code>this</code> en utilisant une variable intermédiaire, mais c'est un peu plus lourd:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">delay</span>(<span class="hljs-params">f, ms</span>) {
+
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params">...args</span>) {
+    <span class="hljs-keyword">let</span> savedThis = <span class="hljs-variable language_">this</span>; <span class="hljs-comment">// stocker &quot;this&quot; dans une variable intermédiaire</span>
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+      f.<span class="hljs-title function_">apply</span>(savedThis, args); <span class="hljs-comment">// utilisez-le ici</span>
+    }, ms);
+  };
+
+}</code></pre></div>
+</details></div><div class="task" id="task-debounce"><div class="task-h"><h3><a href="#task-debounce">Décorateur debounce</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Le résultat du décorateur <code>debounce(f, ms)</code> est un wrapper qui suspend les appels à <code>f</code> jusqu'à ce qu'il y ait <code>ms</code> millisecondes d'inactivité (pas d'appels, &quot;période de cooldown&quot;), puis invoque <code>f</code> une fois avec les derniers arguments.</p>
+<p>En d'autres termes, <code>debounce</code> est comme une secrétaire qui accepte les &quot;appels téléphoniques&quot;, et attend jusqu'à ce qu'il y ait des millisecondes de silence. Et alors seulement, elle transfère les dernières informations d'appel au &quot;boss&quot; (appellez le &quot;f&quot; réel).</p>
+<p>Par exemple, nous avons eu une fonction <code>f</code> et l'avons remplacée par <code>f = debounce(f, 1000)</code>.</p>
+<p>Ensuite, si la fonction encapsulée est appelée à 0ms, 200ms et 500ms, et qu'il n'y a aucun appel, alors le <code>f</code> actuel ne sera appelé qu'une seule fois, à 1500 ms. Autrement dit: après la période de temps de recharge de 1000 ms à partir du dernier appel.</p>
+<p><img src="a/call-apply-decorators/03-debounce/debounce.svg" alt=""></p>
+<p>... Et il récupérera les arguments du tout dernier appel, les autres appels sont ignorés.</p>
+<p>Voici le code pour cela (utilise le décorateur debounce de la <a href="https://lodash.com/docs/4.17.15#debounce" target="_blank" rel="noopener">librairie Lodash</a>):</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> f = _.<span class="hljs-title function_">debounce</span>(alert, <span class="hljs-number">1000</span>);
+
+<span class="hljs-title function_">f</span>(<span class="hljs-string">&quot;a&quot;</span>);
+<span class="hljs-built_in">setTimeout</span>( <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-string">&quot;b&quot;</span>), <span class="hljs-number">200</span>);
+<span class="hljs-built_in">setTimeout</span>( <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">f</span>(<span class="hljs-string">&quot;c&quot;</span>), <span class="hljs-number">500</span>); 
+<span class="hljs-comment">// la fonction debounce attend 1000ms après le dernier appel puis exécute : alert(&quot;c&quot;)</span></code></pre></div>
+<p>Maintenant, un exemple pratique. Disons que l'utilisateur tape quelque chose et que nous aimerions envoyer une requête au serveur lorsque l'entrée est terminée.</p>
+<p>Il ne sert à rien d'envoyer la requête pour chaque caractère saisi. Au lieu de cela, nous aimerions attendre, puis traiter l'ensemble du résultat.</p>
+<p>Dans un navigateur Web, nous pouvons configurer un gestionnaire d'événements - une fonction qui est appelée à chaque modification d'un champ de saisie. Normalement, un gestionnaire d'événements est appelé très souvent, pour chaque touche tapée. Mais si on le <code>debounce</code> de 1000ms, il ne sera appelé qu'une seule fois, après 1000ms après la dernière entrée.</p>
+<p>Dans cet exemple en live, le gestionnaire place le résultat dans une case ci-dessous, essayez-le :</p>
+<figure class="frame bordered"><iframe src="a/call-apply-decorators/03-debounce/debounce.view/index.html" style="height:200px" loading="lazy"></iframe><figcaption><a href="a/call-apply-decorators/03-debounce/debounce.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Vous voyez ? La deuxième entrée appelle la fonction &quot;debounced&quot;, donc son contenu est traité après 1000ms à partir de la dernière entrée.</p>
+<p>Donc, <code>debounce</code> est un excellent moyen de traiter une séquence d'événements: que ce soit une séquence de touches, de mouvements de souris ou autre.</p>
+<p>Il attend le temps donné après le dernier appel, puis exécute sa fonction, qui peut traiter le résultat.</p>
+<p>La tâche est d'implémenter le décorateur <code>debounce</code>.</p>
+<p>Indice : ce ne sont que quelques lignes si vous y réfléchissez :)</p>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">debounce</span>(<span class="hljs-params">func, ms</span>) {
+  <span class="hljs-keyword">let</span> timeout;
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-built_in">clearTimeout</span>(timeout);
+    timeout = <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> func.<span class="hljs-title function_">apply</span>(<span class="hljs-variable language_">this</span>, <span class="hljs-variable language_">arguments</span>), ms);
+  };
+}</code></pre></div>
+<p>Un appel à <code>debounce</code> renvoie un wrapper. Lorsqu'il est appelé, il planifie l'appel de la fonction d'origine après <code>ms</code> donné et annule le délai d'expiration précédent.</p>
+</details></div><div class="task" id="task-throttle"><div class="task-h"><h3><a href="#task-throttle">Décorateur d'accélération</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Créez un décorateur &quot;d'accélération&quot; <code>throttle(f, ms)</code> -- qui retourne un wrapper.</p>
+<p>Lorsqu'il est appelé plusieurs fois, il passe l'appel à <code>f</code> au maximum une fois par <code>ms</code> millisecondes.</p>
+<p>La différence avec debounce est que c'est un décorateur complètement différent :</p>
+<ul>
+<li><code>debounce</code> exécute la fonction une fois après la période de &quot;cooldown&quot;. Bon pour traiter le résultat final.</li>
+<li><code>throttle</code> ne l'exécute pas plus souvent que le temps donné en <code>ms</code>. Bon pour les mises à jour régulières qui ne devraient pas être très fréquentes.</li>
+</ul>
+<p>En d'autres termes, <code>throttle</code> est comme une secrétaire qui accepte les appels téléphoniques, mais qui dérange le patron (appellez le <code>f</code> réel) pas plus d'une fois par <code>ms</code> millisecondes.</p>
+<p>Examinons l'application réelle pour mieux comprendre cette exigence et voir d'où elle vient.</p>
+<p><strong>Par exemple, nous voulons suivre les mouvements de la souris.</strong></p>
+<p>Dans le navigateur, nous pouvons configurer une fonction à exécuter à chaque mouvement de la souris et obtenir l’emplacement du pointeur à mesure qu’il se déplace. Pendant une utilisation active de la souris, cette fonction est généralement utilisée très souvent et peut atteindre 100 fois par seconde (toutes les 10 ms).
+<strong>Nous aimerions mettre à jour certaines informations sur la page Web lorsque le pointeur se déplace.</strong></p>
+<p>... Mais la mise à jour de la fonction <code>update()</code> est trop lourde pour tous les micro-mouvements. Il est également inutile de mettre à jour plus d'une fois toutes les 100 ms.</p>
+<p>Nous allons donc l'envelopper dans le décorateur : utilisez <code>throttle(update, 100)</code> comme fonction à exécuter à chaque déplacement de souris à la place de <code>update()</code> d'origine. Le décorateur sera appelé souvent, mais <code>update()</code> sera appelé au maximum une fois toutes les 100 ms.</p>
+<p>Visuellement, cela ressemblera à ceci:</p>
+<ol>
+<li>Pour le premier mouvement de souris, la variante décorée passe l'appel à <code>update</code>. Cela est important, l'utilisateur voit notre réaction à leur mouvement immédiatement.</li>
+<li>Puis, alors que la souris continue d'avancer, il ne se passe plus rien jusqu'à <code>100ms</code>. La variante décorée ignore les appels.</li>
+<li>À la fin de <code>100ms</code> - une autre <code>update</code> se produit avec les dernières coordonnées.</li>
+<li>Enfin, la souris s’arrête quelque part. La variante décorée attend que <code>100ms</code> expire, puis lance <code>update</code> avec les dernières coordonnées. Donc, peut-être le plus important, les coordonnées finales de la souris sont traitées.</li>
+</ol>
+<p>Un exemple de code:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">a</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(a);
+}
+
+<span class="hljs-comment">// f1000 passe les appels à f au maximum une fois toutes les 1000 ms</span>
+<span class="hljs-keyword">let</span> f1000 = <span class="hljs-title function_">throttle</span>(f, <span class="hljs-number">1000</span>);
+
+<span class="hljs-title function_">f1000</span>(<span class="hljs-number">1</span>); <span class="hljs-comment">// montre 1</span>
+<span class="hljs-title function_">f1000</span>(<span class="hljs-number">2</span>); <span class="hljs-comment">// (étranglement, 1000ms pas encore écoulée)</span>
+<span class="hljs-title function_">f1000</span>(<span class="hljs-number">3</span>); <span class="hljs-comment">// (étranglement, 1000ms pas encore écoulée)</span>
+
+<span class="hljs-comment">// quand 1000ms expirent...</span>
+<span class="hljs-comment">// ...sort 3, la valeur intermédiaire 2 a été ignorée</span></code></pre></div>
+<p>P.S. Les arguments et le contexte <code>this</code> transmis à <code>f1000</code> doivent être transmis à <code>f</code> d'origine.</p>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">throttle</span>(<span class="hljs-params">func, ms</span>) {
+
+  <span class="hljs-keyword">let</span> isThrottled = <span class="hljs-literal">false</span>,
+    savedArgs,
+    savedThis;
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">wrapper</span>(<span class="hljs-params"></span>) {
+
+    <span class="hljs-keyword">if</span> (isThrottled) { <span class="hljs-comment">// (2)</span>
+      savedArgs = <span class="hljs-variable language_">arguments</span>;
+      savedThis = <span class="hljs-variable language_">this</span>;
+      <span class="hljs-keyword">return</span>;
+    }
+    isThrottled = <span class="hljs-literal">true</span>;
+
+    func.<span class="hljs-title function_">apply</span>(<span class="hljs-variable language_">this</span>, <span class="hljs-variable language_">arguments</span>); <span class="hljs-comment">// (1)</span>
+
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+      isThrottled = <span class="hljs-literal">false</span>; <span class="hljs-comment">// (3)</span>
+      <span class="hljs-keyword">if</span> (savedArgs) {
+        wrapper.<span class="hljs-title function_">apply</span>(savedThis, savedArgs);
+        savedArgs = savedThis = <span class="hljs-literal">null</span>;
+      }
+    }, ms);
+  }
+
+  <span class="hljs-keyword">return</span> wrapper;
+}</code></pre></div>
+<p>Un appel à <code>throttle(func, ms)</code> retourne <code>wrapper</code>.</p>
+<ol>
+<li>Lors du premier appel, le <code>wrapper</code> exécute simplement <code>func</code> et définit l'état de charge (<code>isThrottled = true</code>).</li>
+<li>Dans cet état, tous les appels sont mémorisés dans <code>savedArgs/savedThis</code>. Veuillez noter que le contexte et les arguments sont d'égale importance et doivent être mémorisés. Nous avons besoin d'eux simultanément pour reproduire l'appel.</li>
+<li>Après <code>ms</code> millisecondes, <code>setTimeout</code> se déclenche. L'état de charge est supprimé (<code>isThrottled = false</code>), et si nous avions ignoré les appels, alors <code>wrapper</code> est exécuté avec les derniers arguments et contextes mémorisés.</li>
+</ol>
+<p>La 3ème étape n’exécute pas <code>func</code>, mais <code>wrapper</code>, car nous devons non seulement exécuter <code>func</code>, mais encore une fois entrer dans l’état de charge et configurer le délai d’expiration pour le réinitialiser.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="settimeout-setinterval.html" rel="prev"><small>← Précédent</small><span>L'ordonnancement avec setTimeout et setInterval</span></a><a class="next" href="bind.html" rel="next"><small>Suivant →</small><span>Le &quot;bind&quot; de fonction</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/call-apply-decorators" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

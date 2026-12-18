@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attributs et descripteurs de propriétés — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details open><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html" class="current"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a><ul class="toc"><li><a href="#attributs-de-proprietes">Attributs de propriétés</a></li><li><a href="#lecture-seule">Lecture seule</a></li><li><a href="#non-enumerable">Non énumérable</a></li><li><a href="#non-configurable">Non configurable</a></li><li><a href="#object-defineproperties">Object.defineProperties</a></li><li><a href="#object-getownpropertydescriptors">Object.getOwnPropertyDescriptors</a></li><li><a href="#sceller-un-objet-globalement">Sceller un objet globalement</a></li></ul></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="object-properties.html">Configuration des propriétés d'objet</a></nav>
+<h1>Attributs et descripteurs de propriétés</h1>
+<p>Comme nous le savons, les objets peuvent stocker des propriétés.</p>
+<p>Jusqu'à présent, une propriété était pour nous une simple paire &quot;clé-valeur&quot;. Mais une propriété d'objet est en réalité une chose plus flexible et plus puissante.</p>
+<p>Dans ce chapitre, nous étudierons des options de configuration supplémentaires et, dans le prochain, nous verrons comment les transformer de manière invisible en fonctions de accesseur / mutateur.</p>
+<h2 id="attributs-de-proprietes">Attributs de propriétés</h2>
+<p>Les propriétés des objets, outre que <strong><code>valeur</code></strong>, ont trois attributs spéciaux (appelés drapeaux, ou &quot;flags&quot; en anglais):</p>
+<ul>
+<li><strong><code>writable</code></strong> -- si <code>true</code>, la valeur peut être changée, sinon c'est en lecture seule.</li>
+<li><strong><code>enumerable</code></strong> -- si <code>true</code>, alors listé dans les boucles, sinon non listé.</li>
+<li><strong><code>configurable</code></strong> -- si <code>true</code>, la propriété peut être supprimée et ces attributs peuvent être modifiés, sinon non.</li>
+</ul>
+<p>Nous ne les avons pas encore vues, car généralement elles ne se présentent pas. Lorsque nous créons une propriété &quot;de la manière habituelle&quot;, ils sont tous <code>true</code>. Mais nous pouvons aussi les changer à tout moment.</p>
+<p>Voyons d’abord comment obtenir ces &quot;flags&quot;.</p>
+<p>La methode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/getOwnPropertyDescriptor" target="_blank" rel="noopener">Object.getOwnPropertyDescriptor</a> permet d'interroger les informations <em>complètes</em> à propos d'une propriété.</p>
+<p>La syntaxe est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> descriptor = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">getOwnPropertyDescriptor</span>(obj, propertyName);</code></pre></div>
+<p><code>obj</code>
+: L'objet à partir duquel obtenir des informations.</p>
+<p><code>propertyName</code>
+: Le nom de la propriété.</p>
+<p>La valeur renvoyée est un objet dit &quot;descripteur de propriété&quot; : il contient la valeur et tous les descripteurs.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>
+};
+
+<span class="hljs-keyword">let</span> descriptor = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">getOwnPropertyDescriptor</span>(user, <span class="hljs-string">&#x27;name&#x27;</span>);
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(descriptor, <span class="hljs-literal">null</span>, <span class="hljs-number">2</span> ) );
+<span class="hljs-comment">/* property descriptor:
+{
+  &quot;value&quot;: &quot;John&quot;,
+  &quot;writable&quot;: true,
+  &quot;enumerable&quot;: true,
+  &quot;configurable&quot;: true
+}
+*/</span></code></pre></div>
+<p>Pour changer les attributs, on peut utiliser <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/defineProperty" target="_blank" rel="noopener">Object.defineProperty</a>.</p>
+<p>La syntaxe est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title class_">Object</span>.<span class="hljs-title function_">defineProperty</span>(obj, propertyName, descriptor)</code></pre></div>
+<p><code>obj</code>, <code>propertyName</code>
+: L'objet et sa propriété pour appliquer le descripteur.</p>
+<p><code>descriptor</code>
+: Descripteur de propriété d'objet à appliquer.</p>
+<p>Si la propriété existe, <code>defineProperty</code> met à jour ses attributs. Sinon, il crée la propriété avec la valeur et les descripteurs donnés. Dans ce cas, si aucun drapeau n'est fourni, il est supposé <code>false</code>.</p>
+<p>Par exemple, ici, une propriété <code>name</code> est créée avec tous les attributs falsy :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {};
+
+<mark><span class="hljs-title class_">Object</span>.<span class="hljs-title function_">defineProperty</span>(user, <span class="hljs-string">&quot;name&quot;</span>, {
+<span class="hljs-attr">value</span>: <span class="hljs-string">&quot;John&quot;</span>
+});</mark>
+
+<span class="hljs-keyword">let</span> descriptor = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">getOwnPropertyDescriptor</span>(user, <span class="hljs-string">&#x27;name&#x27;</span>);
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(descriptor, <span class="hljs-literal">null</span>, <span class="hljs-number">2</span> ) );
+<span class="hljs-comment">/*
+{
+&quot;value&quot;: &quot;John&quot;,
+</span><mark><span class="hljs-comment">&quot;writable&quot;: false,
+&quot;enumerable&quot;: false,
+&quot;configurable&quot;: false</span></mark><span class="hljs-comment">
+}
+*/</span></code></pre></div>
+<p>Comparez-le avec <code>user.name</code> &quot;normalement créé&quot; ci-dessus : maintenant tous les attributs sont falsy. Si ce n'est pas ce que nous voulons, nous ferions mieux de leur attribuer la valeur <code>true</code> dans <code>descriptor</code>.</p>
+<p>Voyons maintenant les effets des attributs par exemple.</p>
+<h2 id="lecture-seule">Lecture seule</h2>
+<p>Rendons <code>user.name</code> en lecture seule (ne peut pas être réaffecté) en modifiant l'indicateur <code>writeable</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+<span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>
+};
+
+<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">defineProperty</span>(user, <span class="hljs-string">&quot;name&quot;</span>, {
+<mark><span class="hljs-attr">writable</span>: <span class="hljs-literal">false</span></mark>
+});
+
+<mark>user.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;Pete&quot;</span>; <span class="hljs-comment">// Error: Cannot assign to read only property &#x27;name&#x27;</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Maintenant, personne ne peut changer le nom de notre utilisateur, à moins qu’ils appliquent leur propre <code>defineProperty</code> pour remplacer le nôtre.</p>
+<div class="note smart"><div class="note-h">Les erreurs apparaissent uniquement en mode strict</div><p>En mode non strict, aucune erreur ne se produit lors de l'écriture dans des propriétés non inscriptibles et autres. Mais l'opération ne réussira toujours pas. Les actions violant l'indicateur sont simplement ignorées en silence dans les non-stricts.</p>
+</div>
+<p>Voici le même exemple, mais la propriété est créée à partir de zéro :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = { };
+
+<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">defineProperty</span>(user, <span class="hljs-string">&quot;name&quot;</span>, {
+<mark><span class="hljs-attr">value</span>: <span class="hljs-string">&quot;John&quot;</span>,
+<span class="hljs-comment">// pour les nouvelles propriétés, nous devons lister explicitement ce qui est vrai</span>
+<span class="hljs-attr">enumerable</span>: <span class="hljs-literal">true</span>,
+<span class="hljs-attr">configurable</span>: <span class="hljs-literal">true</span></mark>
+});
+
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-property">name</span>); <span class="hljs-comment">// John</span>
+user.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;Pete&quot;</span>; <span class="hljs-comment">// Error</span></code></pre></div>
+<h2 id="non-enumerable">Non énumérable</h2>
+<p>Ajoutons maintenant un <code>toString</code> personnalisé à <code>user</code>.</p>
+<p>Normalement, un <code>toString</code> intégré pour les objets n'est pas énumérable, il n'apparaît pas dans <code>for..in</code>. Mais si nous ajoutons notre propre <code>toString</code>, alors, par défaut, il apparaît dans <code>for..in</code>, comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+<span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+<span class="hljs-title function_">toString</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span>;
+}
+};
+
+<span class="hljs-comment">// Par défaut, nos deux propriétés sont répertoriées :</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> user) <span class="hljs-title function_">alert</span>(key); <span class="hljs-comment">// name, toString</span></code></pre></div>
+<p>Si nous n'aimons pas cela, alors nous pouvons définir <code>enumerable: false</code>. Ensuite, il n'apparaîtra pas dans la boucle <code>for..in</code>, comme dans la boucle intégrée :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+<span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+<span class="hljs-title function_">toString</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span>;
+}
+};
+
+<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">defineProperty</span>(user, <span class="hljs-string">&quot;toString&quot;</span>, {
+<mark><span class="hljs-attr">enumerable</span>: <span class="hljs-literal">false</span></mark>
+});
+
+<mark><span class="hljs-comment">// Maintenant notre toString disparaît :</span></mark><span class="hljs-comment"></span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> user) <span class="hljs-title function_">alert</span>(key); <span class="hljs-comment">// name</span></code></pre></div>
+<p>Les propriétés non énumérables sont également exclues de <code>Object.keys</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">alert</span>(<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">keys</span>(user)); <span class="hljs-comment">// name</span></code></pre></div>
+<h2 id="non-configurable">Non configurable</h2>
+<p>Le descripteur non configurable (<code>configurable: false</code>) est parfois prédéfini pour les objets et propriétés intégrés.</p>
+<p>Une propriété non configurable ne peut pas être supprimée, ses attributs ne peuvent pas être modifiés.</p>
+<p>Par exemple, <code>Math.PI</code> est en lecture seule, non énumérable et non configurable :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> descriptor = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">getOwnPropertyDescriptor</span>(<span class="hljs-title class_">Math</span>, <span class="hljs-string">&#x27;PI&#x27;</span>);
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(descriptor, <span class="hljs-literal">null</span>, <span class="hljs-number">2</span> ) );
+<span class="hljs-comment">/*
+{
+&quot;value&quot;: 3.141592653589793,
+&quot;writable&quot;: false,
+&quot;enumerable&quot;: false,
+&quot;configurable&quot;: false
+}
+*/</span></code></pre></div>
+<p>Ainsi, un programmeur est incapable de changer la valeur de <code>Math.PI</code> ou de le remplacer.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title class_">Math</span>.<span class="hljs-property">PI</span> = <span class="hljs-number">3</span>; <span class="hljs-comment">// Error, because it has writable: false</span>
+
+<span class="hljs-comment">// supprimer Math.PI ne fonctionnera pas non plus</span></code></pre></div>
+<p>Nous ne pouvons pas non plus changer <code>Math.PI</code> pour qu'il soit à nouveau <code>writable</code> (éditable) :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// Error, parce que configurable: false</span>
+<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">defineProperty</span>(<span class="hljs-title class_">Math</span>, <span class="hljs-string">&quot;PI&quot;</span>, { <span class="hljs-attr">writable</span>: <span class="hljs-literal">true</span> });</code></pre></div>
+<p>Il n'y a absolument rien que nous puissions faire avec <code>Math.PI</code>.</p>
+<p>Rendre une propriété non configurable est une voie à sens unique. Nous ne pouvons pas le modifier avec <code>defineProperty</code>.</p>
+<p><strong>Veuillez noter : <code>configurable: false</code> empêche les changements d'indicateurs de propriété et sa suppression, tout en permettant de changer sa valeur.</strong></p>
+<p>Ici, <code>user.name</code> n'est pas configurable, mais nous pouvons toujours le changer (car il est accessible en écriture) :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>
+};
+
+<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">defineProperty</span>(user, <span class="hljs-string">&quot;name&quot;</span>, {
+  <span class="hljs-attr">configurable</span>: <span class="hljs-literal">false</span>
+});
+
+user.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;Pete&quot;</span>; <span class="hljs-comment">// ça fonctionne</span>
+<span class="hljs-keyword">delete</span> user.<span class="hljs-property">name</span>; <span class="hljs-comment">// Error</span></code></pre></div>
+<p>Ici, nous faisons de <code>user.name</code> une constante &quot;scellée à jamais&quot;, tout comme <code>Math.PI</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>
+};
+
+<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">defineProperty</span>(user, <span class="hljs-string">&quot;name&quot;</span>, {
+  <span class="hljs-attr">writable</span>: <span class="hljs-literal">false</span>,
+  <span class="hljs-attr">configurable</span>: <span class="hljs-literal">false</span>
+});
+
+<span class="hljs-comment">// ne pourra pas changer user.name ou ses indicateurs</span>
+<span class="hljs-comment">// tout cela ne fonctionnera pas :</span>
+user.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;Pete&quot;</span>;
+<span class="hljs-keyword">delete</span> user.<span class="hljs-property">name</span>;
+<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">defineProperty</span>(user, <span class="hljs-string">&quot;name&quot;</span>, { <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;Pete&quot;</span> });</code></pre></div>
+<div class="note smart"><div class="note-h">Le seul changement d'attribut possible : writable true -&gt; false</div><p>Il existe une exception mineure concernant la modification des indicateurs.</p>
+<p>Nous pouvons changer <code>writable: true</code> en <code>false</code> pour une propriété non configurable, empêchant ainsi la modification de sa valeur (pour ajouter une autre couche de protection).</p>
+</div>
+<h2 id="object-defineproperties">Object.defineProperties</h2>
+<p>Il y a une méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/defineProperties" target="_blank" rel="noopener">Object.defineProperties(obj, descriptors)</a> qui permet de définir plusieurs propriétés à la fois.</p>
+<p>La syntaxe est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title class_">Object</span>.<span class="hljs-title function_">defineProperties</span>(obj, {
+<span class="hljs-attr">prop1</span>: descriptor1,
+<span class="hljs-attr">prop2</span>: descriptor2
+<span class="hljs-comment">// ...</span>
+});</code></pre></div>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title class_">Object</span>.<span class="hljs-title function_">defineProperties</span>(user, {
+<span class="hljs-attr">name</span>: { <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;John&quot;</span>, <span class="hljs-attr">writable</span>: <span class="hljs-literal">false</span> },
+<span class="hljs-attr">surname</span>: { <span class="hljs-attr">value</span>: <span class="hljs-string">&quot;Smith&quot;</span>, <span class="hljs-attr">writable</span>: <span class="hljs-literal">false</span> },
+<span class="hljs-comment">// ...</span>
+});</code></pre></div>
+<p>Nous pouvons donc définir plusieurs propriétés à la fois.</p>
+<h2 id="object-getownpropertydescriptors">Object.getOwnPropertyDescriptors</h2>
+<p>Pour obtenir tous les descripteurs de propriété à la fois, nous pouvons utiliser la méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/getOwnPropertyDescriptors" target="_blank" rel="noopener">Object.getOwnPropertyDescriptors(obj)</a>.</p>
+<p>Avec <code>Object.defineProperties</code>, elle peut être utilisé comme moyen de cloner un objet en tenant compte des attributs :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> clone = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">defineProperties</span>({}, <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">getOwnPropertyDescriptors</span>(obj));</code></pre></div>
+<p>Normalement, lorsque nous clonons un objet, nous utilisons une affectation pour copier les propriétés, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> user) {
+clone[key] = user[key]
+}</code></pre></div>
+<p>...Mais cela ne copie pas les attributs. Donc, si nous voulons un &quot;meilleur&quot; clone, alors <code>Object.defineProperties</code> est préféré.</p>
+<p>Une autre différence est que <code>for..in</code> ignore les propriétés symboliques, mais que <code>Object.getOwnPropertyDescriptors</code> renvoie <em>tous</em> les descripteurs de propriété, y compris ceux symboliques et non énumérables.</p>
+<h2 id="sceller-un-objet-globalement">Sceller un objet globalement</h2>
+<p>Les descripteurs de propriété fonctionnent au niveau des propriétés individuelles.</p>
+<p>Il existe également des méthodes qui limitent l'accès à l'objet <em>entier</em> :</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/preventExtensions" target="_blank" rel="noopener">Object.preventExtensions(obj)</a>
+: Interdit l'ajout de nouvelles propriétés à l'objet.</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/seal" target="_blank" rel="noopener">Object.seal(obj)</a>
+: Interdit l'ajout/la suppression de propriétés. Définit <code>configurable: false</code> pour toutes les propriétés existantes.</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/freeze" target="_blank" rel="noopener">Object.freeze(obj)</a>
+: Interdit l'ajout/la suppression/la modification de propriétés. Définit <code>configurable: false, writeable: false</code> pour toutes les propriétés existantes.</p>
+<p>Et aussi il y a des tests pour eux :</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/isExtensible" target="_blank" rel="noopener">Object.isExtensible(obj)</a>
+: Retourne <code>false</code> si l'ajout de propriétés est interdit, sinon <code>true</code>.</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/isSealed" target="_blank" rel="noopener">Object.isSealed(obj)</a>
+: Renvoie <code>true</code> si l'ajout/la suppression de propriétés est interdite et que toutes les propriétés existantes ont <code>configurable: false</code>.</p>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Object/isFrozen" target="_blank" rel="noopener">Object.isFrozen(obj)</a>
+: Retourne <code>true</code> si l'ajout/la suppression/la modification de propriétés est interdite et si toutes les propriétés actuelles sont <code>configurable: false, writable: false</code>.</p>
+<p>Ces méthodes sont rarement utilisées dans la pratique.</p>
+
+</article>
+<nav class="pager"><a class="prev" href="object-properties.html" rel="prev"><small>← Précédent</small><span>Configuration des propriétés d'objet</span></a><a class="next" href="property-accessors.html" rel="next"><small>Suivant →</small><span>Getters et Setters de propriété</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/property-descriptors" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

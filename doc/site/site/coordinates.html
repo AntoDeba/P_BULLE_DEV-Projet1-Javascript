@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coordonnées — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  let elem = document.getElementById('coords-show-mark');
+
+  // no elem in ebook (pdf/epub) mode
+  if (elem) {
+    elem.onclick = function() {
+
+      function createMessageUnder(elem, text) {
+        let coords = elem.getBoundingClientRect();
+        let message = document.createElement('div');
+        message.style.cssText = "position:fixed; color: red";
+
+        message.style.left = coords.left + "px";
+        message.style.top = coords.bottom + "px";
+
+        message.innerHTML = text;
+
+        return message;
+      }
+
+      let message = createMessageUnder(elem, 'Hello, world!');
+      document.body.append(message);
+      setTimeout(() => message.remove(), 5000);
+    }
+  }
+
+});
+
+</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details open><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details open><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html" class="current"><span class="num">1.11</span><span>Coordonnées</span></a><ul class="toc"><li><a href="#coordonnees-des-elements-getboundingclientrect">Coordonnées des éléments : getBoundingClientRect</a></li><li><a href="#elementfrompoint-x-y">elementFromPoint(x, y) <a id="elementFromPoint"></a></a></li><li><a href="#utilisation-pour-un-positionnement-fixe">Utilisation pour un positionnement &quot;fixe&quot;</a></li><li><a href="#coordonnees-du-document">Coordonnées du document <a id="getCoords"></a></a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="ui.html">Navigateur : Document, Évènements, Interfaces</a> <span>›</span> <a href="document.html">Document</a></nav>
+<h1>Coordonnées</h1>
+<p>Pour déplacer des éléments, nous devons être familiers avec les coordonnées.</p>
+<p>La plupart des méthodes JavaScript traitent de l'un des deux systèmes de coordonnées :</p>
+<ol>
+<li><strong>Par rapport à la fenêtre</strong> - similaire à <code>position:fixed</code>, calculé à partir du bord supérieur/gauche de la fenêtre.
+<ul>
+<li>nous désignerons ces coordonnées comme <code>clientX/clientY</code>, le raisonnement pour un tel nom deviendra clair plus tard, lorsque nous étudierons les propriétés de l'événement.</li>
+</ul>
+</li>
+<li><strong>Par rapport au document</strong> - similaire à <code>position:absolue</code> à la racine du document, calculé à partir du bord supérieur/gauche du document.
+<ul>
+<li>nous les dénotons <code>pageX/pageY</code>.</li>
+</ul>
+</li>
+</ol>
+<p>Lorsque la page défile jusqu'au tout début, de sorte que le coin supérieur/gauche de la fenêtre soit exactement le coin supérieur/gauche du document, ces coordonnées sont égales. Mais après le déplacement du document, les coordonnées relatives à la fenêtre des éléments changent, à mesure que les éléments se déplacent à travers la fenêtre, tandis que les coordonnées relatives au document restent les mêmes.</p>
+<p>Sur cette image, nous prenons un point dans le document et démontrons ses coordonnées avant le défilement (à gauche) et après (à droite) :</p>
+<p><img src="a/coordinates/document-and-window-coordinates-scrolled.svg" alt=""></p>
+<p>Lorsque le document défile :</p>
+<ul>
+<li><code>pageY</code> - La coordonnée relative au document est restée la même, elle est comptée à partir du haut du document (maintenant défilée).</li>
+<li><code>clientY</code> - la coordonnée relative à la fenêtre a changé (la flèche est devenue plus courte), car le même point s'est rapproché du haut de la fenêtre.</li>
+</ul>
+<h2 id="coordonnees-des-elements-getboundingclientrect">Coordonnées des éléments : getBoundingClientRect</h2>
+<p>La méthode <code>elem.getBoundingClientRect()</code> renvoie les coordonnées de la fenêtre pour un rectangle minimal qui entoure <code>elem</code> en tant qu'objet de la classe intégrée <a href="https://www.w3.org/TR/geometry-1/#domrect" target="_blank" rel="noopener">DOMRect</a>.</p>
+<p>Propriétés principales de <code>DOMRect</code> :</p>
+<ul>
+<li><code>x/y</code> -- Coordonnées X/Y de l'origine du rectangle par rapport à la fenêtre,</li>
+<li><code>width/height</code> -- largeur/hauteur du rectangle (peut être négatif).</li>
+</ul>
+<p>De plus, il existe des propriétés dérivées :</p>
+<ul>
+<li><code>top/bottom</code> -- Coordonnée Y pour le bord supérieur/inférieur du rectangle,</li>
+<li><code>left/right</code> -- Coordonnée X pour le bord du rectangle gauche/droit.</li>
+</ul>
+<p>Par exemple, cliquez sur ce bouton pour voir les coordonnées de sa fenêtre :</p>
+<p><input id="brTest" type="button" style="max-width: 90vw;" value="Get coordinates using button.getBoundingClientRect() for this button" onclick='showRect(this)'/></p>
+<script>
+function showRect(elem) {
+  let r = elem.getBoundingClientRect();
+  alert(`x:${r.x}
+y:${r.y}
+width:${r.width}
+height:${r.height}
+top:${r.top}
+bottom:${r.bottom}
+left:${r.left}
+right:${r.right}
+`);
+}
+</script>
+<p>Si vous faites défiler la page et répétez, vous remarquerez que lorsque la position du bouton relatif à la fenêtre change, ses coordonnées de fenêtre (<code>y/top/bottom</code> si vous faites défiler verticalement) changent également.</p>
+<p>Voici l'image de la sortie de <code>elem.getBoundingClientRect()</code> :</p>
+<p><img src="a/coordinates/coordinates.svg" alt=""></p>
+<p>Comme vous pouvez le voir, <code>x/y</code> et <code>width/height</code> décrivent entièrement le rectangle. Les propriétés dérivées peuvent être facilement calculées à partir d'eux :</p>
+<ul>
+<li><code>left = x</code></li>
+<li><code>top = y</code></li>
+<li><code>right = x + width</code></li>
+<li><code>bottom = y + height</code></li>
+</ul>
+<p>Veuillez noter :</p>
+<ul>
+<li>Les coordonnées peuvent être des fractions décimales, telles que <code>10.5</code>. C'est normal, le navigateur utilise en interne des fractions dans les calculs. Nous n'avons pas à les arrondir lors de la définition de <code>style.left/top</code>.</li>
+<li>Les coordonnées peuvent être négatives. Par exemple, si la page défile de sorte que <code>elem</code> se trouve maintenant au-dessus de la fenêtre, alors <code>elem.getBoundingClientRect().top</code> est négatif.</li>
+</ul>
+<div class="note smart"><div class="note-h">Pourquoi des propriétés dérivées sont nécessaires ? Pourquoi <code>top/left</code> existent-ils s'il y a <code>x/y</code> ?</div><p>Mathématiquement, un rectangle est défini de façon unique avec son point de départ <code>(x,y)</code> et le vecteur de direction <code>(width,height)</code>. Les propriétés dérivées supplémentaires sont donc pour plus de commodité.</p>
+<p>Techniquement, il est possible que <code>width/height</code> soit négatif, ce qui permet un rectangle &quot;dirigé&quot;, par exemple pour représenter la sélection de la souris avec un début et une fin correctement marqués.</p>
+<p>Les valeurs négatives de <code>width/height</code> signifient que le rectangle commence à son coin inférieur droit puis &quot;grandit&quot; de gauche à droite.</p>
+<p>Voici un rectangle avec une <code>width</code> et <code>height</code> (par exemple <code>width=-200</code>, <code>height=-100</code>) :</p>
+<p><img src="a/coordinates/coordinates-negative.svg" alt=""></p>
+<p>Comme vous pouvez le voir, <code>left/top</code> n'est pas égal à <code>x/y</code> dans ce cas.</p>
+<p>En pratique cependant, <code>elem.getBoundingClientRect()</code> retourne toujours une largeur/hauteur positive, ici nous mentionnons une largeur/hauteur négative uniquement pour que vous compreniez pourquoi ces propriétés apparemment en double ne sont pas en fait des doublons.</p>
+</div>
+<div class="note warn"><div class="note-h">Internet Explorer : pas de support pour <code>x/y</code></div><p>Internet Explorer ne prend pas en charge les propriétés <code>x/y</code> pour des raisons historiques.</p>
+<p>Nous pouvons donc soit faire un polyfill (ajouter des getters dans <code>DomRect.prototype</code>), soit simplement utiliser <code>top/left</code>, car ils sont toujours les mêmes que <code>x/y</code> pour un
+<code>width/height</code> positif, en particulier dans le résultat de <code>elem.getBoundingClientRect()</code>.</p>
+</div>
+<div class="note warn"><div class="note-h">Les coordonnées droite / inférieure sont différentes des propriétés de position CSS</div><p>Il existe des similitudes évidentes entre les coordonnées relatives à la fenêtre et CSS <code>position:fixed</code>.</p>
+<p>Mais dans le positionnement CSS, la propriété <code>right</code> signifie la distance par rapport au bord droit, et la propriété <code>bottom</code> signifie la distance par rapport au bord inférieur.</p>
+<p>Si nous regardons simplement l'image ci-dessus, nous pouvons voir qu'en JavaScript, ce n'est pas le cas. Toutes les coordonnées de la fenêtre sont comptées à partir du coin supérieur gauche, y compris celles-ci.</p>
+</div>
+<h2 id="elementfrompoint-x-y">elementFromPoint(x, y) <a id="elementFromPoint"></a></h2>
+<p>L'appel à <code>document.elementFromPoint(x,y)</code> renvoie l'élément le plus imbriqué aux coordonnées de la fenêtre <code>(x,y)</code>.</p>
+<p>La syntaxe est :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> elem = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">elementFromPoint</span>(x, y);</code></pre></div>
+<p>Par exemple, le code ci-dessous met en évidence et génère la balise de l'élément qui se trouve maintenant au milieu de la fenêtre :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> centerX = <span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span>.<span class="hljs-property">clientWidth</span> / <span class="hljs-number">2</span>;
+<span class="hljs-keyword">let</span> centerY = <span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span>.<span class="hljs-property">clientHeight</span> / <span class="hljs-number">2</span>;
+
+<span class="hljs-keyword">let</span> elem = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">elementFromPoint</span>(centerX, centerY);
+
+elem.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&quot;red&quot;</span>;
+<span class="hljs-title function_">alert</span>(elem.<span class="hljs-property">tagName</span>);</code></pre></div>
+<p>Comme il utilise les coordonnées de la fenêtre, l'élément peut être différent selon la position de défilement actuelle.</p>
+<div class="note warn"><div class="note-h">Pour les coordonnées hors fenêtre, <code>elementFromPoint</code> renvoie <code>null</code></div><p>La méthode <code>document.elementFromPoint(x,y)</code> ne fonctionne que si <code>(x,y)</code> se trouve à l'intérieur de la zone visible.</p>
+<p>Si l'une des coordonnées est négative ou dépasse la largeur/hauteur de la fenêtre, elle renvoie alors <code>null</code>.</p>
+<p>Voici une erreur typique qui peut se produire si nous ne la vérifions pas :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> elem = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">elementFromPoint</span>(x, y);
+<span class="hljs-comment">// si les coordonnées se trouvent hors de la fenêtre, alors elem = null</span>
+<mark>elem.<span class="hljs-property">style</span>.<span class="hljs-property">background</span> = <span class="hljs-string">&#x27;&#x27;</span>; <span class="hljs-comment">// Error!</span></mark><span class="hljs-comment"></span></code></pre></div>
+</div>
+<h2 id="utilisation-pour-un-positionnement-fixe">Utilisation pour un positionnement &quot;fixe&quot;</h2>
+<p>La plupart du temps, nous avons besoin de coordonnées pour positionner quelque chose.</p>
+<p>Pour afficher quelque chose près d'un élément, nous pouvons utiliser <code>getBoundingClientRect</code> pour obtenir ses coordonnées, puis <code>position</code> CSS avec <code>left/top</code> (ou <code>right/bottom</code>).</p>
+<p>Par exemple, la fonction <code>createMessageUnder(elem, html)</code> ci-dessous affiche le message sous <code>elem</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> elem = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;coords-show-mark&quot;</span>);
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">createMessageUnder</span>(<span class="hljs-params">elem, html</span>) {
+  <span class="hljs-comment">// créer un élément de message</span>
+  <span class="hljs-keyword">let</span> message = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;div&#x27;</span>);
+  <span class="hljs-comment">// mieux utiliser une classe css pour le style ici</span>
+  message.<span class="hljs-property">style</span>.<span class="hljs-property">cssText</span> = <span class="hljs-string">&quot;position:fixed; color: red&quot;</span>;
+
+<mark>  <span class="hljs-comment">// attribuez des coordonnées, n&#x27;oubliez pas &quot;px&quot; !</span>
+  <span class="hljs-keyword">let</span> coords = elem.<span class="hljs-title function_">getBoundingClientRect</span>();
+
+  message.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = coords.<span class="hljs-property">left</span> + <span class="hljs-string">&quot;px&quot;</span>;
+  message.<span class="hljs-property">style</span>.<span class="hljs-property">top</span> = coords.<span class="hljs-property">bottom</span> + <span class="hljs-string">&quot;px&quot;</span>;</mark>
+
+  message.<span class="hljs-property">innerHTML</span> = html;
+
+  <span class="hljs-keyword">return</span> message;
+}
+
+<span class="hljs-comment">// Utilisation :</span>
+<span class="hljs-comment">// l&#x27;ajouter pendant 5 secondes dans le document</span>
+<span class="hljs-keyword">let</span> message = <span class="hljs-title function_">createMessageUnder</span>(elem, <span class="hljs-string">&#x27;Hello, world!&#x27;</span>);
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">append</span>(message);
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> message.<span class="hljs-title function_">remove</span>(), <span class="hljs-number">5000</span>);</code></pre></div>
+<p>Cliquez sur le bouton pour l'exécuter :</p>
+<p><button id="coords-show-mark">Button with id=&quot;coords-show-mark&quot;, the message will appear under it</button></p>
+<p>Le code peut être modifié pour afficher le message à gauche, à droite, en dessous, appliquer des animations CSS pour un &quot;fondu&quot; et ainsi de suite. C'est facile, car nous avons toutes les coordonnées et tailles de l'élément.</p>
+<p>Mais notez le détail important : lorsque la page défile, le message s'éloigne du bouton.</p>
+<p>La raison en est évidente: l'élément de message repose sur <code>position:fixed</code>, il reste donc au même endroit de la fenêtre pendant que la page défile.</p>
+<p>Pour changer cela, nous devons utiliser des coordonnées basées sur des documents et <code>position:absolute</code>.</p>
+<h2 id="coordonnees-du-document">Coordonnées du document <a id="getCoords"></a></h2>
+<p>Les coordonnées relatives au document commencent dans le coin supérieur gauche du document, pas dans la fenêtre.</p>
+<p>En CSS, les coordonnées de la fenêtre correspondent à <code>position:fixed</code>, tandis que les coordonnées du document sont similaires à <code>position:absolue</code> en haut.</p>
+<p>Nous pouvons utiliser <code>position:absolu</code> et <code>top/left</code> pour placer quelque chose à un certain endroit du document, afin qu'il y reste pendant un défilement de page. Mais nous avons d'abord besoin des bonnes coordonnées.</p>
+<p>Il n'y a pas de méthode standard pour obtenir les coordonnées du document d'un élément. Mais c'est facile de l'écrire.</p>
+<p>Les deux systèmes de coordonnées sont reliés par la formule :</p>
+<ul>
+<li><code>pageY</code> = <code>clientY</code> + hauteur de la partie verticale déroulée du document.</li>
+<li><code>pageX</code> = <code>clientX</code> + largeur de la partie horizontale déroulée du document.</li>
+</ul>
+<p>La fonction <code>getCoords(elem)</code> prendra les coordonnées de la fenêtre de <code>elem.getBoundingClientRect()</code> et leur ajouter le défilement actuel :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// obtenir les coordonnées du document de l&#x27;élément</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">getCoords</span>(<span class="hljs-params">elem</span>) {
+  <span class="hljs-keyword">let</span> box = elem.<span class="hljs-title function_">getBoundingClientRect</span>();
+
+  <span class="hljs-keyword">return</span> {
+    <span class="hljs-attr">top</span>: box.<span class="hljs-property">top</span> + <span class="hljs-variable language_">window</span>.<span class="hljs-property">pageYOffset</span>,
+    <span class="hljs-attr">right</span>: box.<span class="hljs-property">right</span> + <span class="hljs-variable language_">window</span>.<span class="hljs-property">pageXOffset</span>,
+    <span class="hljs-attr">bottom</span>: box.<span class="hljs-property">bottom</span> + <span class="hljs-variable language_">window</span>.<span class="hljs-property">pageYOffset</span>,
+    <span class="hljs-attr">left</span>: box.<span class="hljs-property">left</span> + <span class="hljs-variable language_">window</span>.<span class="hljs-property">pageXOffset</span>
+  };
+}</code></pre></div>
+<p>Si dans l'exemple ci-dessus, nous l'avons utilisé avec <code>position:absolue</code>, le message resterait près de l'élément en défilement.</p>
+<p>La fonction <code>createMessageUnder</code> modifiée :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">createMessageUnder</span>(<span class="hljs-params">elem, html</span>) {
+  <span class="hljs-keyword">let</span> message = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;div&#x27;</span>);
+  message.<span class="hljs-property">style</span>.<span class="hljs-property">cssText</span> = <span class="hljs-string">&quot;</span><mark><span class="hljs-string">position:absolute</span></mark><span class="hljs-string">; color: red&quot;</span>;
+
+  <span class="hljs-keyword">let</span> coords = <mark><span class="hljs-title function_">getCoords</span>(elem);</mark>
+
+  message.<span class="hljs-property">style</span>.<span class="hljs-property">left</span> = coords.<span class="hljs-property">left</span> + <span class="hljs-string">&quot;px&quot;</span>;
+  message.<span class="hljs-property">style</span>.<span class="hljs-property">top</span> = coords.<span class="hljs-property">bottom</span> + <span class="hljs-string">&quot;px&quot;</span>;
+
+  message.<span class="hljs-property">innerHTML</span> = html;
+
+  <span class="hljs-keyword">return</span> message;
+}</code></pre></div>
+<h2 id="resume">Résumé</h2>
+<p>N'importe quel point de la page a des coordonnées :</p>
+<ol>
+<li>Par rapport à la fenêtre -- <code>elem.getBoundingClientRect()</code>.</li>
+<li>Par rapport au document -- <code>elem.getBoundingClientRect()</code> plus le défilement de la page actuelle.</li>
+</ol>
+<p>Les coordonnées de la fenêtre sont excellentes à utiliser avec <code>position:fixed</code>, et les coordonnées du document fonctionnent bien avec <code>position:absolue</code>.</p>
+<p>Les deux systèmes de coordonnées ont leurs avantages et leurs inconvénients; il y a des moments où nous avons besoin de l'un ou de l'autre, tout comme <code>position</code> CSS <code>absolute</code> et <code>fixed</code>.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-find-point-coordinates"><div class="task-h"><h3><a href="#task-find-point-coordinates">Trouver les coordonnées de la fenêtre du champ</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Dans l'iframe ci-dessous, vous pouvez voir un document avec le &quot;champ&quot; vert.</p>
+<p>Utilisez JavaScript pour trouver les coordonnées de la fenêtre des coins pointés par des flèches.</p>
+<p>Il y a une petite fonctionnalité implémentée dans le document pour plus de commodité. Un clic à n'importe quel endroit montre les coordonnées là-bas.</p>
+<figure class="frame bordered"><iframe src="a/coordinates/1-find-point-coordinates/source.view/index.html" style="height:360px" loading="lazy"></iframe><figcaption><a href="a/coordinates/1-find-point-coordinates/source.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Votre code doit utiliser DOM pour obtenir les coordonnées de la fenêtre de :</p>
+<ol>
+<li>Coin extérieur supérieur gauche (c'est simple).</li>
+<li>En bas à droite, coin extérieur (simple aussi).</li>
+<li>Coin intérieur supérieur gauche (un peu plus dur).</li>
+<li>En bas à droite, coin intérieur (il y a plusieurs façons, choisissez-en une).</li>
+</ol>
+<p>Les coordonnées que vous calculez doivent être les mêmes que celles renvoyées par le clic de souris.</p>
+<p>P.S. Le code devrait également fonctionner si l'élément a une autre taille ou bordure, qui n'est lié à aucune valeur fixe.</p>
+<details class="solution"><summary>Solution</summary><h1 id="find-point-coordinates-sol-coins-exterieurs">Coins extérieurs</h1>
+<p>Les coins extérieurs sont essentiellement ce que nous obtenons de <a href="https://developer.mozilla.org/en-US/docs/DOM/element.getBoundingClientRect" target="_blank" rel="noopener">elem.getBoundingClientRect()</a>.</p>
+<p>Les coordonnées du coin supérieur gauche <code>answer1</code> et du coin inférieur droit <code>answer2</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> coords = elem.<span class="hljs-title function_">getBoundingClientRect</span>();
+
+<span class="hljs-keyword">let</span> answer1 = [coords.<span class="hljs-property">left</span>, coords.<span class="hljs-property">top</span>];
+<span class="hljs-keyword">let</span> answer2 = [coords.<span class="hljs-property">right</span>, coords.<span class="hljs-property">bottom</span>];</code></pre></div>
+<h1 id="find-point-coordinates-sol-coin-interieur-superieur-gauche">Coin intérieur supérieur gauche</h1>
+<p>Cela diffère du coin extérieur par la largeur de la bordure. Un moyen fiable pour obtenir la distance est <code>clientLeft/clientTop</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> answer3 = [coords.<span class="hljs-property">left</span> + field.<span class="hljs-property">clientLeft</span>, coords.<span class="hljs-property">top</span> + field.<span class="hljs-property">clientTop</span>];</code></pre></div>
+<h1 id="find-point-coordinates-sol-coin-interieur-en-bas-a-droite">Coin intérieur en bas à droite</h1>
+<p>Dans notre cas, nous devons soustraire la taille de la bordure des coordonnées extérieures.</p>
+<p>Nous pourrions utiliser la manière CSS :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> answer4 = [
+  coords.<span class="hljs-property">right</span> - <span class="hljs-built_in">parseInt</span>(<span class="hljs-title function_">getComputedStyle</span>(field).<span class="hljs-property">borderRightWidth</span>),
+  coords.<span class="hljs-property">bottom</span> - <span class="hljs-built_in">parseInt</span>(<span class="hljs-title function_">getComputedStyle</span>(field).<span class="hljs-property">borderBottomWidth</span>)
+];</code></pre></div>
+<p>Une autre façon serait d'ajouter <code>clientWidth/clientHeight</code> aux coordonnées du coin supérieur gauche. C'est probablement encore mieux :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> answer4 = [
+  coords.<span class="hljs-property">left</span> + elem.<span class="hljs-property">clientLeft</span> + elem.<span class="hljs-property">clientWidth</span>,
+  coords.<span class="hljs-property">top</span> + elem.<span class="hljs-property">clientTop</span> + elem.<span class="hljs-property">clientHeight</span>
+];</code></pre></div>
+</details></div><div class="task" id="task-position-at"><div class="task-h"><h3><a href="#task-position-at">Afficher une note près de l'élément</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Créez une fonction <code>positionAt(anchor, position, elem)</code> qui positionne <code>elem</code>, en fonction de <code>position</code> près de l'élément <code>anchor</code>.</p>
+<p>La <code>position</code> doit être une chaîne de caractères avec l'une des 3 valeurs :</p>
+<ul>
+<li><code>&quot;top&quot;</code> - position <code>elem</code> juste au dessus de <code>anchor</code></li>
+<li><code>&quot;right&quot;</code> - position <code>elem</code> immédiatement à droite de <code>anchor</code></li>
+<li><code>&quot;bottom&quot;</code> - position <code>elem</code> juste en dessous <code>anchor</code></li>
+</ul>
+<p>Il est utilisé à l'intérieur de la fonction <code>showNote(anchor, position, html)</code>, fournie dans le code source de la tâche, qui crée un élément &quot;note&quot; avec <code>html</code> donné et l'affiche à la <code>position</code> donnée près de <code>anchor</code>.</p>
+<p>Voici la démo des notes :</p>
+<figure class="frame bordered"><iframe src="a/coordinates/2-position-at/solution.view/index.html" style="height:350px" loading="lazy"></iframe><figcaption><a href="a/coordinates/2-position-at/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<details class="solution"><summary>Solution</summary><p>Dans cet exercice, il suffit de calculer avec précision les coordonnées. Voir le code pour plus de détails.</p>
+<p>Veuillez noter : les éléments doivent être dans le document pour lire <code>offsetHeight</code> et d'autres propriétés.
+Un élément caché (<code>display:none</code>) ou hors du document n'a pas de taille.</p>
+</details></div><div class="task" id="task-position-at-absolute"><div class="task-h"><h3><a href="#task-position-at-absolute">Afficher une note près de l'élément (absolute)</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Modifier la solution du <a href="coordinates.html#task-position-at">précédent exercice</a> de sorte que la note utilise <code>position:absolute</code> au lieu de <code>position:fixed</code>.</p>
+<p>Cela empêchera son &quot;éloignement&quot; de l'élément lorsque la page défile.</p>
+<p>Prenez la solution de cet exercice comme point de départ. Pour tester le défilement, ajoutez le style <code>&lt;body style=&quot;height: 2000px&quot;&gt;</code>.</p>
+<details class="solution"><summary>Solution</summary><p>La solution est en fait assez simple :</p>
+<ul>
+<li>Utilisez <code>position:absolute</code> dans le CSS au lieu de <code>position:fixed</code> pour <code>.note</code>.</li>
+<li>Utilisez la fonction <a href="coordinates.html#getCoords">getCoords()</a> du chapitre <a href="coordinates.html">Coordonnées</a> pour obtenir les coordonnées relatives au document.</li>
+</ul>
+</details></div><div class="task" id="task-position-inside-absolute"><div class="task-h"><h3><a href="#task-position-inside-absolute">Positionnez la note à l'intérieur (absolute)</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Étendre l'exercice précédent <a href="coordinates.html#task-position-at-absolute">Afficher une note près de l'élément (absolute)</a> : enseigner la fonction <code>positionAt(anchor, position, elem)</code> pour inserer <code>elem</code> dans le <code>anchor</code>.</p>
+<p>Nouvelles valeurs pour <code>position</code> :</p>
+<ul>
+<li><code>top-out</code>, <code>right-out</code>, <code>bottom-out</code> -- fonctionnent de la même manière qu'avant, ils insèrent le <code>elem</code> au-dessus/à droite/sous le <code>anchor</code>.</li>
+<li><code>top-in</code>, <code>right-in</code>, <code>bottom-in</code> -- insèrent <code>elem</code> à l'intérieur de <code>anchor</code> : collez-le sur le bord supérieur/droit/inférieur.</li>
+</ul>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// affiche la note au dessus de blockquote</span>
+<span class="hljs-title function_">positionAt</span>(blockquote, <span class="hljs-string">&quot;top-out&quot;</span>, note);
+
+<span class="hljs-comment">// affiche la note à l&#x27;intérieur de blockquote, en haut</span>
+<span class="hljs-title function_">positionAt</span>(blockquote, <span class="hljs-string">&quot;top-in&quot;</span>, note);</code></pre></div>
+<p>Le resultat :</p>
+<figure class="frame bordered"><iframe src="a/coordinates/4-position-inside-absolute/solution.view/index.html" style="height:310px" loading="lazy"></iframe><figcaption><a href="a/coordinates/4-position-inside-absolute/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>En tant que code source, prenez la solution de l'exercice <a href="coordinates.html#task-position-at-absolute">Afficher une note près de l'élément (absolute)</a>.</p>
+</div></section>
+</article>
+<nav class="pager"><a class="prev" href="size-and-scroll-window.html" rel="prev"><small>← Précédent</small><span>Tailles des fenêtres et défilement</span></a><a class="next" href="events.html" rel="next"><small>Suivant →</small><span>Introduction to Events</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/coordinates" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

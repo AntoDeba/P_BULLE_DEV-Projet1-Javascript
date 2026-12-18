@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chaînage des promesses — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>
+function loadScript(src) {
+  return new Promise(function(resolve, reject) {
+    let script = document.createElement('script');
+    script.src = src;
+
+    script.onload = () => resolve(script);
+    script.onerror = () => reject(new Error("Script load error: " + src));
+
+    document.head.append(script);
+  });
+}
+</script>
+
+<style>
+.promise-avatar-example {
+  border-radius: 50%;
+  position: fixed;
+  left: 10px;
+  top: 10px;
+}
+</style>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details open><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html" class="current"><span class="num">11.3</span><span>Chaînage des promesses</span></a><ul class="toc"><li><a href="#renvoie-de-promesses">Renvoie de promesses</a></li><li><a href="#exemple-loadscript">Exemple: loadScript</a></li><li><a href="#un-plus-grand-exemple-fetch">Un plus grand exemple: fetch</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="async.html">Promesses, async/await</a></nav>
+<h1>Chaînage des promesses</h1>
+<p>Revenons au problème mentionné dans le chapitre <a href="callbacks.html">Introduction: callbacks</a>: nous avons une séquence de tâches asynchrones à effectuer l'une après l'autre. Par exemple, charger des scripts. Comment pouvons-nous bien le coder ?</p>
+<p>Les promesses fournissent quelques options pour le faire.</p>
+<p>Dans ce chapitre, nous traitons de l'enchaînement des promesses.</p>
+<p>Cela ressemble à ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">resolve, reject</span>) {
+
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">resolve</span>(<span class="hljs-number">1</span>), <span class="hljs-number">1000</span>); <span class="hljs-comment">// (*)</span>
+
+}).<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">result</span>) { <span class="hljs-comment">// (**)</span>
+
+  <span class="hljs-title function_">alert</span>(result); <span class="hljs-comment">// 1</span>
+  <span class="hljs-keyword">return</span> result * <span class="hljs-number">2</span>;
+
+}).<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">result</span>) { <span class="hljs-comment">// (***)</span>
+
+  <span class="hljs-title function_">alert</span>(result); <span class="hljs-comment">// 2</span>
+  <span class="hljs-keyword">return</span> result * <span class="hljs-number">2</span>;
+
+}).<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">result</span>) {
+
+  <span class="hljs-title function_">alert</span>(result); <span class="hljs-comment">// 4</span>
+  <span class="hljs-keyword">return</span> result * <span class="hljs-number">2</span>;
+
+});</code></pre></div>
+<p>L'idée est que le résultat est transmis à travers la chaîne de gestionnaires <code>.then</code>.</p>
+<p>Ici, le flux est :</p>
+<ol>
+<li>La promesse initiale est résolue en 1 seconde <code>(*)</code>,</li>
+<li>Ensuite, le gestionnaire <code>.then</code> est appelé <code>(**)</code>, qui à son tour crée une nouvelle promesse (résolue avec la valeur <code>2</code>).</li>
+<li>Le <code>then</code> suivant <code>(***)</code> obtient le résultat du précédent, le traite (double) et le passe au gestionnaire suivant.</li>
+<li>...et ainsi de suite.</li>
+</ol>
+<p>Lorsque le résultat est transmis le long de la chaîne de gestionnaires, nous pouvons voir une séquence d'appels <code>alert</code>: <code>1</code> -&gt; <code>2</code> -&gt; <code>4</code>.</p>
+<p><img src="a/promise-chaining/promise-then-chain.svg" alt=""></p>
+<p>Le tout fonctionne, parce qu’un appel à <code>.then</code> renvoie une nouvelle promesse, de sorte que nous puissions appeler le prochain <code>.then</code> dessus.</p>
+<p>Lorsqu'un gestionnaire renvoie une valeur, cela devient le résultat de cette promesse. Le prochain <code>.then</code> est appelé avec.</p>
+<p><strong>Une erreur classique pour les débutants: techniquement, nous pouvons également ajouter plusieurs <code>.then</code> à une seule promesse. Ceci n'est pas le chaînage des promesses.</strong></p>
+<p>Par example :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> promise = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">resolve, reject</span>) {
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">resolve</span>(<span class="hljs-number">1</span>), <span class="hljs-number">1000</span>);
+});
+
+promise.<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">result</span>) {
+  <span class="hljs-title function_">alert</span>(result); <span class="hljs-comment">// 1</span>
+  <span class="hljs-keyword">return</span> result * <span class="hljs-number">2</span>;
+});
+
+promise.<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">result</span>) {
+  <span class="hljs-title function_">alert</span>(result); <span class="hljs-comment">// 1</span>
+  <span class="hljs-keyword">return</span> result * <span class="hljs-number">2</span>;
+});
+
+promise.<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">result</span>) {
+  <span class="hljs-title function_">alert</span>(result); <span class="hljs-comment">// 1</span>
+  <span class="hljs-keyword">return</span> result * <span class="hljs-number">2</span>;
+});</code></pre></div>
+<p>Ce que nous avons fait ici n’est qu'ajouter plusieurs gestionnaires pour une promesse. Ils ne se transmettent pas le résultat, ils la traitent de manière indépendante.</p>
+<p>Voici la representation (comparez-la avec l'enchaînement ci-dessus):</p>
+<p><img src="a/promise-chaining/promise-then-many.svg" alt=""></p>
+<p>Tous les <code>.then</code> sur la même promesse obtiennent le même résultat - le résultat de cette promesse. Donc, dans le code ci-dessus, les <code>alert</code> montre la même chose : <code>1</code>.</p>
+<p>En pratique, nous avons rarement besoin de plusieurs gestionnaires pour une même promesse. Le chaînage est utilisé beaucoup plus souvent.</p>
+<h2 id="renvoie-de-promesses">Renvoie de promesses</h2>
+<p>Un gestionnaire, utilisé dans <code>.then(handler)</code> peut créer et renvoyer une promesse.</p>
+<p>Dans ce cas, les autres gestionnaires attendent que le problème soit réglé, puis le résultat est obtenu.</p>
+<p>Par exemple:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">resolve, reject</span>) {
+
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">resolve</span>(<span class="hljs-number">1</span>), <span class="hljs-number">1000</span>);
+
+}).<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">result</span>) {
+
+  <span class="hljs-title function_">alert</span>(result); <span class="hljs-comment">// 1</span>
+
+<mark>  <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function">(<span class="hljs-params">resolve, reject</span>) =&gt;</span> { <span class="hljs-comment">// (*)</span>
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">resolve</span>(result * <span class="hljs-number">2</span>), <span class="hljs-number">1000</span>);
+  });</mark>
+
+}).<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">result</span>) { <span class="hljs-comment">// (**)</span>
+
+  <span class="hljs-title function_">alert</span>(result); <span class="hljs-comment">// 2</span>
+
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function">(<span class="hljs-params">resolve, reject</span>) =&gt;</span> {
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">resolve</span>(result * <span class="hljs-number">2</span>), <span class="hljs-number">1000</span>);
+  });
+
+}).<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">result</span>) {
+
+  <span class="hljs-title function_">alert</span>(result); <span class="hljs-comment">// 4</span>
+
+});</code></pre></div>
+<p>Ici, le premier <code>.then</code> affiche <code>1</code> et renvoie <code>new Promise(…)</code> à la ligne <code>(*)</code>. Au bout d'une seconde c'est résolu et le résultat (l'argument de <code>resolve</code>, ici, <code>result * 2</code>) est transmis au gestionnaire du deuxième <code>.then</code>. Ce gestionnaire est à la ligne <code>(**)</code>, il affiche <code>2</code> et fait la même chose.</p>
+<p>Le résultat est donc le même que dans l'exemple précédent: 1 -&gt; 2 -&gt; 4, mais maintenant avec un délai d'une seconde entre les appels <code>alert</code>.</p>
+<p>Le renvoie des promesses nous permet de construire des chaînes d’actions asynchrones.</p>
+<h2 id="exemple-loadscript">Exemple: loadScript</h2>
+<p>Utilisons cette fonctionnalité avec le <code>loadScript</code> promisifié, défini dans le <a href="promise-basics.html#loadscript">chapitre précédent</a>, afin de charger les scripts un à un, dans l'ordre:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">loadScript</span>(<span class="hljs-string">&quot;/article/promise-chaining/one.js&quot;</span>)
+  .<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">script</span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_">loadScript</span>(<span class="hljs-string">&quot;/article/promise-chaining/two.js&quot;</span>);
+  })
+  .<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">script</span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_">loadScript</span>(<span class="hljs-string">&quot;/article/promise-chaining/three.js&quot;</span>);
+  })
+  .<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">script</span>) {
+    <span class="hljs-comment">// utiliser les fonctions déclarées dans les scripts</span>
+    <span class="hljs-comment">// pour montrer qu&#x27;ils ont effectivement chargé</span>
+    <span class="hljs-title function_">one</span>();
+    <span class="hljs-title function_">two</span>();
+    <span class="hljs-title function_">three</span>();
+  });</code></pre></div>
+<p>Ce code peut être un peu plus court avec les fonctions fléchées:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">loadScript</span>(<span class="hljs-string">&quot;/article/promise-chaining/one.js&quot;</span>)
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">script</span> =&gt;</span> <span class="hljs-title function_">loadScript</span>(<span class="hljs-string">&quot;/article/promise-chaining/two.js&quot;</span>))
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">script</span> =&gt;</span> <span class="hljs-title function_">loadScript</span>(<span class="hljs-string">&quot;/article/promise-chaining/three.js&quot;</span>))
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">script</span> =&gt;</span> {
+    <span class="hljs-comment">// les scripts sont chargés, on peut utiliser les fonctions qui y sont déclarées</span>
+    <span class="hljs-title function_">one</span>();
+    <span class="hljs-title function_">two</span>();
+    <span class="hljs-title function_">three</span>();
+  });</code></pre></div>
+<p>Ici, chaque appel à <code>loadScript</code> renvoie une promesse et le prochain <code>.then</code> s'exécute lorsqu'il est résolu. Ensuite, il lance le chargement du script suivant. Les scripts sont donc chargés les uns après les autres.</p>
+<p>Nous pouvons ajouter plus d'actions asynchrones à la chaîne. Noter que le code est toujours &quot;plat&quot;, il grandit verticallement, pas vers la droite. Il n'y a aucun signe de &quot;pyramid of doom&quot;.</p>
+<p>Techniquement, nous pourrions ajouter <code>.then</code> directement à chaque <code>loadScript</code>, comme ceci:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">loadScript</span>(<span class="hljs-string">&quot;/article/promise-chaining/one.js&quot;</span>).<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">script1</span> =&gt;</span> {
+  <span class="hljs-title function_">loadScript</span>(<span class="hljs-string">&quot;/article/promise-chaining/two.js&quot;</span>).<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">script2</span> =&gt;</span> {
+    <span class="hljs-title function_">loadScript</span>(<span class="hljs-string">&quot;/article/promise-chaining/three.js&quot;</span>).<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">script3</span> =&gt;</span> {
+      <span class="hljs-comment">// cette fonction a accès aux variables script1, script2 et script3</span>
+      <span class="hljs-title function_">one</span>();
+      <span class="hljs-title function_">two</span>();
+      <span class="hljs-title function_">three</span>();
+    });
+  });
+});</code></pre></div>
+<p>Ce code fait la même chose: charge 3 scripts en séquence. Mais il &quot;pousse vers la droite&quot;. Nous avons donc le même problème qu'avec les callbacks.</p>
+<p>Les gens qui commencent à utiliser leurs promesses ne savent parfois pas comment enchaîner, alors ils l'écrivent de cette façon. Généralement, le chaînage est préféré.</p>
+<p>Parfois, il est correct d'écrire directement <code>.then</code>, car la fonction imbriquée a accès à la portée externe. Dans l'exemple ci-dessus, le rappel le plus imbriqué a accès à toutes les variables <code>script1</code>, <code>script2</code>, <code>script3</code>. Mais c'est une exception plutôt qu'une règle.</p>
+<div class="note smart"><div class="note-h">Thenables</div><p>Pour être précis, un gestionnaire peut renvoyer pas exactement une promesse, mais un soi-disant objet &quot;thenable&quot; - un objet arbitraire doté de la méthode <code>.then</code>. Il sera traité de la même manière q'une promesse.</p>
+<p>L'idée est que les bibliothèques tierces peuvent implémenter leurs propres objets &quot;compatibles avec les promesses&quot;. Elles peuvent avoir un ensemble étendu de méthodes, mais aussi être compatibles avec les promesses natives, car ils implémentent <code>.then</code>.</p>
+<p>Voici un exemple d'un objet &quot;thenable&quot;:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Thenable</span> {
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">num</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">num</span> = num;
+  }
+  <span class="hljs-title function_">then</span>(<span class="hljs-params">resolve, reject</span>) {
+    <span class="hljs-title function_">alert</span>(resolve); <span class="hljs-comment">// function() { native code }</span>
+    <span class="hljs-comment">// promesse tenu avec this.num * 2 après 1 seconde</span>
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">resolve</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">num</span> * <span class="hljs-number">2</span>), <span class="hljs-number">1000</span>); <span class="hljs-comment">// (**)</span>
+  }
+}
+
+<span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function"><span class="hljs-params">resolve</span> =&gt;</span> <span class="hljs-title function_">resolve</span>(<span class="hljs-number">1</span>))
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">result</span> =&gt;</span> {
+<mark>    <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Thenable</span>(result); <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+  })
+  .<span class="hljs-title function_">then</span>(alert); <span class="hljs-comment">// shows 2 after 1000ms</span></code></pre></div>
+<p>JavaScript vérifie l'objet retourné par le gestionnaire <code>.then</code> à la ligne <code>(*)</code> : s il a une méthode appelable nommé <code>then</code>, il appelle cette méthode fournissant les fonctions natives <code>resolve</code> et <code>reject</code> comme arguments (semblable à un executeur) et attend que l’un d’eux soit appelé. Dans l'exemple ci-dessus, <code>resolve(2)</code> est appelé après 1 seconde <code>(**)</code>. Ensuite, le résultat est transmis plus loin dans la chaîne.</p>
+<p>Cette fonctionnalité nous permet d'intégrer des objets personnalisés avec des chaînes de promesse sans avoir à hériter de <code>Promise</code>.</p>
+</div>
+<h2 id="un-plus-grand-exemple-fetch">Un plus grand exemple: fetch</h2>
+<p>Dans la programmation du front-end, les promesses sont souvent utilisées pour les requêtes réseau. Voyons donc un exemple étendu de cela.</p>
+<p>Nous allons utiliser la méthode <a href="fetch.html">fetch</a> pour charger les informations sur l'utilisateur à partir du serveur distant. Il a beaucoup de paramètres optionnels couverts dans <a href="fetch.html">des chapitres séparés</a>, mais la syntaxe de base est assez simple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> promise = <span class="hljs-title function_">fetch</span>(url);</code></pre></div>
+<p>Cela fait une requête réseau à la <code>url</code> et renvoie une promesse. La promesse se résout avec un objet <code>response</code> lorsque le serveur distant répond avec des en-têtes, mais <em>avant le téléchargement complet de la réponse</em>.</p>
+<p>Pour lire la réponse complète, nous devons appeler la méthode <code>response.text()</code> : elle renvoie une promesse qui résout le téléchargement du texte intégral à partir du serveur distant, avec ce texte en tant que résultat.</p>
+<p>Le code ci-dessous envoie une requête à <code>user.json</code> et charge son texte depuis le serveur:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/article/promise-chaining/user.json&#x27;</span>)
+  <span class="hljs-comment">// .then ci-dessous s&#x27;exécute lorsque le serveur distant répond</span>
+  .<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">response</span>) {
+    <span class="hljs-comment">// response.text() renvoie une nouvelle promesse qui résout avec le texte de réponse complet</span>
+    <span class="hljs-comment">// quand ça charge</span>
+    <span class="hljs-keyword">return</span> response.<span class="hljs-title function_">text</span>();
+  })
+  .<span class="hljs-title function_">then</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">text</span>) {
+    <span class="hljs-comment">// ...et voici le contenu du fichier distant</span>
+    <span class="hljs-title function_">alert</span>(text); <span class="hljs-comment">// {&quot;name&quot;: &quot;iliakan&quot;, &quot;isAdmin&quot;: true}</span>
+  });</code></pre></div>
+<p>L'objet <code>response</code> renvoyé par <code>fetch</code> comprend également la méthode <code>response.json()</code> qui lit les données distantes et les analyse en JSON. Dans notre cas, c'est encore plus pratique, alors passons-y.</p>
+<p>Nous allons également utiliser les fonctions fléchées pour la brièveté:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// comme ci-dessus, mais response.json() analyse le contenu distant en tant que JSON</span>
+<span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/article/promise-chaining/user.json&#x27;</span>)
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> response.<span class="hljs-title function_">json</span>())
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">user</span> =&gt;</span> <span class="hljs-title function_">alert</span>(user.<span class="hljs-property">name</span>)); <span class="hljs-comment">// iliakan, nom d&#x27;utilisateur obtenu</span></code></pre></div>
+<p>Maintenant faisons quelque chose avec l'utilisateur chargé.</p>
+<p>Par exemple, nous pouvons faire une demande supplémentaire à GitHub, charger le profil de l'utilisateur et afficher l'avatar:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// Faire une demande pour user.json</span>
+<span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/article/promise-chaining/user.json&#x27;</span>)
+  <span class="hljs-comment">// Charger en tant que json</span>
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> response.<span class="hljs-title function_">json</span>())
+  <span class="hljs-comment">// Faire une demande à GitHub</span>
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">user</span> =&gt;</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`https://api.github.com/users/<span class="hljs-subst">${user.name}</span>`</span>))
+  <span class="hljs-comment">// Charger la réponse en tant que json</span>
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> response.<span class="hljs-title function_">json</span>())
+  <span class="hljs-comment">// Afficher l&#x27;image de l&#x27;avatar (githubUser.avatar_url) pendant 3 secondes (peut-être l&#x27;animer)</span>
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">githubUser</span> =&gt;</span> {
+    <span class="hljs-keyword">let</span> img = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;img&#x27;</span>);
+    img.<span class="hljs-property">src</span> = githubUser.<span class="hljs-property">avatar_url</span>;
+    img.<span class="hljs-property">className</span> = <span class="hljs-string">&quot;promise-avatar-example&quot;</span>;
+    <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">append</span>(img);
+
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> img.<span class="hljs-title function_">remove</span>(), <span class="hljs-number">3000</span>); <span class="hljs-comment">// (*)</span>
+  });</code></pre></div>
+<p>Le code fonctionne ; voir les commentaires à propos des détails. Pourtant, il y a un problème potentiel, une erreur typique de ceux qui commencent à utiliser les promesses.</p>
+<p>Regardez la ligne <code>(*)</code>: comment pouvons-nous faire quelque chose <em>après</em> l'avatar a fini d'afficher et d'être supprimé? Par exemple, nous aimerions montrer un formulaire pour éditer cet utilisateur ou autre chose. Pour l'instant, il n'y a pas moyen.</p>
+<p>Pour rendre la chaîne extensible, nous devons retourner une promesse qui sera résolue une fois que l'avatar aura fini de s'afficher.</p>
+<p>Comme ceci:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/article/promise-chaining/user.json&#x27;</span>)
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> response.<span class="hljs-title function_">json</span>())
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">user</span> =&gt;</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`https://api.github.com/users/<span class="hljs-subst">${user.name}</span>`</span>))
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> response.<span class="hljs-title function_">json</span>())
+<mark>  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">githubUser</span> =&gt;</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">resolve, reject</span>) { <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+    <span class="hljs-keyword">let</span> img = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;img&#x27;</span>);
+    img.<span class="hljs-property">src</span> = githubUser.<span class="hljs-property">avatar_url</span>;
+    img.<span class="hljs-property">className</span> = <span class="hljs-string">&quot;promise-avatar-example&quot;</span>;
+    <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">append</span>(img);
+
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
+      img.<span class="hljs-title function_">remove</span>();
+<mark>      <span class="hljs-title function_">resolve</span>(githubUser); <span class="hljs-comment">// (**)</span></mark><span class="hljs-comment"></span>
+    }, <span class="hljs-number">3000</span>);
+  }))
+  <span class="hljs-comment">// se déclenche après 3 secondes</span>
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">githubUser</span> =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Finished showing <span class="hljs-subst">${githubUser.name}</span>`</span>));</code></pre></div>
+<p>En d’autres termes, le gestionnaire <code>.then</code> à la ligne <code>(*)</code> renvoie <code>new Promise</code>, qui ne sera réglé qu’après l’appel de <code>resolve(githubUser)</code> dans <code>setTimeout</code> <code>(**)</code>. Le prochain <code>.then</code> dans la chaîne attendra cela.</p>
+<p>Comme bonne pratique, une action asynchrone doit toujours renvoyer une promesse. Cela permet de planifier des actions après. Même si nous n'avons pas l'intention d'étendre la chaîne maintenant, nous en aurons peut-être besoin plus tard.</p>
+<p>Enfin, nous pouvons scinder le code en fonctions réutilisables:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">loadJson</span>(<span class="hljs-params">url</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">fetch</span>(url)
+    .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">response</span> =&gt;</span> response.<span class="hljs-title function_">json</span>());
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">loadGithubUser</span>(<span class="hljs-params">name</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-title function_">loadJson</span>(<span class="hljs-string">`https://api.github.com/users/<span class="hljs-subst">${name}</span>`</span>);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">showAvatar</span>(<span class="hljs-params">githubUser</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">resolve, reject</span>) {
+    <span class="hljs-keyword">let</span> img = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;img&#x27;</span>);
+    img.<span class="hljs-property">src</span> = githubUser.<span class="hljs-property">avatar_url</span>;
+    img.<span class="hljs-property">className</span> = <span class="hljs-string">&quot;promise-avatar-example&quot;</span>;
+    <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">append</span>(img);
+
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
+      img.<span class="hljs-title function_">remove</span>();
+      <span class="hljs-title function_">resolve</span>(githubUser);
+    }, <span class="hljs-number">3000</span>);
+  });
+}
+
+<span class="hljs-comment">// Utilise les:</span>
+<span class="hljs-title function_">loadJson</span>(<span class="hljs-string">&#x27;/article/promise-chaining/user.json&#x27;</span>)
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">user</span> =&gt;</span> <span class="hljs-title function_">loadGithubUser</span>(user.<span class="hljs-property">name</span>))
+  .<span class="hljs-title function_">then</span>(showAvatar)
+  .<span class="hljs-title function_">then</span>(<span class="hljs-function"><span class="hljs-params">githubUser</span> =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Finished showing <span class="hljs-subst">${githubUser.name}</span>`</span>));
+  <span class="hljs-comment">// ...</span></code></pre></div>
+<h2 id="resume">Résumé</h2>
+<p>Si un gestionnaire <code>.then</code> (ou <code>catch/finally</code>, peu importe) renvoie une promesse, le reste de la chaîne attend jusqu'à ce qu'elle se règle. Quand cela se produit, son résultat (ou son erreur) est passé plus loin.</p>
+<p>Voici une image complète:</p>
+<p><img src="a/promise-chaining/promise-handler-variants.svg" alt=""></p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-then-vs-catch"><div class="task-h"><h3><a href="#task-then-vs-catch">Promesse: then contre catch</a></h3></div><p>Ces fragments de code sont-ils égaux? En d'autres termes, se comportent-ils de la même manière en toutes circonstances, pour toutes les fonctions gestionnaires?</p>
+<div class="code" data-lang="js"><pre><code class="hljs">promise.<span class="hljs-title function_">then</span>(f1).<span class="hljs-title function_">catch</span>(f2);</code></pre></div>
+<p>Contre:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">promise.<span class="hljs-title function_">then</span>(f1, f2);</code></pre></div>
+<details class="solution"><summary>Solution</summary><p>La réponse courte est : <strong>non, ils ne sont pas égaux</strong> :</p>
+<p>La différence est que si une erreur survient dans <code>f1</code>, elle est gérée par <code>.catch</code> ici :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs">promise
+  .<span class="hljs-title function_">then</span>(f1)
+  .<span class="hljs-title function_">catch</span>(f2);</code></pre></div>
+<p>...Mais pas ici:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs">promise
+  .<span class="hljs-title function_">then</span>(f1, f2);</code></pre></div>
+<p>En effet, une erreur est transmise dans la chaîne et, dans le second code, il n'y a pas de chaîne à la suite de <code>f1</code>.</p>
+<p>En d'autres termes, <code>.then</code> transmet les résultats/erreurs au prochain <code>.then/catch</code>. Donc, dans le premier exemple, il y a un <code>catch</code> en dessous, et dans le second - il n'y en a pas, donc l'erreur n'est pas gérée.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="promise-basics.html" rel="prev"><small>← Précédent</small><span>Promesse (promise)</span></a><a class="next" href="promise-error-handling.html" rel="next"><small>Suivant →</small><span>Gestion des erreurs avec des promesses</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/promise-chaining" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

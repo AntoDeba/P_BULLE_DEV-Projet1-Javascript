@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Méthodes de tableau — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details open><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html" class="current"><span class="num">5.5</span><span>Méthodes de tableau</span></a><ul class="toc"><li><a href="#ajouter-supprimer-des-elements">Ajouter/Supprimer des éléments</a></li><li><a href="#iterer-foreach-pourchaque">Itérer: forEach (pourChaque)</a></li><li><a href="#recherche-dans-le-tableau">Recherche dans le tableau</a></li><li><a href="#transformer-un-tableau">Transformer un tableau</a></li><li><a href="#array-isarray">Array.isArray</a></li><li><a href="#la-plupart-des-methodes-supportent-thisarg">La plupart des méthodes supportent &quot;thisArg&quot;</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="data-types.html">Types de données</a></nav>
+<h1>Méthodes de tableau</h1>
+<p>Les tableaux viennent avec beaucoup de méthodes. Pour faciliter les choses, dans ce chapitre, ils ont été divisés en groupes.</p>
+<h2 id="ajouter-supprimer-des-elements">Ajouter/Supprimer des éléments</h2>
+<p>Nous connaissons déjà des méthodes qui ajoutent et suppriment des éléments au début ou à la fin :</p>
+<ul>
+<li><code>arr.push(...items)</code> -- ajoute des éléments à la fin,</li>
+<li><code>arr.pop()</code> -- supprime un élément à la fin,</li>
+<li><code>arr.shift()</code> -- supprime un élément au début,</li>
+<li><code>arr.unshift(...items)</code> -- ajouter des éléments au début.</li>
+</ul>
+<p>En voici quelques autres.</p>
+<h3 id="splice">splice</h3>
+<p>Comment supprimer un élément du tableau ?</p>
+<p>Les tableaux sont des objets, nous pouvons donc utiliser <code>delete</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-string">&quot;I&quot;</span>, <span class="hljs-string">&quot;go&quot;</span>, <span class="hljs-string">&quot;home&quot;</span>];
+
+<span class="hljs-keyword">delete</span> arr[<span class="hljs-number">1</span>]; <span class="hljs-comment">// supprime &quot;go&quot;</span>
+
+<span class="hljs-title function_">alert</span>( arr[<span class="hljs-number">1</span>] ); <span class="hljs-comment">// undefined</span>
+
+<span class="hljs-comment">// maintenant arr = [&quot;I&quot;,  , &quot;home&quot;];</span>
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-property">length</span> ); <span class="hljs-comment">// 3</span></code></pre></div>
+<p>L'élément a été supprimé, mais le tableau a toujours 3 éléments, on peut voir que <code>arr.length == 3</code></p>
+<p>C'est normal, car <code>delete obj.key</code> supprime une valeur par la <code>clé</code>. C'est tout ce que ça fait. C'est donc parfait pour les objets. Mais pour les tableaux, nous souhaitons généralement que le reste des éléments se déplace et occupe la place libérée. Nous nous attendons à avoir un tableau plus court maintenant.</p>
+<p>Des méthodes spéciales doivent donc être utilisées.</p>
+<p>La méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/splice" target="_blank" rel="noopener">arr.splice</a> est un couteau suisse pour les tableaux. Elle peut tout faire : ajouter, supprimer et remplacer des éléments.</p>
+<p>La syntaxe est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">arr.<span class="hljs-title function_">splice</span>(start[, deleteCount, elem1, ..., elemN])</code></pre></div>
+<p>Il a modifié <code>arr</code> à partir de l'index <code>start</code> : supprime les éléments <code>deleteCount</code> puis insère <code>elem1, ..., elemN</code> à leur place. Renvoie le tableau des éléments supprimés.</p>
+<p>Cette méthode est facile à comprendre avec des exemples.</p>
+<p>Commençons par la suppression :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-string">&quot;I&quot;</span>, <span class="hljs-string">&quot;study&quot;</span>, <span class="hljs-string">&quot;JavaScript&quot;</span>];
+
+<mark>arr.<span class="hljs-title function_">splice</span>(<span class="hljs-number">1</span>, <span class="hljs-number">1</span>); <span class="hljs-comment">// À partir de l&#x27;index 1 supprime 1 élément</span></mark><span class="hljs-comment"></span>
+
+<span class="hljs-title function_">alert</span>( arr ); <span class="hljs-comment">// [&quot;I&quot;, &quot;JavaScript&quot;]</span></code></pre></div>
+<p>Facile, non ? À partir de l'index 1, il a supprimé 1 élément.</p>
+<p>Dans l'exemple suivant, nous supprimons 3 éléments et les remplaçons par les deux autres :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<mark><span class="hljs-string">&quot;I&quot;</span>, <span class="hljs-string">&quot;study&quot;</span>, <span class="hljs-string">&quot;JavaScript&quot;</span>,</mark> <span class="hljs-string">&quot;right&quot;</span>, <span class="hljs-string">&quot;now&quot;</span>];
+
+<span class="hljs-comment">// supprime les 3 premiers éléments et les remplace par d&#x27;autre</span>
+arr.<span class="hljs-title function_">splice</span>(<span class="hljs-number">0</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&quot;Let&#x27;s&quot;</span>, <span class="hljs-string">&quot;dance&quot;</span>);
+
+<span class="hljs-title function_">alert</span>( arr ) <span class="hljs-comment">// maintenant [</span><mark><span class="hljs-comment">&quot;Let&#x27;s&quot;, &quot;dance&quot;</span></mark><span class="hljs-comment">, &quot;right&quot;, &quot;now&quot;]</span></code></pre></div>
+<p>Nous pouvons voir ici que <code>splice</code> renvoie le tableau des éléments supprimés :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<mark><span class="hljs-string">&quot;I&quot;</span>, <span class="hljs-string">&quot;study&quot;</span>,</mark> <span class="hljs-string">&quot;JavaScript&quot;</span>, <span class="hljs-string">&quot;right&quot;</span>, <span class="hljs-string">&quot;now&quot;</span>];
+
+<span class="hljs-comment">// supprime les 2 premiers éléments</span>
+<span class="hljs-keyword">let</span> removed = arr.<span class="hljs-title function_">splice</span>(<span class="hljs-number">0</span>, <span class="hljs-number">2</span>);
+
+<span class="hljs-title function_">alert</span>( removed ); <span class="hljs-comment">// &quot;I&quot;, &quot;study&quot; &lt;-- tableau des éléments supprimés</span></code></pre></div>
+<p>La méthode <code>splice</code> est également capable d'insérer les éléments sans aucune suppression. Pour cela, nous devons définir <code>nombreDeSuppression</code> sur 0 :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-string">&quot;I&quot;</span>, <span class="hljs-string">&quot;study&quot;</span>, <span class="hljs-string">&quot;JavaScript&quot;</span>];
+
+<span class="hljs-comment">// de l&#x27;index 2</span>
+<span class="hljs-comment">// supprime 0</span>
+<span class="hljs-comment">// et ajoute &quot;complex&quot; et &quot;language&quot;</span>
+arr.<span class="hljs-title function_">splice</span>(<span class="hljs-number">2</span>, <span class="hljs-number">0</span>, <span class="hljs-string">&quot;complex&quot;</span>, <span class="hljs-string">&quot;language&quot;</span>);
+
+<span class="hljs-title function_">alert</span>( arr ); <span class="hljs-comment">// &quot;I&quot;, &quot;study&quot;, &quot;complex&quot;, &quot;language&quot;, &quot;JavaScript&quot;</span></code></pre></div>
+<div class="note smart"><div class="note-h">Index négatifs autorisés</div><p>Ici et dans d'autres méthodes de tableau, les index négatifs sont autorisés. Ils spécifient la position à partir de la fin du tableau, comme ici :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">5</span>];
+
+<span class="hljs-comment">// de l&#x27;index -1 (un déplacement à partir de la fin)</span>
+<span class="hljs-comment">// supprime 0 éléments,</span>
+<span class="hljs-comment">// puis insère 3 et 4</span>
+arr.<span class="hljs-title function_">splice</span>(-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>);
+
+<span class="hljs-title function_">alert</span>( arr ); <span class="hljs-comment">// 1,2,3,4,5</span></code></pre></div>
+</div>
+<h3 id="slice">slice</h3>
+<p>La méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/slice" target="_blank" rel="noopener">arr.slice</a> est beaucoup plus simple et est similaire à la méthode <code>arr.splice</code>.</p>
+<p>La syntaxe est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">arr.<span class="hljs-title function_">slice</span>([start], [end])</code></pre></div>
+<p>Il retourne un nouveau tableau dans lequel il copie tous les éléments index qui commencent de <code>start</code> à <code>end</code> (sans compter <code>end</code>). Les deux <code>start</code> et <code>end</code> peuvent être négatifs, dans ce cas, la position depuis la fin du tableau est supposée.</p>
+<p>Cela ressemble à une méthode string <code>str.slice</code>, mais au lieu de sous-chaînes de caractères, cela crée des sous-tableaux.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-string">&quot;t&quot;</span>, <span class="hljs-string">&quot;e&quot;</span>, <span class="hljs-string">&quot;s&quot;</span>, <span class="hljs-string">&quot;t&quot;</span>];
+
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-title function_">slice</span>(<span class="hljs-number">1</span>, <span class="hljs-number">3</span>) ); <span class="hljs-comment">// e,s (copie de 1 à 3, 3 non compris)</span>
+
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-title function_">slice</span>(-<span class="hljs-number">2</span>) ); <span class="hljs-comment">// s,t (copie de -2 jusqu&#x27;à la fin)</span></code></pre></div>
+<p>Nous pouvons aussi l'appeler sans arguments : <code>arr.slice()</code> pour créer une copie de <code>arr</code>. Cela est souvent utilisé pour obtenir une copie pour d'autres transformations qui ne devraient pas affecter le tableau d'origine.</p>
+<h3 id="concat">concat</h3>
+<p>La méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/concat" target="_blank" rel="noopener">arr.concat</a> crée un nouveau tableau qui inclut les valeurs d'autres tableaux et des éléments supplémentaires.</p>
+<p>La syntaxe est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">arr.<span class="hljs-title function_">concat</span>(arg1, arg2...)</code></pre></div>
+<p>Il accepte n'importe quel nombre d'arguments -- des tableaux ou des valeurs.</p>
+<p>Le résultat est un nouveau tableau contenant les éléments <code>arr</code>, puis <code>arg1</code>, <code>arg2</code>, etc.</p>
+<p>Si un argument <code>argN</code> est un tableau, alors tous ses éléments sont copiés. Sinon, l'argument lui-même est copié.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>];
+
+<span class="hljs-comment">// créer un tableau à partir de arr et [3,4]</span>
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-title function_">concat</span>([<span class="hljs-number">3</span>, <span class="hljs-number">4</span>]) ); <span class="hljs-comment">// 1,2,3,4</span>
+
+<span class="hljs-comment">// créer un tableau à partir de arr et [3,4] et [5,6]</span>
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-title function_">concat</span>([<span class="hljs-number">3</span>, <span class="hljs-number">4</span>], [<span class="hljs-number">5</span>, <span class="hljs-number">6</span>]) ); <span class="hljs-comment">// 1,2,3,4,5,6</span>
+
+<span class="hljs-comment">// créer un tableau à partir de arr et [3,4], puis ajoute les valeurs 5 et 6</span>
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-title function_">concat</span>([<span class="hljs-number">3</span>, <span class="hljs-number">4</span>], <span class="hljs-number">5</span>, <span class="hljs-number">6</span>) ); <span class="hljs-comment">// 1,2,3,4,5,6</span></code></pre></div>
+<p>Normalement, il ne copie que les éléments des tableaux. Les autres objets, même s'ils ressemblent à des tableaux, sont ajoutés dans leur ensemble :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>];
+
+<span class="hljs-keyword">let</span> arrayLike = {
+  <span class="hljs-number">0</span>: <span class="hljs-string">&quot;something&quot;</span>,
+  <span class="hljs-attr">length</span>: <span class="hljs-number">1</span>
+};
+
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-title function_">concat</span>(arrayLike) ); <span class="hljs-comment">// 1,2,[object Object]</span></code></pre></div>
+<p>… Mais si un objet de type tableau (array-like) a une propriété spéciale <code>Symbol.isConcatSpreadable</code>, alors il est traité comme un tableau par <code>concat</code> : ses éléments sont ajoutés à la place :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>];
+
+<span class="hljs-keyword">let</span> arrayLike = {
+  <span class="hljs-number">0</span>: <span class="hljs-string">&quot;something&quot;</span>,
+  <span class="hljs-number">1</span>: <span class="hljs-string">&quot;else&quot;</span>,
+<mark>  [<span class="hljs-title class_">Symbol</span>.<span class="hljs-property">isConcatSpreadable</span>]: <span class="hljs-literal">true</span>,</mark>
+  <span class="hljs-attr">length</span>: <span class="hljs-number">2</span>
+};
+
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-title function_">concat</span>(arrayLike) ); <span class="hljs-comment">// 1,2,something,else</span></code></pre></div>
+<h2 id="iterer-foreach-pourchaque">Itérer: forEach (pourChaque)</h2>
+<p>La méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach" target="_blank" rel="noopener">arr.forEach</a> permet d’exécuter une fonction pour chaque élément du tableau.</p>
+<p>La syntaxe :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">arr.<span class="hljs-title function_">forEach</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">item, index, array</span>) {
+  <span class="hljs-comment">// ... fait quelques chose avec l&#x27;élément</span>
+});</code></pre></div>
+<p>Par exemple, cela montre chaque élément du tableau :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// pour chaque élément appel l&#x27;alerte</span>
+[<span class="hljs-string">&quot;Bilbo&quot;</span>, <span class="hljs-string">&quot;Gandalf&quot;</span>, <span class="hljs-string">&quot;Nazgul&quot;</span>].<span class="hljs-title function_">forEach</span>(alert);</code></pre></div>
+<p>Et ce code est plus élaboré sur leurs positions dans le tableau cible :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs">[<span class="hljs-string">&quot;Bilbo&quot;</span>, <span class="hljs-string">&quot;Gandalf&quot;</span>, <span class="hljs-string">&quot;Nazgul&quot;</span>].<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">item, index, array</span>) =&gt;</span> {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${item}</span> est à l&#x27;index <span class="hljs-subst">${index}</span> dans <span class="hljs-subst">${array}</span>`</span>);
+});</code></pre></div>
+<p>Le résultat de la fonction (s'il en renvoie) est jeté et ignoré.</p>
+<h2 id="recherche-dans-le-tableau">Recherche dans le tableau</h2>
+<p>Voyons maintenant les méthodes de recherche dans un tableau.</p>
+<h3 id="indexof-lastindexof-et-includes">indexOf/lastIndexOf et includes</h3>
+<p>Les méthodes <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/indexOf" target="_blank" rel="noopener">arr.indexOf</a>, et <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/includes" target="_blank" rel="noopener">arr.includes</a> ont la même syntaxe et utilisent essentiellement la même chose que leurs équivalents de chaîne, mais fonctionnent sur des éléments au lieu de caractères :</p>
+<ul>
+<li><code>arr.indexOf(item, from)</code> recherche l'élément <code>item</code> à partir de l'index <code>from</code>, et retourne l'index où il a été trouvé, sinon il retourne <code>-1</code>.</li>
+<li><code>arr.includes(item, from)</code> -- recherche l'élément <code>item</code> en commençant par l'index <code>from</code>, retourne <code>true</code> si il est trouvé.</li>
+</ul>
+<p>Habituellement, ces méthodes sont utilisées avec un seul argument : l'élément à rechercher. Par défaut, la recherche s'effectue depuis le début.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">0</span>, <span class="hljs-literal">false</span>];
+
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-title function_">indexOf</span>(<span class="hljs-number">0</span>) ); <span class="hljs-comment">// 1</span>
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-title function_">indexOf</span>(<span class="hljs-literal">false</span>) ); <span class="hljs-comment">// 2</span>
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-title function_">indexOf</span>(<span class="hljs-literal">null</span>) ); <span class="hljs-comment">// -1</span>
+
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-title function_">includes</span>(<span class="hljs-number">1</span>) ); <span class="hljs-comment">// true</span></code></pre></div>
+<p>Veuillez noter que <code>indexOf</code> utilise l'égalité stricte <code>===</code> pour la comparaison. Donc, si nous cherchons &quot;faux&quot;, il trouve exactement &quot;faux&quot; et non le zéro.</p>
+<p>Si nous voulons vérifier si <code>item</code> existe dans le tableau et n'avons pas besoin de l'index, alors <code>arr.includes</code> est préféré.</p>
+<p>La méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/lastIndexOf" target="_blank" rel="noopener">arr.lastIndexOf</a> est la même que <code>indexOf</code>, mais recherche de droite à gauche.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> fruits = [<span class="hljs-string">&#x27;Apple&#x27;</span>, <span class="hljs-string">&#x27;Orange&#x27;</span>, <span class="hljs-string">&#x27;Apple&#x27;</span>]
+
+<span class="hljs-title function_">alert</span>( fruits.<span class="hljs-title function_">indexOf</span>(<span class="hljs-string">&#x27;Apple&#x27;</span>) ); <span class="hljs-comment">// 0 (first Apple)</span>
+<span class="hljs-title function_">alert</span>( fruits.<span class="hljs-title function_">lastIndexOf</span>(<span class="hljs-string">&#x27;Apple&#x27;</span>) ); <span class="hljs-comment">// 2 (last Apple)</span></code></pre></div>
+<div class="note smart"><div class="note-h">La méthode <code>includes</code> gère <code>NaN</code> correctement</div><p>Une caractéristique mineure mais remarquable de <code>includes</code> est qu'il gère correctement <code>NaN</code>, contrairement à <code>indexOf</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">const</span> arr = [<span class="hljs-title class_">NaN</span>];
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-title function_">indexOf</span>(<span class="hljs-title class_">NaN</span>) ); <span class="hljs-comment">// -1 (faux, devrait être 0)</span>
+<span class="hljs-title function_">alert</span>( arr.<span class="hljs-title function_">includes</span>(<span class="hljs-title class_">NaN</span>) ); <span class="hljs-comment">// true (correct)</span></code></pre></div>
+<p>C'est parce que <code>includes</code> a été ajouté à JavaScript beaucoup plus tard et utilise l'algorithme de comparaison le plus à jour en interne.</p>
+</div>
+<h3 id="find-et-findindex-findlastindex">find et findIndex/findLastIndex</h3>
+<p>Imaginez que nous ayons un tableau d'objets. Comment pouvons-nous trouver un objet avec une condition spécifique ?</p>
+<p>Ici la méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/find" target="_blank" rel="noopener">arr.find(fn)</a> se révèle vraiment pratique.</p>
+<p>La syntaxe est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> result = arr.<span class="hljs-title function_">find</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">item, index, array</span>) {
+ <span class="hljs-comment">// devrait retourner true si l&#x27;élément correspond à ce que nous recherchons</span>
+ <span class="hljs-comment">// pour le scénario de falsy (fausseté), renvoie undefined</span>
+});</code></pre></div>
+<p>La fonction est appelée pour chaque élément du tableau, l'un après l'autre :</p>
+<ul>
+<li><code>item</code> est l'élément.</li>
+<li><code>index</code> est sont index.</li>
+<li><code>array</code> est le tableau lui même.</li>
+</ul>
+<p>S'il renvoie <code>true</code>, la recherche est arrêtée, l'<code>item</code> est renvoyé. Si rien n'est trouvé, <code>undefined</code> est renvoyé.</p>
+<p>Par exemple, nous avons un tableau d’utilisateurs, chacun avec les champs <code>id</code> et <code>name</code>. Trouvons le premier avec l'<code>id == 1</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> users = [
+  {<span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>},
+  {<span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete&quot;</span>},
+  {<span class="hljs-attr">id</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Mary&quot;</span>}
+];
+
+<span class="hljs-keyword">let</span> user = users.<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">item</span> =&gt;</span> item.<span class="hljs-property">id</span> == <span class="hljs-number">1</span>);
+
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-property">name</span>); <span class="hljs-comment">// John</span></code></pre></div>
+<p>Dans la vie réelle, les tableaux d'objets sont une chose courante, la méthode <code>find</code> est donc très utile.</p>
+<p>Notez que dans l'exemple, nous fournissons à <code>find</code> la fonction <code>item =&gt; item.id == 1</code> avec un argument. C'est typique, les autres arguments de cette fonction sont rarement utilisés.</p>
+<p>La méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/findIndex" target="_blank" rel="noopener">arr.findIndex</a> est essentiellement la même, mais elle retourne l'index où l'élément a été trouvé à la place de l'élément lui-même. La valeur de <code>-1</code> est retournée si rien n'est trouvé.</p>
+<p>La méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/findLastIndex" target="_blank" rel="noopener">arr.findLastIndex</a> est comme <code>findIndex</code>, mais recherche de droite à gauche, similaire à <code>lastIndexOf</code>.</p>
+<p>Voici un exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> users = [
+  {<span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>},
+  {<span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete&quot;</span>},
+  {<span class="hljs-attr">id</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Mary&quot;</span>},
+  {<span class="hljs-attr">id</span>: <span class="hljs-number">4</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>}
+];
+
+<span class="hljs-comment">// Trouver l&#x27;index du premier John</span>
+<span class="hljs-title function_">alert</span>(users.<span class="hljs-title function_">findIndex</span>(<span class="hljs-function"><span class="hljs-params">user</span> =&gt;</span> user.<span class="hljs-property">name</span> == <span class="hljs-string">&#x27;John&#x27;</span>)); <span class="hljs-comment">// 0</span>
+
+<span class="hljs-comment">// Trouver l&#x27;index du dernier John</span>
+<span class="hljs-title function_">alert</span>(users.<span class="hljs-title function_">findLastIndex</span>(<span class="hljs-function"><span class="hljs-params">user</span> =&gt;</span> user.<span class="hljs-property">name</span> == <span class="hljs-string">&#x27;John&#x27;</span>)); <span class="hljs-comment">// 3</span></code></pre></div>
+<h3 id="filter">filter</h3>
+<p>La méthode <code>find</code> recherche un seul (le premier) élément qui rend la fonction true.</p>
+<p>S'il y en a plusieurs, nous pouvons utiliser <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/filter" target="_blank" rel="noopener">arr.filter(fn)</a>.</p>
+<p>La syntaxe est à peu près identique à celle de <code>find</code>, mais <code>filter</code> renvoie un tableau d'éléments correspondants :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> results = arr.<span class="hljs-title function_">filter</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">item, index, array</span>) {
+  <span class="hljs-comment">// si true, l&#x27;item est poussé vers résultats et l&#x27;itération continue</span>
+  <span class="hljs-comment">// retourne un tableau vide si rien n&#x27;est trouvé</span>
+});</code></pre></div>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> users = [
+  {<span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>},
+  {<span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete&quot;</span>},
+  {<span class="hljs-attr">id</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Mary&quot;</span>}
+];
+
+<span class="hljs-comment">// retourne les tableaux des deux premiers users</span>
+<span class="hljs-keyword">let</span> someUsers = users.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">item</span> =&gt;</span> item.<span class="hljs-property">id</span> &lt; <span class="hljs-number">3</span>);
+
+<span class="hljs-title function_">alert</span>(someUsers.<span class="hljs-property">length</span>); <span class="hljs-comment">// 2</span></code></pre></div>
+<h2 id="transformer-un-tableau">Transformer un tableau</h2>
+<p>Passons aux méthodes qui transforment et réorganisent un tableau.</p>
+<h3 id="map">map</h3>
+<p>La méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/map" target="_blank" rel="noopener">arr.map</a> est l’une des plus utiles et des plus utilisées.</p>
+<p>Elle appelle la fonction pour chaque élément du tableau et renvoie le tableau de résultats.</p>
+<p>La syntaxe est :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> result = arr.<span class="hljs-title function_">map</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">item, index, array</span>) {
+  <span class="hljs-comment">// renvoie la nouvelle valeur au lieu de l&#x27;item</span>
+});</code></pre></div>
+<p>Par exemple, ici nous transformons chaque élément en sa longueur :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> lengths = [<span class="hljs-string">&quot;Bilbo&quot;</span>, <span class="hljs-string">&quot;Gandalf&quot;</span>, <span class="hljs-string">&quot;Nazgul&quot;</span>].<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">item</span> =&gt;</span> item.<span class="hljs-property">length</span>)
+<span class="hljs-title function_">alert</span>(lengths); <span class="hljs-comment">// 5,7,6</span></code></pre></div>
+<h3 id="sort-fn">sort(fn)</h3>
+<p>La méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/sort" target="_blank" rel="noopener">arr.sort</a> trie le tableau <em>en place</em>, en changeant son ordre d'élément.</p>
+<p>Elle renvoie également le tableau trié, mais la valeur renvoyée est généralement ignorée, comme <code>arr</code> est lui-même modifié.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [ <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">15</span> ];
+
+<span class="hljs-comment">// la méthode réordonne le contenu de arr</span>
+arr.<span class="hljs-title function_">sort</span>();
+
+<span class="hljs-title function_">alert</span>( arr );  <span class="hljs-comment">// </span><mark><span class="hljs-comment">1, 15, 2</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Avez-vous remarqué quelque chose d'étrange dans le résultat ?</p>
+<p>L'ordre est devenu <code>1, 15, 2</code>. C'est incorrect. Mais pourquoi ?</p>
+<p><strong>Les éléments sont triés en tant que chaînes par défaut.</strong></p>
+<p>Littéralement, tous les éléments sont convertis en chaînes de caractères pour comparaisons. Pour les chaînes de caractères, l’ordre lexicographique est appliqué et donc <code>&quot;2&quot; &gt; &quot;15&quot;</code>.</p>
+<p>Pour utiliser notre propre ordre de tri, nous devons fournir une fonction comme argument de <code>arr.sort()</code>.</p>
+<p>La fonction doit comparer deux valeurs arbitraires et renvoyer le résultat :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">compare</span>(<span class="hljs-params">a, b</span>) {
+  <span class="hljs-keyword">if</span> (a &gt; b) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>; <span class="hljs-comment">// if the first value is greater than the second</span>
+  <span class="hljs-keyword">if</span> (a == b) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; <span class="hljs-comment">// if values are equal</span>
+  <span class="hljs-keyword">if</span> (a &lt; b) <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>; <span class="hljs-comment">// if the first value is less than the second</span>
+}</code></pre></div>
+<p>Par exemple, pour trier sous forme de nombres :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">compareNumeric</span>(<span class="hljs-params">a, b</span>) {
+  <span class="hljs-keyword">if</span> (a &gt; b) <span class="hljs-keyword">return</span> <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">if</span> (a == b) <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>;
+  <span class="hljs-keyword">if</span> (a &lt; b) <span class="hljs-keyword">return</span> -<span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">let</span> arr = [ <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">15</span> ];
+
+<mark>arr.<span class="hljs-title function_">sort</span>(compareNumeric);</mark>
+
+<span class="hljs-title function_">alert</span>(arr);  <span class="hljs-comment">// </span><mark><span class="hljs-comment">1, 2, 15</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Maintenant, ça fonctionne comme nous l'avons prévu.</p>
+<p>Mettons cela de côté et regardons ce qui se passe. L'<code>arr</code> peut être un tableau de n'importe quoi, non ? Il peut contenir des nombres, des chaînes de caractères, des objets ou autre. Nous avons donc un ensemble de <em>quelques items</em>. Pour le trier, nous avons besoin d’une <em>fonction de classement</em> qui sache comment comparer ses éléments. La valeur par défaut est un ordre de chaîne de caractères.</p>
+<p>La méthode <code>arr.sort(fn)</code> intégre l'implémentation d'un algorithme générique de tri. Nous n'avons pas besoin de nous préoccuper de son fonctionnement interne (c'est un <a href="https://fr.wikipedia.org/wiki/Tri_rapide" target="_blank" rel="noopener">tri rapide optimisé</a> la plupart du temps). Il va parcourir le tableau, comparer ses éléments à l'aide de la fonction fournie et les réorganiser. Tout ce dont nous avons besoin est de fournir la <code>fn</code> qui effectue la comparaison.</p>
+<p>À propos, si nous voulons savoir quels éléments sont comparés, rien ne nous empêche de les alerter :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs">[<span class="hljs-number">1</span>, -<span class="hljs-number">2</span>, <span class="hljs-number">15</span>, <span class="hljs-number">2</span>, <span class="hljs-number">0</span>, <span class="hljs-number">8</span>].<span class="hljs-title function_">sort</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">a, b</span>) {
+  <span class="hljs-title function_">alert</span>( a + <span class="hljs-string">&quot; &lt;&gt; &quot;</span> + b );
+  <span class="hljs-keyword">return</span> a - b;
+});</code></pre></div>
+<p>L'algorithme peut comparer un élément à plusieurs autres dans le processus, mais il essaie de faire le moins de comparaisons possible.</p>
+<div class="note smart"><div class="note-h">Une fonction de comparaison peut renvoyer n'importe quel nombre</div><p>En réalité, une fonction de comparaison est requise uniquement pour renvoyer un nombre positif pour dire &quot;plus grand&quot; et un nombre négatif pour dire &quot;plus petit&quot;.</p>
+<p>Cela permet d'écrire des fonctions plus courtes :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [ <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">15</span> ];
+
+arr.<span class="hljs-title function_">sort</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">a, b</span>) { <span class="hljs-keyword">return</span> a - b; });
+
+<span class="hljs-title function_">alert</span>(arr);  <span class="hljs-comment">// </span><mark><span class="hljs-comment">1, 2, 15</span></mark><span class="hljs-comment"></span></code></pre></div>
+</div>
+<div class="note smart"><div class="note-h">Fonction fléchée pour le meilleur</div><p>Souvenez-vous des <a href="arrow-functions-basics.html">fonctions fléchées</a> ? Nous pouvons les utiliser ici pour un tri plus net :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">arr.<span class="hljs-title function_">sort</span>( <span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a - b );</code></pre></div>
+<p>Cela fonctionne exactement comme la version longue ci-dessus.</p>
+</div>
+<div class="note smart"><div class="note-h">Utiliser <code>localeCompare</code> pour les chaînes de caractères</div><p>Souvenez-vous de l'algorithme de comparaison <a href="string.html#correct-comparisons">des chaînes de caractères</a> ? Il compare les lettres par leurs codes par défaut.</p>
+<p>Pour de nombreux alphabets, il est préférable d'utiliser la méthode <code>str.localeCompare</code> pour trier correctement les lettres, comme <code>Ö</code>.</p>
+<p>Par exemple, trions quelques pays en allemand :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> countries = [<span class="hljs-string">&#x27;Österreich&#x27;</span>, <span class="hljs-string">&#x27;Andorra&#x27;</span>, <span class="hljs-string">&#x27;Vietnam&#x27;</span>];
+
+<span class="hljs-title function_">alert</span>( countries.<span class="hljs-title function_">sort</span>( <span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a &gt; b ? <span class="hljs-number">1</span> : -<span class="hljs-number">1</span>) ); <span class="hljs-comment">// Andorra, Vietnam, Österreich (wrong)</span>
+
+<span class="hljs-title function_">alert</span>( countries.<span class="hljs-title function_">sort</span>( <span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a.<span class="hljs-title function_">localeCompare</span>(b) ) ); <span class="hljs-comment">// Andorra,Österreich,Vietnam (correct!)</span></code></pre></div>
+</div>
+<h3 id="reverse">reverse</h3>
+<p>La méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/reverse" target="_blank" rel="noopener">arr.reverse</a> inverse l'ordre des éléments dans l'<code>arr</code>.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>];
+arr.<span class="hljs-title function_">reverse</span>();
+
+<span class="hljs-title function_">alert</span>( arr ); <span class="hljs-comment">// 5,4,3,2,1</span></code></pre></div>
+<p>Il retourne également le tableau <code>arr</code> après l'inversion.</p>
+<h3 id="split-et-join">split et join</h3>
+<p>Voici une situation réele. Nous écrivons une application de messagerie et la personne entre dans la liste des destinataires délimités par des virgules : <code>John, Pete, Mary</code>. Mais pour nous, un tableau de noms serait beaucoup plus confortable qu'une simple chaîne de caractères. Alors, comment l'obtenir ?</p>
+<p>La méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/split" target="_blank" rel="noopener">str.split(separator)</a> fait exactement cela. Elle divise la chaîne en un tableau selon le délimiteur <code>separator</code> donné.</p>
+<p>Dans l'exemple ci-dessous, nous les séparons par une virgule suivie d'un espace :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> names = <span class="hljs-string">&#x27;Bilbo, Gandalf, Nazgul&#x27;</span>;
+
+<span class="hljs-keyword">let</span> arr = names.<span class="hljs-title function_">split</span>(<span class="hljs-string">&#x27;, &#x27;</span>);
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> name <span class="hljs-keyword">of</span> arr) {
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">`Un message à <span class="hljs-subst">${name}</span>.`</span> ); <span class="hljs-comment">// Un message à Bilbo  (ainsi que les autres noms)</span>
+}</code></pre></div>
+<p>La méthode <code>split</code> a un deuxième argument numérique facultatif -- une limite sur la longueur du tableau. S'il est fourni, les éléments supplémentaires sont ignorés. En pratique, il est rarement utilisé cependant :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = <span class="hljs-string">&#x27;Bilbo, Gandalf, Nazgul, Saruman&#x27;</span>.<span class="hljs-title function_">split</span>(<span class="hljs-string">&#x27;, &#x27;</span>, <span class="hljs-number">2</span>);
+
+<span class="hljs-title function_">alert</span>(arr); <span class="hljs-comment">// Bilbo, Gandalf</span></code></pre></div>
+<div class="note smart"><div class="note-h">Divisé en lettres</div><p>L'appel de <code>split(s)</code> avec un <code>s</code> vide diviserait la chaîne en un tableau de lettres :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;test&quot;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">split</span>(<span class="hljs-string">&#x27;&#x27;</span>) ); <span class="hljs-comment">// t,e,s,t</span></code></pre></div>
+</div>
+<p>L'appel de <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/join" target="_blank" rel="noopener">arr.join(separator)</a> fait l'inverse de <code>split</code>. Elle crée une chaîne de caractères avec les éléments de <code>arr</code> joints entre eux par <code>separator</code>.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-string">&#x27;Bilbo&#x27;</span>, <span class="hljs-string">&#x27;Gandalf&#x27;</span>, <span class="hljs-string">&#x27;Nazgul&#x27;</span>];
+
+<span class="hljs-keyword">let</span> str = arr.<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27;;&#x27;</span>); <span class="hljs-comment">// joint les éléments du tableau en une string en utilisant le caractère &quot;;&quot;</span>
+
+<span class="hljs-title function_">alert</span>( str ); <span class="hljs-comment">// Bilbo;Gandalf;Nazgul</span></code></pre></div>
+<h3 id="reduce-reduceright">reduce/reduceRight</h3>
+<p>Lorsque nous devons parcourir un tableau, nous pouvons utiliser <code>forEach</code>, <code>for</code> ou <code>for..of</code>.</p>
+<p>Lorsque nous devons itérer et renvoyer les données pour chaque élément, nous pouvons utiliser <code>map</code>.</p>
+<p>Les méthodes <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce" target="_blank" rel="noopener">arr.reduce</a> et <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/reduceRight" target="_blank" rel="noopener">arr.reduceRight</a> appartiennent également à cette famille, mais sont un peu plus complexes. Ces méthodes sont utilisées pour calculer une valeur unique basée sur un tableau.</p>
+<p>La syntaxe est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> value = arr.<span class="hljs-title function_">reduce</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">accumulator, item, index, array</span>) {
+  <span class="hljs-comment">// ...</span>
+}, [initial]);</code></pre></div>
+<p>La fonction est appliquée à tous les éléments du tableau les uns après les autres et &quot;reporte&quot; son résultat à l'appel suivant.</p>
+<p>Les arguments :</p>
+<ul>
+<li><code>accumulator</code> -- est le résultat de l'appel de fonction précédent, égal à <code>initial</code> la première fois (si <code>initial</code> est fourni).</li>
+<li><code>item</code> -- est l'élément actuel du tableau.</li>
+<li><code>index</code> -- est sa position.</li>
+<li><code>array</code> -- est le tableau.</li>
+</ul>
+<p>Lorsque la fonction est appliquée, le résultat de l'appel de fonction précédent est transmis au suivant en tant que premier argument.</p>
+<p>Ainsi, le premier argument est l'accumulateur qui stocke le résultat combiné de toutes les exécutions précédentes. À la fin, il devient le résultat de la fonction <code>reduce</code>.</p>
+<p>Cela semble compliqué ?</p>
+<p>Le moyen le plus simple pour comprendre c'est avec un exemple.</p>
+<p>Ici nous obtenons la somme d'un tableau sur une ligne :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>];
+
+<span class="hljs-keyword">let</span> result = arr.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, current</span>) =&gt;</span> sum + current, <span class="hljs-number">0</span>);
+
+<span class="hljs-title function_">alert</span>(result); <span class="hljs-comment">// 15</span></code></pre></div>
+<p>La fonction passée à <code>reduce</code> utilise seulement 2 arguments, c’est généralement suffisant.</p>
+<p>Voyons en détails ce qu'il se passe.</p>
+<ol>
+<li>Lors du premier passage, <code>sum</code> prend la valeur de <code>initial</code> (le dernier argument de <code>reduce</code>), égale à <code>0</code>, et <code>current</code> correspond au premier élément du tableau, égal à <code>1</code>. Donc le résultat de la fonction est <code>1</code>.</li>
+<li>Lors du deuxième passage, <code>sum = 1</code>, nous y ajoutons le deuxième élément du tableau (<code>2</code>) et <code>sum</code> est retourné.</li>
+<li>Au troisième passage, <code>sum = 3</code> et nous y ajoutons un élément supplémentaire, et ainsi de suite...</li>
+</ol>
+<p>Le flux de calcul :</p>
+<p><img src="a/array-methods/reduce.svg" alt=""></p>
+<p>Ou sous la forme d'un tableau, où chaque ligne représente un appel de fonction sur l'élément de tableau suivant :</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>sum</code></th>
+<th><code>current</code></th>
+<th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>premier appel</td>
+<td><code>0</code></td>
+<td><code>1</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>deuxième appel</td>
+<td><code>1</code></td>
+<td><code>2</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>troisième appel</td>
+<td><code>3</code></td>
+<td><code>3</code></td>
+<td><code>6</code></td>
+</tr>
+<tr>
+<td>quatrième appel</td>
+<td><code>6</code></td>
+<td><code>4</code></td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td>cinquième appel</td>
+<td><code>10</code></td>
+<td><code>5</code></td>
+<td><code>15</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ici, nous pouvons clairement voir comment le résultat de l'appel précédent devient le premier argument du suivant.</p>
+<p>Nous pouvons également omettre la valeur initiale :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>, <span class="hljs-number">4</span>, <span class="hljs-number">5</span>];
+
+<span class="hljs-comment">// Suppression de la valeur initiale de reduce (pas de 0)</span>
+<span class="hljs-keyword">let</span> result = arr.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, current</span>) =&gt;</span> sum + current);
+
+<span class="hljs-title function_">alert</span>( result ); <span class="hljs-comment">// 15</span></code></pre></div>
+<p>Le résultat est le même. En effet, s'il n'y a pas de valeur initiale, alors <code>reduce</code> prend le premier élément du tableau comme valeur initiale et lance l'itération à partir du deuxième élément.</p>
+<p>Le tableau de calcul est le même que celui ci-dessus, sans la première ligne.</p>
+<p>Mais une telle utilisation nécessite une extrême prudence. Si le tableau est vide, alors <code>reduce</code> appelé sans valeur initiale génèrera une erreur.</p>
+<p>Voici un exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [];
+
+<span class="hljs-comment">// Erreur : Réduction du tableau vide sans valeur initiale</span>
+<span class="hljs-comment">// si la valeur initiale existait, reduce la renverrait pour l&#x27;arr vide.</span>
+arr.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">sum, current</span>) =&gt;</span> sum + current);</code></pre></div>
+<p>Il est donc conseillé de toujours spécifier la valeur initiale.</p>
+<p>La méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/reduceRight" target="_blank" rel="noopener">arr.reduceRight</a> fait la même chose, mais va de droite à gauche.</p>
+<h2 id="array-isarray">Array.isArray</h2>
+<p>Les tableaux ne forment pas un type distinct du langage. Ils sont basés sur des objets.</p>
+<p>Donc son <code>typeof</code> ne permet pas de distinguer un objet brut d'un tableau :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>(<span class="hljs-keyword">typeof</span> {}); <span class="hljs-comment">// object</span>
+<span class="hljs-title function_">alert</span>(<span class="hljs-keyword">typeof</span> []); <span class="hljs-comment">// object (pareil)</span></code></pre></div>
+<p>...Mais les tableaux sont utilisés si souvent qu'il existe une méthode spéciale pour cela : <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/isArray" target="_blank" rel="noopener">Array.isArray(value)</a>. Il renvoie <code>true</code> si la <code>value</code> est un tableau, sinon il renvoie <code>false</code>.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>(<span class="hljs-title class_">Array</span>.<span class="hljs-title function_">isArray</span>({})); <span class="hljs-comment">// false</span>
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-title class_">Array</span>.<span class="hljs-title function_">isArray</span>([])); <span class="hljs-comment">// true</span></code></pre></div>
+<h2 id="la-plupart-des-methodes-supportent-thisarg">La plupart des méthodes supportent &quot;thisArg&quot;</h2>
+<p>Presque toutes les méthodes de tableau qui appellent des fonctions -- comme <code>find</code>, <code>filter</code>, <code>map</code>, à l'exception de <code>sort</code>, acceptent un paramètre supplémentaire facultatif <code>thisArg</code>.</p>
+<p>Ce paramètre n'est pas expliqué dans les sections ci-dessus, car il est rarement utilisé. Mais pour être complet, nous devons quand même le voir.</p>
+<p>Voici la syntaxe complète de ces méthodes :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">arr.<span class="hljs-title function_">find</span>(func, thisArg);
+arr.<span class="hljs-title function_">filter</span>(func, thisArg);
+arr.<span class="hljs-title function_">map</span>(func, thisArg);
+<span class="hljs-comment">// ...</span>
+<span class="hljs-comment">// thisArg est le dernier argument optionnel</span></code></pre></div>
+<p>La valeur du paramètre <code>thisArg</code> devient <code>this</code> pour <code>func</code>.</p>
+<p>Par exemple, nous utilisons ici une méthode de l'objet <code>army</code> en tant que filtre et <code>thisArg</code> passe le contexte :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> army = {
+  <span class="hljs-attr">minAge</span>: <span class="hljs-number">18</span>,
+  <span class="hljs-attr">maxAge</span>: <span class="hljs-number">27</span>,
+  <span class="hljs-title function_">canJoin</span>(<span class="hljs-params">user</span>) {
+    <span class="hljs-keyword">return</span> user.<span class="hljs-property">age</span> &gt;= <span class="hljs-variable language_">this</span>.<span class="hljs-property">minAge</span> &amp;&amp; user.<span class="hljs-property">age</span> &lt; <span class="hljs-variable language_">this</span>.<span class="hljs-property">maxAge</span>;
+  }
+};
+
+<span class="hljs-keyword">let</span> users = [
+  {<span class="hljs-attr">age</span>: <span class="hljs-number">16</span>},
+  {<span class="hljs-attr">age</span>: <span class="hljs-number">20</span>},
+  {<span class="hljs-attr">age</span>: <span class="hljs-number">23</span>},
+  {<span class="hljs-attr">age</span>: <span class="hljs-number">30</span>}
+];
+
+<mark><span class="hljs-comment">// trouve les utilisateurs pour qui army.canJoin retourne true</span>
+<span class="hljs-keyword">let</span> soldiers = users.<span class="hljs-title function_">filter</span>(army.<span class="hljs-property">canJoin</span>, army);</mark>
+
+<span class="hljs-title function_">alert</span>(soldiers.<span class="hljs-property">length</span>); <span class="hljs-comment">// 2</span>
+<span class="hljs-title function_">alert</span>(soldiers[<span class="hljs-number">0</span>].<span class="hljs-property">age</span>); <span class="hljs-comment">// 20</span>
+<span class="hljs-title function_">alert</span>(soldiers[<span class="hljs-number">1</span>].<span class="hljs-property">age</span>); <span class="hljs-comment">// 23</span></code></pre></div>
+<p>Si, dans l'exemple ci-dessus, nous utilisions <code>users.filter(army.canJoin)</code>, alors <code>army.canJoin</code> serait appelée en tant que fonction autonome, avec <code>this = undefined</code>, ce qui entraînerait une erreur instantanée.</p>
+<p>Un appel à <code>users.filter(army.canJoin, army)</code> peut être remplacé par <code>users.filter(user =&gt; army.canJoin(user))</code>, qui fait la même chose. Le premier est utilisé plus souvent, car il est un peu plus facile à comprendre pour la plupart des gens.</p>
+<h2 id="resume">Résumé</h2>
+<p>Un cheat sheet des méthodes de tableau :</p>
+<ul>
+<li>Pour ajouter / supprimer des éléments :
+<ul>
+<li><code>push(...items)</code> -- ajoute des éléments à la fin,</li>
+<li><code>pop()</code> -- extrait un élément en partant de la fin,</li>
+<li><code>shift()</code> -- extrait un élément depuis le début,</li>
+<li><code>unshift(...items)</code> -- ajoute des éléments au début.</li>
+<li><code>splice(pos, deleteCount, ...items)</code> -- à l'index <code>pos</code> supprime <code>deleteCount</code> éléments et insert les éléments <code>items</code>.</li>
+<li><code>slice(start, end)</code> -- crée un nouveau tableau, y copie les éléments de <code>start</code> jusqu'à <code>end</code> (non inclus).</li>
+<li><code>concat(...items)</code> -- retourne un nouveau tableau : copie tous les membres du groupe actuel et lui ajoute des éléments. Si un des <code>items</code> est un tableau, ses éléments sont pris.</li>
+</ul>
+</li>
+<li>Pour rechercher parmi des éléments :
+<ul>
+<li><code>indexOf/lastIndexOf(item, pos)</code> -- cherche l'<code>item</code> à partir de la position <code>pos</code>, retourne l'index <code>-1</code> s'il n'est pas trouvé.</li>
+<li><code>includes(value)</code> -- retourne <code>true</code> si le tableau contient une <code>value</code>, sinon <code>false</code>.</li>
+<li><code>find/filter(func)</code> -- filtre les éléments à travers la fonction, retourne la première / toutes les valeurs qui retournent <code>true</code>.</li>
+<li><code>findIndex</code> est similaire à <code>find</code>, mais renvoie l'index au lieu d'une valeur.</li>
+</ul>
+</li>
+<li>Pour parcourir les éléments :
+<ul>
+<li><code>forEach(func)</code> -- appelle <code>func</code> pour chaque élément, ne retourne rien.</li>
+</ul>
+</li>
+<li>Pour transformer le tableau :
+<ul>
+<li><code>map(func)</code> -- crée un nouveau tableau à partir des résultats de <code>func</code> pour chaque élément.</li>
+<li><code>sort(func)</code> -- trie le tableau courant, puis le renvoie.</li>
+<li><code>reverse()</code> -- inverse le tableau courant, puis le renvoie.</li>
+<li><code>split/join</code> -- convertit une chaîne en tableau et inversement.</li>
+<li><code>reduce(func, initial)</code> -- calcule une valeur unique sur le tableau en appelant <code>func</code> pour chaque élément et en transmettant un résultat intermédiaire entre les appels.</li>
+</ul>
+</li>
+<li>Aditionellement :
+<ul>
+<li><code>Array.isArray(value)</code> vérifie que <code>value</code> est un tableau, si c'est le cas, renvoie <code>true</code>, sinon <code>false</code>.</li>
+</ul>
+</li>
+</ul>
+<p>Veuillez noter que les méthodes <code>sort</code>, <code>reverse</code> et <code>splice</code> modifient le tableau lui-même.</p>
+<p>Ces méthodes sont les plus utilisées, elles couvrent 99% des cas d'utilisation. Mais il y en a encore d'autres :</p>
+<ul>
+<li>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/some" target="_blank" rel="noopener">arr.some(fn)</a>/<a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/every" target="_blank" rel="noopener">arr.every(fn)</a> vérifie le tableau.</p>
+<p>La fonction <code>fn</code> est appelée sur chaque élément du tableau comme pour <code>map</code>. Si n'importe quel / tous les résultats sont <code>true</code>, il retourne <code>true</code>, sinon il retourne <code>false</code>.</p>
+<p>La fonction <code>fn</code> est appelée sur chaque élément du tableau similaire à <code>map</code>. Si un/tous les résultats sont <code>true</code>, renvoie <code>true</code>, sinon <code>false</code>.</p>
+<p>Ces méthodes se comportent en quelque sorte comme les opérateurs <code>||</code> et <code>&amp;&amp;</code> : si <code>fn</code> renvoie une valeur vraie, <code>arr.some()</code> renvoie immédiatement <code>true</code> et arrête de parcourir les autres éléments ; si <code>fn</code> renvoie une valeur fausse, <code>arr.every()</code>retourne immédiatement <code>false</code> et arrête également d'itérer sur les autres éléments.</p>
+<p>On peut utiliser <code>every</code> pour comparer les tableaux :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">arraysEqual</span>(<span class="hljs-params">arr1, arr2</span>) {
+  <span class="hljs-keyword">return</span> arr1.<span class="hljs-property">length</span> === arr2.<span class="hljs-property">length</span> &amp;&amp; arr1.<span class="hljs-title function_">every</span>(<span class="hljs-function">(<span class="hljs-params">value, index</span>) =&gt;</span> value === arr2[index]);
+}
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">arraysEqual</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>], [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>])); <span class="hljs-comment">// true</span></code></pre></div>
+</li>
+<li>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/fill" target="_blank" rel="noopener">arr.fill(value, start, end)</a> -- remplit le tableau avec une répétition de <code>value</code> de l'index <code>start</code> à <code>end</code>.</p>
+</li>
+<li>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin" target="_blank" rel="noopener">arr.copyWithin(target, start, end)</a> -- copie ses éléments en lui-même de la position <code>start</code> jusqu'à la position <code>end</code>, à la position <code>target</code> (écrase les éléments éxistants).</p>
+</li>
+<li>
+<p><a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/flat" target="_blank" rel="noopener">arr.flat(depth)</a>/<a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/flatMap" target="_blank" rel="noopener">arr.flatMap(fn)</a> créer un nouveau tableau plat à partir d'un tableau multidimensionnel.</p>
+</li>
+</ul>
+<p>Pour la liste complète, consultez le <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array" target="_blank" rel="noopener">manuel</a>.</p>
+<p>À première vue, vous pouvez penser qu’il existe de nombreuses méthodes difficiles à retenir. Mais en réalité, c'est beaucoup plus facile qu'il n'y paraît.</p>
+<p>Parcourez le cheat sheet et essayer de vous en souvenir. Ensuite, faites les exercices de ce chapitre afin de vous familiariser avec les méthodes de tableau.</p>
+<p>Ensuite, chaque fois que vous avez besoin de faire quelque chose avec un tableau, et que vous ne savez plus comment - revenez ici, regardez le cheatsheet et trouvez la bonne méthode. Des exemples vous aideront à l'écrire correctement. Bientôt, à force de pratiquer, vous vous souviendrez automatiquement des méthodes, sans efforts particuliers.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-camelcase"><div class="task-h"><h3><a href="#task-camelcase">Traduit border-left-width en borderLeftWidth</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Ecrivez la fonction <code>camelize(str)</code> qui change les mots séparés par des tirets comme &quot;my-short-string&quot; en camel-cased &quot;myShortString&quot;.</p>
+<p>La fonction doit donc supprimer tous les tirets et mettre en majuscule la première lettre de chaque mot à partir du deuxième mot.</p>
+<p>Exemples :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">camelize</span>(<span class="hljs-string">&quot;background-color&quot;</span>) == <span class="hljs-string">&#x27;backgroundColor&#x27;</span>;
+<span class="hljs-title function_">camelize</span>(<span class="hljs-string">&quot;list-style-image&quot;</span>) == <span class="hljs-string">&#x27;listStyleImage&#x27;</span>;
+<span class="hljs-title function_">camelize</span>(<span class="hljs-string">&quot;-webkit-transition&quot;</span>) == <span class="hljs-string">&#x27;WebkitTransition&#x27;</span>;</code></pre></div>
+<p>P.S. Astuce : utilisez <code>split</code> pour scinder la chaîne dans un tableau, transformer la et ensuite utilisez <code>join</code>.</p>
+</div><div class="task" id="task-filter-range"><div class="task-h"><h3><a href="#task-filter-range">Filter range</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Ecrivez une fonction <code>filterRange(arr, a, b)</code> qui obtient un tableau <code>arr</code>, recherche les éléments avec des valeurs supérieures ou égales à <code>a</code> et inférieures ou égales à <code>b</code> et retourne un résultat sous forme de tableau.</p>
+<p>La fonction ne doit pas modifier le tableau. Elle doit juste retourner le nouveau tableau.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-number">5</span>, <span class="hljs-number">3</span>, <span class="hljs-number">8</span>, <span class="hljs-number">1</span>];
+
+<span class="hljs-keyword">let</span> filtered = <span class="hljs-title function_">filterRange</span>(arr, <span class="hljs-number">1</span>, <span class="hljs-number">4</span>);
+
+<span class="hljs-title function_">alert</span>( filtered ); <span class="hljs-comment">// 3,1 (valeurs correspondantes)</span>
+
+<span class="hljs-title function_">alert</span>( arr ); <span class="hljs-comment">// 5,3,8,1 (non modifié)</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">filterRange</span>(<span class="hljs-params">arr, a, b</span>) {
+  <span class="hljs-comment">// ajout de crochets autour de l&#x27;expression pour une meilleure lisibilité</span>
+  <span class="hljs-keyword">return</span> arr.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">item</span> =&gt;</span> (a &lt;= item &amp;&amp; item &lt;= b));
+}
+
+<span class="hljs-keyword">let</span> arr = [<span class="hljs-number">5</span>, <span class="hljs-number">3</span>, <span class="hljs-number">8</span>, <span class="hljs-number">1</span>];
+
+<span class="hljs-keyword">let</span> filtered = <span class="hljs-title function_">filterRange</span>(arr, <span class="hljs-number">1</span>, <span class="hljs-number">4</span>);
+
+<span class="hljs-title function_">alert</span>( filtered ); <span class="hljs-comment">// 3,1 (valeur correspondate)</span>
+
+<span class="hljs-title function_">alert</span>( arr ); <span class="hljs-comment">// 5,3,8,1 (non modifié)</span></code></pre></div>
+</details></div><div class="task" id="task-filter-range-in-place"><div class="task-h"><h3><a href="#task-filter-range-in-place">Filter range &quot;in place&quot;</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Ecrivez une fonction <code>filterRangeInPlace(arr, a, b)</code> qui obtient un tableau <code>arr</code> et en supprime toutes les valeurs, sauf celles comprises entre <code>a</code> et <code>b</code>. Le test est : <code>a ≤ arr[i] ≤ b</code>.</p>
+<p>La fonction doit juste modifier que le tableau. Elle ne doit rien retourner.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-number">5</span>, <span class="hljs-number">3</span>, <span class="hljs-number">8</span>, <span class="hljs-number">1</span>];
+
+<span class="hljs-title function_">filterRangeInPlace</span>(arr, <span class="hljs-number">1</span>, <span class="hljs-number">4</span>); <span class="hljs-comment">// supprime les nombres qui ne sont pas entre 1 et 4</span>
+
+<span class="hljs-title function_">alert</span>( arr ); <span class="hljs-comment">// [3, 1]</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">filterRangeInPlace</span>(<span class="hljs-params">arr, a, b</span>) {
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; arr.<span class="hljs-property">length</span>; i++) {
+    <span class="hljs-keyword">let</span> val = arr[i];
+
+    <span class="hljs-comment">// enleve si en dehors de l&#x27;intervalle</span>
+    <span class="hljs-keyword">if</span> (val &lt; a || val &gt; b) {
+      arr.<span class="hljs-title function_">splice</span>(i, <span class="hljs-number">1</span>);
+      i--;
+    }
+  }
+
+}
+
+<span class="hljs-keyword">let</span> arr = [<span class="hljs-number">5</span>, <span class="hljs-number">3</span>, <span class="hljs-number">8</span>, <span class="hljs-number">1</span>];
+
+<span class="hljs-title function_">filterRangeInPlace</span>(arr, <span class="hljs-number">1</span>, <span class="hljs-number">4</span>); <span class="hljs-comment">// supprime les nombres sauf de 1 à 4</span>
+
+<span class="hljs-title function_">alert</span>( arr ); <span class="hljs-comment">// [3, 1]</span></code></pre></div>
+</details></div><div class="task" id="task-sort-back"><div class="task-h"><h3><a href="#task-sort-back">Trier par ordre décroissant</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-number">5</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>, -<span class="hljs-number">10</span>, <span class="hljs-number">8</span>];
+
+<span class="hljs-comment">// ...  votre code pour le trier par ordre décroissant</span>
+
+<span class="hljs-title function_">alert</span>( arr ); <span class="hljs-comment">// 8, 5, 2, 1, -10</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-number">5</span>, <span class="hljs-number">2</span>, <span class="hljs-number">1</span>, -<span class="hljs-number">10</span>, <span class="hljs-number">8</span>];
+
+arr.<span class="hljs-title function_">sort</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> b - a);
+
+<span class="hljs-title function_">alert</span>( arr );</code></pre></div>
+</details></div><div class="task" id="task-copy-sort-array"><div class="task-h"><h3><a href="#task-copy-sort-array">Copier et trier le tableau</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Nous avons un tableau de chaînes <code>arr</code>. Nous aimerions en avoir une copie triée, mais sans modifier <code>arr</code>.</p>
+<p>Créez une fonction <code>copySorted(arr)</code> qui renvoie une copie triée.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-string">&quot;HTML&quot;</span>, <span class="hljs-string">&quot;JavaScript&quot;</span>, <span class="hljs-string">&quot;CSS&quot;</span>];
+
+<span class="hljs-keyword">let</span> sorted = <span class="hljs-title function_">copySorted</span>(arr);
+
+<span class="hljs-title function_">alert</span>( sorted ); <span class="hljs-comment">// CSS, HTML, JavaScript</span>
+<span class="hljs-title function_">alert</span>( arr ); <span class="hljs-comment">// HTML, JavaScript, CSS (aucune modification)</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Nous pouvons utiliser <code>slice()</code> pour faire une copie et exécuter le tri sur celle-ci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">copySorted</span>(<span class="hljs-params">arr</span>) {
+  <span class="hljs-keyword">return</span> arr.<span class="hljs-title function_">slice</span>().<span class="hljs-title function_">sort</span>();
+}
+
+<span class="hljs-keyword">let</span> arr = [<span class="hljs-string">&quot;HTML&quot;</span>, <span class="hljs-string">&quot;JavaScript&quot;</span>, <span class="hljs-string">&quot;CSS&quot;</span>];
+
+<mark><span class="hljs-keyword">let</span> sorted = <span class="hljs-title function_">copySorted</span>(arr);</mark>
+
+<span class="hljs-title function_">alert</span>( sorted );
+<span class="hljs-title function_">alert</span>( arr );</code></pre></div>
+</details></div><div class="task" id="task-array-get-names"><div class="task-h"><h3><a href="#task-array-get-names">Map en noms</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Vous avez un tableau d'objets <code>user</code>, chacun ayant <code>user.name</code>. Écrivez le code qui le convertit en un tableau de noms.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> john = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">25</span> };
+<span class="hljs-keyword">let</span> pete = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">30</span> };
+<span class="hljs-keyword">let</span> mary = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Mary&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">28</span> };
+
+<span class="hljs-keyword">let</span> users = [ john, petemary ];
+
+<span class="hljs-keyword">let</span> names = <span class="hljs-comment">/* ... votre code */</span>
+
+<span class="hljs-title function_">alert</span>( names ); <span class="hljs-comment">// John, Pete, Mary</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run><pre><code class="hljs">
+<span class="hljs-keyword">let</span> john = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">25</span> };
+<span class="hljs-keyword">let</span> pete = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">30</span> };
+<span class="hljs-keyword">let</span> mary = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Mary&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">28</span> };
+
+<span class="hljs-keyword">let</span> users = [ john, pete, mary ];
+
+<span class="hljs-keyword">let</span> names = users.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">item</span> =&gt;</span> item.<span class="hljs-property">name</span>);
+
+<span class="hljs-title function_">alert</span>( names ); <span class="hljs-comment">// John, Pete, Mary</span></code></pre></div>
+</details></div><div class="task" id="task-calculator-extendable"><div class="task-h"><h3><a href="#task-calculator-extendable">Create an extendable calculator</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Create a constructor function <code>Calculator</code> that creates &quot;extendable&quot; calculator objects.</p>
+<p>The task consists of two parts.</p>
+<ol>
+<li>
+<p>First, implement the method <code>calculate(str)</code> that takes a string like <code>&quot;1 + 2&quot;</code> in the format &quot;NUMBER operator NUMBER&quot; (space-delimited) and returns the result. Should understand plus <code>+</code> and minus <code>-</code>.</p>
+<p>Usage example:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> calc = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Calculator</span>;
+
+<span class="hljs-title function_">alert</span>( calc.<span class="hljs-title function_">calculate</span>(<span class="hljs-string">&quot;3 + 7&quot;</span>) ); <span class="hljs-comment">// 10</span></code></pre></div>
+</li>
+<li>
+<p>Then add the method <code>addMethod(name, func)</code> that teaches the calculator a new operation. It takes the operator <code>name</code> and the two-argument function <code>func(a,b)</code> that implements it.</p>
+<p>For instance, let's add the multiplication <code>*</code>, division <code>/</code> and power <code>**</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> powerCalc = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Calculator</span>;
+powerCalc.<span class="hljs-title function_">addMethod</span>(<span class="hljs-string">&quot;*&quot;</span>, <span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a * b);
+powerCalc.<span class="hljs-title function_">addMethod</span>(<span class="hljs-string">&quot;/&quot;</span>, <span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a / b);
+powerCalc.<span class="hljs-title function_">addMethod</span>(<span class="hljs-string">&quot;**&quot;</span>, <span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a ** b);
+
+<span class="hljs-keyword">let</span> result = powerCalc.<span class="hljs-title function_">calculate</span>(<span class="hljs-string">&quot;2 ** 3&quot;</span>);
+<span class="hljs-title function_">alert</span>( result ); <span class="hljs-comment">// 8</span></code></pre></div>
+</li>
+</ol>
+<ul>
+<li>No parentheses or complex expressions in this task.</li>
+<li>The numbers and the operator are delimited with exactly one space.</li>
+<li>There may be error handling if you'd like to add it.</li>
+</ul>
+<details class="solution"><summary>Solution</summary><ul>
+<li>Please note how methods are stored. They are simply added to <code>this.methods</code> property.</li>
+<li>All tests and numeric conversions are done in the <code>calculate</code> method. In future it may be extended to support more complex expressions.</li>
+</ul>
+</details></div><div class="task" id="task-map-objects"><div class="task-h"><h3><a href="#task-map-objects">Map en objets</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Vous avez un tableau d'objets <code>user</code>, chacun ayant <code>name</code>, <code>surname</code> et <code>id</code>.</p>
+<p>Ecrivez le code pour créer un autre tableau à partir de celui-ci, avec les objets <code>id</code> et <code>fullName</code>, où <code>fullName</code> est généré à partir de <code>name</code> et <code>surname</code>.</p>
+<p>Par exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> john = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>, <span class="hljs-attr">surname</span>: <span class="hljs-string">&quot;Smith&quot;</span>, <span class="hljs-attr">id</span>: <span class="hljs-number">1</span> };
+<span class="hljs-keyword">let</span> pete = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete&quot;</span>, <span class="hljs-attr">surname</span>: <span class="hljs-string">&quot;Hunt&quot;</span>, <span class="hljs-attr">id</span>: <span class="hljs-number">2</span> };
+<span class="hljs-keyword">let</span> mary = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Mary&quot;</span>, <span class="hljs-attr">surname</span>: <span class="hljs-string">&quot;Key&quot;</span>, <span class="hljs-attr">id</span>: <span class="hljs-number">3</span> };
+
+<span class="hljs-keyword">let</span> users = [ john, pete, mary ];
+
+<mark><span class="hljs-keyword">let</span> usersMapped = <span class="hljs-comment">/* ... votre code ... */</span></mark>
+
+<span class="hljs-comment">/*
+usersMapped = [
+  { fullName: &quot;John Smith&quot;, id: 1 },
+  { fullName: &quot;Pete Hunt&quot;, id: 2 },
+  { fullName: &quot;Mary Key&quot;, id: 3 }
+]
+*/</span>
+
+<span class="hljs-title function_">alert</span>( usersMapped[<span class="hljs-number">0</span>].<span class="hljs-property">id</span> ) <span class="hljs-comment">// 1</span>
+<span class="hljs-title function_">alert</span>( usersMapped[<span class="hljs-number">0</span>].<span class="hljs-property">fullName</span> ) <span class="hljs-comment">// John Smith</span></code></pre></div>
+<p>Donc, en réalité, vous devez mapper un tableau d'objets sur un autre. Essayez d'utiliser <code>=&gt;</code> ici. Il y a une petite prise.</p>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> john = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>, <span class="hljs-attr">surname</span>: <span class="hljs-string">&quot;Smith&quot;</span>, <span class="hljs-attr">id</span>: <span class="hljs-number">1</span> };
+<span class="hljs-keyword">let</span> pete = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete&quot;</span>, <span class="hljs-attr">surname</span>: <span class="hljs-string">&quot;Hunt&quot;</span>, <span class="hljs-attr">id</span>: <span class="hljs-number">2</span> };
+<span class="hljs-keyword">let</span> mary = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Mary&quot;</span>, <span class="hljs-attr">surname</span>: <span class="hljs-string">&quot;Key&quot;</span>, <span class="hljs-attr">id</span>: <span class="hljs-number">3</span> };
+
+<span class="hljs-keyword">let</span> users = [ john, pete, mary ];
+
+<mark><span class="hljs-keyword">let</span> usersMapped = users.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">user</span> =&gt;</span> ({
+  <span class="hljs-attr">fullName</span>: <span class="hljs-string">`<span class="hljs-subst">${user.name}</span> <span class="hljs-subst">${user.surname}</span>`</span>,
+  <span class="hljs-attr">id</span>: user.<span class="hljs-property">id</span>
+}));</mark>
+
+<span class="hljs-comment">/*
+usersMapped = [
+  { fullName: &quot;John Smith&quot;, id: 1 },
+  { fullName: &quot;Pete Hunt&quot;, id: 2 },
+  { fullName: &quot;Mary Key&quot;, id: 3 }
+]
+*/</span>
+
+<span class="hljs-title function_">alert</span>( usersMapped[<span class="hljs-number">0</span>].<span class="hljs-property">id</span> ); <span class="hljs-comment">// 1</span>
+<span class="hljs-title function_">alert</span>( usersMapped[<span class="hljs-number">0</span>].<span class="hljs-property">fullName</span> ); <span class="hljs-comment">// John Smith</span></code></pre></div>
+<p>Please note that in the arrow functions we need to use additional brackets.</p>
+<p>We can't write like this:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> usersMapped = users.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">user</span> =&gt;</span> <mark>{</mark>
+  <span class="hljs-attr">fullName</span>: <span class="hljs-string">`<span class="hljs-subst">${user.name}</span> <span class="hljs-subst">${user.surname}</span>`</span>,
+  <span class="hljs-attr">id</span>: user.<span class="hljs-property">id</span>
+});</code></pre></div>
+<p>As we remember, there are two arrow functions: without body <code>value =&gt; expr</code> and with body <code>value =&gt; {...}</code>.</p>
+<p>Here JavaScript would treat <code>{</code> as the start of function body, not the start of the object. The workaround is to wrap them in the &quot;normal&quot; brackets:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> usersMapped = users.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">user</span> =&gt;</span> <mark>({</mark>
+  <span class="hljs-attr">fullName</span>: <span class="hljs-string">`<span class="hljs-subst">${user.name}</span> <span class="hljs-subst">${user.surname}</span>`</span>,
+  <span class="hljs-attr">id</span>: user.<span class="hljs-property">id</span>
+}));</code></pre></div>
+<p>Now fine.</p>
+</details></div><div class="task" id="task-sort-objects"><div class="task-h"><h3><a href="#task-sort-objects">Trier les objets</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Ecrivez la fonction <code>sortByName(users)</code> qui obtient un tableau d'objets avec la propriété <code>name</code> et le trie.</p>
+<p>Par exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> john = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">25</span> };
+<span class="hljs-keyword">let</span> pete = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">30</span> };
+<span class="hljs-keyword">let</span> mary = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Mary&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">28</span> };
+
+<span class="hljs-keyword">let</span> arr = [ john, pete, mary ];
+
+<span class="hljs-title function_">sortByName</span>(arr);
+
+<span class="hljs-comment">// maintenant: [john, mary, pete]</span>
+<span class="hljs-title function_">alert</span>(arr[<span class="hljs-number">0</span>].<span class="hljs-property">name</span>); <span class="hljs-comment">// John</span>
+<span class="hljs-title function_">alert</span>(arr[<span class="hljs-number">1</span>].<span class="hljs-property">name</span>); <span class="hljs-comment">// Mary</span>
+<span class="hljs-title function_">alert</span>(arr[<span class="hljs-number">2</span>].<span class="hljs-property">name</span>); <span class="hljs-comment">// Pete</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">sortByAge</span>(<span class="hljs-params">arr</span>) {
+  arr.<span class="hljs-title function_">sort</span>(<span class="hljs-function">(<span class="hljs-params">a, b</span>) =&gt;</span> a.<span class="hljs-property">age</span> - b.<span class="hljs-property">age</span>);
+}
+
+<span class="hljs-keyword">let</span> john = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">25</span> };
+<span class="hljs-keyword">let</span> pete = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">30</span> };
+<span class="hljs-keyword">let</span> mary = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Mary&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">28</span> };
+
+<span class="hljs-keyword">let</span> arr = [ john, pete, mary ];
+
+<span class="hljs-title function_">sortByName</span>(arr);
+
+<span class="hljs-comment">// maitenant trié il est: [john, mary, pete]</span>
+<span class="hljs-title function_">alert</span>(arr[<span class="hljs-number">0</span>].<span class="hljs-property">name</span>); <span class="hljs-comment">// John</span>
+<span class="hljs-title function_">alert</span>(arr[<span class="hljs-number">1</span>].<span class="hljs-property">name</span>); <span class="hljs-comment">// Mary</span>
+<span class="hljs-title function_">alert</span>(arr[<span class="hljs-number">2</span>].<span class="hljs-property">name</span>); <span class="hljs-comment">// Pete</span></code></pre></div>
+</details></div><div class="task" id="task-shuffle"><div class="task-h"><h3><a href="#task-shuffle">Mélanger un tableau</a></h3><span class="importance" title="Importance de 1 à 5">importance : 3</span></div><p>Ecrivez la fonction <code>shuffle(array)</code> qui mélange les éléments (de manière aléatoire) du tableau.</p>
+<p>Les exécutions multiples de <code>shuffle</code> peuvent conduire à différents ordres d'éléments. Par exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+
+<span class="hljs-title function_">shuffle</span>(arr);
+<span class="hljs-comment">// arr = [3, 2, 1]</span>
+
+<span class="hljs-title function_">shuffle</span>(arr);
+<span class="hljs-comment">// arr = [2, 1, 3]</span>
+
+<span class="hljs-title function_">shuffle</span>(arr);
+<span class="hljs-comment">// arr = [3, 1, 2]</span>
+<span class="hljs-comment">// ...</span></code></pre></div>
+<p>Tous les ordres d'éléments doivent avoir une probabilité égale. Par exemple, <code>[1,2,3]</code> peut être réorganisé comme <code>[1,2,3]</code> ou <code>[1,3,2]</code> ou <code>[3,1,2]</code> etc., avec une probabilité égale de chaque cas.</p>
+<details class="solution"><summary>Solution</summary><p>The simple solution could be:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><mark><span class="hljs-keyword">function</span> <span class="hljs-title function_">shuffle</span>(<span class="hljs-params">array</span>) {
+  array.<span class="hljs-title function_">sort</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">random</span>() - <span class="hljs-number">0.5</span>);
+}</mark>
+
+<span class="hljs-keyword">let</span> arr = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+<span class="hljs-title function_">shuffle</span>(arr);
+<span class="hljs-title function_">alert</span>(arr);</code></pre></div>
+<p>That somewhat works, because <code>Math.random() - 0.5</code> is a random number that may be positive or negative, so the sorting function reorders elements randomly.</p>
+<p>But because the sorting function is not meant to be used this way, not all permutations have the same probability.</p>
+<p>For instance, consider the code below. It runs <code>shuffle</code> 1000000 times and counts appearances of all possible results:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">shuffle</span>(<span class="hljs-params">array</span>) {
+  array.<span class="hljs-title function_">sort</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">random</span>() - <span class="hljs-number">0.5</span>);
+}
+
+<span class="hljs-comment">// counts of appearances for all possible permutations</span>
+<span class="hljs-keyword">let</span> count = {
+  <span class="hljs-string">&#x27;123&#x27;</span>: <span class="hljs-number">0</span>,
+  <span class="hljs-string">&#x27;132&#x27;</span>: <span class="hljs-number">0</span>,
+  <span class="hljs-string">&#x27;213&#x27;</span>: <span class="hljs-number">0</span>,
+  <span class="hljs-string">&#x27;231&#x27;</span>: <span class="hljs-number">0</span>,
+  <span class="hljs-string">&#x27;321&#x27;</span>: <span class="hljs-number">0</span>,
+  <span class="hljs-string">&#x27;312&#x27;</span>: <span class="hljs-number">0</span>
+};
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">1000000</span>; i++) {
+  <span class="hljs-keyword">let</span> array = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+  <span class="hljs-title function_">shuffle</span>(array);
+  count[array.<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27;&#x27;</span>)]++;
+}
+
+<span class="hljs-comment">// show counts of all possible permutations</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> count) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${key}</span>: <span class="hljs-subst">${count[key]}</span>`</span>);
+}</code></pre></div>
+<p>An example result (depends on JS engine):</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-number">123</span>: <span class="hljs-number">250706</span>
+<span class="hljs-number">132</span>: <span class="hljs-number">124425</span>
+<span class="hljs-number">213</span>: <span class="hljs-number">249618</span>
+<span class="hljs-number">231</span>: <span class="hljs-number">124880</span>
+<span class="hljs-number">312</span>: <span class="hljs-number">125148</span>
+<span class="hljs-number">321</span>: <span class="hljs-number">125223</span></code></pre></div>
+<p>We can see the bias clearly: <code>123</code> and <code>213</code> appear much more often than others.</p>
+<p>The result of the code may vary between JavaScript engines, but we can already see that the approach is unreliable.</p>
+<p>Why it doesn't work? Generally speaking, <code>sort</code> is a &quot;black box&quot;: we throw an array and a comparison function into it and expect the array to be sorted. But due to the utter randomness of the comparison the black box goes mad, and how exactly it goes mad depends on the concrete implementation that differs between engines.</p>
+<p>There are other good ways to do the task. For instance, there's a great algorithm called <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle" target="_blank" rel="noopener">Fisher-Yates shuffle</a>. The idea is to walk the array in the reverse order and swap each element with a random one before it:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">shuffle</span>(<span class="hljs-params">array</span>) {
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = array.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>; i &gt; <span class="hljs-number">0</span>; i--) {
+    <span class="hljs-keyword">let</span> j = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">floor</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">random</span>() * (i + <span class="hljs-number">1</span>)); <span class="hljs-comment">// random index from 0 to i</span>
+
+    <span class="hljs-comment">// swap elements array[i] and array[j]</span>
+    <span class="hljs-comment">// we use &quot;destructuring assignment&quot; syntax to achieve that</span>
+    <span class="hljs-comment">// you&#x27;ll find more details about that syntax in later chapters</span>
+    <span class="hljs-comment">// same can be written as:</span>
+    <span class="hljs-comment">// let t = array[i]; array[i] = array[j]; array[j] = t</span>
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}</code></pre></div>
+<p>Let's test it the same way:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">shuffle</span>(<span class="hljs-params">array</span>) {
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = array.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>; i &gt; <span class="hljs-number">0</span>; i--) {
+    <span class="hljs-keyword">let</span> j = <span class="hljs-title class_">Math</span>.<span class="hljs-title function_">floor</span>(<span class="hljs-title class_">Math</span>.<span class="hljs-title function_">random</span>() * (i + <span class="hljs-number">1</span>));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+}
+
+<span class="hljs-comment">// counts of appearances for all possible permutations</span>
+<span class="hljs-keyword">let</span> count = {
+  <span class="hljs-string">&#x27;123&#x27;</span>: <span class="hljs-number">0</span>,
+  <span class="hljs-string">&#x27;132&#x27;</span>: <span class="hljs-number">0</span>,
+  <span class="hljs-string">&#x27;213&#x27;</span>: <span class="hljs-number">0</span>,
+  <span class="hljs-string">&#x27;231&#x27;</span>: <span class="hljs-number">0</span>,
+  <span class="hljs-string">&#x27;321&#x27;</span>: <span class="hljs-number">0</span>,
+  <span class="hljs-string">&#x27;312&#x27;</span>: <span class="hljs-number">0</span>
+};
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">1000000</span>; i++) {
+  <span class="hljs-keyword">let</span> array = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+  <span class="hljs-title function_">shuffle</span>(array);
+  count[array.<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27;&#x27;</span>)]++;
+}
+
+<span class="hljs-comment">// show counts of all possible permutations</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> count) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${key}</span>: <span class="hljs-subst">${count[key]}</span>`</span>);
+}</code></pre></div>
+<p>The example output:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-number">123</span>: <span class="hljs-number">166693</span>
+<span class="hljs-number">132</span>: <span class="hljs-number">166647</span>
+<span class="hljs-number">213</span>: <span class="hljs-number">166628</span>
+<span class="hljs-number">231</span>: <span class="hljs-number">167517</span>
+<span class="hljs-number">312</span>: <span class="hljs-number">166199</span>
+<span class="hljs-number">321</span>: <span class="hljs-number">166316</span></code></pre></div>
+<p>Looks good now: all permutations appear with the same probability.</p>
+<p>Also, performance-wise the Fisher-Yates algorithm is much better, there's no &quot;sorting&quot; overhead.</p>
+</details></div><div class="task" id="task-average-age"><div class="task-h"><h3><a href="#task-average-age">Obtenir l'âge moyen</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Ecrivez la fonction <code>getAverageAge(users)</code> qui obtient un tableau d'objets avec la propriété <code>age</code> et qui ensuite retourne l'age moyen.</p>
+<p>La formule pour la moyenne est <code>(age1 + age2 + ... + ageN) / N</code>.</p>
+<p>Par exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> john = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">25</span> };
+<span class="hljs-keyword">let</span> pete = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">30</span> };
+<span class="hljs-keyword">let</span> mary = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Mary&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">29</span> };
+
+<span class="hljs-keyword">let</span> arr = [ john, pete, mary ];
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getAverageAge</span>(arr) ); <span class="hljs-comment">// (25 + 30 + 29) / 3 = 28</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">getAverageAge</span>(<span class="hljs-params">users</span>) {
+  <span class="hljs-keyword">return</span> users.<span class="hljs-title function_">reduce</span>(<span class="hljs-function">(<span class="hljs-params">prev, user</span>) =&gt;</span> prev + user.<span class="hljs-property">age</span>, <span class="hljs-number">0</span>) / users.<span class="hljs-property">length</span>;
+}
+
+<span class="hljs-keyword">let</span> john = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">25</span> };
+<span class="hljs-keyword">let</span> pete = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">30</span> };
+<span class="hljs-keyword">let</span> mary = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Mary&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">29</span> };
+
+<span class="hljs-keyword">let</span> arr = [ john, pete, mary ];
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">getAverageAge</span>(arr) ); <span class="hljs-comment">// 28</span></code></pre></div>
+</details></div><div class="task" id="task-array-unique"><div class="task-h"><h3><a href="#task-array-unique">Filtrer les membres uniques du tableau</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p><code>arr</code> est un tableau.</p>
+<p>Créez une fonction <code>unique(arr)</code> qui devrait renvoyer un tableau avec des éléments uniques de <code>arr</code>.</p>
+<p>Par exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">unique</span>(<span class="hljs-params">arr</span>) {
+  <span class="hljs-comment">/* votre code */</span>
+}
+
+<span class="hljs-keyword">let</span> strings = [<span class="hljs-string">&quot;Hare&quot;</span>, <span class="hljs-string">&quot;Krishna&quot;</span>, <span class="hljs-string">&quot;Hare&quot;</span>, <span class="hljs-string">&quot;Krishna&quot;</span>,
+  <span class="hljs-string">&quot;Krishna&quot;</span>, <span class="hljs-string">&quot;Krishna&quot;</span>, <span class="hljs-string">&quot;Hare&quot;</span>, <span class="hljs-string">&quot;Hare&quot;</span>, <span class="hljs-string">&quot;:-O&quot;</span>
+];
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">unique</span>(strings) ); <span class="hljs-comment">// Hare, Krishna, :-O</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Parcourons les éléments du tableau:</p>
+<ul>
+<li>Pour chaque élément, nous vérifierons si le tableau résultant contient déjà cet élément.</li>
+<li>S'il en est ainsi, alors ignorez-le, sinon ajoutez aux résultats.</li>
+</ul>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">unique</span>(<span class="hljs-params">arr</span>) {
+  <span class="hljs-keyword">let</span> result = [];
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> str <span class="hljs-keyword">of</span> arr) {
+    <span class="hljs-keyword">if</span> (!result.<span class="hljs-title function_">includes</span>(str)) {
+      result.<span class="hljs-title function_">push</span>(str);
+    }
+  }
+
+  <span class="hljs-keyword">return</span> result;
+}
+
+<span class="hljs-keyword">let</span> strings = [<span class="hljs-string">&quot;Hare&quot;</span>, <span class="hljs-string">&quot;Krishna&quot;</span>, <span class="hljs-string">&quot;Hare&quot;</span>, <span class="hljs-string">&quot;Krishna&quot;</span>,
+  <span class="hljs-string">&quot;Krishna&quot;</span>, <span class="hljs-string">&quot;Krishna&quot;</span>, <span class="hljs-string">&quot;Hare&quot;</span>, <span class="hljs-string">&quot;Hare&quot;</span>, <span class="hljs-string">&quot;:-O&quot;</span>
+];
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">unique</span>(strings) ); <span class="hljs-comment">// Hare, Krishna, :-O</span></code></pre></div>
+<p>Le code fonctionne, mais il comporte un problème de performances potentiel.</p>
+<p>La méthode <code>result.includes(str)</code> parcourt en interne le tableau <code>result</code> et compare chaque élément à <code>str</code> pour trouver la correspondance.</p>
+<p>Donc, s'il y a <code>100</code> éléments dans <code>result</code> et que personne ne correspond à <code>str</code>, alors il parcourra tout le <code>result</code> et fera exactement les <code>100</code> comparaisons. Et si <code>result</code> est grand, exemple <code>10000</code>, alors il y aura des <code>10000</code> comparaisons .</p>
+<p>Ce n'est pas un problème en soi, parce que les moteurs JavaScript sont très rapides, alors parcourir un tableau de <code>10000</code> éléments  est une question de microsecondes.</p>
+<p>Mais nous faisons ce test pour chaque élément de <code>arr</code>, dans la boucle <code>for</code>.</p>
+<p>Donc, si <code>arr.length</code> vaut <code>10000</code>, nous aurons quelque chose comme <code>10000*10000</code> = 100 millions de comparaisons. C'est beaucoup.</p>
+<p>La solution n’est donc valable que pour les petits tableaux.</p>
+<p>Plus loin dans le chapitre <a href="map-set.html">Map et Set</a>, nous verrons comment l'optimiser.</p>
+</details></div><div class="task" id="task-reduce-object"><div class="task-h"><h3><a href="#task-reduce-object">Create keyed object from array</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Let's say we received an array of users in the form <code>{id:..., name:..., age:... }</code>.</p>
+<p>Create a function <code>groupById(arr)</code> that creates an object from it, with <code>id</code> as the key, and array items as values.</p>
+<p>For example:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> users = [
+  {<span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;john&#x27;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John Smith&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">20</span>},
+  {<span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;ann&#x27;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Ann Smith&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">24</span>},
+  {<span class="hljs-attr">id</span>: <span class="hljs-string">&#x27;pete&#x27;</span>, <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete Peterson&quot;</span>, <span class="hljs-attr">age</span>: <span class="hljs-number">31</span>},
+];
+
+<span class="hljs-keyword">let</span> usersById = <span class="hljs-title function_">groupById</span>(users);
+
+<span class="hljs-comment">/*
+// after the call we should have:
+
+usersById = {
+  john: {id: &#x27;john&#x27;, name: &quot;John Smith&quot;, age: 20},
+  ann: {id: &#x27;ann&#x27;, name: &quot;Ann Smith&quot;, age: 24},
+  pete: {id: &#x27;pete&#x27;, name: &quot;Pete Peterson&quot;, age: 31},
+}
+*/</span></code></pre></div>
+<p>Such function is really handy when working with server data.</p>
+<p>In this task we assume that <code>id</code> is unique. There may be no two array items with the same <code>id</code>.</p>
+<p>Please use array <code>.reduce</code> method in the solution.</p>
+</div></section>
+</article>
+<nav class="pager"><a class="prev" href="array.html" rel="prev"><small>← Précédent</small><span>Arrays</span></a><a class="next" href="iterable.html" rel="next"><small>Suivant →</small><span>Iterables</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/array-methods" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

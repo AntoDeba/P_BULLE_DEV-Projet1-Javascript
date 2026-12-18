@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exporter et importer — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details open><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html" class="current"><span class="num">13.2</span><span>Exporter et importer</span></a><ul class="toc"><li><a href="#exporter-avant-les-declarations">Exporter avant les déclarations</a></li><li><a href="#exporter-en-dehors-des-declarations">Exporter en dehors des déclarations</a></li><li><a href="#import">Import *</a></li><li><a href="#import-as">Import &quot;as&quot;</a></li><li><a href="#export-as">Export &quot;as&quot;</a></li><li><a href="#export-default">Export default</a></li><li><a href="#reexportation">Réexportation</a></li><li><a href="#resume">Résumé</a></li></ul></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="modules.html">Modules</a></nav>
+<h1>Exporter et importer</h1>
+<p>Les directives d'exportation et d'importation ont plusieurs variantes de syntaxe.</p>
+<p>Dans l'article précédent, nous avons vu une utilisation simple, explorons maintenant plus d'exemples.</p>
+<h2 id="exporter-avant-les-declarations">Exporter avant les déclarations</h2>
+<p>Nous pouvons étiqueter n'importe quelle déclaration comme exportée en plaçant <code>export</code> devant elle, que ce soit une variable, une fonction ou une classe.</p>
+<p>Par exemple, ici toutes les exportations sont valides:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// exporter un tableau</span>
+<mark><span class="hljs-keyword">export</span></mark> <span class="hljs-keyword">let</span> months = [<span class="hljs-string">&#x27;Jan&#x27;</span>, <span class="hljs-string">&#x27;Feb&#x27;</span>, <span class="hljs-string">&#x27;Mar&#x27;</span>,<span class="hljs-string">&#x27;Apr&#x27;</span>, <span class="hljs-string">&#x27;Aug&#x27;</span>, <span class="hljs-string">&#x27;Sep&#x27;</span>, <span class="hljs-string">&#x27;Oct&#x27;</span>, <span class="hljs-string">&#x27;Nov&#x27;</span>, <span class="hljs-string">&#x27;Dec&#x27;</span>];
+
+<span class="hljs-comment">// exporter une constante</span>
+<mark><span class="hljs-keyword">export</span></mark> <span class="hljs-keyword">const</span> <span class="hljs-variable constant_">MODULES_BECAME_STANDARD_YEAR</span> = <span class="hljs-number">2015</span>;
+
+<span class="hljs-comment">// exporter une classe</span>
+<mark><span class="hljs-keyword">export</span></mark> <span class="hljs-keyword">class</span> <span class="hljs-title class_">User</span> {
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> = name;
+  }
+}</code></pre></div>
+<div class="note smart"><div class="note-h">Pas de point-virgule après la classe/fonction d'exportation</div><p>Veuillez noter que l'<code>export</code> avant une classe ou une fonction n'en fait pas une <a href="function-expressions.html">function expression</a>. C’est toujours une fonction déclaration, bien qu’elle soit exportée.</p>
+<p>La plupart des guides de bonnes pratiques JavaScript ne recommandent pas les points-virgules après les déclarations de fonctions et de classes.</p>
+<p>C’est pourquoi il n’est pas nécessaire d’utiliser un point-virgule à la fin de <code>export class</code> et de <code>export function</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params">user</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${user}</span>!`</span>);
+} <mark> <span class="hljs-comment">// pas de ; à la fin </span></mark><span class="hljs-comment"></span></code></pre></div>
+</div>
+<h2 id="exporter-en-dehors-des-declarations">Exporter en dehors des déclarations</h2>
+<p>En outre, nous pouvons mettre l'<code>export</code> séparément.</p>
+<p>Ici, nous déclarons d'abord, puis exportons:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 say.js</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params">user</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${user}</span>!`</span>);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">sayBye</span>(<span class="hljs-params">user</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Bye, <span class="hljs-subst">${user}</span>!`</span>);
+}
+
+<mark><span class="hljs-keyword">export</span> {sayHi, sayBye}; <span class="hljs-comment">// une liste de variables exportées</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>… Ou, techniquement, nous pourrions également définir les fonctions d'<code>export</code> au-dessus des fonctions.</p>
+<h2 id="import">Import *</h2>
+<p>Habituellement, nous mettons une liste de ce qu'il faut importer entre accolades <code>import {...}</code>, comme ceci:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 main.js</span>
+<mark><span class="hljs-keyword">import</span> {sayHi, sayBye} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./say.js&#x27;</span>;</mark>
+
+<span class="hljs-title function_">sayHi</span>(<span class="hljs-string">&#x27;John&#x27;</span>); <span class="hljs-comment">// Hello, John!</span>
+<span class="hljs-title function_">sayBye</span>(<span class="hljs-string">&#x27;John&#x27;</span>); <span class="hljs-comment">// Bye, John!</span></code></pre></div>
+<p>Mais s’il y a beaucoup à importer, nous pouvons tout importer en tant qu’objet en utilisant <code>import * as &lt;obj&gt;</code>, par exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 main.js</span>
+<mark><span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> say <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./say.js&#x27;</span>;</mark>
+
+say.<span class="hljs-title function_">sayHi</span>(<span class="hljs-string">&#x27;John&#x27;</span>);
+say.<span class="hljs-title function_">sayBye</span>(<span class="hljs-string">&#x27;John&#x27;</span>);</code></pre></div>
+<p>À première vue, &quot;importer tout&quot; semble être une chose tellement cool, simple a écrire, pourquoi devrions-nous explicitement énumérer ce que nous devons importer?</p>
+<p>Eh bien, il y a quelques raisons.</p>
+<ol>
+<li>Lister explicitement ce qu'il faut importer donne des noms plus courts : <code>sayHi()</code> au lieu de <code>say.sayHi()</code>.</li>
+<li>La liste explicite des importations donne un meilleur aperçu de la structure du code : ce qui est utilisé et où. Cela facilite la prise en charge du code et la refactorisation.</li>
+</ol>
+<div class="note smart"><div class="note-h">N'ayez pas peur d'importer trop</div><p>Les outils de construction modernes, tels que <a href="https://webpack.js.org/" target="_blank" rel="noopener">webpack</a> et d'autres, regroupent les modules et les optimisent pour accélérer le chargement. Ils ont également supprimé les importations inutilisées.</p>
+<p>Par exemple, si vous importer <code>import * as library</code> à partir d'une énorme bibliothèque de codes, puis n'utilisez que quelques méthodes, celles qui ne sont pas utilisées [ne seront pas incluses] (https://github.com/webpack/webpack/tree/main/ examples/harmony-unused#examplejs) dans le bundle optimisé.</p>
+</div>
+<h2 id="import-as">Import &quot;as&quot;</h2>
+<p>Nous pouvons également utiliser <code>as</code> pour importer sous différents noms.</p>
+<p>Par exemple, importons <code>sayHi</code> dans la variable locale <code>hi</code> par souci de concision, et importons <code>sayBye</code> en <code>bye</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 main.js</span>
+<mark><span class="hljs-keyword">import</span> {sayHi <span class="hljs-keyword">as</span> hi, sayBye <span class="hljs-keyword">as</span> bye} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./say.js&#x27;</span>;</mark>
+
+<span class="hljs-title function_">hi</span>(<span class="hljs-string">&#x27;John&#x27;</span>); <span class="hljs-comment">// Hello, John!</span>
+<span class="hljs-title function_">bye</span>(<span class="hljs-string">&#x27;John&#x27;</span>); <span class="hljs-comment">// Bye, John!</span></code></pre></div>
+<h2 id="export-as">Export &quot;as&quot;</h2>
+<p>La syntaxe similaire existe pour l'<code>export</code>.</p>
+<p>Exportons les fonctions en tant que <code>hi</code> et <code>bye</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 say.js</span>
+...
+<span class="hljs-keyword">export</span> {sayHi <span class="hljs-keyword">as</span> hi, sayBye <span class="hljs-keyword">as</span> bye};</code></pre></div>
+<p>Maintenant, <code>hi</code> et <code>bye</code> sont les noms à utiliser dans les importations:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 main.js</span>
+<span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> say <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./say.js&#x27;</span>;
+
+say.<mark>hi</mark>(<span class="hljs-string">&#x27;John&#x27;</span>); <span class="hljs-comment">// Hello, John!</span>
+say.<mark>bye</mark>(<span class="hljs-string">&#x27;John&#x27;</span>); <span class="hljs-comment">// Bye, John!</span></code></pre></div>
+<h2 id="export-default">Export default</h2>
+<p>En pratique, il existe principalement deux types de modules.</p>
+<ol>
+<li>Les modules qui contiennent une bibliothèque, un pack de fonctions, comme <code>say.js</code> ci-dessus.</li>
+<li>Les modules qui déclarent une seule entité, par exemple un module <code>user.js</code> qui exporte uniquement la <code>class User</code>.</li>
+</ol>
+<p>La deuxième approche est généralement privilégiée, de sorte que chaque &quot;chose&quot; réside dans son propre module.</p>
+<p>Naturellement, cela nécessite beaucoup de fichiers, car toute chose veut son propre module, mais ce n’est pas un problème du tout. En fait, la navigation dans le code devient plus facile si les fichiers sont bien nommés et structurés en dossiers.</p>
+<p>Les modules fournissent une syntaxe spéciale <code>export default</code> (&quot;l'exportation par défaut&quot;) afin d'améliorer l'aspect &quot;une chose par module&quot;.</p>
+<p>Placez <code>export default</code> avant l'entité à exporter:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 user.js</span>
+<span class="hljs-keyword">export</span> <mark><span class="hljs-keyword">default</span></mark> <span class="hljs-keyword">class</span> <span class="hljs-title class_">User</span> { <span class="hljs-comment">// ajouter juste &quot;default&quot;</span>
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> = name;
+  }
+}</code></pre></div>
+<p>Il ne peut y avoir qu'un seul <code>export default</code> par fichier.</p>
+<p>… Et ensuite importez-le sans accolades:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 main.js</span>
+<span class="hljs-keyword">import</span> <mark><span class="hljs-title class_">User</span></mark> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./user.js&#x27;</span>; <span class="hljs-comment">// pas {User}, juste User</span>
+
+<span class="hljs-keyword">new</span> <span class="hljs-title class_">User</span>(<span class="hljs-string">&#x27;John&#x27;</span>);</code></pre></div>
+<p>Les importations sans accolades sont plus agréables. Une erreur courante lorsque vous commencez à utiliser des modules est d’oublier les accolades. Par conséquent, rappelez-vous que l’<code>import</code> nécessite des accolades pour les exportations nommées et ne les utilise pas pour celle par défaut.</p>
+<table>
+<thead>
+<tr>
+<th>Export nommé</th>
+<th>Export par défaut</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>export class User {...}</code></td>
+<td><code>export default class User {...}</code></td>
+</tr>
+<tr>
+<td><code>import {User} from ...</code></td>
+<td><code>import User from ...</code></td>
+</tr>
+</tbody>
+</table>
+<p>Techniquement, nous pouvons avoir à la fois des exportations par défaut et des exportations nommées dans un seul module, mais dans la pratique, les gens ne les mélangent généralement pas. Un module a soit, des exports nommés, soit celui par défaut.</p>
+<p>Comme il peut y avoir au plus une exportation par défaut par fichier, l'entité exportée peut ne pas avoir de nom.</p>
+<p>Par exemple, ce sont toutes des exportations par défaut parfaitement valides:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">class</span> { <span class="hljs-comment">// pas de nom de classe</span>
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params"></span>) { ... }
+}</code></pre></div>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">function</span>(<span class="hljs-params">user</span>) { <span class="hljs-comment">// pas de nom de fonction</span>
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${user}</span>!`</span>);
+}</code></pre></div>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// exporter une seule valeur sans créer de variable</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> [<span class="hljs-string">&#x27;Jan&#x27;</span>, <span class="hljs-string">&#x27;Feb&#x27;</span>, <span class="hljs-string">&#x27;Mar&#x27;</span>,<span class="hljs-string">&#x27;Apr&#x27;</span>, <span class="hljs-string">&#x27;Aug&#x27;</span>, <span class="hljs-string">&#x27;Sep&#x27;</span>, <span class="hljs-string">&#x27;Oct&#x27;</span>, <span class="hljs-string">&#x27;Nov&#x27;</span>, <span class="hljs-string">&#x27;Dec&#x27;</span>];</code></pre></div>
+<p>Ne pas donner de nom, c'est bien, car l'<code>export default</code> est unique par fichier. Par conséquent, l'importation sans accolades sait ce qu'il faut importer.</p>
+<p>Sans <code>defaut</code>, une telle exportation donnerait une erreur:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> { <span class="hljs-comment">// Erreur! (un export autre que par défaut nécessite un nom)</span>
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params"></span>) {}
+}</code></pre></div>
+<h3 id="le-nom-par-default">Le nom par &quot;default&quot;</h3>
+<p>Dans certaines situations, le mot clé <code>default</code> est utilisé pour référencer l'exportation par défaut.</p>
+<p>Par exemple, pour exporter une fonction séparément de sa définition:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params">user</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${user}</span>!`</span>);
+}
+
+<span class="hljs-comment">// comme si nous avions ajouté &quot;export default&quot; avant la fonction</span>
+<span class="hljs-keyword">export</span> {sayHi <span class="hljs-keyword">as</span> <span class="hljs-keyword">default</span>};</code></pre></div>
+<p>Ou, dans un autre cas, supposons qu'un module <code>user.js</code> exporte un élément principal par &quot;défaut&quot; et quelques éléments nommés (rarement le cas, mais ça arrive):</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 user.js</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">User</span> {
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> = name;
+  }
+}
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params">user</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${user}</span>!`</span>);
+}</code></pre></div>
+<p>Voici comment importer l'exportation par défaut avec celle nommée:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 main.js</span>
+<span class="hljs-keyword">import</span> {<mark><span class="hljs-keyword">default</span> <span class="hljs-keyword">as</span> <span class="hljs-title class_">User</span></mark>, sayHi} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./user.js&#x27;</span>;
+
+<span class="hljs-keyword">new</span> <span class="hljs-title class_">User</span>(<span class="hljs-string">&#x27;John&#x27;</span>);</code></pre></div>
+<p>Et, enfin, si vous importez tout <code>*</code> comme objet, la propriété <code>default</code> est exactement l'exportation par défaut:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 main.js</span>
+<span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> user <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./user.js&#x27;</span>;
+
+<span class="hljs-keyword">let</span> <span class="hljs-title class_">User</span> = user.<span class="hljs-property">default</span>; <span class="hljs-comment">// l&#x27;exportation par défaut</span>
+<span class="hljs-keyword">new</span> <span class="hljs-title class_">User</span>(<span class="hljs-string">&#x27;John&#x27;</span>);</code></pre></div>
+<h3 id="un-mot-contre-les-exportations-par-defaut">Un mot contre les exportations par défaut</h3>
+<p>Les exportations nommées sont explicites. Ils nomment exactement ce qu’ils importent, nous avons donc ces informations, c’est une bonne chose.</p>
+<p>Les exportations nommées nous obligent à utiliser exactement le bon nom pour importer :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">import</span> {<span class="hljs-title class_">User</span>} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./user.js&#x27;</span>;
+<span class="hljs-comment">// importer {MyUser} ne fonctionnera pas, le nom devrait être {User}</span></code></pre></div>
+<p>...Alors que pour une exportation par défaut, nous choisissons toujours le nom lors de l'importation:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">import</span> <span class="hljs-title class_">User</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./user.js&#x27;</span>; <span class="hljs-comment">// fonctionne</span>
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">MyUser</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./user.js&#x27;</span>; <span class="hljs-comment">// fonctionne aussi</span>
+<span class="hljs-comment">// n&#x27;importe quoi pourrait être importé ..., cela continuera de fonctionner</span></code></pre></div>
+<p>Les membres de l'équipe peuvent donc utiliser des noms différents pour importer la même chose, et ce n'est pas bien.</p>
+<p>Habituellement, pour éviter cela et garder le code cohérent, il existe une règle voulant que les variables importées correspondent aux noms de fichier, par exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">import</span> <span class="hljs-title class_">User</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./user.js&#x27;</span>;
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">LoginForm</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./loginForm.js&#x27;</span>;
+<span class="hljs-keyword">import</span> func <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;/path/to/func.js&#x27;</span>;
+...</code></pre></div>
+<p>Néanmoins, certaines équipes considèrent qu'il s'agit d'un grave inconvénient des exportations par défaut. Ils préfèrent donc toujours utiliser des exportations nommées. Même si une seule chose est exportée, elle est toujours exportée sous un nom, sans <code>default</code>.</p>
+<p>Cela facilite également la réexportation (voir ci-dessous).</p>
+<h2 id="reexportation">Réexportation</h2>
+<p>La syntaxe &quot;re-export&quot; <code>export ... from ...</code> permet d'importer et d'exporter immédiatement des éléments (éventuellement sous un autre nom), comme ceci:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">export</span> {sayHi} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./say.js&#x27;</span>; <span class="hljs-comment">// réexportez sayHi</span>
+
+<span class="hljs-keyword">export</span> {<span class="hljs-keyword">default</span> <span class="hljs-keyword">as</span> <span class="hljs-title class_">User</span>} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./user.js&#x27;</span>; <span class="hljs-comment">// réexportez default</span></code></pre></div>
+<p>Pourquoi cela peut être nécessaire ? Voyons un cas d'utilisation pratique.</p>
+<p>Imaginez, nous écrivons un &quot;package&quot;: un dossier avec beaucoup de modules, avec une partie des fonctionnalités exportées à l'extérieur (des outils comme NPM nous permettent de publier et de distribuer de tels packages, mais nous n'avons pas à les utiliser), et de nombreux modules ne sont que des &quot;helpers&quot;, destinés à une utilisation interne dans d'autres modules de package.</p>
+<p>La structure de fichier pourrait être comme ceci :</p>
+<div class="code" data-lang=""><pre><code class="hljs">auth/
+    index.js
+    user.js
+    helpers.js
+    tests/
+        login.js
+    providers/
+        github.js
+        facebook.js
+        ...</code></pre></div>
+<p>Nous aimerions exposer les fonctionnalités du paquet via un seul point d’entrée.</p>
+<p>En d'autres termes, une personne souhaitant utiliser notre package ne doit importer que depuis le &quot;fichier principal&quot; <code>auth/index.js</code>.</p>
+<p>Comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">import</span> {login, logout} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;auth/index.js&#x27;</span></code></pre></div>
+<p>Le &quot;fichier principal&quot;, <code>auth / index.js</code> exporte toutes les fonctionnalités que nous aimerions fournir dans notre package.</p>
+<p>L'idée est que les tiers, les développeurs qui utilisent notre package, ne doivent pas se mêler de sa structure interne, rechercher des fichiers dans notre dossier de packages. Nous n'exportons que ce qui est nécessaire dans <code>auth / index.js</code> et gardons le reste caché des regards indiscrets.</p>
+<p>La fonctionnalité exportée étant dispersée dans le package, nous pouvons l'importer dans <code>auth / index.js</code> et l'exporter:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 auth/index.js</span>
+
+<span class="hljs-comment">// importer les login / logout et les exporter immédiatement</span>
+<span class="hljs-keyword">import</span> {login, logout} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./helpers.js&#x27;</span>;
+<span class="hljs-keyword">export</span> {login, logout};
+
+<span class="hljs-comment">// importer par défaut en tant qu&#x27;utilisateur et l&#x27;exporter</span>
+<span class="hljs-keyword">import</span> <span class="hljs-title class_">User</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./user.js&#x27;</span>;
+<span class="hljs-keyword">export</span> {<span class="hljs-title class_">User</span>};
+...</code></pre></div>
+<p>Maintenant, les utilisateurs de notre paquet peuvent <code>import {login} from &quot;auth/index.js&quot;</code>.</p>
+<p>La syntaxe <code>export ... from ...</code> est juste une notation plus courte pour importer et exporter directement:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 auth/index.js</span>
+<span class="hljs-comment">// re-export login/logout</span>
+<span class="hljs-keyword">export</span> {login, logout} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./helpers.js&#x27;</span>;
+
+<span class="hljs-comment">// re-export l&#x27;exportation par défaut en tant qu&#x27;User</span>
+<span class="hljs-keyword">export</span> {<span class="hljs-keyword">default</span> <span class="hljs-keyword">as</span> <span class="hljs-title class_">User</span>} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./user.js&#x27;</span>;
+...</code></pre></div>
+<p>La différence notable entre <code>export ... from</code> et <code>import/export</code> est que les modules réexportés ne sont pas disponibles dans le fichier actuel. Donc, dans l'exemple ci-dessus de <code>auth/index.js</code>, nous ne pouvons pas utiliser les fonctions <code>login/logout</code> réexportées.</p>
+<h3 id="re-exportation-de-l-exportation-par-defaut">Ré-exportation de l'exportation par défaut</h3>
+<p>L'exportation par défaut nécessite un traitement séparé lors de la réexportation.</p>
+<p>Supposons que nous ayons <code>user.js</code> avec le <code>export default class User</code> et que nous souhaitons le réexporter :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 📁 user.js</span>
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">User</span> {
+  <span class="hljs-comment">// ...</span>
+}</code></pre></div>
+<p>On peut y rencontrer deux problèmes :</p>
+<ol>
+<li>
+<p><code>export User from './user.js'</code> çe ne fonctionnera pas... Cela conduirait à une erreur de syntaxe.</p>
+<p>Pour réexporter l'exportation par défaut, nous devrions écrire <code>export {default as User}</code>, comme dans l'exemple ci-dessus.</p>
+</li>
+<li>
+<p><code>export * from './user.js'</code> ne réexporte que les exportations nommées, et ignore celle par défaut.</p>
+<p>Si nous souhaitons réexporter l'export nommé et l'export par défaut, deux instructions sont nécessaires:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">export</span> * <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./user.js&#x27;</span>; <span class="hljs-comment">// réexporter les exportations nommées</span>
+<span class="hljs-keyword">export</span> {<span class="hljs-keyword">default</span>} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./user.js&#x27;</span>; <span class="hljs-comment">// réexporter l&#x27;exportation par défaut</span></code></pre></div>
+</li>
+</ol>
+<p>Ces bizarreries de réexporter une exportation par défaut sont l'une des raisons pour lesquelles certains développeurs n'aiment pas les exportations par défaut et préfèrent les exportations nommées.</p>
+<h2 id="resume">Résumé</h2>
+<p>Voici tous les types d'<code>export</code> que nous avons abordés dans ce chapitre et dans les chapitres précédents.</p>
+<p>Vous pouvez vérifier vous-même en les lisant et en vous rappelant leur signification:</p>
+<ul>
+<li>Avant la déclaration d'une classe / fonction / ..:
+<ul>
+<li><code>export [default] class/function/variable ...</code></li>
+</ul>
+</li>
+<li>Exportation autonome:
+<ul>
+<li><code>export {x [as y], ...}</code>.</li>
+</ul>
+</li>
+<li>Réexportation:
+<ul>
+<li><code>export {x [as y], ...} from &quot;module&quot;</code></li>
+<li><code>export * from &quot;module&quot;</code> (ne ré-exporte pas par défaut).</li>
+<li><code>export {default [as y]} from &quot;module&quot;</code> (ré-export par défaut).</li>
+</ul>
+</li>
+</ul>
+<p>Import:</p>
+<ul>
+<li>Importations d’exports nommés :
+<ul>
+<li><code>import {x [as y], ...} from &quot;module&quot;</code></li>
+</ul>
+</li>
+<li>Importation de l’export par défaut :
+<ul>
+<li><code>import x from &quot;module&quot;</code></li>
+<li><code>import {default as x} from &quot;module&quot;</code></li>
+</ul>
+</li>
+<li>Tout importer :
+<ul>
+<li><code>import * as obj from &quot;module&quot;</code></li>
+</ul>
+</li>
+<li>Importer le module (son code s'exécute), mais ne l'affecte pas à une variable :
+<ul>
+<li><code>import &quot;module&quot;</code></li>
+</ul>
+</li>
+</ul>
+<p>Nous pouvons mettre des déclarations <code>import/export</code> en haut ou en bas d'un script, cela n'a pas d'importance.</p>
+<p>Donc, techniquement, ce code est correct:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">sayHi</span>();
+
+<span class="hljs-comment">// ...</span>
+
+<span class="hljs-keyword">import</span> {sayHi} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./say.js&#x27;</span>; <span class="hljs-comment">// importer à la fin du fichier</span></code></pre></div>
+<p>En pratique, les importations se font généralement au début du fichier, mais ce n'est que pour des raisons de commodité.</p>
+<p><strong>Veuillez noter que les instructions import/export ne fonctionnent pas si elles sont à l'intérieur <code>{...}</code>.</strong></p>
+<p>Une importation conditionnelle, comme celle-ci, ne fonctionnera pas:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">if</span> (something) {
+  <span class="hljs-keyword">import</span> {sayHi} <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;./say.js&quot;</span>; <span class="hljs-comment">// Erreur: l&#x27;importation doit être au plus haut niveau</span>
+}</code></pre></div>
+<p>...Mais que se passe-t-il si nous devons vraiment importer quelque chose de manière conditionnelle? Ou au bon moment? Aimez-vous, charger un module sur demande, quand c'est vraiment nécessaire?</p>
+<p>Nous verrons les importations dynamiques dans le chapitre suivant.</p>
+
+</article>
+<nav class="pager"><a class="prev" href="modules-intro.html" rel="prev"><small>← Précédent</small><span>Modules, introduction</span></a><a class="next" href="modules-dynamic-imports.html" rel="next"><small>Suivant →</small><span>Importations dynamiques</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/import-export" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

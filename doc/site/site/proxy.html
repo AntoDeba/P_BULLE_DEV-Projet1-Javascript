@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proxy et Reflect — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details open><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html" class="current"><span class="num">14.1</span><span>Proxy et Reflect</span></a><ul class="toc"><li><a href="#proxy">Proxy</a></li><li><a href="#valeur-par-defaut-avec-le-piege-get">Valeur par défaut avec le piège &quot;get&quot;</a></li><li><a href="#validation-avec-le-piege-set">Validation avec le piège &quot;set&quot;</a></li><li><a href="#iteration-avec-ownkeys-et-getownpropertydescriptor">Itération avec &quot;ownKeys&quot; et &quot;getOwnPropertyDescriptor&quot;</a></li><li><a href="#proprietes-protegees-avec-deleteproperty-et-autres-pieges">Propriétés protégées avec &quot;deleteProperty&quot; et autres pièges</a></li><li><a href="#in-range-avec-le-piege-has">&quot;In range&quot; avec le piège &quot;has&quot;</a></li><li><a href="#wrapping-functions-apply">Wrapping functions: &quot;apply&quot; <a id="proxy-apply"></a></a></li><li><a href="#reflect">Reflect</a></li><li><a href="#limitations-du-proxy">Limitations du proxy</a></li><li><a href="#proxies-revocables">Proxies révocables</a></li><li><a href="#references">Références</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="js-misc.html">Divers</a></nav>
+<h1>Proxy et Reflect</h1>
+<p>Un objet <code>Proxy</code> encapsule un autre objet et intercepte des opérations, comme la lecture / écriture de propriétés et d'autres, éventuellement en les manipulant de lui-même ou en permettant à l'objet de les gérer de manière transparente.</p>
+<p>Les proxys sont utilisés dans de nombreuses bibliothèques et certains frameworks de navigateur. Nous verrons de nombreux cas pratiques dans cet article.</p>
+<h2 id="proxy">Proxy</h2>
+<p>La syntaxe:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> proxy = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(target, handler)</code></pre></div>
+<ul>
+<li><code>target</code> (cible) -- est un objet à envelopper, cela peut être n'importe quoi, y compris des fonctions.</li>
+<li><code>handler</code> -- configuration du proxy: un objet avec des &quot;pièges&quot; qui interceptent les opérations. - par exemple. <code>get</code> pour lire une propriété de <code>target</code>, <code>set</code> pour écrire une propriété dans <code>target</code>, etc.</li>
+</ul>
+<p>Pour les opérations sur le <code>proxy</code>, s'il existe un piège correspondant dans le <code>handler</code>, il s'exécute et le proxy a une chance de le gérer, sinon l'opération est effectuée sur <code>target</code>.</p>
+<p>Comme exemple de départ, créons un proxy sans aucun piège:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> target = {};
+<span class="hljs-keyword">let</span> proxy = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(target, {}); <span class="hljs-comment">// handler vide</span>
+
+proxy.<span class="hljs-property">test</span> = <span class="hljs-number">5</span>; <span class="hljs-comment">// écrire dans proxy (1)</span>
+<span class="hljs-title function_">alert</span>(target.<span class="hljs-property">test</span>); <span class="hljs-comment">// 5, la propriété est apparue dans target!</span>
+
+<span class="hljs-title function_">alert</span>(proxy.<span class="hljs-property">test</span>); <span class="hljs-comment">// 5, nous pouvons aussi la lire à partir du proxy (2)</span>
+
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> proxy) <span class="hljs-title function_">alert</span>(key); <span class="hljs-comment">// test, les itérations fonctionne (3)</span></code></pre></div>
+<p>Comme il n'y a pas de pièges, toutes les opérations sur le <code>proxy</code> sont transmises à <code>target</code>.</p>
+<ol>
+<li>Une opération d'écriture <code>proxy.test =</code> définit la valeur sur <code>target</code>.</li>
+<li>Une opération de lecture <code>proxy.test</code> renvoie la valeur de <code>target</code>.</li>
+<li>L'itération sur le <code>proxy</code> renvoie les valeurs de <code>target</code>.</li>
+</ol>
+<p>Comme nous pouvons le voir, sans aucun piège, le <code>proxy</code> est un &quot;wrapper transparent&quot; autour de <code>target</code>.</p>
+<p><img src="a/proxy/proxy.svg" alt=""></p>
+<p>Le <code>proxy</code> est un &quot;objet exotique&quot; spécial. Il n'a pas de propriétés propres. Avec un <code>handler</code> vide, il transfère de manière transparente les opérations vers <code>target</code>.</p>
+<p>Pour activer plus de fonctionnalités, ajoutons des pièges.</p>
+<p>Que pouvons-nous intercepter avec eux?</p>
+<p>Pour la plupart des opérations sur les objets, il existe une soi-disant &quot;méthode interne&quot; dans la spécification JavaScript qui décrit comment cela fonctionne au plus bas niveau. Par exemple <code>[[Get]]</code>, la méthode interne pour lire une propriété, <code>[[Set]]</code>, la méthode interne pour écrire une propriété, etc. Ces méthodes ne sont utilisées que dans la spécification, nous ne pouvons pas les appeler directement par leur nom.</p>
+<p>Les pièges proxy interceptent les invocations de ces méthodes. Ils sont répertoriés dans le <a href="https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots" target="_blank" rel="noopener">Spécification du proxy</a> et dans le tableau ci-dessous</p>
+<p>Pour chaque méthode interne, il y a un piège dans ce tableau: le nom de la méthode que nous pouvons ajouter au <code>handler</code> du <code>new Proxy</code> pour intercepter l'opération:</p>
+<table>
+<thead>
+<tr>
+<th>Méthode interne</th>
+<th>Méthode d'handler</th>
+<th>Se déclenche lorsque...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[[Get]]</code></td>
+<td><code>get</code></td>
+<td>lit une propriété</td>
+</tr>
+<tr>
+<td><code>[[Set]]</code></td>
+<td><code>set</code></td>
+<td>écrit une propriété</td>
+</tr>
+<tr>
+<td><code>[[HasProperty]]</code></td>
+<td><code>has</code></td>
+<td>utilise l'opérateur <code>in</code></td>
+</tr>
+<tr>
+<td><code>[[Delete]]</code></td>
+<td><code>deleteProperty</code></td>
+<td>utilise l'opérateur <code>delete</code></td>
+</tr>
+<tr>
+<td><code>[[Call]]</code></td>
+<td><code>apply</code></td>
+<td>appel une fonction</td>
+</tr>
+<tr>
+<td><code>[[Construct]]</code></td>
+<td><code>construct</code></td>
+<td>utilise l'opérateur <code>new</code></td>
+</tr>
+<tr>
+<td><code>[[GetPrototypeOf]]</code></td>
+<td><code>getPrototypeOf</code></td>
+<td><a href="https://developer.mozilla.org/fr/docs/Web//JavaScript/Reference/Global_Objects/Object/getPrototypeOf" target="_blank" rel="noopener">Object.getPrototypeOf</a></td>
+</tr>
+<tr>
+<td><code>[[SetPrototypeOf]]</code></td>
+<td><code>setPrototypeOf</code></td>
+<td><a href="https://developer.mozilla.org/fr/docs/Web//JavaScript/Reference/Global_Objects/Object/setPrototypeOf" target="_blank" rel="noopener">Object.setPrototypeOf</a></td>
+</tr>
+<tr>
+<td><code>[[IsExtensible]]</code></td>
+<td><code>isExtensible</code></td>
+<td><a href="https://developer.mozilla.org/fr/docs/Web//JavaScript/Reference/Global_Objects/Object/isExtensible" target="_blank" rel="noopener">Object.isExtensible</a></td>
+</tr>
+<tr>
+<td><code>[[PreventExtensions]]</code></td>
+<td><code>preventExtensions</code></td>
+<td><a href="https://developer.mozilla.org/fr/docs/Web//JavaScript/Reference/Global_Objects/Object/preventExtensions" target="_blank" rel="noopener">Object.preventExtensions</a></td>
+</tr>
+<tr>
+<td><code>[[DefineOwnProperty]]</code></td>
+<td><code>defineProperty</code></td>
+<td><a href="https://developer.mozilla.org/fr/docs/Web//JavaScript/Reference/Global_Objects/Object/defineProperty" target="_blank" rel="noopener">Object.defineProperty</a>, <a href="https://developer.mozilla.org/fr/docs/Web//JavaScript/Reference/Global_Objects/Object/defineProperties" target="_blank" rel="noopener">Object.defineProperties</a></td>
+</tr>
+<tr>
+<td><code>[[GetOwnProperty]]</code></td>
+<td><code>getOwnPropertyDescriptor</code></td>
+<td><a href="https://developer.mozilla.org/fr/docs/Web//JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor" target="_blank" rel="noopener">Object.getOwnPropertyDescriptor</a>, <code>for..in</code>, <code>Object.keys/values/entries</code></td>
+</tr>
+<tr>
+<td><code>[[OwnPropertyKeys]]</code></td>
+<td><code>ownKeys</code></td>
+<td><a href="https://developer.mozilla.org/fr/docs/Web//JavaScript/Reference/Global_Objects/Object/getOwnPropertyNames" target="_blank" rel="noopener">Object.getOwnPropertyNames</a>, <a href="https://developer.mozilla.org/fr/docs/Web//JavaScript/Reference/Global_Objects/Object/getOwnPropertySymbols" target="_blank" rel="noopener">Object.getOwnPropertySymbols</a>, <code>for..in</code>, <code>Object.keys/values/entries</code></td>
+</tr>
+</tbody>
+</table>
+<div class="note warn"><div class="note-h">Invariants</div><p>JavaScript applique certains invariants -- conditions qui doivent être remplies par des méthodes et des pièges internes.</p>
+<p>La plupart d'entre eux sont destinés aux valeurs de retour:</p>
+<ul>
+<li><code>[[Set]]</code> doit retourner <code>true</code> si la valeur a été écrite avec succès, sinon <code>false</code>.</li>
+<li><code>[[Delete]]</code> doit retourner <code>true</code> si la valeur a été supprimée avec succès, sinon <code>false</code>.</li>
+<li>...et ainsi de suite, nous en verrons plus dans les exemples ci-dessous.</li>
+</ul>
+<p>Il y a d'autres invariants, comme:</p>
+<ul>
+<li><code>[[GetPrototypeOf]]</code>, appliqué à l'objet proxy doit renvoyer la même valeur que <code>[[GetPrototypeOf]]</code> appliquée à l'objet cible de l'objet proxy. En d'autres termes, la lecture du prototype d'un proxy doit toujours renvoyer le prototype de l'objet cible.</li>
+</ul>
+<p>Les pièges peuvent intercepter ces opérations, mais ils doivent suivre ces règles.</p>
+<p>Les invariants garantissent un comportement correct et cohérent des fonctionnalités du langage. La liste complète des invariants est dans <a href="https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots" target="_blank" rel="noopener">la spécification</a>. Vous ne les violerez probablement pas si vous ne faites pas quelque chose de bizarre.</p>
+</div>
+<p>Voyons comment cela fonctionne dans des cas pratiques.</p>
+<h2 id="valeur-par-defaut-avec-le-piege-get">Valeur par défaut avec le piège &quot;get&quot;</h2>
+<p>Les pièges les plus courants concernent les propriétés de lecture / écriture.</p>
+<p>Pour intercepter la lecture, l'<code>handler</code> doit avoir une méthode <code>get (target, property, receiver)</code>.</p>
+<p>Il se déclenche lorsqu'une propriété est lue, avec les arguments suivants:</p>
+<ul>
+<li><code>target</code> -- est l'objet cible, celui passé comme premier argument au <code>new proxy</code>,</li>
+<li><code>property</code> -- nom de la propriété,</li>
+<li><code>receiver</code> -- si la propriété cible est un getter, le <code>receiver</code> est l'objet qui sera utilisé comme <code>this</code> dans son appel. Habituellement, c'est l'objet <code>proxy</code> lui-même (ou un objet qui en hérite, si nous héritons du proxy). Pour l'instant, nous n'avons pas besoin de cet argument, il sera donc expliqué plus en détail plus tard.</li>
+</ul>
+<p>Utilisons <code>get</code> pour implémenter les valeurs par défaut d'un objet.</p>
+<p>Nous allons créer un tableau numérique qui renvoie <code>0</code> pour les valeurs inexistantes.</p>
+<p>Habituellement, quand on essaie d'obtenir un élément de tableau non existant, il est <code>undefined</code>, mais nous encapsulerons un tableau normal dans le proxy qui interceptera la lecture et retournera <code>0</code> s'il n'y a pas une telle propriété:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> numbers = [<span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>];
+
+numbers = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(numbers, {
+  <span class="hljs-title function_">get</span>(<span class="hljs-params">target, prop</span>) {
+    <span class="hljs-keyword">if</span> (prop <span class="hljs-keyword">in</span> target) {
+      <span class="hljs-keyword">return</span> target[prop];
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-keyword">return</span> <span class="hljs-number">0</span>; <span class="hljs-comment">// valeur par défaut</span>
+    }
+  }
+});
+
+<mark><span class="hljs-title function_">alert</span>( numbers[<span class="hljs-number">1</span>] ); <span class="hljs-comment">// 1</span>
+<span class="hljs-title function_">alert</span>( numbers[<span class="hljs-number">123</span>] ); <span class="hljs-comment">// 0 (élément inexistant)</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Comme nous pouvons le voir, c'est assez facile à faire avec un piège <code>get</code>.</p>
+<p>Nous pouvons utiliser <code>Proxy</code> pour implémenter n'importe quelle logique pour les valeurs &quot;par défaut&quot;.</p>
+<p>Imaginez que nous ayons un dictionnaire, avec des phrases et leurs traductions:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> dictionary = {
+  <span class="hljs-string">&#x27;Hello&#x27;</span>: <span class="hljs-string">&#x27;Hola&#x27;</span>,
+  <span class="hljs-string">&#x27;Bye&#x27;</span>: <span class="hljs-string">&#x27;Adiós&#x27;</span>
+};
+
+<span class="hljs-title function_">alert</span>( dictionary[<span class="hljs-string">&#x27;Hello&#x27;</span>] ); <span class="hljs-comment">// Hola</span>
+<span class="hljs-title function_">alert</span>( dictionary[<span class="hljs-string">&#x27;Welcome&#x27;</span>] ); <span class="hljs-comment">// undefined</span></code></pre></div>
+<p>À l'heure actuelle, s'il n'y a pas de phrase, la lecture de <code>dictionary</code> renvoie <code>undefined</code>. Mais en pratique, laisser une phrase non traduite est généralement mieux que <code>undefined</code>. Faisons donc renvoyer une phrase non traduite dans ce cas au lieu de <code>undefined</code>.</p>
+<p>Pour y parvenir, nous allons envelopper le <code>dictionary</code> dans un proxy qui intercepte les opérations de lecture:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> dictionary = {
+  <span class="hljs-string">&#x27;Hello&#x27;</span>: <span class="hljs-string">&#x27;Hola&#x27;</span>,
+  <span class="hljs-string">&#x27;Bye&#x27;</span>: <span class="hljs-string">&#x27;Adiós&#x27;</span>
+};
+
+dictionary = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(dictionary, {
+<mark>  <span class="hljs-title function_">get</span>(<span class="hljs-params">target, phrase</span>) { <span class="hljs-comment">// intercepter la lecture d&#x27;une propriété du dictionnaire</span></mark><span class="hljs-comment"></span>
+    <span class="hljs-keyword">if</span> (phrase <span class="hljs-keyword">in</span> target) { <span class="hljs-comment">// si nous l&#x27;avons dans le dictionnaire</span>
+      <span class="hljs-keyword">return</span> target[phrase]; <span class="hljs-comment">// retourne la traduction</span>
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-comment">// sinon, retourne la phrase non traduite</span>
+      <span class="hljs-keyword">return</span> phrase;
+    }
+  }
+});
+
+<span class="hljs-comment">// Rechercher des phrases arbitraires dans le dictionnaire!</span>
+<span class="hljs-comment">// Au pire, ils ne sont pas traduits</span>
+<span class="hljs-title function_">alert</span>( dictionary[<span class="hljs-string">&#x27;Hello&#x27;</span>] ); <span class="hljs-comment">// Hola</span>
+<mark><span class="hljs-title function_">alert</span>( dictionary[<span class="hljs-string">&#x27;Welcome to Proxy&#x27;</span>]); <span class="hljs-comment">// Welcome to Proxy (pas de traduction)</span></mark><span class="hljs-comment"></span></code></pre></div>
+<div class="note smart"><p>Veuillez noter comment le proxy écrase la variable:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">dictionary = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(dictionary, ...);</code></pre></div>
+<p>Le proxy doit remplacer totalement l'objet cible partout. Personne ne devrait jamais référencer l'objet cible après qu'il a été utilisé comme target du proxy.</p>
+</div>
+<h2 id="validation-avec-le-piege-set">Validation avec le piège &quot;set&quot;</h2>
+<p>Disons que nous voulons un tableau exclusivement pour les nombres. Si une valeur d'un autre type est ajoutée, il devrait y avoir une erreur.</p>
+<p>Le piège <code>set</code> se déclenche lorsqu'une propriété est écrite.</p>
+<p><code>set(target, property, value, receiver)</code>:</p>
+<ul>
+<li><code>target</code> -- est l'objet cible, celui passé comme premier argument au <code>new proxy</code>,</li>
+<li><code>property</code> -- nom de la propriété,</li>
+<li><code>value</code> -- valeur de la propriété,</li>
+<li><code>receiver</code> -- similaire au piège <code>get</code>, ne concerne que les propriétés du setter.</li>
+</ul>
+<p>Le piège <code>set</code> doit retourner <code>true</code> si le réglage est réussi et <code>false</code> dans le cas contraire (déclenche <code>TypeError</code>).</p>
+<p>Utilisons-le pour valider de nouvelles valeurs:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> numbers = [];
+
+numbers = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(numbers, { <span class="hljs-comment">// (*)</span>
+<mark>  <span class="hljs-title function_">set</span>(<span class="hljs-params">target, prop, val</span>) { <span class="hljs-comment">// intercepter l&#x27;écriture de propriété</span></mark><span class="hljs-comment"></span>
+    <span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> val == <span class="hljs-string">&#x27;number&#x27;</span>) {
+      target[prop] = val;
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    }
+  }
+});
+
+numbers.<span class="hljs-title function_">push</span>(<span class="hljs-number">1</span>); <span class="hljs-comment">// ajouté avec succès</span>
+numbers.<span class="hljs-title function_">push</span>(<span class="hljs-number">2</span>); <span class="hljs-comment">// ajouté avec succès</span>
+<span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Length is: &quot;</span> + numbers.<span class="hljs-property">length</span>); <span class="hljs-comment">// 2</span>
+
+<mark>numbers.<span class="hljs-title function_">push</span>(<span class="hljs-string">&quot;test&quot;</span>); <span class="hljs-comment">// TypeError (&#x27;set&#x27; sur proxy retourne false)</span></mark><span class="hljs-comment"></span>
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;This line is never reached (error in the line above)&quot;</span>);</code></pre></div>
+<p>Note: la fonctionnalité intégrée des tableaux fonctionne toujours! Les valeurs sont ajoutées par <code>push</code>. La propriété <code>length</code> augmente automatiquement lorsque des valeurs sont ajoutées. Notre proxy ne casse rien.</p>
+<p>Nous n'avons pas à remplacer les méthodes de tableau à valeur ajoutée comme <code>push</code> et <code>unshift</code>, etc., pour y ajouter des vérifications, car en interne, elles utilisent l'opération <code>[[Set]]</code> interceptée par le proxy.</p>
+<p>Le code est donc propre et concis.</p>
+<div class="note warn"><div class="note-h">N'oubliez pas de retouner <code>true</code></div><p>Comme indiqué ci-dessus, il y a des invariants à tenir</p>
+<p>Pour <code>set</code>, il doit retourner <code>true</code> pour une écriture réussie.</p>
+<p>Si nous oublions de le faire ou retournons une valeur fausse, l'opération déclenche <code>TypeError</code>.</p>
+</div>
+<h2 id="iteration-avec-ownkeys-et-getownpropertydescriptor">Itération avec &quot;ownKeys&quot; et &quot;getOwnPropertyDescriptor&quot;</h2>
+<p>La boucle <code>Object.keys</code>, <code>for..in</code> et la plupart des autres méthodes qui itèrent sur les propriétés des objets utilisent la méthode interne <code>[[OwnPropertyKeys]]</code> (interceptée par le piège <code>ownKeys</code>) pour obtenir une liste des propriétés.</p>
+<p>Ces méthodes diffèrent dans les détails:</p>
+<ul>
+<li><code>Object.getOwnPropertyNames(obj)</code> renvoie des clés non symboliques.</li>
+<li><code>Object.getOwnPropertySymbols(obj)</code> renvoie des clés symboliques.</li>
+<li><code>Object.keys/values()</code> renvoie les clés / valeurs non symboliques avec l'indicateur <code>enumerable</code> (les indicateurs de propriété ont été expliqués dans l'article <a href="property-descriptors.html">Attributs et descripteurs de propriétés</a>).</li>
+<li><code>for..in</code> boucle sur les clés non symboliques avec le drapeau <code>enumerable</code>, ainsi que sur les clés prototypes.</li>
+</ul>
+<p>... Mais tous commencent par cette liste.</p>
+<p>Dans l'exemple ci-dessous, nous utilisons le piège <code>ownKeys</code> pour faire une boucle <code>for..in</code> sur <code>user</code>, ainsi que <code>Object.keys</code> et <code>Object.values</code>, pour ignorer les propriétés commençant par un trait de soulignement<code>_</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">30</span>,
+  <span class="hljs-attr">_password</span>: <span class="hljs-string">&quot;***&quot;</span>
+};
+
+user = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(user, {
+<mark>  <span class="hljs-title function_">ownKeys</span>(<span class="hljs-params">target</span>) {</mark>
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">keys</span>(target).<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">key</span> =&gt;</span> !key.<span class="hljs-title function_">startsWith</span>(<span class="hljs-string">&#x27;_&#x27;</span>));
+  }
+});
+
+<span class="hljs-comment">// &quot;ownKeys&quot; filtre _password</span>
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> user) <span class="hljs-title function_">alert</span>(key); <span class="hljs-comment">// name, après: age</span>
+
+<span class="hljs-comment">// même effet sur ces méthodes:</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">keys</span>(user) ); <span class="hljs-comment">// name,age</span>
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">values</span>(user) ); <span class="hljs-comment">// John,30</span></code></pre></div>
+<p>Jusqu'à présent, cela fonctionne.</p>
+<p>Bien que, si nous renvoyons une clé qui n'existe pas dans l'objet, <code>Object.keys</code> ne la répertoriera pas:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = { };
+
+user = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(user, {
+<mark>  <span class="hljs-title function_">ownKeys</span>(<span class="hljs-params">target</span>) {</mark>
+    <span class="hljs-keyword">return</span> [<span class="hljs-string">&#x27;a&#x27;</span>, <span class="hljs-string">&#x27;b&#x27;</span>, <span class="hljs-string">&#x27;c&#x27;</span>];
+  }
+});
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">keys</span>(user) ); <span class="hljs-comment">// &lt;empty&gt;</span></code></pre></div>
+<p>Pourquoi? La raison est simple: <code>Object.keys</code> renvoie uniquement les propriétés avec l'indicateur <code>enumerable</code>. Pour le vérifier, il appelle la méthode interne <code>[[GetOwnProperty]]</code> pour chaque propriété à obtenir <a href="property-descriptors.html">son descripteur</a>. Et ici, comme il n'y a pas de propriété, son descripteur est vide, pas d'indicateur <code>enumerable</code>, il est donc ignoré.</p>
+<p>Pour que <code>Object.keys</code> renvoie une propriété, nous avons besoin qu'elle existe dans l'objet, avec l'indicateur <code>enumerable</code>, ou nous pouvons intercepter les appels à <code>[[GetOwnProperty]]</code> (le piège <code>getOwnPropertyDescriptor</code> le fait), et renvoyer un descripteur avec <code>enumerable: true</code>.</p>
+<p>Voici un exemple:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = { };
+
+user = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(user, {
+  <span class="hljs-title function_">ownKeys</span>(<span class="hljs-params">target</span>) { <span class="hljs-comment">// appelé une fois pour obtenir une liste de propriétés</span>
+    <span class="hljs-keyword">return</span> [<span class="hljs-string">&#x27;a&#x27;</span>, <span class="hljs-string">&#x27;b&#x27;</span>, <span class="hljs-string">&#x27;c&#x27;</span>];
+  },
+
+  <span class="hljs-title function_">getOwnPropertyDescriptor</span>(<span class="hljs-params">target, prop</span>) { <span class="hljs-comment">// appelé pour chaque propriété</span>
+    <span class="hljs-keyword">return</span> {
+      <span class="hljs-attr">enumerable</span>: <span class="hljs-literal">true</span>,
+      <span class="hljs-attr">configurable</span>: <span class="hljs-literal">true</span>
+      <span class="hljs-comment">/* ...other flags, probable &quot;value:...&quot; */</span>
+    };
+  }
+
+});
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">keys</span>(user) ); <span class="hljs-comment">// a, b, c</span></code></pre></div>
+<p>Notons encore une fois: nous n'avons besoin d'intercepter <code>[[GetOwnProperty]]</code> que si la propriété est absente dans l'objet.</p>
+<h2 id="proprietes-protegees-avec-deleteproperty-et-autres-pieges">Propriétés protégées avec &quot;deleteProperty&quot; et autres pièges</h2>
+<p>Il existe une convention répandue selon laquelle les propriétés et les méthodes précédées d'un trait de soulignement <code>_</code> sont internes. Ils ne doivent pas être accessibles depuis l'extérieur de l'objet.</p>
+<p>Techniquement, c'est possible:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">_password</span>: <span class="hljs-string">&quot;secret&quot;</span>
+};
+
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-property">_password</span>); <span class="hljs-comment">// secret</span></code></pre></div>
+<p>Utilisons des proxys pour empêcher tout accès aux propriétés commençant par <code>_</code>.</p>
+<p>Nous aurons besoin des pièges:</p>
+<ul>
+<li><code>get</code> lancer une erreur lors de la lecture d'une telle propriété,</li>
+<li><code>set</code> lancer une erreur lors de l'écriture,</li>
+<li><code>deleteProperty</code> lancer une erreur lors de la suppression,</li>
+<li><code>ownKeys</code> pour exclure les propriétés commençant par <code>_</code> de <code>for..in</code> et les méthodes comme <code>Object.keys</code>.</li>
+</ul>
+<p>Voici le code:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">_password</span>: <span class="hljs-string">&quot;***&quot;</span>
+};
+
+user = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(user, {
+<mark>  <span class="hljs-title function_">get</span>(<span class="hljs-params">target, prop</span>) {</mark>
+    <span class="hljs-keyword">if</span> (prop.<span class="hljs-title function_">startsWith</span>(<span class="hljs-string">&#x27;_&#x27;</span>)) {
+      <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;Access denied&quot;</span>);
+    }
+    <span class="hljs-keyword">let</span> value = target[prop];
+    <span class="hljs-keyword">return</span> (<span class="hljs-keyword">typeof</span> value === <span class="hljs-string">&#x27;function&#x27;</span>) ? value.<span class="hljs-title function_">bind</span>(target) : value; <span class="hljs-comment">// (*)</span>
+  },
+<mark>  <span class="hljs-title function_">set</span>(<span class="hljs-params">target, prop, val</span>) { <span class="hljs-comment">// intercepter l&#x27;écriture de propriété</span></mark><span class="hljs-comment"></span>
+    <span class="hljs-keyword">if</span> (prop.<span class="hljs-title function_">startsWith</span>(<span class="hljs-string">&#x27;_&#x27;</span>)) {
+      <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;Access denied&quot;</span>);
+    } <span class="hljs-keyword">else</span> {
+      target[prop] = val;
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    }
+  },
+<mark>  <span class="hljs-title function_">deleteProperty</span>(<span class="hljs-params">target, prop</span>) { <span class="hljs-comment">// pour intercepter la suppression de propriété</span></mark><span class="hljs-comment"></span>
+    <span class="hljs-keyword">if</span> (prop.<span class="hljs-title function_">startsWith</span>(<span class="hljs-string">&#x27;_&#x27;</span>)) {
+      <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;Access denied&quot;</span>);
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-keyword">delete</span> target[prop];
+      <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+    }
+  },
+<mark>  <span class="hljs-title function_">ownKeys</span>(<span class="hljs-params">target</span>) { <span class="hljs-comment">// intercepter la liste des propriétés</span></mark><span class="hljs-comment"></span>
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">keys</span>(target).<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">key</span> =&gt;</span> !key.<span class="hljs-title function_">startsWith</span>(<span class="hljs-string">&#x27;_&#x27;</span>));
+  }
+});
+
+<span class="hljs-comment">// &quot;get&quot; ne permet pas de lire _password</span>
+<span class="hljs-keyword">try</span> {
+  <span class="hljs-title function_">alert</span>(user.<span class="hljs-property">_password</span>); <span class="hljs-comment">// Erreur: accès refusé</span>
+} <span class="hljs-keyword">catch</span>(e) { <span class="hljs-title function_">alert</span>(e.<span class="hljs-property">message</span>); }
+
+<span class="hljs-comment">// &quot;set&quot; ne permet pas d&#x27;écrire _password</span>
+<span class="hljs-keyword">try</span> {
+  user.<span class="hljs-property">_password</span> = <span class="hljs-string">&quot;test&quot;</span>; <span class="hljs-comment">// Erreur: accès refusé</span>
+} <span class="hljs-keyword">catch</span>(e) { <span class="hljs-title function_">alert</span>(e.<span class="hljs-property">message</span>); }
+
+<span class="hljs-comment">// &quot;deleteProperty&quot; ne permet pas de supprimer _password</span>
+<span class="hljs-keyword">try</span> {
+  <span class="hljs-keyword">delete</span> user.<span class="hljs-property">_password</span>; <span class="hljs-comment">// Erreur: accès refusé</span>
+} <span class="hljs-keyword">catch</span>(e) { <span class="hljs-title function_">alert</span>(e.<span class="hljs-property">message</span>); }
+
+<span class="hljs-comment">// &quot;ownKeys&quot; filtre _password</span>
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> key <span class="hljs-keyword">in</span> user) <span class="hljs-title function_">alert</span>(key); <span class="hljs-comment">// name</span></code></pre></div>
+<p>Veuillez noter les détails importants dans le piège <code>get</code>, dans la ligne <code>(*)</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">get</span>(<span class="hljs-params">target, prop</span>) {
+  <span class="hljs-comment">// ...</span>
+  <span class="hljs-keyword">let</span> value = target[prop];
+<mark>  <span class="hljs-keyword">return</span> (<span class="hljs-keyword">typeof</span> value === <span class="hljs-string">&#x27;function&#x27;</span>) ? value.<span class="hljs-title function_">bind</span>(target) : value; <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+}</code></pre></div>
+<p>Pourquoi avons-nous besoin d'une fonction pour appeler <code>value.bind(target)</code> ?</p>
+<p>La raison est que les méthodes d'objet, telles que <code>user.checkPassword()</code>, doivent pouvoir accéder à <code>_password</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">user = {
+  <span class="hljs-comment">// ...</span>
+  <span class="hljs-title function_">checkPassword</span>(<span class="hljs-params">value</span>) {
+    <span class="hljs-comment">// la méthode objet doit pouvoir lire _password</span>
+    <span class="hljs-keyword">return</span> value === <span class="hljs-variable language_">this</span>.<span class="hljs-property">_password</span>;
+  }
+}</code></pre></div>
+<p>L'appel <code>user.checkPassword()</code> obtient l'<code>user</code> proxy comme <code>this</code> (l'objet avant le point devient <code>this</code>), donc quand il essaie d'accéder à <code>this._password</code>, le piège <code>get</code> s'active (il se déclenche sur n'importe quelle propriété lue) et génère une erreur.</p>
+<p>Nous lions donc le contexte des méthodes objet à l'objet d'origine, <code>target</code>, dans la ligne <code>(*)</code>. Ensuite, leurs futurs appels utiliseront <code>target</code> comme <code>this</code>, sans aucun piège.</p>
+<p>Cette solution fonctionne généralement, mais n'est pas idéale, car une méthode peut faire passer l'objet non sollicité ailleurs.</p>
+<p>En outre, un objet peut être proxy plusieurs fois (plusieurs procurations peuvent ajouter différents &quot;réglages&quot; à l'objet), et si nous transmettons un objet non enveloppé à une méthode, il peut y avoir des conséquences inattendues.</p>
+<p>Donc, un tel proxy ne devrait pas être utilisé partout.</p>
+<div class="note smart"><div class="note-h">Propriétés privées d'une classe</div><p>Les moteurs JavaScript modernes prennent en charge nativement les propriétés privées dans les classes, préfixées par <code>#</code>. Ils sont décrits dans l'article <a href="private-protected-properties-methods.html">Propriétés et méthodes privées et protégées</a>. Aucun proxy requis.</p>
+<p>Ces propriétés ont cependant leurs propres problèmes. En particulier, ils ne sont pas hérités.</p>
+</div>
+<h2 id="in-range-avec-le-piege-has">&quot;In range&quot; avec le piège &quot;has&quot;</h2>
+<p>Voyons plus d'exemples.</p>
+<p>Nous avons un objet <code>range</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> range = {
+  <span class="hljs-attr">start</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">end</span>: <span class="hljs-number">10</span>
+};</code></pre></div>
+<p>Nous aimerions utiliser l'opérateur <code>in</code> pour vérifier qu'un nombre est <code>in range</code> (à portée).</p>
+<p>Le piège <code>has</code> intercepte l'opérateur <code>in</code>.</p>
+<p><code>has(target, property)</code></p>
+<ul>
+<li><code>target</code> -- est l'objet cible, passé comme premier argument à <code>new Proxy</code>,</li>
+<li><code>property</code> -- nom de la propriété</li>
+</ul>
+<p>Voici la démo:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> range = {
+  <span class="hljs-attr">start</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">end</span>: <span class="hljs-number">10</span>
+};
+
+range = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(range, {
+<mark>  <span class="hljs-title function_">has</span>(<span class="hljs-params">target, prop</span>) {</mark>
+    <span class="hljs-keyword">return</span> prop &gt;= target.<span class="hljs-property">start</span> &amp;&amp; prop &lt;= target.<span class="hljs-property">end</span>;
+  }
+});
+
+<mark><span class="hljs-title function_">alert</span>(<span class="hljs-number">5</span> <span class="hljs-keyword">in</span> range); <span class="hljs-comment">// true</span>
+<span class="hljs-title function_">alert</span>(<span class="hljs-number">50</span> <span class="hljs-keyword">in</span> range); <span class="hljs-comment">// false</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>bon sucre syntaxique, non? Et très simple à mettre en œuvre.</p>
+<h2 id="wrapping-functions-apply">Wrapping functions: &quot;apply&quot; <a id="proxy-apply"></a></h2>
+<p>Nous pouvons également envelopper un proxy autour d'une fonction.</p>
+<p>Le piège <code>apply(target, thisArg, args)</code> gère l'appel d'un proxy en tant que fonction:</p>
+<ul>
+<li><code>target</code> est l'objet cible (la fonction est un objet en JavaScript),</li>
+<li><code>thisArg</code> est la valeur de <code>this</code>.</li>
+<li><code>args</code> est une liste d'arguments.</li>
+</ul>
+<p>Par exemple, rappelons le décorateur <code>delay(f, ms)</code>, que nous avons fait dans l'article <a href="call-apply-decorators.html">Décorateurs et transferts, call/apply</a>.</p>
+<p>Dans cet article, nous l'avons fait sans proxy. Un appel à <code>delay(f, ms)</code> a renvoyé une fonction qui transfère tous les appels à <code>f</code> après <code>ms</code> millisecondes.</p>
+<p>Voici l'implémentation précédente basée sur les fonctions:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">delay</span>(<span class="hljs-params">f, ms</span>) {
+  <span class="hljs-comment">// retourner un wrapper qui passe l&#x27;appel à f après le délai d&#x27;expiration</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) { <span class="hljs-comment">// (*)</span>
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> f.<span class="hljs-title function_">apply</span>(<span class="hljs-variable language_">this</span>, <span class="hljs-variable language_">arguments</span>), ms);
+  };
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params">user</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${user}</span>!`</span>);
+}
+
+<span class="hljs-comment">// après ce wrapping, les appels à sayHi seront retardés de 3 secondes</span>
+sayHi = <span class="hljs-title function_">delay</span>(sayHi, <span class="hljs-number">3000</span>);
+
+<span class="hljs-title function_">sayHi</span>(<span class="hljs-string">&quot;John&quot;</span>); <span class="hljs-comment">// Hello, John! (après 3 secondes)</span></code></pre></div>
+<p>Comme nous l'avons déjà vu, cela fonctionne souvent. La fonction wrapper <code>(*)</code> effectue l'appel après le délai d'expiration.</p>
+<p>Mais une fonction wrapper ne transmet pas les opérations de lecture / écriture de propriété ni rien d'autre. Après le wrapping, l'accès est perdu pour les propriétés des fonctions d'origine, telles que le <code>name</code>, <code>length</code> et autres:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">delay</span>(<span class="hljs-params">f, ms</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> f.<span class="hljs-title function_">apply</span>(<span class="hljs-variable language_">this</span>, <span class="hljs-variable language_">arguments</span>), ms);
+  };
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params">user</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${user}</span>!`</span>);
+}
+
+<mark><span class="hljs-title function_">alert</span>(sayHi.<span class="hljs-property">length</span>); <span class="hljs-comment">// 1 (la longueur de la fonction est le nombre d&#x27;arguments dans sa déclaration)</span></mark><span class="hljs-comment"></span>
+
+sayHi = <span class="hljs-title function_">delay</span>(sayHi, <span class="hljs-number">3000</span>);
+
+<mark><span class="hljs-title function_">alert</span>(sayHi.<span class="hljs-property">length</span>); <span class="hljs-comment">// 0 (dans la déclaration wrapper, il n&#x27;y a aucun argument)</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Le <code>proxy</code> est beaucoup plus puissant, car il transmet tout à l'objet cible.</p>
+<p>Utilisons <code>Proxy</code> au lieu d'une fonction de &quot;wrapping&quot;:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">delay</span>(<span class="hljs-params">f, ms</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(f, {
+    <span class="hljs-title function_">apply</span>(<span class="hljs-params">target, thisArg, args</span>) {
+      <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> target.<span class="hljs-title function_">apply</span>(thisArg, args), ms);
+    }
+  });
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params">user</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Hello, <span class="hljs-subst">${user}</span>!`</span>);
+}
+
+sayHi = <span class="hljs-title function_">delay</span>(sayHi, <span class="hljs-number">3000</span>);
+
+<mark><span class="hljs-title function_">alert</span>(sayHi.<span class="hljs-property">length</span>); <span class="hljs-comment">// 1 (*) le proxy transmet l&#x27;opération &quot;get length&quot; à la cible</span></mark><span class="hljs-comment"></span>
+
+<span class="hljs-title function_">sayHi</span>(<span class="hljs-string">&quot;John&quot;</span>); <span class="hljs-comment">// Hello, John! (après 3 secondes)</span></code></pre></div>
+<p>Le résultat est le même, mais maintenant non seulement les appels, mais toutes les opérations sur le proxy sont transférés vers la fonction d'origine. Donc, <code>sayHi.length</code> est renvoyé correctement après le retour à la ligne <code>(*)</code>.</p>
+<p>Nous avons un wrapper &quot;plus riche&quot;.</p>
+<p>D'autres pièges existent: la liste complète se trouve au début de cet article. Leur modèle d'utilisation est similaire à ce qui précède.</p>
+<h2 id="reflect">Reflect</h2>
+<p><code>Reflect</code> est un objet intégré qui simplifie la création de <code>Proxy</code>.</p>
+<p>Il a été dit précédemment que les méthodes internes, telles que <code>[[Get]]</code>, <code>[[Set]]</code> et d'autres ne sont que des spécifications, elles ne peuvent pas être appelées directement.</p>
+<p>L'objet <code>Reflect</code> rend cela possible. Ses méthodes sont des wrapper minimales autour des méthodes internes.</p>
+<p>Voici des exemples d'opérations et d'appels <code>Reflect</code> identiques:</p>
+<table>
+<thead>
+<tr>
+<th>Opération</th>
+<th>Appel <code>Reflect</code></th>
+<th>Méthode interne</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>obj[prop]</code></td>
+<td><code>Reflect.get(obj, prop)</code></td>
+<td><code>[[Get]]</code></td>
+</tr>
+<tr>
+<td><code>obj[prop] = value</code></td>
+<td><code>Reflect.set(obj, prop, value)</code></td>
+<td><code>[[Set]]</code></td>
+</tr>
+<tr>
+<td><code>delete obj[prop]</code></td>
+<td><code>Reflect.deleteProperty(obj, prop)</code></td>
+<td><code>[[Delete]]</code></td>
+</tr>
+<tr>
+<td><code>new F(value)</code></td>
+<td><code>Reflect.construct(F, value)</code></td>
+<td><code>[[Construct]]</code></td>
+</tr>
+<tr>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+</tbody>
+</table>
+<p>Par exemple:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {};
+
+<span class="hljs-title class_">Reflect</span>.<span class="hljs-title function_">set</span>(user, <span class="hljs-string">&#x27;name&#x27;</span>, <span class="hljs-string">&#x27;John&#x27;</span>);
+
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-property">name</span>); <span class="hljs-comment">// John</span></code></pre></div>
+<p><code>Reflect</code> nous permet d'appeler des opérateurs (<code>new</code>, <code>delete</code> ...) en tant que fonctions (<code>Reflect.construct</code>, <code>Reflect.deleteProperty</code>, ...). C'est une capacité intéressante, mais ici, une autre chose est importante.</p>
+<p><strong>Pour chaque méthode interne, piégeable par <code>Proxy</code>, il existe une méthode correspondante dans <code>Reflect</code>, avec le même nom et les mêmes arguments que le piège dans <code>Proxy</code>.</strong></p>
+<p>Nous pouvons donc utiliser <code>Reflect</code> pour transmettre une opération à l'objet d'origine.</p>
+<p>Dans cet exemple, les deux pièges <code>get</code> et <code>set</code> de manière transparente (comme si elles n'existaient pas) transmettent les opérations de lecture / écriture à l'objet, affichant un message</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+};
+
+user = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(user, {
+  <span class="hljs-title function_">get</span>(<span class="hljs-params">target, prop, receiver</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`GET <span class="hljs-subst">${prop}</span>`</span>);
+<mark>    <span class="hljs-keyword">return</span> <span class="hljs-title class_">Reflect</span>.<span class="hljs-title function_">get</span>(target, prop, receiver); <span class="hljs-comment">// (1)</span></mark><span class="hljs-comment"></span>
+  },
+  <span class="hljs-title function_">set</span>(<span class="hljs-params">target, prop, val, receiver</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`SET <span class="hljs-subst">${prop}</span>=<span class="hljs-subst">${val}</span>`</span>);
+<mark>    <span class="hljs-keyword">return</span> <span class="hljs-title class_">Reflect</span>.<span class="hljs-title function_">set</span>(target, prop, val, receiver); <span class="hljs-comment">// (2)</span></mark><span class="hljs-comment"></span>
+  }
+});
+
+<span class="hljs-keyword">let</span> name = user.<span class="hljs-property">name</span>; <span class="hljs-comment">// affiche &quot;GET name&quot;</span>
+user.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;Pete&quot;</span>; <span class="hljs-comment">// affiche &quot;SET name=Pete&quot;</span></code></pre></div>
+<p>Ici:</p>
+<ul>
+<li><code>Reflect.get</code> lit une propriété d'objet.</li>
+<li><code>Reflect.set</code> écrit une propriété d'objet et renvoie <code>true</code> en cas de succès, <code>false</code> dans le cas contraire</li>
+</ul>
+<p>Autrement dit, tout est simple: si un piège veut renvoyer l'appel à l'objet, il suffit d'appeler <code>Reflect.&lt;method&gt;</code> avec les mêmes arguments.</p>
+<p>Dans la plupart des cas, nous pouvons faire de même sans <code>Reflect</code>, par exemple, la lecture d'une propriété <code>Reflect.get(target, prop, receiver)</code> peut être remplacée par <code>target[prop]</code>. Il y a cependant des nuances importantes.</p>
+<h3 id="proxying-a-getter">Proxying a getter</h3>
+<p>Voyons un exemple qui montre pourquoi <code>Reflect.get</code> est meilleur. Et nous verrons également pourquoi <code>get/set</code> a le troisième argument <code>receiver</code>, que nous n'avions pas utilisé auparavant.</p>
+<p>Nous avons un objet <code>user</code> avec la propriété <code>_name</code> et un getter pour cela.</p>
+<p>Voici un proxy autour de lui:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">_name</span>: <span class="hljs-string">&quot;Guest&quot;</span>,
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">name</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">_name</span>;
+  }
+};
+
+<mark><span class="hljs-keyword">let</span> userProxy = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(user, {
+  <span class="hljs-title function_">get</span>(<span class="hljs-params">target, prop, receiver</span>) {
+    <span class="hljs-keyword">return</span> target[prop];
+  }
+});</mark>
+
+<span class="hljs-title function_">alert</span>(userProxy.<span class="hljs-property">name</span>); <span class="hljs-comment">// Guest</span></code></pre></div>
+<p>Le piège <code>get</code> est &quot;transparent&quot; ici, il renvoie la propriété d'origine et ne fait rien d'autre. Cela suffit pour notre exemple.</p>
+<p>Tout semble aller bien. Mais rendons l'exemple un peu plus complexe.</p>
+<p>Après avoir hérité d'un autre objet <code>admin</code> de l'<code>user</code>, nous pouvons observer le comportement incorrect:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">_name</span>: <span class="hljs-string">&quot;Guest&quot;</span>,
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">name</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">_name</span>;
+  }
+};
+
+<span class="hljs-keyword">let</span> userProxy = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(user, {
+  <span class="hljs-title function_">get</span>(<span class="hljs-params">target, prop, receiver</span>) {
+    <span class="hljs-keyword">return</span> target[prop]; <span class="hljs-comment">// (*) target = user</span>
+  }
+});
+
+<mark><span class="hljs-keyword">let</span> admin = {
+  <span class="hljs-attr">__proto__</span>: userProxy,
+  <span class="hljs-attr">_name</span>: <span class="hljs-string">&quot;Admin&quot;</span>
+};
+
+<span class="hljs-comment">// Attendu: Admin</span>
+<span class="hljs-title function_">alert</span>(admin.<span class="hljs-property">name</span>); <span class="hljs-comment">// retourne: Guest (?!?)</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>La lecture de <code>admin.name</code> devrait renvoyer <code>&quot;Admin&quot;</code>, pas <code>&quot;Guest&quot;</code>!</p>
+<p>Quel est le problème? Peut-être que nous avons fait quelque chose de mal avec l'héritage?</p>
+<p>Mais si nous supprimons le proxy, tout fonctionnera comme prévu.</p>
+<p>Le problème est en fait dans le proxy, dans la ligne <code>(*)</code>.</p>
+<ol>
+<li>
+<p>Lorsque nous lisons <code>admin.name</code>, comme l'objet <code>admin</code> n'a pas une telle propriété, la recherche va à son prototype.</p>
+</li>
+<li>
+<p>Le prototype est <code>userProxy</code>.</p>
+</li>
+<li>
+<p>Lors de la lecture de la propriété <code>name</code> du proxy, son piège <code>get</code> se déclenche et la renvoie à partir de l'objet d'origine en tant que <code>target[prop]</code> dans la ligne <code>(*)</code>.</p>
+<p>Un appel à <code>target[prop]</code>, lorsque <code>prop</code> est un getter, exécute son code dans le contexte <code>this=target</code>. Le résultat est donc <code>this._name</code> de l'objet <code>target</code> d'origine , c'est-à-dire de l'<code>user</code>.</p>
+</li>
+</ol>
+<p>Pour résoudre de telles situations, nous avons besoin de <code>receiver</code>, le troisième argument du piège <code>get</code>. Il garde le bon <code>this</code> à transmettre à un getter. Dans notre cas, c'est <code>admin</code>.</p>
+<p>Comment passer le contexte pour un getter? Pour une fonction régulière, nous pourrions utiliser <code>call/apply</code>, mais c'est un getter, ce n'est pas &quot;appelé&quot;, juste accessible.</p>
+<p><code>Reflect.get</code> peut faire ça. Tout fonctionnera bien si nous l'utilisons.</p>
+<p>Voici la variante corrigée:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">_name</span>: <span class="hljs-string">&quot;Guest&quot;</span>,
+  <span class="hljs-keyword">get</span> <span class="hljs-title function_">name</span>() {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">_name</span>;
+  }
+};
+
+<span class="hljs-keyword">let</span> userProxy = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(user, {
+  <span class="hljs-title function_">get</span>(<span class="hljs-params">target, prop, receiver</span>) { <span class="hljs-comment">// receiver = admin</span>
+<mark>    <span class="hljs-keyword">return</span> <span class="hljs-title class_">Reflect</span>.<span class="hljs-title function_">get</span>(target, prop, receiver); <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+  }
+});
+
+
+<span class="hljs-keyword">let</span> admin = {
+  <span class="hljs-attr">__proto__</span>: userProxy,
+  <span class="hljs-attr">_name</span>: <span class="hljs-string">&quot;Admin&quot;</span>
+};
+
+<mark><span class="hljs-title function_">alert</span>(admin.<span class="hljs-property">name</span>); <span class="hljs-comment">// Admin</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Maintenant, <code>receiver</code> garde une référence à <code>this</code> correct (c'est-à-dire <code>admin</code>), est transmis au getter en utilisant <code>Reflect.get</code> dans la ligne <code>(*)</code>.</p>
+<p>On peut réécrire le piège encore plus court:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">get</span>(<span class="hljs-params">target, prop, receiver</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Reflect</span>.<span class="hljs-title function_">get</span>(<mark>...<span class="hljs-variable language_">arguments</span></mark>);
+}</code></pre></div>
+<p>Les appels <code>Reflect</code> sont nommés exactement de la même manière que les pièges et acceptent les mêmes arguments. Ils ont été spécialement conçus de cette façon.</p>
+<p>Donc, <code>return Reflect...</code> fournit un moyen sûr et simple de faire avancer l'opération et assure qu'on oubliera rien.</p>
+<h2 id="limitations-du-proxy">Limitations du proxy</h2>
+<p>Les proxys offrent un moyen unique de modifier ou d'améliorer le comportement des objets existants au niveau le plus bas. Pourtant, ce n'est pas parfait. Il y a des limites.</p>
+<h3 id="objets-integres-emplacements-internes">Objets intégrés: emplacements internes</h3>
+<p>De nombreux objets intégrés, par exemple <code>Map</code>, <code>Set</code>, <code>Date</code>, <code>Promise</code> et d'autres utilisent des «emplacements internes».</p>
+<p>Ce sont des propriétés similaires, mais réservées à des fins internes uniquement. Par exemple, <code>Map</code> stocke les éléments dans l'emplacement interne <code>[[MapData]]</code>. Les méthodes intégrées y accèdent directement, pas via les méthodes internes <code>[[Get]]/[[Set]]</code>. Donc, <code>Proxy</code> ne peut pas intercepter cela.</p>
+<p>Pourquoi s'en soucier? Ils sont internes de toute façon!</p>
+<p>Eh bien, voici le problème. Une fois qu'un objet intégré comme celui-ci a été proxy, le proxy n'a pas ces emplacements internes, les méthodes intégrées échoueront donc.</p>
+<p>Par exemple:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+
+<span class="hljs-keyword">let</span> proxy = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(map, {});
+
+<mark>proxy.<span class="hljs-title function_">set</span>(<span class="hljs-string">&#x27;test&#x27;</span>, <span class="hljs-number">1</span>); <span class="hljs-comment">// Erreur</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>En interne, un <code>Map</code> stocke toutes les données dans son emplacement interne <code>[[MapData]]</code>. Le proxy n'a pas un tel emplacement. La <a href="https://tc39.es/ecma262/#sec-map.prototype.set" target="_blank" rel="noopener">méthode intégrée <code>Map.prototype.set</code></a> essaie d'accéder à la propriété interne <code>this.[[MapData]]</code>, mais parce que <code>this=proxy</code>, elle ne peut pas la trouver dans le proxy et échoue.</p>
+<p>Heureusement, il existe un moyen de le corriger:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+
+<span class="hljs-keyword">let</span> proxy = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(map, {
+  <span class="hljs-title function_">get</span>(<span class="hljs-params">target, prop, receiver</span>) {
+    <span class="hljs-keyword">let</span> value = <span class="hljs-title class_">Reflect</span>.<span class="hljs-title function_">get</span>(...<span class="hljs-variable language_">arguments</span>);
+<mark>    <span class="hljs-keyword">return</span> <span class="hljs-keyword">typeof</span> value == <span class="hljs-string">&#x27;function&#x27;</span> ? value.<span class="hljs-title function_">bind</span>(target) : value;</mark>
+  }
+});
+
+proxy.<span class="hljs-title function_">set</span>(<span class="hljs-string">&#x27;test&#x27;</span>, <span class="hljs-number">1</span>);
+<span class="hljs-title function_">alert</span>(proxy.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;test&#x27;</span>)); <span class="hljs-comment">// 1 (ça fonctionne!)</span></code></pre></div>
+<p>Maintenant, cela fonctionne très bien, car le piège <code>get</code> lie les propriétés de la fonction, telles que <code>map.set</code>, à l'objet cible (<code>map</code>) lui-même.</p>
+<p>Contrairement à l'exemple précédent, la valeur de <code>this</code> dans <code>proxy.set(...)</code> ne sera pas <code>proxy</code>, mais le <code>map</code> d'origine. Ainsi, lorsque l'implémentation interne de <code>set</code> essaie d'accéder à l'emplacement interne <code>this.[[MapData]]</code>, il réussit.</p>
+<div class="note smart"><div class="note-h"><code>Array</code> n'a pas d'emplacements internes</div><p>Une exception notable: <code>Array</code> n'utilise pas d'emplacement internes. Pour des raisons historiques.</p>
+<p>Il n'y a donc pas de problème de ce type lors de l'utilisation d'un proxy.</p>
+</div>
+<h3 id="champs-prives">Champs privés</h3>
+<p>La même chose se produit avec les champs de classe privés.</p>
+<p>Par exemple, la méthode <code>getName()</code> accède à la propriété privée <code>#name</code> et s'arrête après le proxy:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">User</span> {
+  #name = <span class="hljs-string">&quot;Guest&quot;</span>;
+
+  <span class="hljs-title function_">getName</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#name;
+  }
+}
+
+<span class="hljs-keyword">let</span> user = <span class="hljs-keyword">new</span> <span class="hljs-title class_">User</span>();
+
+user = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(user, {});
+
+<mark><span class="hljs-title function_">alert</span>(user.<span class="hljs-title function_">getName</span>()); <span class="hljs-comment">// Erreur</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>La raison est que les champs privés sont implémentés à l'aide d'emplacement internes. JavaScript n'utilise pas <code>[[Get]]/[[Set]]</code> pour y accéder.</p>
+<p>Dans l'appel <code>getName()</code>, la valeur de <code>this</code> est l'<code>user</code> proxy, et il n'a pas l'emplacement avec des champs privés.</p>
+<p>Encore une fois, la solution avec la liaison de la méthode fonctionne:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">User</span> {
+  #name = <span class="hljs-string">&quot;Guest&quot;</span>;
+
+  <span class="hljs-title function_">getName</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.#name;
+  }
+}
+
+<span class="hljs-keyword">let</span> user = <span class="hljs-keyword">new</span> <span class="hljs-title class_">User</span>();
+
+user = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(user, {
+  <span class="hljs-title function_">get</span>(<span class="hljs-params">target, prop, receiver</span>) {
+    <span class="hljs-keyword">let</span> value = <span class="hljs-title class_">Reflect</span>.<span class="hljs-title function_">get</span>(...<span class="hljs-variable language_">arguments</span>);
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">typeof</span> value == <span class="hljs-string">&#x27;function&#x27;</span> ? value.<span class="hljs-title function_">bind</span>(target) : value;
+  }
+});
+
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-title function_">getName</span>()); <span class="hljs-comment">// Guest</span></code></pre></div>
+<p>Cela dit, la solution présente des inconvénients, comme expliqué précédemment: elle expose l'objet d'origine à la méthode, ce qui peut potentiellement le faire passer plus loin et briser d'autres fonctionnalités proxy.</p>
+<h3 id="proxy-target">Proxy != target</h3>
+<p>Le proxy et l'objet d'origine sont des objets différents. C'est normal, non?</p>
+<p>Donc, si nous utilisons l'objet d'origine comme clé, puis le proxy, le proxy ne peut pas être trouvé:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> allUsers = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>();
+
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">User</span> {
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">name</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">name</span> = name;
+    allUsers.<span class="hljs-title function_">add</span>(<span class="hljs-variable language_">this</span>);
+  }
+}
+
+<span class="hljs-keyword">let</span> user = <span class="hljs-keyword">new</span> <span class="hljs-title class_">User</span>(<span class="hljs-string">&quot;John&quot;</span>);
+
+<span class="hljs-title function_">alert</span>(allUsers.<span class="hljs-title function_">has</span>(user)); <span class="hljs-comment">// true</span>
+
+user = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(user, {});
+
+<mark><span class="hljs-title function_">alert</span>(allUsers.<span class="hljs-title function_">has</span>(user)); <span class="hljs-comment">// false</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Comme nous pouvons le voir, après le proxy, nous ne pouvons pas trouver d'<code>user</code> dans l'ensemble <code>allUsers</code>, car le proxy est un objet différent.</p>
+<div class="note warn"><p>Les proxys peuvent intercepter de nombreux opérateurs, tels que <code>new</code> (avec <code>construct</code>), <code>in</code> (avec <code>has</code>), <code>delete</code> (avec <code>deleteProperty</code>), etc.</p>
+<p>Mais il n'y a aucun moyen d'intercepter un test d'égalité strict pour les objets. Un objet est strictement égal à lui-même uniquement, et aucune autre valeur.</p>
+<p>Ainsi, toutes les opérations et les classes intégrées qui comparent les objets pour l'égalité feront la différence entre l'objet et le proxy. Pas de remplacement transparent ici.</p>
+</div>
+<h2 id="proxies-revocables">Proxies révocables</h2>
+<p>Un proxy <em>révocable</em> est un proxy qui peut être désactivé.</p>
+<p>Disons que nous avons une ressource et que nous aimerions en fermer l'accès à tout moment.</p>
+<p>Ce que nous pouvons faire, c'est de l'envelopper dans un proxy révocable, sans aucun piège. Un tel proxy transmettra les opérations à l'objet, et nous pouvons le désactiver à tout moment.</p>
+<p>La syntaxe est:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> {proxy, revoke} = <span class="hljs-title class_">Proxy</span>.<span class="hljs-title function_">revocable</span>(target, handler)</code></pre></div>
+<p>L'appel renvoie un objet avec la fonction <code>proxy</code> et <code>revoke</code> pour le désactiver.</p>
+<p>Voici un exemple:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> object = {
+  <span class="hljs-attr">data</span>: <span class="hljs-string">&quot;Valuable data&quot;</span>
+};
+
+<span class="hljs-keyword">let</span> {proxy, revoke} = <span class="hljs-title class_">Proxy</span>.<span class="hljs-title function_">revocable</span>(object, {});
+
+<span class="hljs-comment">// passer le proxy quelque part au lieu de l&#x27;objet...</span>
+<span class="hljs-title function_">alert</span>(proxy.<span class="hljs-property">data</span>); <span class="hljs-comment">// Valuable data</span>
+
+<span class="hljs-comment">// plus tard dans le code</span>
+<span class="hljs-title function_">revoke</span>();
+
+<span class="hljs-comment">// le proxy ne fonctionne plus (révoqué)</span>
+<span class="hljs-title function_">alert</span>(proxy.<span class="hljs-property">data</span>); <span class="hljs-comment">// Erreur</span></code></pre></div>
+<p>Un appel à <code>revoke()</code> supprime toutes les références internes à l'objet cible du proxy, de sorte qu'ils ne sont plus connectés.</p>
+<p>Initialement, <code>revoke</code> est séparé de <code>proxy</code>, de sorte que nous pouvons passer <code>proxy</code> tout en laissant <code>revoke</code> dans la portée actuelle.</p>
+<p>Nous pouvons également lier la méthode <code>revoke</code> au proxy en définissant <code>proxy.revoke = revoke</code>.</p>
+<p>Une autre option est de créer une <code>WeakMap</code> qui a <code>proxy</code> comme clé et la valeur <code>revoke</code> correspondante, qui permet de trouver facilement <code>revoke</code> pour un proxy :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><mark><span class="hljs-keyword">let</span> revokes = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WeakMap</span>();</mark>
+
+<span class="hljs-keyword">let</span> object = {
+  <span class="hljs-attr">data</span>: <span class="hljs-string">&quot;Valuable data&quot;</span>
+};
+
+<span class="hljs-keyword">let</span> {proxy, revoke} = <span class="hljs-title class_">Proxy</span>.<span class="hljs-title function_">revocable</span>(object, {});
+
+revokes.<span class="hljs-title function_">set</span>(proxy, revoke);
+
+<span class="hljs-comment">// ..plus tard dans notre code..</span>
+revoke = revokes.<span class="hljs-title function_">get</span>(proxy);
+<span class="hljs-title function_">revoke</span>();
+
+<span class="hljs-title function_">alert</span>(proxy.<span class="hljs-property">data</span>); <span class="hljs-comment">// Erreur (révoqué)</span></code></pre></div>
+<p>Nous utilisons ici <code>WeakMap</code> au lieu de <code>Map</code> car cela ne bloquera pas le &quot;garbage collection&quot;. Si un objet proxy devient &quot;inaccessible&quot; (par exemple si plus aucune variable ne le référence), <code>WeakMap</code> permet de l'effacer de la mémoire en même temps que <code>revoke</code> dont nous n'aurons plus besoin.</p>
+<h2 id="references">Références</h2>
+<ul>
+<li>spécification: <a href="https://tc39.es/ecma262/#sec-proxy-object-internal-methods-and-internal-slots" target="_blank" rel="noopener">Proxy</a>.</li>
+<li>MDN: <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Proxy" target="_blank" rel="noopener">Proxy</a>.</li>
+</ul>
+<h2 id="resume">Résumé</h2>
+<p>Le <code>proxy</code> est un wrapper autour d'un objet, qui transfère des opérations sur celui-ci à l'objet, éventuellement en piégeant certains d'entre eux.</p>
+<p>Il peut envelopper n'importe quel type d'objet, y compris les classes et les fonctions.</p>
+<p>La syntaxe est:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> proxy = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(target, {
+  <span class="hljs-comment">/* traps */</span>
+});</code></pre></div>
+<p>... Ensuite, nous devrions utiliser le <code>proxy</code> partout au lieu de <code>target</code>. Un proxy n'a pas ses propres propriétés ou méthodes. Il intercepte une opération si l'interruption est fournie, sinon la transmet à <code>target</code>.</p>
+<p>Nous pouvons piéger :</p>
+<ul>
+<li>Lecture (<code>get</code>), écriture (<code>set</code>), suppression (<code>deleteProperty</code>) d'une propriété (même inexistante).</li>
+<li>Appeler une fonction (piège <code>apply</code>).</li>
+<li>L'opérateur <code>new</code> (piège <code>construct</code>).</li>
+<li>De nombreuses autres opérations (la liste complète se trouve au début de l'article et dans la <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Proxy" target="_blank" rel="noopener">documentation</a>).</li>
+</ul>
+<p>Cela nous permet de créer des propriétés et des méthodes &quot;virtuelles&quot;, d'implémenter des valeurs par défaut, des objets observables, des décorateurs de fonctions et bien plus encore.</p>
+<p>Nous pouvons également envelopper un objet plusieurs fois dans différents proxys, en le décorant avec divers aspects de la fonctionnalité.</p>
+<p>L'API de <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Reflect" target="_blank" rel="noopener">Reflect</a> est conçu pour compléter <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Proxy" target="_blank" rel="noopener">Proxy</a>. Pour tout piège <code>proxy</code>, il existe un appel <code>Reflect</code> avec les mêmes arguments. Nous devons les utiliser pour transférer des appels vers des objets cibles</p>
+<p>Les proxy ont certaines limites:</p>
+<ul>
+<li>Les objets intégrés ont des &quot;emplacements internes&quot;, l'accès à ceux-ci ne peut pas être proxy. Voir la solution de contournement ci-dessus.</li>
+<li>Il en va de même pour les champs de classe privés, car ils sont implémentés en interne à l'aide de slots. Les appels de méthode proxy doivent donc avoir l'objet cible comme <code>this</code> pour y accéder</li>
+<li>Les tests d'égalité strics <code>===</code> ne peuvent pas être interceptés</li>
+<li>Performances: les benchmarks dépendent d'un moteur, mais généralement accéder à une propriété à l'aide d'un proxy simple prend un peu plus de temps. En pratique, cela n'a d'importance que pour certains objets &quot;bottleneck&quot;.</li>
+</ul>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-error-nonexisting"><div class="task-h"><h3><a href="#task-error-nonexisting">Erreur lors de la lecture d'une propriété inexistante</a></h3></div><p>Habituellement, une tentative de lecture d'une propriété inexistante renvoie <code>undefined</code>.</p>
+<p>Créez à la place un proxy qui génère une erreur pour une tentative de lecture d'une propriété inexistante.</p>
+<p>Cela peut aider à détecter précocement les erreurs de programmation.</p>
+<p>Écrivez une fonction <code>wrap(target)</code> qui prend un objet <code>target</code> et retourne un proxy qui ajoute cet aspect fonctionnel.</p>
+<p>Voilà comment cela devrait fonctionner:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>
+};
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">wrap</span>(<span class="hljs-params">target</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(target, {
+<mark>      <span class="hljs-comment">/* your code */</span></mark>
+  });
+}
+
+user = <span class="hljs-title function_">wrap</span>(user);
+
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-property">name</span>); <span class="hljs-comment">// John</span>
+<mark><span class="hljs-title function_">alert</span>(user.<span class="hljs-property">age</span>); <span class="hljs-comment">// ReferenceError: la propriété n&#x27;existe pas : &quot;age&quot;</span></mark><span class="hljs-comment"></span></code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>
+};
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">wrap</span>(<span class="hljs-params">target</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(target, {
+    <span class="hljs-title function_">get</span>(<span class="hljs-params">target, prop, receiver</span>) {
+      <span class="hljs-keyword">if</span> (prop <span class="hljs-keyword">in</span> target) {
+        <span class="hljs-keyword">return</span> <span class="hljs-title class_">Reflect</span>.<span class="hljs-title function_">get</span>(target, prop, receiver);
+      } <span class="hljs-keyword">else</span> {
+        <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">ReferenceError</span>(<span class="hljs-string">`Property doesn&#x27;t exist: &quot;<span class="hljs-subst">${prop}</span>&quot;`</span>)
+      }
+    }
+  });
+}
+
+user = <span class="hljs-title function_">wrap</span>(user);
+
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-property">name</span>); <span class="hljs-comment">// John</span>
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-property">age</span>); <span class="hljs-comment">// ReferenceError: Property doesn&#x27;t exist: &quot;age&quot;</span></code></pre></div>
+</details></div><div class="task" id="task-array-negative"><div class="task-h"><h3><a href="#task-array-negative">Accès au tableau [-1]</a></h3></div><p>Dans certains langages de programmation, nous pouvons accéder aux éléments du tableau à l'aide d'index négatifs, comptés à partir de la fin.</p>
+<p>comme ça:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> array = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+
+array[-<span class="hljs-number">1</span>]; <span class="hljs-comment">// 3, le premier élément en partant de la fin</span>
+array[-<span class="hljs-number">2</span>]; <span class="hljs-comment">// 2, le second élément en partant de la fin</span>
+array[-<span class="hljs-number">3</span>]; <span class="hljs-comment">// 1, le troisième élément en partant de la fin</span></code></pre></div>
+<p>En d'autres termes, <code>array[-N]</code> est identique à <code>array[array.length - N]</code>.</p>
+<p>Créez un proxy pour implémenter ce comportement.</p>
+<p>Voilà comment cela devrait fonctionner:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> array = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+
+array = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(array, {
+  <span class="hljs-comment">/* your code */</span>
+});
+
+<span class="hljs-title function_">alert</span>( array[-<span class="hljs-number">1</span>] ); <span class="hljs-comment">// 3</span>
+<span class="hljs-title function_">alert</span>( array[-<span class="hljs-number">2</span>] ); <span class="hljs-comment">// 2</span>
+
+<span class="hljs-comment">// Les autres fonctionnalités de array doivent être conservées</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> array = [<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>];
+
+array = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(array, {
+  <span class="hljs-title function_">get</span>(<span class="hljs-params">target, prop, receiver</span>) {
+    <span class="hljs-keyword">if</span> (prop &lt; <span class="hljs-number">0</span>) {
+      <span class="hljs-comment">// même si on y accède comme arr[1]</span>
+      <span class="hljs-comment">// prop est une chaîne, il faut donc la convertir en nombre</span>
+      prop = +prop + target.<span class="hljs-property">length</span>;
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-title class_">Reflect</span>.<span class="hljs-title function_">get</span>(target, prop, receiver);
+  }
+});
+
+
+<span class="hljs-title function_">alert</span>(array[-<span class="hljs-number">1</span>]); <span class="hljs-comment">// 3</span>
+<span class="hljs-title function_">alert</span>(array[-<span class="hljs-number">2</span>]); <span class="hljs-comment">// 2</span></code></pre></div>
+</details></div><div class="task" id="task-observable"><div class="task-h"><h3><a href="#task-observable">Observable</a></h3></div><p>Créez une fonction <code>makeObservable(target)</code> qui &quot;rend l'objet observable&quot; en renvoyant un proxy.</p>
+<p>Voici comment cela devrait fonctionner:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">makeObservable</span>(<span class="hljs-params">target</span>) {
+  <span class="hljs-comment">/* your code */</span>
+}
+
+<span class="hljs-keyword">let</span> user = {};
+user = <span class="hljs-title function_">makeObservable</span>(user);
+
+user.<span class="hljs-title function_">observe</span>(<span class="hljs-function">(<span class="hljs-params">key, value</span>) =&gt;</span> {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`SET <span class="hljs-subst">${key}</span>=<span class="hljs-subst">${value}</span>`</span>);
+});
+
+user.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;John&quot;</span>; <span class="hljs-comment">// alerts: SET name=John</span></code></pre></div>
+<p>En d'autres termes, un objet retourné par <code>makeObservable</code> est exactement comme celui d'origine, mais possède également la méthode <code>observe(handler)</code> qui définit la fonction de <code>handler</code> à appeler lors de tout changement de propriété.</p>
+<p>Chaque fois qu'une propriété change, le <code>handler(key, value)</code> est appelé avec le nom et la valeur de la propriété.</p>
+<p>P.S. Dans cette tâche, veillez uniquement à écrire sur une propriété. D'autres opérations peuvent être implémentées de manière similaire.</p>
+<details class="solution"><summary>Solution</summary><p>La solution se compose de deux parties:</p>
+<ol>
+<li>Chaque fois que <code>.observe(handler)</code> est appelé, nous devons nous souvenir du handler quelque part, pour pouvoir l'appeler plus tard. Nous pouvons stocker des handler directement dans l'objet, en utilisant notre symbole comme clé de propriété</li>
+<li>Nous avons besoin d'un proxy avec le piège <code>set</code> pour appeler les handler en cas de changement</li>
+</ol>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> handlers = <span class="hljs-title class_">Symbol</span>(<span class="hljs-string">&#x27;handlers&#x27;</span>);
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">makeObservable</span>(<span class="hljs-params">target</span>) {
+  <span class="hljs-comment">// 1. initialiser le stockage de l&#x27;handler</span>
+  target[handlers] = [];
+
+  <span class="hljs-comment">// Stocker la fonction de l&#x27;handler dans un tableau pour les appels futurs</span>
+  target.<span class="hljs-property">observe</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">handler</span>) {
+    <span class="hljs-variable language_">this</span>[handlers].<span class="hljs-title function_">push</span>(handler);
+  };
+
+  <span class="hljs-comment">// 2. Créer un proxy pour gérer les modifications</span>
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Proxy</span>(target, {
+    <span class="hljs-title function_">set</span>(<span class="hljs-params">target, property, value, receiver</span>) {
+      <span class="hljs-keyword">let</span> success = <span class="hljs-title class_">Reflect</span>.<span class="hljs-title function_">set</span>(...<span class="hljs-variable language_">arguments</span>); <span class="hljs-comment">// transmettre l&#x27;opération à l&#x27;objet</span>
+      <span class="hljs-keyword">if</span> (success) { <span class="hljs-comment">// s&#x27;il n&#x27;y a pas eu d&#x27;erreur lors de la définition de la propriété</span>
+        <span class="hljs-comment">// appeler tous les handler</span>
+        target[handlers].<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">handler</span> =&gt;</span> <span class="hljs-title function_">handler</span>(property, value));
+      }
+      <span class="hljs-keyword">return</span> success;
+    }
+  });
+}
+
+<span class="hljs-keyword">let</span> user = {};
+
+user = <span class="hljs-title function_">makeObservable</span>(user);
+
+user.<span class="hljs-title function_">observe</span>(<span class="hljs-function">(<span class="hljs-params">key, value</span>) =&gt;</span> {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`SET <span class="hljs-subst">${key}</span>=<span class="hljs-subst">${value}</span>`</span>);
+});
+
+user.<span class="hljs-property">name</span> = <span class="hljs-string">&quot;John&quot;</span>;</code></pre></div>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="js-misc.html" rel="prev"><small>← Précédent</small><span>Divers</span></a><a class="next" href="eval.html" rel="next"><small>Suivant →</small><span>Eval : exécution d'un texte code</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/proxy" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

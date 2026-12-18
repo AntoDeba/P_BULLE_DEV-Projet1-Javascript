@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server Sent Events — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details open><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html" class="current"><span class="num">12</span><span>Server Sent Events</span></a><ul class="toc"><li><a href="#recevoir-des-messages">Recevoir des messages</a></li><li><a href="#reconnexion">Reconnexion</a></li><li><a href="#id-du-message">ID du message</a></li><li><a href="#etat-de-connexion-readystate">État de connexion : readyState</a></li><li><a href="#types-d-evenements">Types d'événements</a></li><li><a href="#exemple-complet">Exemple complet</a></li><li><a href="#resume">Résumé</a></li></ul></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="network.html">Requêtes réseau</a></nav>
+<h1>Server Sent Events</h1>
+<p>La spécification <a href="https://html.spec.whatwg.org/multipage/comms.html#the-eventsource-interface" target="_blank" rel="noopener">Server-Sent Events</a> décrit une classe intégrée <code>EventSource</code>, qui maintient la connexion avec le serveur et permet de recevoir des événements de celui-ci.</p>
+<p>Similaire à <code>WebSocket</code>, la connexion est persistante.</p>
+<p>Mais il existe plusieurs différences importantes :</p>
+<table>
+<thead>
+<tr>
+<th><code>WebSocket</code></th>
+<th><code>EventSource</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bi-directionnel : le client et le serveur peuvent échanger des messages</td>
+<td>Unidirectionnel: seul le serveur envoie des données</td>
+</tr>
+<tr>
+<td>Données binaires et texte</td>
+<td>Texte uniquement</td>
+</tr>
+<tr>
+<td>Protocol WebSocket</td>
+<td>HTTP régulier</td>
+</tr>
+</tbody>
+</table>
+<p><code>EventSource</code> est un moyen de communication avec le serveur moins puissant que <code>WebSocket</code>.</p>
+<p>Dans ce cas pourquoi devrait-on l'utiliser ?</p>
+<p>La raison principale : c'est plus simple. Dans de nombreuses applications, la puissance de <code>WebSocket</code> est un peu trop importante.</p>
+<p>Nous devons recevoir un flux de données du serveur: peut-être des messages de chat ou des prix du marché, ou autre chose. C'est à cela qu'<code>EventSource</code> est bon. Il prend également en charge la reconnexion automatique, quelque chose que nous devons implémenter manuellement avec <code>WebSocket</code>. De plus, c'est un vieux HTTP simple, pas un nouveau protocole.</p>
+<h2 id="recevoir-des-messages">Recevoir des messages</h2>
+<p>Pour commencer à recevoir des messages, il suffit de créer <code>new EventSource(url)</code>.</p>
+<p>Le navigateur se connectera à <code>url</code> et gardera la connexion ouverte, en attendant les événements.</p>
+<p>Le serveur doit répondre avec le statut 200 et l'en-tête <code>Content-Type: text/event-stream</code>, puis conserver la connexion et y écrire des messages au format spécial, comme ceci :</p>
+<div class="code" data-lang=""><pre><code class="hljs">data: Message 1
+
+data: Message 2
+
+data: Message 3
+data: of two lines</code></pre></div>
+<ul>
+<li>Un texte de message va après <code>data:</code>, l'espace après les deux points est facultatif.</li>
+<li>Les messages sont délimités par des doubles sauts de ligne <code>\n\n</code>.</li>
+<li>Pour envoyer un saut de ligne <code>\n</code>, nous pouvons immédiatement envoyer une autre <code>data:</code> (3e message ci-dessus).</li>
+</ul>
+<p>En pratique, les messages complexes sont généralement envoyés au format JSON. Les sauts de ligne sont codés en tant que <code>\n</code>, donc les messages multilignes de <code>data:</code> ne sont pas nécessaires.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-attr">data</span>: {<span class="hljs-string">&quot;user&quot;</span>:<span class="hljs-string">&quot;John&quot;</span>,<span class="hljs-string">&quot;message&quot;</span>:<span class="hljs-string">&quot;First line</span><mark><span class="hljs-string">\n</span></mark><span class="hljs-string"> Second line&quot;</span>}</code></pre></div>
+<p>… On peut donc supposer qu'une <code>data:</code> contient exactement un message.</p>
+<p>Pour chacun de ces messages, l'événement <code>message</code> est généré :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> eventSource = <span class="hljs-keyword">new</span> <span class="hljs-title class_">EventSource</span>(<span class="hljs-string">&quot;/events/subscribe&quot;</span>);
+
+eventSource.<span class="hljs-property">onmessage</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;New message&quot;</span>, event.<span class="hljs-property">data</span>);
+  <span class="hljs-comment">// se connectera 3 fois pour le flux de données ci-dessus</span>
+};
+
+<span class="hljs-comment">// or eventSource.addEventListener(&#x27;message&#x27;, ...)</span></code></pre></div>
+<h3 id="requetes-cross-origin">Requêtes Cross-origin</h3>
+<p><code>EventSource</code> prend en charge les requêtes cross-origin, comme <code>fetch</code> toute autre méthode de mise en réseau. Nous pouvons utiliser n'importe quelle URL :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> source = <span class="hljs-keyword">new</span> <span class="hljs-title class_">EventSource</span>(<span class="hljs-string">&quot;https://another-site.com/events&quot;</span>);</code></pre></div>
+<p>Le serveur distant obtiendra l'en-tête <code>Origin</code> et doit répondre avec <code>Access-Control-Allow-Origin</code> pour continuer.</p>
+<p>Pour transmettre les informations d'identification, nous devons définir l'option supplémentaire <code>withCredentials</code>, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> source = <span class="hljs-keyword">new</span> <span class="hljs-title class_">EventSource</span>(<span class="hljs-string">&quot;https://another-site.com/events&quot;</span>, {
+  <span class="hljs-attr">withCredentials</span>: <span class="hljs-literal">true</span>
+});</code></pre></div>
+<p>Veuillez consulter le chapitre <a href="fetch-crossorigin.html">Fetch: Requêtes Cross-Origin</a> pour plus de détails sur les en-têtes cross-origin.</p>
+<h2 id="reconnexion">Reconnexion</h2>
+<p>Lors de la création, <code>new EventSource</code> se connecte au serveur, et si la connexion est rompue -- se reconnecte.</p>
+<p>C'est très pratique, car nous n'avons pas à nous en soucier.</p>
+<p>Il y a un petit délai entre les reconnexions, quelques secondes par défaut.</p>
+<p>Le serveur peut définir le délai recommandé en utilisant <code>retry:</code> en réponse (en millisecondes) :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-attr">retry</span>: <span class="hljs-number">15000</span>
+<span class="hljs-attr">data</span>: <span class="hljs-title class_">Hello</span>, I set the reconnection delay to <span class="hljs-number">15</span> seconds</code></pre></div>
+<p>Le <code>retry:</code> peut venir à la fois avec certaines données, ou en tant que message autonome.</p>
+<p>Le navigateur doit attendre autant de millisecondes avant de se reconnecter. Ou plus, par exemple si le navigateur sait (depuis le système d'exploitation) qu'il n'y a pas de connexion réseau pour le moment, il peut attendre que la connexion apparaisse, puis réessayer.</p>
+<ul>
+<li>Si le serveur souhaite que le navigateur cesse de se reconnecter, il doit répondre avec l'état HTTP 204.</li>
+<li>Si le navigateur souhaite fermer la connexion, il doit appeler <code>eventSource.close()</code>:</li>
+</ul>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> eventSource = <span class="hljs-keyword">new</span> <span class="hljs-title class_">EventSource</span>(...);
+
+eventSource.<span class="hljs-title function_">close</span>();</code></pre></div>
+<p>De plus, il n'y aura pas de reconnexion si la réponse a un <code>Content-Type</code> incorrect ou si son état HTTP diffère de 301, 307, 200 et 204. Dans de tels cas, l'événement <code>&quot;error&quot;</code> sera émis et le navigateur ne se reconnecte pas.</p>
+<div class="note smart"><p>Lorsqu'une connexion est finalement fermée, il n'y a aucun moyen de la &quot;rouvrir&quot;. Si nous souhaitons nous reconnecter, créez simplement un nouveau <code>EventSource</code>.</p>
+</div>
+<h2 id="id-du-message">ID du message</h2>
+<p>Lorsqu'une connexion est interrompue en raison de problèmes de réseau, les deux parties ne peuvent pas savoir quels messages ont été reçus et lesquels ne l'ont pas été.</p>
+<p>Pour reprendre correctement la connexion, chaque message doit avoir un champ <code>id</code>, comme ceci :</p>
+<div class="code" data-lang=""><pre><code class="hljs">data: Message 1
+id: 1
+
+data: Message 2
+id: 2
+
+data: Message 3
+data: of two lines
+id: 3</code></pre></div>
+<p>Lorsqu'un message avec <code>id:</code> est reçu, le navigateur :</p>
+<ul>
+<li>Définit la propriété <code>eventSource.lastEventId</code> sur sa valeur.</li>
+<li>Lors de la reconnexion, l'en-tête <code>Last-Event-ID</code> est envoyé avec cet <code>id</code>, afin que le serveur puisse renvoyer les messages suivants.</li>
+</ul>
+<div class="note smart"><div class="note-h">Mettre <code>id:</code> après <code>data:</code></div><p>Veuillez noter : l'<code>id</code> est ajouté sous le message <code>data</code> par le serveur, pour s'assurer que <code>lastEventId</code> est mis à jour après la réception du message.</p>
+</div>
+<h2 id="etat-de-connexion-readystate">État de connexion : readyState</h2>
+<p>L'objet <code>EventSource</code> a la propriété <code>readyState</code>, qui a l'une des trois valeurs :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title class_">EventSource</span>.<span class="hljs-property">CONNECTING</span> = <span class="hljs-number">0</span>; <span class="hljs-comment">// connexion ou reconnexion</span>
+<span class="hljs-title class_">EventSource</span>.<span class="hljs-property">OPEN</span> = <span class="hljs-number">1</span>;       <span class="hljs-comment">// connecté</span>
+<span class="hljs-title class_">EventSource</span>.<span class="hljs-property">CLOSED</span> = <span class="hljs-number">2</span>;     <span class="hljs-comment">// connexion fermée</span></code></pre></div>
+<p>Lorsqu'un objet est créé ou que la connexion est interrompue, il s'agit toujours de <code>EventSource.CONNECTING</code> (égal à <code>0</code>).</p>
+<p>Nous pouvons interroger cette propriété pour connaître l'état de <code>EventSource</code>.</p>
+<h2 id="types-d-evenements">Types d'événements</h2>
+<p>Par défaut, l'objet <code>EventSource</code> génère trois événements :</p>
+<ul>
+<li><code>message</code> -- un message reçu, disponible en tant que <code>event.data</code>.</li>
+<li><code>open</code> -- la connexion est ouverte.</li>
+<li><code>error</code> -- la connexion n'a pas pu être établie, par exemple le serveur a renvoyé le statut HTTP 500.</li>
+</ul>
+<p>Le serveur peut spécifier un autre type d'événement avec <code>event: ...</code> au début de l'événement.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang=""><pre><code class="hljs">event: join
+data: Bob
+
+data: Hello
+
+event: leave
+data: Bob</code></pre></div>
+<p>Pour gérer des événements personnalisés, nous devons utiliser <code>addEventListener</code>, pas <code>onmessage</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">eventSource.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;join&#x27;</span>, <span class="hljs-function"><span class="hljs-params">event</span> =&gt;</span> {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Joined <span class="hljs-subst">${event.data}</span>`</span>);
+});
+
+eventSource.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-function"><span class="hljs-params">event</span> =&gt;</span> {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Said: <span class="hljs-subst">${event.data}</span>`</span>);
+});
+
+eventSource.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;leave&#x27;</span>, <span class="hljs-function"><span class="hljs-params">event</span> =&gt;</span> {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Left <span class="hljs-subst">${event.data}</span>`</span>);
+});</code></pre></div>
+<h2 id="exemple-complet">Exemple complet</h2>
+<p>Voici le serveur qui envoie des messages avec <code>1</code>, <code>2</code>, <code>3</code>, puis <code>bye</code> et rompt la connexion.</p>
+<p>Ensuite, le navigateur se reconnecte automatiquement.</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">server.js</button><a href="a/server-sent-events/eventsource.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/server-sent-events/eventsource.view/index.html" style="height:300px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+<span class="hljs-keyword">let</span> eventSource;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">start</span>(<span class="hljs-params"></span>) { <span class="hljs-comment">// when &quot;Start&quot; button pressed</span>
+  <span class="hljs-keyword">if</span> (!<span class="hljs-variable language_">window</span>.<span class="hljs-property">EventSource</span>) {
+    <span class="hljs-comment">// IE or an old browser</span>
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;The browser doesn&#x27;t support EventSource.&quot;</span>);
+    <span class="hljs-keyword">return</span>;
+  }
+
+  eventSource = <span class="hljs-keyword">new</span> <span class="hljs-title class_">EventSource</span>(<span class="hljs-string">&#x27;digits&#x27;</span>);
+
+  eventSource.<span class="hljs-property">onopen</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">e</span>) {
+    <span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Event: open&quot;</span>);
+  };
+
+  eventSource.<span class="hljs-property">onerror</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">e</span>) {
+    <span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Event: error&quot;</span>);
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">this</span>.<span class="hljs-property">readyState</span> == <span class="hljs-title class_">EventSource</span>.<span class="hljs-property">CONNECTING</span>) {
+      <span class="hljs-title function_">log</span>(<span class="hljs-string">`Reconnecting (readyState=<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.readyState}</span>)...`</span>);
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Error has occured.&quot;</span>);
+    }
+  };
+
+  eventSource.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;bye&#x27;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">e</span>) {
+    <span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Event: bye, data: &quot;</span> + e.<span class="hljs-property">data</span>);
+  });
+
+  eventSource.<span class="hljs-property">onmessage</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">e</span>) {
+    <span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Event: message, data: &quot;</span> + e.<span class="hljs-property">data</span>);
+  };
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">stop</span>(<span class="hljs-params"></span>) { <span class="hljs-comment">// when &quot;Stop&quot; button pressed</span>
+  eventSource.<span class="hljs-title function_">close</span>();
+  <span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;eventSource.close()&quot;</span>);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">log</span>(<span class="hljs-params">msg</span>) {
+  logElem.<span class="hljs-property">innerHTML</span> += msg + <span class="hljs-string">&quot;&lt;br&gt;&quot;</span>;
+  <span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span>.<span class="hljs-property">scrollTop</span> = <span class="hljs-number">99999999</span>;
+}
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;start()&quot;</span>&gt;</span>Start<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span> Press the &quot;Start&quot; to begin.
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;logElem&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;margin: 6px 0&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;stop()&quot;</span>&gt;</span>Stop<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span> &quot;Stop&quot; to finish.</code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> http = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;http&#x27;</span>);
+<span class="hljs-keyword">let</span> url = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;url&#x27;</span>);
+<span class="hljs-keyword">let</span> querystring = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;querystring&#x27;</span>);
+<span class="hljs-keyword">let</span> <span class="hljs-keyword">static</span> = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;node-static&#x27;</span>);
+<span class="hljs-keyword">let</span> fileServer = <span class="hljs-keyword">new</span> <span class="hljs-keyword">static</span>.<span class="hljs-title class_">Server</span>(<span class="hljs-string">&#x27;.&#x27;</span>);
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">onDigits</span>(<span class="hljs-params">req, res</span>) {
+  res.<span class="hljs-title function_">writeHead</span>(<span class="hljs-number">200</span>, {
+    <span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;text/event-stream; charset=utf-8&#x27;</span>,
+    <span class="hljs-string">&#x27;Cache-Control&#x27;</span>: <span class="hljs-string">&#x27;no-cache&#x27;</span>
+  });
+
+  <span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+
+  <span class="hljs-keyword">let</span> timer = <span class="hljs-built_in">setInterval</span>(write, <span class="hljs-number">1000</span>);
+  <span class="hljs-title function_">write</span>();
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">write</span>(<span class="hljs-params"></span>) {
+    i++;
+
+    <span class="hljs-keyword">if</span> (i == <span class="hljs-number">4</span>) {
+      res.<span class="hljs-title function_">write</span>(<span class="hljs-string">&#x27;event: bye\ndata: bye-bye\n\n&#x27;</span>);
+      <span class="hljs-built_in">clearInterval</span>(timer);
+      res.<span class="hljs-title function_">end</span>();
+      <span class="hljs-keyword">return</span>;
+    }
+
+    res.<span class="hljs-title function_">write</span>(<span class="hljs-string">&#x27;data: &#x27;</span> + i + <span class="hljs-string">&#x27;\n\n&#x27;</span>);
+
+  }
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">accept</span>(<span class="hljs-params">req, res</span>) {
+
+  <span class="hljs-keyword">if</span> (req.<span class="hljs-property">url</span> == <span class="hljs-string">&#x27;/digits&#x27;</span>) {
+    <span class="hljs-title function_">onDigits</span>(req, res);
+    <span class="hljs-keyword">return</span>;
+  }
+
+  fileServer.<span class="hljs-title function_">serve</span>(req, res);
+}
+
+
+<span class="hljs-keyword">if</span> (!<span class="hljs-variable language_">module</span>.<span class="hljs-property">parent</span>) {
+  http.<span class="hljs-title function_">createServer</span>(accept).<span class="hljs-title function_">listen</span>(<span class="hljs-number">8080</span>);
+} <span class="hljs-keyword">else</span> {
+  <span class="hljs-built_in">exports</span>.<span class="hljs-property">accept</span> = accept;
+}</code></pre></div>
+</div></div>
+<h2 id="resume">Résumé</h2>
+<p>L'objet <code>EventSource</code> établit automatiquement une connexion persistante et permet au serveur d'envoyer des messages par-dessus.</p>
+<p>Cela offre :</p>
+<ul>
+<li>Reconnexion automatique, avec délai d'attente de <code>retry</code> réglable.</li>
+<li>Identifiants des messages pour reprendre les événements, le dernier identifiant reçu est envoyé dans l'en-tête <code>Last-Event-ID</code> lors de la reconnexion.</li>
+<li>L'état actuel est dans la propriété <code>readyState</code>.</li>
+</ul>
+<p>Cela fait de <code>EventSource</code> une alternative viable à <code>WebSocket</code>, car il est plus bas niveau et manque de telles fonctionnalités intégrées (bien qu'elles puissent être implémentées).</p>
+<p>Dans de nombreuses applications réelles, la puissance de <code>EventSource</code> est juste suffisante.</p>
+<p>Pris en charge dans tous les navigateurs modernes (pas IE).</p>
+<p>La syntaxe est :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> source = <span class="hljs-keyword">new</span> <span class="hljs-title class_">EventSource</span>(url, [credentials]);</code></pre></div>
+<p>Le deuxième argument n'a qu'une seule option possible: <code>{withCredentials: true}</code>, il permet d'envoyer des informations d'identification cross-origin.</p>
+<p>La sécurité globale de cross-origin est la même que pour <code>fetch</code> et d'autres méthodes réseau.</p>
+<h3 id="proprietes-d-un-objet-eventsource">Propriétés d'un objet <code>EventSource</code></h3>
+<p><code>readyState</code>
+: L'état de connexion actuel : soit <code>EventSource.CONNECTING (=0)</code>, <code>EventSource.OPEN (=1)</code> ou <code>EventSource.CLOSED (=2)</code>.</p>
+<p><code>lastEventId</code>
+: Le dernier <code>id</code> reçu. Lors de la reconnexion, le navigateur l'envoie dans l'en-tête <code>Last-Event-ID</code>.</p>
+<h3 id="les-methodes">Les méthodes</h3>
+<p><code>close()</code>
+: Ferme la connexion.</p>
+<h3 id="les-evenements">Les événements</h3>
+<p><code>message</code>
+: Message reçu, les données sont dans <code>event.data</code>.</p>
+<p><code>open</code>
+: La connexion est établie.</p>
+<p><code>error</code>
+: En cas d'erreur, y compris la perte de connexion (se reconnectera automatiquement) et les erreurs fatales. Nous pouvons vérifier <code>readyState</code> pour voir si la reconnexion est tentée.</p>
+<p>Le serveur peut définir un nom d'événement personnalisé dans <code>event:</code>. De tels événements doivent être gérés en utilisant <code>addEventListener</code>, pas <code>on&lt;event&gt;</code>.</p>
+<h3 id="format-de-reponse-du-serveur">Format de réponse du serveur</h3>
+<p>Le serveur envoie des messages, délimités par <code>\n\n</code>.</p>
+<p>Un message peut contenir les champs suivants :</p>
+<ul>
+<li><code>data:</code> -- corps du message, une séquence de plusieurs <code>data</code> est interprétée comme un seul message, avec <code>\n</code> entre les parties.</li>
+<li><code>id:</code> -- renouvelle <code>lastEventId</code>, envoyé dans <code>Last-Event-ID</code> lors de la reconnexion.</li>
+<li><code>retry:</code> -- recommande un délai de relance pour les reconnexions en ms. Il n'y a aucun moyen de le définir à partir de JavaScript.</li>
+<li><code>event:</code> -- nom de l'événement, doit précéder <code>data:</code>.</li>
+</ul>
+<p>Un message peut inclure un ou plusieurs champs dans n'importe quel ordre, mais <code>id:</code> va généralement en dernier.</p>
+
+</article>
+<nav class="pager"><a class="prev" href="websocket.html" rel="prev"><small>← Précédent</small><span>WebSocket</span></a><a class="next" href="data-storage.html" rel="next"><small>Suivant →</small><span>Stockage des données dans le navigateur</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/server-sent-events" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

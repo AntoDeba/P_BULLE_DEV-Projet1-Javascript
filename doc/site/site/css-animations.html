@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS-animations — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details open><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html" class="current"><span class="num">2</span><span>CSS-animations</span></a><ul class="toc"><li><a href="#css-transitions">CSS transitions <a id="css-transition"></a></a></li><li><a href="#transition-property">transition-property</a></li><li><a href="#transition-duration">transition-duration</a></li><li><a href="#transition-delay">transition-delay</a></li><li><a href="#transition-timing-function">transition-timing-function</a></li><li><a href="#event-transitionend">Event: &quot;transitionend&quot;</a></li><li><a href="#keyframes">Keyframes</a></li><li><a href="#performance">Performance</a></li><li><a href="#summary">Summary</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="animation.html">Animation</a></nav>
+<h1>CSS-animations</h1>
+<p>CSS animations make it possible to do simple animations without JavaScript at all.</p>
+<p>JavaScript can be used to control CSS animations and make them even better, with little code.</p>
+<h2 id="css-transitions">CSS transitions <a id="css-transition"></a></h2>
+<p>The idea of CSS transitions is simple. We describe a property and how its changes should be animated. When the property changes, the browser paints the animation.</p>
+<p>That is, all we need is to change the property, and the fluid transition will be done by the browser.</p>
+<p>For instance, the CSS below animates changes of <code>background-color</code> for 3 seconds:</p>
+<div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-class">.animated</span> {
+  <span class="hljs-attribute">transition-property</span>: background-color;
+  <span class="hljs-attribute">transition-duration</span>: <span class="hljs-number">3s</span>;
+}</code></pre></div>
+<p>Now if an element has <code>.animated</code> class, any change of <code>background-color</code> is animated during 3 seconds.</p>
+<p>Click the button below to animate the background:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="60"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;color&quot;</span>&gt;</span>Click me<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+  <span class="hljs-selector-id">#color</span> {
+    <span class="hljs-attribute">transition-property</span>: background-color;
+    <span class="hljs-attribute">transition-duration</span>: <span class="hljs-number">3s</span>;
+  }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  color.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">style</span>.<span class="hljs-property">backgroundColor</span> = <span class="hljs-string">&#x27;red&#x27;</span>;
+  };
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>There are 4 properties to describe CSS transitions:</p>
+<ul>
+<li><code>transition-property</code></li>
+<li><code>transition-duration</code></li>
+<li><code>transition-timing-function</code></li>
+<li><code>transition-delay</code></li>
+</ul>
+<p>We'll cover them in a moment, for now let's note that the common <code>transition</code> property allows declaring them together in the order: <code>property duration timing-function delay</code>, as well as animating multiple properties at once.</p>
+<p>For instance, this button animates both <code>color</code> and <code>font-size</code>:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="80"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;growing&quot;</span>&gt;</span>Click me<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+<span class="hljs-selector-id">#growing</span> {
+</span><mark><span class="language-css">  <span class="hljs-attribute">transition</span>: font-size <span class="hljs-number">3s</span>, color <span class="hljs-number">2s</span>;</span></mark><span class="language-css">
+}
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+growing.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">style</span>.<span class="hljs-property">fontSize</span> = <span class="hljs-string">&#x27;36px&#x27;</span>;
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">style</span>.<span class="hljs-property">color</span> = <span class="hljs-string">&#x27;red&#x27;</span>;
+};
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Now, let's cover animation properties one by one.</p>
+<h2 id="transition-property">transition-property</h2>
+<p>In <code>transition-property</code>, we write a list of properties to animate, for instance: <code>left</code>, <code>margin-left</code>, <code>height</code>, <code>color</code>. Or we could write <code>all</code>, which means &quot;animate all properties&quot;.</p>
+<p>Do note that, there are properties which can not be animated. However, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_animated_properties" target="_blank" rel="noopener">most of the generally used properties are animatable</a>.</p>
+<h2 id="transition-duration">transition-duration</h2>
+<p>In <code>transition-duration</code> we can specify how long the animation should take. The time should be in <a href="https://www.w3.org/TR/css3-values/#time" target="_blank" rel="noopener">CSS time format</a>: in seconds <code>s</code> or milliseconds <code>ms</code>.</p>
+<h2 id="transition-delay">transition-delay</h2>
+<p>In <code>transition-delay</code> we can specify the delay <em>before</em> the animation. For instance, if <code>transition-delay</code> is <code>1s</code> and <code>transition-duration</code> is <code>2s</code>, then the animation starts 1 second after the property change and the total duration will be 2 seconds.</p>
+<p>Negative values are also possible. Then the animation is shown immediately, but the starting point of the animation will be after given value (time). For example, if <code>transition-delay</code> is <code>-1s</code> and <code>transition-duration</code> is <code>2s</code>, then animation starts from the halfway point and total duration will be 1 second.</p>
+<p>Here the animation shifts numbers from <code>0</code> to <code>9</code> using CSS <code>translate</code> property:</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">script.js</button><button type="button">style.css</button><a href="a/css-animations/digits.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/css-animations/digits.view/index.html" style="height:300px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  Click below to animate:
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;digit&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;stripe&quot;</span>&gt;</span>0123456789<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;script.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs">stripe.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  stripe.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&#x27;animate&#x27;</span>);
+};</code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#digit</span> {
+  <span class="hljs-attribute">width</span>: .<span class="hljs-number">5em</span>;
+  <span class="hljs-attribute">overflow</span>: hidden;
+  <span class="hljs-attribute">font</span>: <span class="hljs-number">32px</span> monospace;
+  <span class="hljs-attribute">cursor</span>: pointer;
+}
+
+<span class="hljs-selector-id">#stripe</span> {
+  <span class="hljs-attribute">display</span>: inline-block
+}
+
+<span class="hljs-selector-id">#stripe</span><span class="hljs-selector-class">.animate</span> {
+  <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translate</span>(-<span class="hljs-number">90%</span>);
+  <span class="hljs-attribute">transition-property</span>: transform;
+  <span class="hljs-attribute">transition-duration</span>: <span class="hljs-number">9s</span>;
+  <span class="hljs-attribute">transition-timing-function</span>: linear;
+}</code></pre></div>
+</div></div>
+<p>The <code>transform</code> property is animated like this:</p>
+<div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#stripe</span><span class="hljs-selector-class">.animate</span> {
+  <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translate</span>(-<span class="hljs-number">90%</span>);
+  <span class="hljs-attribute">transition-property</span>: transform;
+  <span class="hljs-attribute">transition-duration</span>: <span class="hljs-number">9s</span>;
+}</code></pre></div>
+<p>In the example above JavaScript adds the class <code>.animate</code> to the element -- and the animation starts:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">stripe.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&#x27;animate&#x27;</span>);</code></pre></div>
+<p>We could also start it from somewhere in the middle of the transition, from an exact number, e.g. corresponding to the current second, using a negative <code>transition-delay</code>.</p>
+<p>Here if you click the digit -- it starts the animation from the current second:</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">script.js</button><button type="button">style.css</button><a href="a/css-animations/digits-negative-delay.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/css-animations/digits-negative-delay.view/index.html" style="height:300px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  Click below to animate:
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;digit&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;stripe&quot;</span>&gt;</span>0123456789<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;script.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs">stripe.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> sec = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>().<span class="hljs-title function_">getSeconds</span>() % <span class="hljs-number">10</span>;
+  stripe.<span class="hljs-property">style</span>.<span class="hljs-property">transitionDelay</span> = <span class="hljs-string">&#x27;-&#x27;</span> + sec + <span class="hljs-string">&#x27;s&#x27;</span>;
+  stripe.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&#x27;animate&#x27;</span>);
+};</code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#digit</span> {
+  <span class="hljs-attribute">width</span>: .<span class="hljs-number">5em</span>;
+  <span class="hljs-attribute">overflow</span>: hidden;
+  <span class="hljs-attribute">font</span>: <span class="hljs-number">32px</span> monospace;
+  <span class="hljs-attribute">cursor</span>: pointer;
+}
+
+<span class="hljs-selector-id">#stripe</span> {
+  <span class="hljs-attribute">display</span>: inline-block
+}
+
+<span class="hljs-selector-id">#stripe</span><span class="hljs-selector-class">.animate</span> {
+  <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translate</span>(-<span class="hljs-number">90%</span>);
+  <span class="hljs-attribute">transition-property</span>: transform;
+  <span class="hljs-attribute">transition-duration</span>: <span class="hljs-number">9s</span>;
+  <span class="hljs-attribute">transition-timing-function</span>: linear;
+}</code></pre></div>
+</div></div>
+<p>JavaScript does it with an extra line:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">stripe.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> sec = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Date</span>().<span class="hljs-title function_">getSeconds</span>() % <span class="hljs-number">10</span>;
+<mark>  <span class="hljs-comment">// for instance, -3s here starts the animation from the 3rd second</span>
+  stripe.<span class="hljs-property">style</span>.<span class="hljs-property">transitionDelay</span> = <span class="hljs-string">&#x27;-&#x27;</span> + sec + <span class="hljs-string">&#x27;s&#x27;</span>;</mark>
+  stripe.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&#x27;animate&#x27;</span>);
+};</code></pre></div>
+<h2 id="transition-timing-function">transition-timing-function</h2>
+<p>The timing function describes how the animation process is distributed along its timeline. Will it start slowly and then go fast, or vice versa.</p>
+<p>It appears to be the most complicated property at first. But it becomes very simple if we devote a bit time to it.</p>
+<p>That property accepts two kinds of values: a Bezier curve or steps. Let's start with the curve, as it's used more often.</p>
+<h3 id="bezier-curve">Bezier curve</h3>
+<p>The timing function can be set as a <a href="bezier-curve.html">Bezier curve</a> with 4 control points that satisfy the conditions:</p>
+<ol>
+<li>First control point: <code>(0,0)</code>.</li>
+<li>Last control point: <code>(1,1)</code>.</li>
+<li>For intermediate points, the values of <code>x</code> must be in the interval <code>0..1</code>, <code>y</code> can be anything.</li>
+</ol>
+<p>The syntax for a Bezier curve in CSS: <code>cubic-bezier(x2, y2, x3, y3)</code>. Here we need to specify only 2nd and 3rd control points, because the 1st one is fixed to <code>(0,0)</code> and the 4th one is <code>(1,1)</code>.</p>
+<p>The timing function describes how fast the animation process goes.</p>
+<ul>
+<li>The <code>x</code> axis is the time: <code>0</code> -- the start, <code>1</code> -- the end of <code>transition-duration</code>.</li>
+<li>The <code>y</code> axis specifies the completion of the process: <code>0</code> -- the starting value of the property, <code>1</code> -- the final value.</li>
+</ul>
+<p>The simplest variant is when the animation goes uniformly, with the same linear speed. That can be specified by the curve <code>cubic-bezier(0, 0, 1, 1)</code>.</p>
+<p>Here's how that curve looks:</p>
+<p><img src="a/css-animations/bezier-linear.svg" alt=""></p>
+<p>...As we can see, it's just a straight line. As the time (<code>x</code>) passes, the completion (<code>y</code>) of the animation steadily goes from <code>0</code> to <code>1</code>.</p>
+<p>The train in the example below goes from left to right with the permanent speed (click it):</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">style.css</button><a href="a/css-animations/train-linear.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/css-animations/train-linear.view/index.html" style="height:300px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;train&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://js.cx/clipart/train.gif&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;this.style.left=&#x27;450px&#x27;&quot;</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-class">.train</span> {
+  <span class="hljs-attribute">position</span>: relative;
+  <span class="hljs-attribute">cursor</span>: pointer;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">177px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">160px</span>;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">transition</span>: left <span class="hljs-number">5s</span> <span class="hljs-built_in">cubic-bezier</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
+}</code></pre></div>
+</div></div>
+<p>The CSS <code>transition</code> is based on that curve:</p>
+<div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-class">.train</span> {
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">transition</span>: left <span class="hljs-number">5s</span> <span class="hljs-built_in">cubic-bezier</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
+  <span class="hljs-comment">/* click on a train sets left to 450px, thus triggering the animation */</span>
+}</code></pre></div>
+<p>...And how can we show a train slowing down?</p>
+<p>We can use another Bezier curve: <code>cubic-bezier(0.0, 0.5, 0.5 ,1.0)</code>.</p>
+<p>The graph:</p>
+<p><img src="a/css-animations/train-curve.svg" alt=""></p>
+<p>As we can see, the process starts fast: the curve soars up high, and then slower and slower.</p>
+<p>Here's the timing function in action (click the train):</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">style.css</button><a href="a/css-animations/train.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/css-animations/train.view/index.html" style="height:300px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;train&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://js.cx/clipart/train.gif&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;this.style.left=&#x27;450px&#x27;&quot;</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-class">.train</span> {
+  <span class="hljs-attribute">position</span>: relative;
+  <span class="hljs-attribute">cursor</span>: pointer;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">177px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">160px</span>;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">0px</span>;
+  <span class="hljs-attribute">transition</span>: left <span class="hljs-number">5s</span> <span class="hljs-built_in">cubic-bezier</span>(<span class="hljs-number">0.0</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">0.5</span>, <span class="hljs-number">1.0</span>);
+}</code></pre></div>
+</div></div>
+<p>CSS:</p>
+<div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-class">.train</span> {
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">transition</span>: left <span class="hljs-number">5s</span> <span class="hljs-built_in">cubic-bezier</span>(<span class="hljs-number">0</span>, .<span class="hljs-number">5</span>, .<span class="hljs-number">5</span>, <span class="hljs-number">1</span>);
+  <span class="hljs-comment">/* click on a train sets left to 450px, thus triggering the animation */</span>
+}</code></pre></div>
+<p>There are several built-in curves: <code>linear</code>, <code>ease</code>, <code>ease-in</code>, <code>ease-out</code> and <code>ease-in-out</code>.</p>
+<p>The <code>linear</code> is a shorthand for <code>cubic-bezier(0, 0, 1, 1)</code> -- a straight line, which we described above.</p>
+<p>Other names are shorthands for the following <code>cubic-bezier</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>ease</code><sup>*</sup></th>
+<th><code>ease-in</code></th>
+<th><code>ease-out</code></th>
+<th><code>ease-in-out</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(0.25, 0.1, 0.25, 1.0)</code></td>
+<td><code>(0.42, 0, 1.0, 1.0)</code></td>
+<td><code>(0, 0, 0.58, 1.0)</code></td>
+<td><code>(0.42, 0, 0.58, 1.0)</code></td>
+</tr>
+<tr>
+<td><img src="a/css-animations/ease.svg" alt="ease, figure"></td>
+<td><img src="a/css-animations/ease-in.svg" alt="ease-in, figure"></td>
+<td><img src="a/css-animations/ease-out.svg" alt="ease-out, figure"></td>
+<td><img src="a/css-animations/ease-in-out.svg" alt="ease-in-out, figure"></td>
+</tr>
+</tbody>
+</table>
+<p><code>*</code> -- by default, if there's no timing function, <code>ease</code> is used.</p>
+<p>So we could use <code>ease-out</code> for our slowing down train:</p>
+<div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-class">.train</span> {
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">0</span>;
+  <span class="hljs-attribute">transition</span>: left <span class="hljs-number">5s</span> ease-out;
+  <span class="hljs-comment">/* same as transition: left 5s cubic-bezier(0, .5, .5, 1); */</span>
+}</code></pre></div>
+<p>But it looks a bit differently.</p>
+<p><strong>A Bezier curve can make the animation exceed its range.</strong></p>
+<p>The control points on the curve can have any <code>y</code> coordinates: even negative or huge ones. Then the Bezier curve would also extend very low or high, making the animation go beyond its normal range.</p>
+<p>In the example below the animation code is:</p>
+<div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-class">.train</span> {
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">100px</span>;
+  <span class="hljs-attribute">transition</span>: left <span class="hljs-number">5s</span> <span class="hljs-built_in">cubic-bezier</span>(.<span class="hljs-number">5</span>, -<span class="hljs-number">1</span>, .<span class="hljs-number">5</span>, <span class="hljs-number">2</span>);
+  <span class="hljs-comment">/* click on a train sets left to 450px */</span>
+}</code></pre></div>
+<p>The property <code>left</code> should animate from <code>100px</code> to <code>400px</code>.</p>
+<p>But if you click the train, you'll see that:</p>
+<ul>
+<li>First, the train goes <em>back</em>: <code>left</code> becomes less than <code>100px</code>.</li>
+<li>Then it goes forward, a little bit farther than <code>400px</code>.</li>
+<li>And then back again -- to <code>400px</code>.</li>
+</ul>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">style.css</button><a href="a/css-animations/train-over.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/css-animations/train-over.view/index.html" style="height:300px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!doctype <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;train&quot;</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://js.cx/clipart/train.gif&quot;</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;this.style.left=&#x27;400px&#x27;&quot;</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-class">.train</span> {
+  <span class="hljs-attribute">position</span>: relative;
+  <span class="hljs-attribute">cursor</span>: pointer;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">177px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">160px</span>;
+  <span class="hljs-attribute">left</span>: <span class="hljs-number">100px</span>;
+  <span class="hljs-attribute">transition</span>: left <span class="hljs-number">5s</span> <span class="hljs-built_in">cubic-bezier</span>(.<span class="hljs-number">5</span>, -<span class="hljs-number">1</span>, .<span class="hljs-number">5</span>, <span class="hljs-number">2</span>);
+}</code></pre></div>
+</div></div>
+<p>Why it happens is pretty obvious if we look at the graph of the given Bezier curve:</p>
+<p><img src="a/css-animations/bezier-train-over.svg" alt=""></p>
+<p>We moved the <code>y</code> coordinate of the 2nd point below zero, and for the 3rd point we made it over <code>1</code>, so the curve goes out of the &quot;regular&quot; quadrant. The <code>y</code> is out of the &quot;standard&quot; range <code>0..1</code>.</p>
+<p>As we know, <code>y</code> measures &quot;the completion of the animation process&quot;. The value <code>y = 0</code> corresponds to the starting property value and <code>y = 1</code> -- the ending value. So values <code>y&lt;0</code> move the property beyond the starting <code>left</code> and <code>y&gt;1</code> -- past the final <code>left</code>.</p>
+<p>That's a &quot;soft&quot; variant for sure. If we put <code>y</code> values like <code>-99</code> and <code>99</code> then the train would jump out of the range much more.</p>
+<p>But how do we make a Bezier curve for a specific task? There are many tools.</p>
+<ul>
+<li>For instance, we can do it on the site <a href="https://cubic-bezier.com" target="_blank" rel="noopener">https://cubic-bezier.com</a>.</li>
+<li>Browser developer tools also have special support for Bezier curves in CSS:
+<ol>
+<li>Open the developer tools with <kbd>F12</kbd> (Mac: <kbd>Cmd+Opt+I</kbd>).</li>
+<li>Select the <code>Elements</code> tab, then pay attention to the <code>Styles</code> sub-panel at the right side.</li>
+<li>CSS properties with a word <code>cubic-bezier</code> will have an icon before this word.</li>
+<li>Click this icon to edit the curve.</li>
+</ol>
+</li>
+</ul>
+<h3 id="steps">Steps</h3>
+<p>The timing function <code>steps(number of steps[, start/end])</code> allows splitting an transition into multiple steps.</p>
+<p>Let's see that in an example with digits.</p>
+<p>Here's a list of digits, without any animations, just as a source:</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">style.css</button><a href="a/css-animations/step-list.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/css-animations/step-list.view/index.html" style="height:300px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;digit&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;stripe&quot;</span>&gt;</span>0123456789<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#digit</span> {
+  <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid red;
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">1.2em</span>;
+}
+
+<span class="hljs-selector-id">#stripe</span> {
+  <span class="hljs-attribute">display</span>: inline-block;
+  <span class="hljs-attribute">font</span>: <span class="hljs-number">32px</span> monospace;
+}</code></pre></div>
+</div></div>
+<p>In the HTML, a stripe of digits is enclosed into a fixed-length <code>&lt;div id=&quot;digits&quot;&gt;</code>:</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;digit&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;stripe&quot;</span>&gt;</span>0123456789<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div>
+<p>The <code>#digit</code> div has a fixed width and a border, so it looks like a red window.</p>
+<p>We'll make a timer: the digits will appear one by one, in a discrete way.</p>
+<p>To achieve that, we'll hide the <code>#stripe</code> outside of <code>#digit</code> using <code>overflow: hidden</code>, and then shift the <code>#stripe</code> to the left step-by-step.</p>
+<p>There will be 9 steps, a step-move for each digit:</p>
+<div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#stripe</span><span class="hljs-selector-class">.animate</span>  {
+  <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translate</span>(-<span class="hljs-number">90%</span>);
+  <span class="hljs-attribute">transition</span>: transform <span class="hljs-number">9s</span> <mark><span class="hljs-built_in">steps</span>(<span class="hljs-number">9</span>, start)</mark>;
+}</code></pre></div>
+<p>The first argument of <code>steps(9, start)</code> is the number of steps. The transform will be split into 9 parts (10% each). The time interval is automatically divided into 9 parts as well, so <code>transition: 9s</code> gives us 9 seconds for the whole animation – 1 second per digit.</p>
+<p>The second argument is one of two words: <code>start</code> or <code>end</code>.</p>
+<p>The <code>start</code> means that in the beginning of animation we need to make the first step immediately.</p>
+<p>In action:</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">style.css</button><a href="a/css-animations/step.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/css-animations/step.view/index.html" style="height:300px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  Click below to animate:
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;digit&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;stripe&quot;</span>&gt;</span>0123456789<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    digit.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+      stripe.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&#x27;animate&#x27;</span>);
+    }
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#digit</span> {
+  <span class="hljs-attribute">width</span>: .<span class="hljs-number">5em</span>;
+  <span class="hljs-attribute">overflow</span>: hidden;
+  <span class="hljs-attribute">font</span>: <span class="hljs-number">32px</span> monospace;
+  <span class="hljs-attribute">cursor</span>: pointer;
+}
+
+<span class="hljs-selector-id">#stripe</span> {
+  <span class="hljs-attribute">display</span>: inline-block
+}
+
+<span class="hljs-selector-id">#stripe</span><span class="hljs-selector-class">.animate</span> {
+  <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translate</span>(-<span class="hljs-number">90%</span>);
+  <span class="hljs-attribute">transition-property</span>: transform;
+  <span class="hljs-attribute">transition-duration</span>: <span class="hljs-number">9s</span>;
+  <span class="hljs-attribute">transition-timing-function</span>: <span class="hljs-built_in">steps</span>(<span class="hljs-number">9</span>, start);
+}</code></pre></div>
+</div></div>
+<p>A click on the digit changes it to <code>1</code> (the first step) immediately, and then changes in the beginning of the next second.</p>
+<p>The process is progressing like this:</p>
+<ul>
+<li><code>0s</code> -- <code>-10%</code> (first change in the beginning of the 1st second, immediately)</li>
+<li><code>1s</code> -- <code>-20%</code></li>
+<li>...</li>
+<li><code>8s</code> -- <code>-90%</code></li>
+<li>(the last second shows the final value).</li>
+</ul>
+<p>Here, the first change was immediate because of <code>start</code> in the <code>steps</code>.</p>
+<p>The alternative value <code>end</code> would mean that the change should be applied not in the beginning, but at the end of each second.</p>
+<p>So the process for <code>steps(9, end)</code> would go like this:</p>
+<ul>
+<li><code>0s</code> -- <code>0</code> (during the first second nothing changes)</li>
+<li><code>1s</code> -- <code>-10%</code> (first change at the end of the 1st second)</li>
+<li><code>2s</code> -- <code>-20%</code></li>
+<li>...</li>
+<li><code>9s</code> -- <code>-90%</code></li>
+</ul>
+<p>Here's <code>steps(9, end)</code> in action (note the pause before the first digit change):</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">style.css</button><a href="a/css-animations/step-end.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/css-animations/step-end.view/index.html" style="height:300px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;utf-8&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+
+  Click below to animate:
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;digit&quot;</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;stripe&quot;</span>&gt;</span>0123456789<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+  <span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+    digit.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+      stripe.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&#x27;animate&#x27;</span>);
+    }
+  </span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-selector-id">#digit</span> {
+  <span class="hljs-attribute">width</span>: .<span class="hljs-number">5em</span>;
+  <span class="hljs-attribute">overflow</span>: hidden;
+  <span class="hljs-attribute">font</span>: <span class="hljs-number">32px</span> monospace;
+  <span class="hljs-attribute">cursor</span>: pointer;
+}
+
+<span class="hljs-selector-id">#stripe</span> {
+  <span class="hljs-attribute">display</span>: inline-block
+}
+
+<span class="hljs-selector-id">#stripe</span><span class="hljs-selector-class">.animate</span> {
+  <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translate</span>(-<span class="hljs-number">90%</span>);
+  <span class="hljs-attribute">transition-property</span>: transform;
+  <span class="hljs-attribute">transition-duration</span>: <span class="hljs-number">9s</span>;
+  <span class="hljs-attribute">transition-timing-function</span>: <span class="hljs-built_in">steps</span>(<span class="hljs-number">9</span>, end);
+}</code></pre></div>
+</div></div>
+<p>There are also some pre-defined shorthands for <code>steps(...)</code>:</p>
+<ul>
+<li><code>step-start</code> -- is the same as <code>steps(1, start)</code>. That is, the animation starts immediately and takes 1 step. So it starts and finishes immediately, as if there were no animation.</li>
+<li><code>step-end</code> -- the same as <code>steps(1, end)</code>: make the animation in a single step at the end of <code>transition-duration</code>.</li>
+</ul>
+<p>These values are rarely used, as they represent not a real animation, but rather a single-step change. We mention them here for completeness.</p>
+<h2 id="event-transitionend">Event: &quot;transitionend&quot;</h2>
+<p>When the CSS animation finishes, the <code>transitionend</code> event triggers.</p>
+<p>It is widely used to do an action after the animation is done. Also we can join animations.</p>
+<p>For instance, the ship in the example below starts to sail there and back when clicked, each time farther and farther to the right:</p>
+<figure class="frame"><iframe src="a/css-animations/boat.view/index.html" style="height:300px" loading="lazy"></iframe><figcaption><a href="a/css-animations/boat.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>The animation is initiated by the function <code>go</code> that re-runs each time the transition finishes, and flips the direction:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">boat.<span class="hljs-property">onclick</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-comment">//...</span>
+  <span class="hljs-keyword">let</span> times = <span class="hljs-number">1</span>;
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">go</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">if</span> (times % <span class="hljs-number">2</span>) {
+      <span class="hljs-comment">// sail to the right</span>
+      boat.<span class="hljs-property">classList</span>.<span class="hljs-title function_">remove</span>(<span class="hljs-string">&#x27;back&#x27;</span>);
+      boat.<span class="hljs-property">style</span>.<span class="hljs-property">marginLeft</span> = <span class="hljs-number">100</span> * times + <span class="hljs-number">200</span> + <span class="hljs-string">&#x27;px&#x27;</span>;
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-comment">// sail to the left</span>
+      boat.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&#x27;back&#x27;</span>);
+      boat.<span class="hljs-property">style</span>.<span class="hljs-property">marginLeft</span> = <span class="hljs-number">100</span> * times - <span class="hljs-number">200</span> + <span class="hljs-string">&#x27;px&#x27;</span>;
+    }
+
+  }
+
+  <span class="hljs-title function_">go</span>();
+
+  boat.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&#x27;transitionend&#x27;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    times++;
+    <span class="hljs-title function_">go</span>();
+  });
+};</code></pre></div>
+<p>The event object for <code>transitionend</code> has a few specific properties:</p>
+<p><code>event.propertyName</code>
+: The property that has finished animating. Can be good if we animate multiple properties simultaneously.</p>
+<p><code>event.elapsedTime</code>
+: The time (in seconds) that the animation took, without <code>transition-delay</code>.</p>
+<h2 id="keyframes">Keyframes</h2>
+<p>We can join multiple simple animations together using the <code>@keyframes</code> CSS rule.</p>
+<p>It specifies the &quot;name&quot; of the animation and rules - what, when and where to animate. Then using the <code>animation</code> property, we can attach the animation to the element and specify additional parameters for it.</p>
+<p>Here's an example with explanations:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="60"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;progress&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+</span><mark><span class="language-css">  <span class="hljs-keyword">@keyframes</span> go-left-right {        <span class="hljs-comment">/* give it a name: &quot;go-left-right&quot; */</span>
+    <span class="hljs-selector-tag">from</span> { <span class="hljs-attribute">left</span>: <span class="hljs-number">0px</span>; }             <span class="hljs-comment">/* animate from left: 0px */</span>
+    <span class="hljs-selector-tag">to</span> { <span class="hljs-attribute">left</span>: <span class="hljs-built_in">calc</span>(<span class="hljs-number">100%</span> - <span class="hljs-number">50px</span>); } <span class="hljs-comment">/* animate to left: 100%-50px */</span>
+  }</span></mark><span class="language-css">
+
+  <span class="hljs-selector-class">.progress</span> {
+</span><mark><span class="language-css">    <span class="hljs-attribute">animation</span>: go-left-right <span class="hljs-number">3s</span> infinite alternate;
+    <span class="hljs-comment">/* apply the animation &quot;go-left-right&quot; to the element
+       duration 3 seconds
+       number of times: infinite
+       alternate direction every time
+    */</span></span></mark><span class="language-css">
+
+    <span class="hljs-attribute">position</span>: relative;
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">2px</span> solid green;
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">50px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">20px</span>;
+    <span class="hljs-attribute">background</span>: lime;
+  }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span></code></pre></div>
+<p>There are many articles about <code>@keyframes</code> and a <a href="https://drafts.csswg.org/css-animations/" target="_blank" rel="noopener">detailed specification</a>.</p>
+<p>You probably won't need <code>@keyframes</code> often, unless everything is in constant motion on your sites.</p>
+<h2 id="performance">Performance</h2>
+<p>Most CSS properties can be animated, because most of them are numeric values. For instance, <code>width</code>, <code>color</code>, <code>font-size</code> are all numbers. When you animate them, the browser gradually changes these numbers frame by frame, creating a smooth effect.</p>
+<p>However, not all animations will look as smooth as you'd like, because different CSS properties cost differently to change.</p>
+<p>In more technical details, when there's a style change, the browser goes through 3 steps to render the new look:</p>
+<ol>
+<li><strong>Layout</strong>: re-compute the geometry and position of each element, then</li>
+<li><strong>Paint</strong>: re-compute how everything should look like at their places, including background, colors,</li>
+<li><strong>Composite</strong>: render the final results into pixels on screen, apply CSS transforms if they exist.</li>
+</ol>
+<p>During a CSS animation, this process repeats every frame. However, CSS properties that never affect geometry or position, such as <code>color</code>, may skip the Layout step. If a <code>color</code> changes, the browser  doesn't calculate any new geometry, it goes to Paint -&gt; Composite. And there are few properties that directly go to Composite. You can find a longer list of CSS properties and which stages they trigger at <a href="https://csstriggers.com" target="_blank" rel="noopener">https://csstriggers.com</a>.</p>
+<p>The calculations may take time, especially on pages with many elements and a complex layout. And the delays are actually visible on most devices, leading to &quot;jittery&quot;, less fluid animations.</p>
+<p>Animations of properties that skip the Layout step are faster. It's even better if Paint is skipped too.</p>
+<p>The <code>transform</code> property is a great choice, because:</p>
+<ul>
+<li>CSS transforms affect the target element box as a whole (rotate, flip, stretch, shift it).</li>
+<li>CSS transforms never affect neighbour elements.</li>
+</ul>
+<p>...So browsers apply <code>transform</code> &quot;on top&quot; of existing Layout and Paint calculations, in the Composite stage.</p>
+<p>In other words, the browser calculates the Layout (sizes, positions), paints it with colors, backgrounds, etc at the Paint stage, and then applies <code>transform</code> to element boxes that need it.</p>
+<p>Changes (animations) of the <code>transform</code> property never trigger Layout and Paint steps. More than that, the browser  leverages the graphics accelerator (a special chip on the CPU or graphics card) for CSS transforms, thus making them very efficient.</p>
+<p>Luckily, the <code>transform</code> property is very powerful. By using <code>transform</code> on an element, you could rotate and flip it, stretch and shrink it, move it around, and <a href="https://developer.mozilla.org/docs/Web/CSS/transform#syntax" target="_blank" rel="noopener">much more</a>. So instead of <code>left/margin-left</code> properties we can use <code>transform: translateX(…)</code>, use <code>transform: scale</code> for increasing element size, etc.</p>
+<p>The <code>opacity</code> property also never triggers Layout (also skips Paint in Mozilla Gecko). We can use it for show/hide or fade-in/fade-out effects.</p>
+<p>Paring <code>transform</code> with <code>opacity</code> can usually solve most of our needs, providing fluid, good-looking animations.</p>
+<p>For example, here clicking on the <code>#boat</code> element adds the class with <code>transform: translateX(300)</code> and <code>opacity: 0</code>, thus making it move <code>300px</code> to the right and disappear:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="260"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://js.cx/clipart/boat.png&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;boat&quot;</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+<span class="hljs-selector-id">#boat</span> {
+  <span class="hljs-attribute">cursor</span>: pointer;
+  <span class="hljs-attribute">transition</span>: transform <span class="hljs-number">2s</span> ease-in-out, opacity <span class="hljs-number">2s</span> ease-in-out;
+}
+
+<span class="hljs-selector-class">.move</span> {
+  <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translateX</span>(<span class="hljs-number">300px</span>);
+  <span class="hljs-attribute">opacity</span>: <span class="hljs-number">0</span>;
+}
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  boat.<span class="hljs-property">onclick</span> = <span class="hljs-function">() =&gt;</span> boat.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&#x27;move&#x27;</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Here's a more complex example, with <code>@keyframes</code>:</p>
+<div class="code" data-lang="html" data-run data-autorun data-height="80"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">h2</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;this.classList.toggle(&#x27;animated&#x27;)&quot;</span>&gt;</span>click me to start / stop<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">style</span>&gt;</span><span class="language-css">
+  <span class="hljs-selector-class">.animated</span> {
+    <span class="hljs-attribute">animation</span>: hello-goodbye <span class="hljs-number">1.8s</span> infinite;
+    <span class="hljs-attribute">width</span>: fit-content;
+  }
+  <span class="hljs-keyword">@keyframes</span> hello-goodbye {
+    <span class="hljs-number">0%</span> {
+      <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translateY</span>(-<span class="hljs-number">60px</span>) <span class="hljs-built_in">rotateX</span>(<span class="hljs-number">0.7turn</span>);
+      <span class="hljs-attribute">opacity</span>: <span class="hljs-number">0</span>;
+    }
+    <span class="hljs-number">50%</span> {
+      <span class="hljs-attribute">transform</span>: none;
+      <span class="hljs-attribute">opacity</span>: <span class="hljs-number">1</span>;
+    }
+    <span class="hljs-number">100%</span> {
+      <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translateX</span>(<span class="hljs-number">230px</span>) <span class="hljs-built_in">rotateZ</span>(<span class="hljs-number">90deg</span>) <span class="hljs-built_in">scale</span>(<span class="hljs-number">0.5</span>);
+      <span class="hljs-attribute">opacity</span>: <span class="hljs-number">0</span>;
+    }
+  }
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">style</span>&gt;</span></code></pre></div>
+<h2 id="summary">Summary</h2>
+<p>CSS animations allow smoothly (or step-by-step) animated changes of one or multiple CSS properties.</p>
+<p>They are good for most animation tasks. We're also able to use JavaScript for animations, the next chapter is devoted to that.</p>
+<p>Limitations of CSS animations compared to JavaScript animations:</p>
+<div class="compare"><div class="pros"><div class="note-h">Avantages</div><ul><li>Simple things done simply.</li><li>Fast and lightweight for CPU.</li></ul></div><div class="cons"><div class="note-h">Inconvénients</div><ul><li>JavaScript animations are flexible. They can implement any animation logic, like an &quot;explosion&quot; of an element.</li><li>Not just property changes. We can create new elements in JavaScript as part of the animation.</li></ul></div></div>
+<p>In early examples in this chapter, we animate <code>font-size</code>, <code>left</code>, <code>width</code>, <code>height</code>, etc. In real life projects, we should use <code>transform: scale()</code> and <code>transform: translate()</code> for better performance.</p>
+<p>The majority of animations can be implemented using CSS as described in this chapter. And the <code>transitionend</code> event allows JavaScript to be run after the animation, so it integrates fine with the code.</p>
+<p>But in the next chapter we'll do some JavaScript animations to cover more complex cases.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-animate-logo-css"><div class="task-h"><h3><a href="#task-animate-logo-css">Animate a plane (CSS)</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Show the animation like on the picture below (click the plane):</p>
+<figure class="frame"><iframe src="a/css-animations/1-animate-logo-css/solution.view/index.html" style="height:300px" loading="lazy"></iframe><figcaption><a href="a/css-animations/1-animate-logo-css/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<ul>
+<li>The picture grows on click from <code>40x24px</code> to <code>400x240px</code> (10 times larger).</li>
+<li>The animation takes 3 seconds.</li>
+<li>At the end output: &quot;Done!&quot;.</li>
+<li>During the animation process, there may be more clicks on the plane. They shouldn't &quot;break&quot; anything.</li>
+</ul>
+<details class="solution"><summary>Solution</summary><p>CSS to animate both <code>width</code> and <code>height</code>:</p>
+<div class="code" data-lang="css"><pre><code class="hljs"><span class="hljs-comment">/* original class */</span>
+
+<span class="hljs-selector-id">#flyjet</span> {
+  <span class="hljs-attribute">transition</span>: all <span class="hljs-number">3s</span>;
+}
+
+<span class="hljs-comment">/* JS adds .growing */</span>
+<span class="hljs-selector-id">#flyjet</span><span class="hljs-selector-class">.growing</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">400px</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">240px</span>;
+}</code></pre></div>
+<p>Please note that <code>transitionend</code> triggers two times -- once for every property. So if we don't perform an additional check then the message would show up 2 times.</p>
+</details></div><div class="task" id="task-animate-logo-bezier-css"><div class="task-h"><h3><a href="#task-animate-logo-bezier-css">Animate the flying plane (CSS)</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Modify the solution of the previous task <a href="css-animations.html#task-animate-logo-css">Animate a plane (CSS)</a> to make the plane grow more than its original size 400x240px (jump out), and then return to that size.</p>
+<p>Here's how it should look (click on the plane):</p>
+<figure class="frame"><iframe src="a/css-animations/2-animate-logo-bezier-css/solution.view/index.html" style="height:350px" loading="lazy"></iframe><figcaption><a href="a/css-animations/2-animate-logo-bezier-css/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Take the solution of the previous task as the source.</p>
+<details class="solution"><summary>Solution</summary><p>We need to choose the right Bezier curve for that animation. It should have <code>y&gt;1</code> somewhere for the plane to &quot;jump out&quot;.</p>
+<p>For instance, we can take both control points with <code>y&gt;1</code>, like: <code>cubic-bezier(0.25, 1.5, 0.75, 1.5)</code>.</p>
+<p>The graph:</p>
+<p><img src="a/css-animations/2-animate-logo-bezier-css/bezier-up.svg" alt=""></p>
+</details></div><div class="task" id="task-animate-circle"><div class="task-h"><h3><a href="#task-animate-circle">Animated circle</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Create a function <code>showCircle(cx, cy, radius)</code> that shows an animated growing circle.</p>
+<ul>
+<li><code>cx,cy</code> are window-relative coordinates of the center of the circle,</li>
+<li><code>radius</code> is the radius of the circle.</li>
+</ul>
+<p>Click the button below to see how it should look like:</p>
+<figure class="frame"><iframe src="a/css-animations/3-animate-circle/solution.view/index.html" style="height:260px" loading="lazy"></iframe><figcaption><a href="a/css-animations/3-animate-circle/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>The source document has an example of a circle with right styles, so the task is precisely to do the animation right.</p>
+</div><div class="task" id="task-animate-circle-callback"><div class="task-h"><h3><a href="#task-animate-circle-callback">Animated circle with callback</a></h3></div><p>In the task <a href="css-animations.html#task-animate-circle">Animated circle</a> an animated growing circle is shown.</p>
+<p>Now let's say we need not just a circle, but to show a message inside it. The message should appear <em>after</em> the animation is complete (the circle is fully grown), otherwise it would look ugly.</p>
+<p>In the solution of the task, the function <code>showCircle(cx, cy, radius)</code> draws the circle, but gives no way to track when it's ready.</p>
+<p>Add a callback argument: <code>showCircle(cx, cy, radius, callback)</code> to be called when the animation is complete. The <code>callback</code> should receive the circle <code>&lt;div&gt;</code> as an argument.</p>
+<p>Here's the example:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">showCircle</span>(<span class="hljs-number">150</span>, <span class="hljs-number">150</span>, <span class="hljs-number">100</span>, <span class="hljs-function"><span class="hljs-params">div</span> =&gt;</span> {
+  div.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&#x27;message-ball&#x27;</span>);
+  div.<span class="hljs-title function_">append</span>(<span class="hljs-string">&quot;Hello, world!&quot;</span>);
+});</code></pre></div>
+<p>Demo:</p>
+<figure class="frame"><iframe src="a/css-animations/4-animate-circle-callback/solution.view/index.html" style="height:260px" loading="lazy"></iframe><figcaption><a href="a/css-animations/4-animate-circle-callback/solution.view/index.html" target="_blank">Ouvrir dans un nouvel onglet ↗</a></figcaption></figure>
+<p>Take the solution of the task <a href="css-animations.html#task-animate-circle">Animated circle</a> as the base.</p>
+</div></section>
+</article>
+<nav class="pager"><a class="prev" href="bezier-curve.html" rel="prev"><small>← Précédent</small><span>Courbe de Bézier</span></a><a class="next" href="js-animation.html" rel="next"><small>Suivant →</small><span>Animations JavaScript</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/css-animations" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

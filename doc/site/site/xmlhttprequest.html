@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XMLHttpRequest — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details open><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html" class="current"><span class="num">8</span><span>XMLHttpRequest</span></a><ul class="toc"><li><a href="#les-bases">Les bases</a></li><li><a href="#type-de-reponse">Type de réponse</a></li><li><a href="#etats-prets">États prêts</a></li><li><a href="#abandon-de-la-requete">Abandon de la requête</a></li><li><a href="#requetes-synchrones">Requêtes synchrones</a></li><li><a href="#en-tetes-http">En-têtes HTTP</a></li><li><a href="#post-formdata">POST, FormData</a></li><li><a href="#progression-de-l-upload">Progression de l'upload</a></li><li><a href="#requetes-cross-origin">Requêtes Cross-origin</a></li><li><a href="#resume">Résumé</a></li></ul></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="network.html">Requêtes réseau</a></nav>
+<h1>XMLHttpRequest</h1>
+<p><code>XMLHttpRequest</code> est un objet intégré du navigateur qui permet de faire des requêtes HTTP en JavaScript.</p>
+<p>Bien qu'il ait le mot &quot;XML&quot; dans son nom, il peut fonctionner sur toutes les données, pas seulement au format XML. Nous pouvons upload/download des fichiers, suivre les progrès et bien plus encore.</p>
+<p>À l'heure actuelle, il existe une autre méthode, plus moderne, <code>fetch</code>, qui déprécie quelque peu <code>XMLHttpRequest</code>.</p>
+<p>Dans le développement Web moderne, <code>XMLHttpRequest</code> est utilisé pour trois raisons :</p>
+<ol>
+<li>Raisons historiques : nous devons prendre en charge les scripts existants avec <code>XMLHttpRequest</code>.</li>
+<li>Nous devons prendre en charge les anciens navigateurs et nous ne voulons pas de polyfills (par exemple pour garder les scripts minuscules).</li>
+<li>Nous avons besoin de quelque chose que <code>fetch</code> ne peut pas encore faire, par exemple pour suivre la progression de l'upload.</li>
+</ol>
+<p>Cela vous semble-t-il familier ? Si oui, alors d'accord, continuez avec <code>XMLHttpRequest</code>. Sinon, rendez-vous sur <a href="fetch.html">Fetch</a>.</p>
+<h2 id="les-bases">Les bases</h2>
+<p><code>XMLHttpRequest</code> a deux modes de fonctionnement : synchrone et asynchrone.</p>
+<p>Voyons d'abord l'asynchrone, car il est utilisé dans la majorité des cas.</p>
+<p>Pour faire la requête, nous avons besoin de 3 étapes :</p>
+<ol>
+<li>
+<p>Créer <code>XMLHttpRequest</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> xhr = <span class="hljs-keyword">new</span> <span class="hljs-title class_">XMLHttpRequest</span>();</code></pre></div>
+<p>Le constructeur n'a aucun argument.</p>
+</li>
+<li>
+<p>L'initialiser, généralement juste après <code>new XMLHttpRequest</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">xhr.<span class="hljs-title function_">open</span>(method, <span class="hljs-variable constant_">URL</span>, [<span class="hljs-keyword">async</span>, user, password])</code></pre></div>
+<p>Cette méthode spécifie les principaux paramètres de la requête :</p>
+<ul>
+<li><code>method</code> -- Méthode HTTP. Habituellement <code>&quot;GET&quot;</code> ou <code>&quot;POST&quot;</code>.</li>
+<li><code>URL</code> -- l'URL à demander, une chaîne de caractères, peut être l'objet <a href="url.html">URL</a>.</li>
+<li><code>async</code> -- si explicitement défini sur <code>false</code>, alors la demande est synchrone, nous couvrirons cela un peu plus tard.</li>
+<li><code>user</code>, <code>password</code> -- identifiant et mot de passe pour l'authentification HTTP de base (si nécessaire).</li>
+</ul>
+<p>Veuillez noter que l'appel <code>open</code>, contrairement à son nom, n'ouvre pas la connexion. Il configure uniquement la demande, mais l'activité réseau ne démarre qu'avec l'appel de <code>send</code>.</p>
+</li>
+<li>
+<p>L'envoyer.</p>
+<div class="code" data-lang="js"><pre><code class="hljs">xhr.<span class="hljs-title function_">send</span>([body])</code></pre></div>
+<p>Cette méthode ouvre la connexion et envoie la demande au serveur. Le paramètre facultatif <code>body</code> contient le corps de la requête.</p>
+<p>Certaines méthodes de requête comme <code>GET</code> n'ont pas de corps. Et certains d'entre eux comme <code>POST</code> utilisent <code>body</code> pour envoyer les données au serveur. Nous verrons des exemples de cela plus tard.</p>
+</li>
+<li>
+<p>Écouter les événements <code>xhr</code> pour obtenir une réponse.</p>
+<p>Ces trois événements sont les plus utilisés :</p>
+<ul>
+<li><code>load</code> -- lorsque la requête est terminée (même si l'état HTTP est de type 400 ou 500) et que la réponse est entièrement téléchargée.</li>
+<li><code>error</code> -- lorsque la requête n'a pas pu être faite, par exemple réseau en panne ou URL non valide.</li>
+<li><code>progress</code> -- se déclenche périodiquement pendant le téléchargement de la réponse, indique combien a été téléchargé.</li>
+</ul>
+<div class="code" data-lang="js"><pre><code class="hljs">xhr.<span class="hljs-property">onload</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Loaded: <span class="hljs-subst">${xhr.status}</span> <span class="hljs-subst">${xhr.response}</span>`</span>);
+};
+
+xhr.<span class="hljs-property">onerror</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) { <span class="hljs-comment">// ne se déclenche que si la demande n&#x27;a pas pu être faite du tout</span>
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Network Error`</span>);
+};
+
+xhr.<span class="hljs-property">onprogress</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) { <span class="hljs-comment">// se déclenche périodiquement</span>
+  <span class="hljs-comment">// event.loaded - combien d&#x27;octets téléchargés</span>
+  <span class="hljs-comment">// event.lengthComputable = true si le serveur a envoyé l&#x27;en-tête Content-Length</span>
+  <span class="hljs-comment">// event.total - nombre total d&#x27;octets (si lengthComputable)</span>
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Received <span class="hljs-subst">${event.loaded}</span> of <span class="hljs-subst">${event.total}</span>`</span>);
+};</code></pre></div>
+</li>
+</ol>
+<p>Voici un exemple complet. Le code ci-dessous charge l'URL vers <code>/article/xmlhttprequest/example/load</code> depuis le serveur et affiche la progression :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// 1. Créer un nouvel objet XMLHttpRequest</span>
+<span class="hljs-keyword">let</span> xhr = <span class="hljs-keyword">new</span> <span class="hljs-title class_">XMLHttpRequest</span>();
+
+<span class="hljs-comment">// 2. Le configure : GET-request pour l&#x27;URL /article/.../load</span>
+xhr.<span class="hljs-title function_">open</span>(<span class="hljs-string">&#x27;GET&#x27;</span>, <span class="hljs-string">&#x27;/article/xmlhttprequest/example/load&#x27;</span>);
+
+<span class="hljs-comment">// 3. Envoyer la requête sur le réseau</span>
+xhr.<span class="hljs-title function_">send</span>();
+
+<span class="hljs-comment">// 4. Ceci sera appelé après la réception de la réponse</span>
+xhr.<span class="hljs-property">onload</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">if</span> (xhr.<span class="hljs-property">status</span> != <span class="hljs-number">200</span>) { <span class="hljs-comment">// analyse l&#x27;état HTTP de la réponse</span>
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Error <span class="hljs-subst">${xhr.status}</span>: <span class="hljs-subst">${xhr.statusText}</span>`</span>); <span class="hljs-comment">// e.g. 404: Not Found</span>
+  } <span class="hljs-keyword">else</span> { <span class="hljs-comment">// show the result</span>
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Done, got <span class="hljs-subst">${xhr.response.length}</span> bytes`</span>); <span class="hljs-comment">// response est la réponse du serveur</span>
+  }
+};
+
+xhr.<span class="hljs-property">onprogress</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-keyword">if</span> (event.<span class="hljs-property">lengthComputable</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Received <span class="hljs-subst">${event.loaded}</span> of <span class="hljs-subst">${event.total}</span> bytes`</span>);
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Received <span class="hljs-subst">${event.loaded}</span> bytes`</span>); <span class="hljs-comment">// pas de Content-Length</span>
+  }
+
+};
+
+xhr.<span class="hljs-property">onerror</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Request failed&quot;</span>);
+};</code></pre></div>
+<p>Une fois que le serveur a répondu, nous pouvons recevoir le résultat dans les propriétés <code>xhr</code> suivantes :</p>
+<p><code>status</code>
+: Code d'état HTTP (un nombre): <code>200</code>, <code>404</code>, <code>403</code> et ainsi de suite, peut être <code>0</code> en cas d'échec non-HTTP.</p>
+<p><code>statusText</code>
+: Message d'état HTTP (une chaîne de caractères): généralement <code>OK</code> pour <code>200</code>, <code>Not Found</code> pour <code>404</code>, <code>Forbidden</code> pour <code>403</code> et ainsi de suite.</p>
+<p><code>response</code> (les anciens scripts peuvent utiliser <code>responseText</code>)
+: Le corps de réponse du serveur.</p>
+<p>Nous pouvons également spécifier un délai d'expiration en utilisant la propriété correspondante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">xhr.<span class="hljs-property">timeout</span> = <span class="hljs-number">10000</span>; <span class="hljs-comment">// délai d&#x27;attente en ms, 10 secondes</span></code></pre></div>
+<p>Si la demande échoue dans le délai imparti, elle est annulée et l'événement <code>timeout</code> se déclenche.</p>
+<div class="note smart"><div class="note-h">Paramètres de recherche d'URL</div><p>Pour ajouter des paramètres à l'URL, comme <code>?name=value</code>, et assurer le bon encodage, nous pouvons utiliser l'objet <a href="url.html">URL</a> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> url = <span class="hljs-keyword">new</span> <span class="hljs-title function_">URL</span>(<span class="hljs-string">&#x27;https://google.com/search&#x27;</span>);
+url.<span class="hljs-property">searchParams</span>.<span class="hljs-title function_">set</span>(<span class="hljs-string">&#x27;q&#x27;</span>, <span class="hljs-string">&#x27;test me!&#x27;</span>);
+
+<span class="hljs-comment">// le paramètre &#x27;q&#x27; est encodé</span>
+xhr.<span class="hljs-title function_">open</span>(<span class="hljs-string">&#x27;GET&#x27;</span>, url); <span class="hljs-comment">// https://google.com/search?q=test+me%21</span></code></pre></div>
+</div>
+<h2 id="type-de-reponse">Type de réponse</h2>
+<p>Nous pouvons utiliser la propriété <code>xhr.responseType</code> pour définir le format de réponse :</p>
+<ul>
+<li><code>&quot;&quot;</code> (default) -- obtenir en tant que chaîne de caractères,</li>
+<li><code>&quot;text&quot;</code> -- obtenir en tant que chaîne de caractères,</li>
+<li><code>&quot;arraybuffer&quot;</code> -- obtenir en tant que <code>ArrayBuffer</code> (pour les données binaires, voir le chapitre <a href="arraybuffer-binary-arrays.html">ArrayBuffer, tableaux binaires</a>),</li>
+<li><code>&quot;blob&quot;</code> -- obtenir en tant que <code>Blob</code> (pour les données binaires, voir le chapitre <a href="blob.html">Blob</a>),</li>
+<li><code>&quot;document&quot;</code> -- obtenir en tant que document XML (peut utiliser XPath et d'autres méthodes XML) ou document HTML (basé sur le type MIME des données reçues),</li>
+<li><code>&quot;json&quot;</code> -- obtenir en tant que JSON (analysé automatiquement).</li>
+</ul>
+<p>Par exemple, obtenons la réponse en JSON :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> xhr = <span class="hljs-keyword">new</span> <span class="hljs-title class_">XMLHttpRequest</span>();
+
+xhr.<span class="hljs-title function_">open</span>(<span class="hljs-string">&#x27;GET&#x27;</span>, <span class="hljs-string">&#x27;/article/xmlhttprequest/example/json&#x27;</span>);
+
+<mark>xhr.<span class="hljs-property">responseType</span> = <span class="hljs-string">&#x27;json&#x27;</span>;</mark>
+
+xhr.<span class="hljs-title function_">send</span>();
+
+<span class="hljs-comment">// la réponse est {&quot;message&quot;: &quot;Hello, world!&quot;}</span>
+xhr.<span class="hljs-property">onload</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> responseObj = xhr.<span class="hljs-property">response</span>;
+  <span class="hljs-title function_">alert</span>(responseObj.<span class="hljs-property">message</span>); <span class="hljs-comment">// Hello, world!</span>
+};</code></pre></div>
+<div class="note smart"><p>Dans les anciens scripts, vous pouvez également trouver des propriétés <code>xhr.responseText</code> et même <code>xhr.responseXML</code>.</p>
+<p>Ils existent pour des raisons historiques, pour obtenir une chaîne de caractères ou un document XML. De nos jours, nous devons définir le format dans <code>xhr.responseType</code> et obtenir <code>xhr.response</code> comme illustré ci-dessus.</p>
+</div>
+<h2 id="etats-prets">États prêts</h2>
+<p><code>XMLHttpRequest</code> change entre les états au fur et à mesure de sa progression. L'état actuel est accessible en tant que <code>xhr.readyState</code>.</p>
+<p>Tous les États, comme dans <a href="https://xhr.spec.whatwg.org/#states" target="_blank" rel="noopener">la spécification</a>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-variable constant_">UNSENT</span> = <span class="hljs-number">0</span>; <span class="hljs-comment">// état initial</span>
+<span class="hljs-variable constant_">OPENED</span> = <span class="hljs-number">1</span>; <span class="hljs-comment">// open appelé</span>
+<span class="hljs-variable constant_">HEADERS_RECEIVED</span> = <span class="hljs-number">2</span>; <span class="hljs-comment">// en-têtes de réponse reçus</span>
+<span class="hljs-variable constant_">LOADING</span> = <span class="hljs-number">3</span>; <span class="hljs-comment">// la réponse est en cours de chargement (une donnée empaquetée est reçue)</span>
+<span class="hljs-variable constant_">DONE</span> = <span class="hljs-number">4</span>; <span class="hljs-comment">// requête terminée</span></code></pre></div>
+<p>Un objet <code>XMLHttpRequest</code> voyagent dans l'ordre <code>0</code> -&gt; <code>1</code> -&gt; <code>2</code> -&gt; <code>3</code> -&gt; ... -&gt; <code>3</code> -&gt; <code>4</code>. L'état <code>3</code> se répète chaque fois qu'un paquet de données est reçu sur le réseau.</p>
+<p>Nous pouvons les suivre en utilisant l'événement <code>readystatechange</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">xhr.<span class="hljs-property">onreadystatechange</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">if</span> (xhr.<span class="hljs-property">readyState</span> == <span class="hljs-number">3</span>) {
+    <span class="hljs-comment">// chargement</span>
+  }
+  <span class="hljs-keyword">if</span> (xhr.<span class="hljs-property">readyState</span> == <span class="hljs-number">4</span>) {
+    <span class="hljs-comment">// requête terminée</span>
+  }
+};</code></pre></div>
+<p>Vous pouvez trouver des écouteurs <code>readystatechange</code> dans un code très ancien, il est là pour des raisons historiques, car il fut un temps où il n'y avait pas de <code>load</code> et d'autres événements. De nos jours, les gestionnaires <code>load/error/progress</code> le déprécient.</p>
+<h2 id="abandon-de-la-requete">Abandon de la requête</h2>
+<p>Nous pouvons mettre fin à la requête à tout moment. L'appel à <code>xhr.abort()</code> fait cela :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">xhr.<span class="hljs-title function_">abort</span>(); <span class="hljs-comment">// met fin à la requête</span></code></pre></div>
+<p>Cela déclenche l'événement <code>abort</code> et <code>xhr.status</code> devient <code>0</code>.</p>
+<h2 id="requetes-synchrones">Requêtes synchrones</h2>
+<p>Si dans la méthode <code>open</code> le troisième paramètre <code>async</code> est réglé sur <code>false</code>, la demande est faite de manière synchrone.</p>
+<p>En d'autres termes, l'exécution de JavaScript s'interrompt à <code>send()</code> et reprend lorsque la réponse est reçue. Un peu comme les commandes <code>alert</code> ou <code>prompt</code>.</p>
+<p>Voici l'exemple réécrit, le 3ème paramètre de <code>open</code> est <code>false</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> xhr = <span class="hljs-keyword">new</span> <span class="hljs-title class_">XMLHttpRequest</span>();
+
+xhr.<span class="hljs-title function_">open</span>(<span class="hljs-string">&#x27;GET&#x27;</span>, <span class="hljs-string">&#x27;/article/xmlhttprequest/hello.txt&#x27;</span>, <mark><span class="hljs-literal">false</span></mark>);
+
+<span class="hljs-keyword">try</span> {
+  xhr.<span class="hljs-title function_">send</span>();
+  <span class="hljs-keyword">if</span> (xhr.<span class="hljs-property">status</span> != <span class="hljs-number">200</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Error <span class="hljs-subst">${xhr.status}</span>: <span class="hljs-subst">${xhr.statusText}</span>`</span>);
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-title function_">alert</span>(xhr.<span class="hljs-property">response</span>);
+  }
+} <span class="hljs-keyword">catch</span>(err) { <span class="hljs-comment">// en cas d&#x27;erreur</span>
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Request failed&quot;</span>);
+}</code></pre></div>
+<p>Cela peut sembler correct, mais les appels synchrones sont rarement utilisés, car ils bloquent le JavaScript dans la page jusqu'à la fin du chargement. Dans certains navigateurs, il devient impossible de faire défiler. Si un appel synchrone prend trop de temps, le navigateur peut suggérer de fermer la page Web &quot;suspendue&quot;.</p>
+<p>De nombreuses capacités avancées de <code>XMLHttpRequest</code>, comme la requête d'un autre domaine ou la spécification d'un délai d'expiration, ne sont pas disponibles pour les demandes synchrones. De plus, comme vous pouvez le voir, aucune indication de progression.</p>
+<p>À cause de tout cela, les requêtes synchrones sont utilisées avec parcimonie, pour ainsi dire presque jamais. Nous n'en parlerons plus.</p>
+<h2 id="en-tetes-http">En-têtes HTTP</h2>
+<p><code>XMLHttpRequest</code> permet à la fois d'envoyer des en-têtes personnalisés et de lire les en-têtes à partir de la réponse.</p>
+<p>Il existe 3 méthodes pour les en-têtes HTTP :</p>
+<p><code>setRequestHeader(name, value)</code>
+: Définit l'en-tête de demande avec le <code>name</code> donné et la <code>value</code>.</p>
+<pre><code>Par exemple :
+
+```js
+xhr.setRequestHeader('Content-Type', 'application/json');
+```
+
+```warn header=&quot;Limites des en-têtes&quot;
+Plusieurs en-têtes sont gérés exclusivement par le navigateur, par exemple `Referer` et `Host`.
+La liste complète est [dans la spécification](https://xhr.spec.whatwg.org/#the-setrequestheader()-method).
+
+`XMLHttpRequest` n'est pas autorisé à les modifier, pour la sécurité des utilisateurs et l'exactitude de la requête.
+```
+
+````warn header=&quot;Impossible de supprimer un en-tête&quot;
+Une autre particularité de `XMLHttpRequest` est qu'on ne peut pas annuler `setRequestHeader`.
+
+Une fois l'en-tête défini, il est défini. Des appels supplémentaires ajoutent des informations à l'en-tête, ils ne les écrasent pas.
+
+Par exemple :
+
+```js
+xhr.setRequestHeader('X-Auth', '123');
+xhr.setRequestHeader('X-Auth', '456');
+
+// l'en-tête sera :
+// X-Auth: 123, 456
+```
+````
+</code></pre>
+<p><code>getResponseHeader(name)</code>
+: Obtient l'en-tête de réponse avec le <code>name</code> donné (sauf <code>Set-Cookie</code> et <code>Set-Cookie2</code>).</p>
+<pre><code>Par exemple :
+
+```js
+xhr.getResponseHeader('Content-Type')
+```
+</code></pre>
+<p><code>getAllResponseHeaders()</code>
+: Renvoie tous les en-têtes de réponse, à l'exception de <code>Set-Cookie</code> et <code>Set-Cookie2</code>.</p>
+<pre><code>Les en-têtes sont renvoyés sur une seule ligne, par exemple :
+
+```http
+Cache-Control: max-age=31536000
+Content-Length: 4260
+Content-Type: image/png
+Date: Sat, 08 Sep 2012 16:53:16 GMT
+```
+
+Le saut de ligne entre les en-têtes est toujours `&quot;\r\n&quot;` (ne dépend pas du système d'exploitation), nous pouvons donc facilement le diviser en en-têtes individuels. Le séparateur entre le nom et la valeur est toujours un deux-points suivi d'un espace `&quot;: &quot;`. C'est fixé dans la spécification.
+
+Donc, si nous voulons obtenir un objet avec des paires nom/valeur, nous devons ajouter un peu de JS.
+
+Comme ceci (en supposant que si deux en-têtes ont le même nom, alors le dernier écrase l'ancien) :
+
+```js
+let headers = xhr
+  .getAllResponseHeaders()
+  .split('\r\n')
+  .reduce((result, current) =&gt; {
+    let [name, value] = current.split(': ');
+    result[name] = value;
+    return result;
+  }, {});
+
+// headers['Content-Type'] = 'image/png'
+```
+</code></pre>
+<h2 id="post-formdata">POST, FormData</h2>
+<p>Pour faire une requête POST, nous pouvons utiliser l'objet intégrée <a href="https://developer.mozilla.org/fr/docs/Web/API/FormData" target="_blank" rel="noopener">FormData</a>.</p>
+<p>La syntaxe :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> formData = <span class="hljs-keyword">new</span> <span class="hljs-title class_">FormData</span>([form]); <span class="hljs-comment">// crée un objet, éventuellement remplir à partir de &lt;form&gt;</span>
+formData.<span class="hljs-title function_">append</span>(name, value); <span class="hljs-comment">// ajoute un champ</span></code></pre></div>
+<p>Nous le créons, remplissons éventuellement à partir d'un formulaire, ajoutons d'autres champs si nécessaire, puis :</p>
+<ol>
+<li><code>xhr.open('POST', ...)</code> – utilise la méthode <code>POST</code>.</li>
+<li><code>xhr.send(formData)</code> pour soumettre le formulaire au serveur.</li>
+</ol>
+<p>Par exemple :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;person&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;name&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;John&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;surname&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Smith&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-comment">// pré-remplir FormData du formulaire</span>
+  <span class="hljs-keyword">let</span> formData = <span class="hljs-keyword">new</span> <span class="hljs-title class_">FormData</span>(<span class="hljs-variable language_">document</span>.<span class="hljs-property">forms</span>.<span class="hljs-property">person</span>);
+
+  <span class="hljs-comment">// ajouter un champ de plus</span>
+  formData.<span class="hljs-title function_">append</span>(<span class="hljs-string">&quot;middle&quot;</span>, <span class="hljs-string">&quot;Lee&quot;</span>);
+
+  <span class="hljs-comment">// l&#x27;envoie</span>
+  <span class="hljs-keyword">let</span> xhr = <span class="hljs-keyword">new</span> <span class="hljs-title class_">XMLHttpRequest</span>();
+  xhr.<span class="hljs-title function_">open</span>(<span class="hljs-string">&quot;POST&quot;</span>, <span class="hljs-string">&quot;/article/xmlhttprequest/post/user&quot;</span>);
+  xhr.<span class="hljs-title function_">send</span>(formData);
+
+  xhr.<span class="hljs-property">onload</span> = <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(xhr.<span class="hljs-property">response</span>);
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<p>Le formulaire est envoyé avec un encodage <code>multipart/form-data</code>.</p>
+<p>Ou, si nous aimons davantage JSON, alors <code>JSON.stringify</code> et l'envoyer sous forme de chaîne de caractères.</p>
+<p>N'oubliez juste pas de définir l'en-tête <code>Content-Type: application/json</code>, de nombreux frameworks côté serveur décodent automatiquement JSON avec :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> xhr = <span class="hljs-keyword">new</span> <span class="hljs-title class_">XMLHttpRequest</span>();
+
+<span class="hljs-keyword">let</span> json = <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>({
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">surname</span>: <span class="hljs-string">&quot;Smith&quot;</span>
+});
+
+xhr.<span class="hljs-title function_">open</span>(<span class="hljs-string">&quot;POST&quot;</span>, <span class="hljs-string">&#x27;/submit&#x27;</span>)
+xhr.<span class="hljs-title function_">setRequestHeader</span>(<span class="hljs-string">&#x27;Content-type&#x27;</span>, <span class="hljs-string">&#x27;application/json; charset=utf-8&#x27;</span>);
+
+xhr.<span class="hljs-title function_">send</span>(json);</code></pre></div>
+<p>La méthode <code>.send(body)</code> est assez omnivore. Il peut envoyer presque n'importe quel <code>body</code>, y compris les objets <code>Blob</code> et <code>BufferSource</code>.</p>
+<h2 id="progression-de-l-upload">Progression de l'upload</h2>
+<p>L'événement <code>progress</code> se déclenche uniquement à l'étape du téléchargement.</p>
+<p>C'est-à-dire: si nous envoyons via <code>POST</code> quelque chose, <code>XMLHttpRequest</code> upload d'abord nos données (le corps de la requête), puis télécharge la réponse.</p>
+<p>Si nous uploadons quelque chose de gros, alors nous sommes sûrement plus intéressés à suivre la progression de l'envoi. Mais <code>xhr.onprogress</code> n'aide pas ici.</p>
+<p>Il existe un autre objet, sans méthodes, exclusivement pour suivre les événements de l'envoi : <code>xhr.upload</code>.</p>
+<p>Il génère des événements, similaires à <code>xhr</code>, mais <code>xhr.upload</code> les déclenche uniquement lors de l'upload :</p>
+<ul>
+<li><code>loadstart</code> -- upload démarré.</li>
+<li><code>progress</code> -- se déclenche périodiquement pendant l'upload.</li>
+<li><code>abort</code> -- upload annulé.</li>
+<li><code>error</code> -- erreur non-HTTP.</li>
+<li><code>load</code> -- upload terminé avec succès.</li>
+<li><code>timeout</code> -- upload expiré (si la propriété <code>timeout</code> est définie).</li>
+<li><code>loadend</code> -- upload terminé avec succès ou erreur.</li>
+</ul>
+<p>Exemple de gestionnaires :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">xhr.<span class="hljs-property">upload</span>.<span class="hljs-property">onprogress</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Uploaded <span class="hljs-subst">${event.loaded}</span> of <span class="hljs-subst">${event.total}</span> bytes`</span>);
+};
+
+xhr.<span class="hljs-property">upload</span>.<span class="hljs-property">onload</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Upload finished successfully.`</span>);
+};
+
+xhr.<span class="hljs-property">upload</span>.<span class="hljs-property">onerror</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Error during the upload: <span class="hljs-subst">${xhr.status}</span>`</span>);
+};</code></pre></div>
+<p>Voici un exemple réel : upload de fichier avec indication de progression :</p>
+<div class="code" data-lang="html" data-run><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;file&quot;</span> <span class="hljs-attr">onchange</span>=<span class="hljs-string">&quot;upload(this.files[0])&quot;</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">upload</span>(<span class="hljs-params">file</span>) {
+  <span class="hljs-keyword">let</span> xhr = <span class="hljs-keyword">new</span> <span class="hljs-title class_">XMLHttpRequest</span>();
+
+  <span class="hljs-comment">// suivre la progression de l&#x27;upload</span>
+</span><mark><span class="language-javascript">  xhr.<span class="hljs-property">upload</span>.<span class="hljs-property">onprogress</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Uploaded <span class="hljs-subst">${event.loaded}</span> of <span class="hljs-subst">${event.total}</span>`</span>);
+  };</span></mark><span class="language-javascript">
+
+  <span class="hljs-comment">// suivi de l&#x27;envoi : réussi ou non</span>
+  xhr.<span class="hljs-property">onloadend</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">if</span> (xhr.<span class="hljs-property">status</span> == <span class="hljs-number">200</span>) {
+      <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;success&quot;</span>);
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;error &quot;</span> + <span class="hljs-variable language_">this</span>.<span class="hljs-property">status</span>);
+    }
+  };
+
+  xhr.<span class="hljs-title function_">open</span>(<span class="hljs-string">&quot;POST&quot;</span>, <span class="hljs-string">&quot;/article/xmlhttprequest/post/upload&quot;</span>);
+  xhr.<span class="hljs-title function_">send</span>(file);
+}
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+<h2 id="requetes-cross-origin">Requêtes Cross-origin</h2>
+<p><code>XMLHttpRequest</code> peut faire des requêtes cross-origin, en utilisant la même politique CORS que <a href="fetch-crossorigin.html">fetch</a>.</p>
+<p>Tout comme <code>fetch</code>, elle n'envoie pas de cookies et d'autorisation HTTP à une autre origine par défaut. Pour les activer, définissez <code>xhr.withCredentials</code> sur <code>true</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> xhr = <span class="hljs-keyword">new</span> <span class="hljs-title class_">XMLHttpRequest</span>();
+<mark>xhr.<span class="hljs-property">withCredentials</span> = <span class="hljs-literal">true</span>;</mark>
+
+xhr.<span class="hljs-title function_">open</span>(<span class="hljs-string">&#x27;POST&#x27;</span>, <span class="hljs-string">&#x27;http://anywhere.com/request&#x27;</span>);
+...</code></pre></div>
+<p>Voir le chapitre <a href="fetch-crossorigin.html">Fetch: Requêtes Cross-Origin</a> pour plus de détails sur les en-têtes cross-origin.</p>
+<h2 id="resume">Résumé</h2>
+<p>Code typique de la requête GET avec <code>XMLHttpRequest</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> xhr = <span class="hljs-keyword">new</span> <span class="hljs-title class_">XMLHttpRequest</span>();
+
+xhr.<span class="hljs-title function_">open</span>(<span class="hljs-string">&#x27;GET&#x27;</span>, <span class="hljs-string">&#x27;/my/url&#x27;</span>);
+
+xhr.<span class="hljs-title function_">send</span>();
+
+xhr.<span class="hljs-property">onload</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">if</span> (xhr.<span class="hljs-property">status</span> != <span class="hljs-number">200</span>) { <span class="hljs-comment">// HTTP error?</span>
+    <span class="hljs-comment">// handle error</span>
+    <span class="hljs-title function_">alert</span>( <span class="hljs-string">&#x27;Error: &#x27;</span> + xhr.<span class="hljs-property">status</span>);
+    <span class="hljs-keyword">return</span>;
+  }
+
+  <span class="hljs-comment">// obtenir la réponse de xhr.response</span>
+};
+
+xhr.<span class="hljs-property">onprogress</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+  <span class="hljs-comment">// report progress</span>
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Loaded <span class="hljs-subst">${event.loaded}</span> of <span class="hljs-subst">${event.total}</span>`</span>);
+};
+
+xhr.<span class="hljs-property">onerror</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-comment">// gérer les erreurs non HTTP (par exemple, panne de réseau)</span>
+};</code></pre></div>
+<p>Il y a en fait plus d'événements, la <a href="https://xhr.spec.whatwg.org/#events" target="_blank" rel="noopener">spécification moderne</a> les répertorie (dans l'ordre du cycle de vie) :</p>
+<ul>
+<li><code>loadstart</code> -- la requête a commencé.</li>
+<li><code>progress</code> -- un paquet de données de la réponse est arrivé, tout le corps de la réponse est actuellement dans <code>response</code>.</li>
+<li><code>abort</code> -- la requête a été annulée par l'appel <code>xhr.abort()</code>.</li>
+<li><code>error</code> -- une erreur de connexion s'est produite, par exemple nom de domaine incorrect. Ne se produit pas pour les erreurs HTTP comme 404.</li>
+<li><code>load</code> -- la requête s'est terminée avec succès.</li>
+<li><code>timeout</code> -- la requête a été annulée en raison du délai d'attente (ne se produit que si elle a été définie).</li>
+<li><code>loadend</code> -- se déclenche après <code>load</code>, <code>error</code>, <code>timeout</code> ou <code>abort</code>.</li>
+</ul>
+<p>Les événements <code>error</code>, <code>abort</code>, <code>timeout</code>, et <code>load</code> s'excluent mutuellement. Un seul d'entre eux peut se produire.</p>
+<p>Les événements les plus utilisés sont la progression du chargement (<code>load</code>), l'échec du chargement (<code>error</code>), ou nous pouvons utiliser un seul gestionnaire <code>loadend</code> et vérifier les propriétés de l'objet de requête <code>xhr</code> pour voir ce qui s'est passé.</p>
+<p>Nous avons déjà vu un autre événement : <code>readystatechange</code>. Historiquement, il est apparu il y a longtemps, avant que la spécification ne soit réglée. De nos jours, il n'est pas nécessaire de l'utiliser, nous pouvons le remplacer par des événements plus récents, mais il peut souvent être trouvé dans des scripts plus anciens.</p>
+<p>Si nous devons suivre spécifiquement l'uplaod, alors nous devons écouter les mêmes événements sur l'objet <code>xhr.upload</code>.</p>
+
+</article>
+<nav class="pager"><a class="prev" href="url.html" rel="prev"><small>← Précédent</small><span>Les objets URL</span></a><a class="next" href="resume-upload.html" rel="next"><small>Suivant →</small><span>Upload pouvant être repris</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/xmlhttprequest" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload pouvant être repris — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details open><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html" class="current"><span class="num">9</span><span>Upload pouvant être repris</span></a><ul class="toc"><li><a href="#evenement-de-progression-pas-si-utile">Événement de progression pas si utile</a></li><li><a href="#algorithme">Algorithme</a></li></ul></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="network.html">Requêtes réseau</a></nav>
+<h1>Upload pouvant être repris</h1>
+<p>Avec la méthode <code>fetch</code>, il est assez facile de upload un fichier.</p>
+<p>Comment reprendre l'upload après une perte de connexion ? Il n'y a pas d'option intégrée pour cela, mais nous avons les pièces pour l'implémenter.</p>
+<p>Les uploads pouvant être repris devraient être accompagnés d'une indication de progression, puisque nous pouvons nous attendre à de gros fichiers (au cas où on devrait reprendre). Donc, comme <code>fetch</code> ne permet pas de suivre la progression du téléchargement, nous utiliserons <a href="xmlhttprequest.html">XMLHttpRequest</a>.</p>
+<h2 id="evenement-de-progression-pas-si-utile">Événement de progression pas si utile</h2>
+<p>Pour reprendre l'upload, nous devons savoir combien a été uploadé jusqu'à ce que la connexion soit perdue.</p>
+<p>Il y a <code>xhr.upload.onprogress</code> pour suivre la progression de l'upload.</p>
+<p>Malheureusement, cela ne nous aidera pas à reprendre l'upload ici, car cela ne se déclenche que lorsque les données sont <em>envoyées</em>, mais est-ce que le serveur l'a reçu ? Le navigateur ne sait pas.</p>
+<p>Peut-être que cela a été mis en mémoire tampon par un proxy de réseau local, ou peut-être que le processus du serveur distant vient de mourir et n'a pas pu les traiter, ou cela a juste été perdu au milieu et n'a pas atteint le destinataire.</p>
+<p>C'est pourquoi cet événement n'est utile que pour afficher une belle barre de progression.</p>
+<p>Pour reprendre l'upload, nous devons connaître <em>exactement</em> le nombre d'octets reçus par le serveur. Et seul le serveur peut le dire, nous ferons donc une demande supplémentaire.</p>
+<h2 id="algorithme">Algorithme</h2>
+<ol>
+<li>
+<p>Créer d'abord un identifiant de fichier pour identifier de manière unique le fichier que nous allons uploader :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> fileId = file.<span class="hljs-property">name</span> + <span class="hljs-string">&#x27;-&#x27;</span> + file.<span class="hljs-property">size</span> + <span class="hljs-string">&#x27;-&#x27;</span> + file.<span class="hljs-property">lastModified</span>;</code></pre></div>
+<p>Cela est nécessaire pour reprendre l'upload, pour indiquer au serveur ce que nous reprenons.</p>
+<p>Si le nom ou la taille ou la dernière date de modification change, alors il y aura un autre <code>fileId</code>.</p>
+</li>
+<li>
+<p>Envoyer une demande au serveur, lui demandant combien d'octets il possède déjà, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;status&#x27;</span>, {
+  <span class="hljs-attr">headers</span>: {
+    <span class="hljs-string">&#x27;X-File-Id&#x27;</span>: fileId
+  }
+});
+
+<span class="hljs-comment">// Le serveur a autant d&#x27;octets</span>
+<span class="hljs-keyword">let</span> startByte = +<span class="hljs-keyword">await</span> response.<span class="hljs-title function_">text</span>();</code></pre></div>
+<p>Cela suppose que le serveur effectue le suivi des uploads de fichiers par l'en-tête <code>X-File-Id</code>. Doit être implémenté côté serveur.</p>
+<p>Si le fichier n'existe pas encore sur le serveur, la réponse du serveur doit être <code>0</code>.</p>
+</li>
+<li>
+<p>Ensuite, nous pouvons utiliser un <code>Blob</code> par la méhtode <code>slice</code> pour envoyer le fichier depuis <code>startByte</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">xhr.<span class="hljs-title function_">open</span>(<span class="hljs-string">&quot;POST&quot;</span>, <span class="hljs-string">&quot;upload&quot;</span>);
+
+<span class="hljs-comment">// Identifiant du fichier, afin que le serveur sache quel fichier nous uploadons</span>
+xhr.<span class="hljs-title function_">setRequestHeader</span>(<span class="hljs-string">&#x27;X-File-Id&#x27;</span>, fileId);
+
+<span class="hljs-comment">// L&#x27;octet à partir duquel nous reprenons, donc le serveur sait que nous reprenons</span>
+xhr.<span class="hljs-title function_">setRequestHeader</span>(<span class="hljs-string">&#x27;X-Start-Byte&#x27;</span>, startByte);
+
+xhr.<span class="hljs-property">upload</span>.<span class="hljs-property">onprogress</span> = <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Uploaded <span class="hljs-subst">${startByte + e.loaded}</span> of <span class="hljs-subst">${startByte + e.total}</span>`</span>);
+};
+
+<span class="hljs-comment">// le fichier peut provenir de input.files[0] ou d&#x27;une autre source</span>
+xhr.<span class="hljs-title function_">send</span>(file.<span class="hljs-title function_">slice</span>(startByte));</code></pre></div>
+<p>Ici, nous envoyons au serveur à la fois l'ID du fichier en tant que <code>X-File-Id</code>, afin qu'il sache quel fichier nous uploadons, et l'octet de départ en tant que <code>X-Start-Byte</code>, afin qu'il sache que nous ne l'uploadons pas de zéro, mais en reprenant.</p>
+<p>Le serveur doit vérifier ses enregistrements et s'il y a eu un upload de ce fichier et que la taille actuellement téléchargée est exactement <code>X-Start-Byte</code>, alors il y ajoute les données.</p>
+</li>
+</ol>
+<p>Voici la démo avec le code client et serveur, écrite sur Node.js.</p>
+<p>Cela ne fonctionne que partiellement sur ce site, car Node.js est derrière un autre serveur nommé Nginx, qui met en mémoire tampon les uploads, en les transmettant à Node.js que lorsqu'il est complètement terminé.</p>
+<p>Mais vous pouvez le télécharger et l'exécuter localement pour la démonstration complète :</p>
+<div class="codetabs"><div class="tabs"><button type="button" class="active">Résultat</button><button type="button">index.html</button><button type="button">server.js</button><button type="button">uploader.js</button><a href="a/resume-upload/upload-resume.view/index.html" target="_blank" title="Ouvrir dans un nouvel onglet">↗</a></div><div class="pane active"><iframe src="a/resume-upload/upload-resume.view/index.html" style="height:200px" loading="lazy"></iframe></div><div class="pane"><div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">HTML</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;uploader.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;upload&quot;</span> <span class="hljs-attr">method</span>=<span class="hljs-string">&quot;POST&quot;</span> <span class="hljs-attr">enctype</span>=<span class="hljs-string">&quot;multipart/form-data&quot;</span> <span class="hljs-attr">action</span>=<span class="hljs-string">&quot;/upload&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;file&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;myfile&quot;</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;submit&quot;</span> <span class="hljs-attr">value</span>=<span class="hljs-string">&quot;Upload (Resumes automatically)&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">onclick</span>=<span class="hljs-string">&quot;uploader.stop()&quot;</span>&gt;</span>Stop upload<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;log&quot;</span>&gt;</span>Progress indication<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript">
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">log</span>(<span class="hljs-params">html</span>) {
+    <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;log&#x27;</span>).<span class="hljs-property">innerHTML</span> = html;
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(html);
+  }
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">onProgress</span>(<span class="hljs-params">loaded, total</span>) {
+    <span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;progress &quot;</span> + loaded + <span class="hljs-string">&#x27; / &#x27;</span> + total);
+  }
+
+  <span class="hljs-keyword">let</span> uploader;
+
+  <span class="hljs-variable language_">document</span>.<span class="hljs-property">forms</span>.<span class="hljs-property">upload</span>.<span class="hljs-property">onsubmit</span> = <span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span>(<span class="hljs-params">e</span>) {
+    e.<span class="hljs-title function_">preventDefault</span>();
+
+    <span class="hljs-keyword">let</span> file = <span class="hljs-variable language_">this</span>.<span class="hljs-property">elements</span>.<span class="hljs-property">myfile</span>.<span class="hljs-property">files</span>[<span class="hljs-number">0</span>];
+    <span class="hljs-keyword">if</span> (!file) <span class="hljs-keyword">return</span>;
+
+    uploader = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Uploader</span>({file, onProgress});
+
+    <span class="hljs-keyword">try</span> {
+      <span class="hljs-keyword">let</span> uploaded = <span class="hljs-keyword">await</span> uploader.<span class="hljs-title function_">upload</span>();
+
+      <span class="hljs-keyword">if</span> (uploaded) {
+        <span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;success&#x27;</span>);
+      } <span class="hljs-keyword">else</span> {
+        <span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;stopped&#x27;</span>);
+      }
+
+    } <span class="hljs-keyword">catch</span>(err) {
+      <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(err);
+      <span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;error&#x27;</span>);
+    }
+  };
+
+</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> http = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;http&#x27;</span>);
+<span class="hljs-keyword">let</span> <span class="hljs-keyword">static</span> = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;node-static&#x27;</span>);
+<span class="hljs-keyword">let</span> fileServer = <span class="hljs-keyword">new</span> <span class="hljs-keyword">static</span>.<span class="hljs-title class_">Server</span>(<span class="hljs-string">&#x27;.&#x27;</span>);
+<span class="hljs-keyword">let</span> path = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;path&#x27;</span>);
+<span class="hljs-keyword">let</span> fs = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;fs&#x27;</span>);
+<span class="hljs-keyword">let</span> debug = <span class="hljs-built_in">require</span>(<span class="hljs-string">&#x27;debug&#x27;</span>)(<span class="hljs-string">&#x27;example:resume-upload&#x27;</span>);
+
+<span class="hljs-keyword">let</span> uploads = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">create</span>(<span class="hljs-literal">null</span>);
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">onUpload</span>(<span class="hljs-params">req, res</span>) {
+
+  <span class="hljs-keyword">let</span> fileId = req.<span class="hljs-property">headers</span>[<span class="hljs-string">&#x27;x-file-id&#x27;</span>];
+  <span class="hljs-keyword">let</span> startByte = +req.<span class="hljs-property">headers</span>[<span class="hljs-string">&#x27;x-start-byte&#x27;</span>];
+
+  <span class="hljs-keyword">if</span> (!fileId) {
+    res.<span class="hljs-title function_">writeHead</span>(<span class="hljs-number">400</span>, <span class="hljs-string">&quot;No file id&quot;</span>);
+    res.<span class="hljs-title function_">end</span>();
+  }
+
+  <span class="hljs-comment">// we&#x27;ll files &quot;nowhere&quot;</span>
+  <span class="hljs-keyword">let</span> filePath = <span class="hljs-string">&#x27;/dev/null&#x27;</span>;
+  <span class="hljs-comment">// could use a real path instead, e.g.</span>
+  <span class="hljs-comment">// let filePath = path.join(&#x27;/tmp&#x27;, fileId);</span>
+
+  <span class="hljs-title function_">debug</span>(<span class="hljs-string">&quot;onUpload fileId: &quot;</span>, fileId);
+
+  <span class="hljs-comment">// initialize a new upload</span>
+  <span class="hljs-keyword">if</span> (!uploads[fileId]) uploads[fileId] = {};
+  <span class="hljs-keyword">let</span> upload = uploads[fileId];
+
+  <span class="hljs-title function_">debug</span>(<span class="hljs-string">&quot;bytesReceived:&quot;</span> + upload.<span class="hljs-property">bytesReceived</span> + <span class="hljs-string">&quot; startByte:&quot;</span> + startByte)
+
+  <span class="hljs-keyword">let</span> fileStream;
+
+  <span class="hljs-comment">// if startByte is 0 or not set, create a new file, otherwise check the size and append to existing one</span>
+  <span class="hljs-keyword">if</span> (!startByte) {
+    upload.<span class="hljs-property">bytesReceived</span> = <span class="hljs-number">0</span>;
+    fileStream = fs.<span class="hljs-title function_">createWriteStream</span>(filePath, {
+      <span class="hljs-attr">flags</span>: <span class="hljs-string">&#x27;w&#x27;</span>
+    });
+    <span class="hljs-title function_">debug</span>(<span class="hljs-string">&quot;New file created: &quot;</span> + filePath);
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-comment">// we can check on-disk file size as well to be sure</span>
+    <span class="hljs-keyword">if</span> (upload.<span class="hljs-property">bytesReceived</span> != startByte) {
+      res.<span class="hljs-title function_">writeHead</span>(<span class="hljs-number">400</span>, <span class="hljs-string">&quot;Wrong start byte&quot;</span>);
+      res.<span class="hljs-title function_">end</span>(upload.<span class="hljs-property">bytesReceived</span>);
+      <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-comment">// append to existing file</span>
+    fileStream = fs.<span class="hljs-title function_">createWriteStream</span>(filePath, {
+      <span class="hljs-attr">flags</span>: <span class="hljs-string">&#x27;a&#x27;</span>
+    });
+    <span class="hljs-title function_">debug</span>(<span class="hljs-string">&quot;File reopened: &quot;</span> + filePath);
+  }
+
+
+  req.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;data&#x27;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">data</span>) {
+    <span class="hljs-title function_">debug</span>(<span class="hljs-string">&quot;bytes received&quot;</span>, upload.<span class="hljs-property">bytesReceived</span>);
+    upload.<span class="hljs-property">bytesReceived</span> += data.<span class="hljs-property">length</span>;
+  });
+
+  <span class="hljs-comment">// send request body to file</span>
+  req.<span class="hljs-title function_">pipe</span>(fileStream);
+
+  <span class="hljs-comment">// when the request is finished, and all its data is written</span>
+  fileStream.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;close&#x27;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">if</span> (upload.<span class="hljs-property">bytesReceived</span> == req.<span class="hljs-property">headers</span>[<span class="hljs-string">&#x27;x-file-size&#x27;</span>]) {
+      <span class="hljs-title function_">debug</span>(<span class="hljs-string">&quot;Upload finished&quot;</span>);
+      <span class="hljs-keyword">delete</span> uploads[fileId];
+
+      <span class="hljs-comment">// can do something else with the uploaded file here</span>
+
+      res.<span class="hljs-title function_">end</span>(<span class="hljs-string">&quot;Success &quot;</span> + upload.<span class="hljs-property">bytesReceived</span>);
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-comment">// connection lost, we leave the unfinished file around</span>
+      <span class="hljs-title function_">debug</span>(<span class="hljs-string">&quot;File unfinished, stopped at &quot;</span> + upload.<span class="hljs-property">bytesReceived</span>);
+      res.<span class="hljs-title function_">end</span>();
+    }
+  });
+
+  <span class="hljs-comment">// in case of I/O error - finish the request</span>
+  fileStream.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">err</span>) {
+    <span class="hljs-title function_">debug</span>(<span class="hljs-string">&quot;fileStream error&quot;</span>);
+    res.<span class="hljs-title function_">writeHead</span>(<span class="hljs-number">500</span>, <span class="hljs-string">&quot;File error&quot;</span>);
+    res.<span class="hljs-title function_">end</span>();
+  });
+
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">onStatus</span>(<span class="hljs-params">req, res</span>) {
+  <span class="hljs-keyword">let</span> fileId = req.<span class="hljs-property">headers</span>[<span class="hljs-string">&#x27;x-file-id&#x27;</span>];
+  <span class="hljs-keyword">let</span> upload = uploads[fileId];
+  <span class="hljs-title function_">debug</span>(<span class="hljs-string">&quot;onStatus fileId:&quot;</span>, fileId, <span class="hljs-string">&quot; upload:&quot;</span>, upload);
+  <span class="hljs-keyword">if</span> (!upload) {
+    res.<span class="hljs-title function_">end</span>(<span class="hljs-string">&quot;0&quot;</span>)
+  } <span class="hljs-keyword">else</span> {
+    res.<span class="hljs-title function_">end</span>(<span class="hljs-title class_">String</span>(upload.<span class="hljs-property">bytesReceived</span>));
+  }
+}
+
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">accept</span>(<span class="hljs-params">req, res</span>) {
+  <span class="hljs-keyword">if</span> (req.<span class="hljs-property">url</span> == <span class="hljs-string">&#x27;/status&#x27;</span>) {
+    <span class="hljs-title function_">onStatus</span>(req, res);
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (req.<span class="hljs-property">url</span> == <span class="hljs-string">&#x27;/upload&#x27;</span> &amp;&amp; req.<span class="hljs-property">method</span> == <span class="hljs-string">&#x27;POST&#x27;</span>) {
+    <span class="hljs-title function_">onUpload</span>(req, res);
+  } <span class="hljs-keyword">else</span> {
+    fileServer.<span class="hljs-title function_">serve</span>(req, res);
+  }
+
+}
+
+
+
+
+<span class="hljs-comment">// -----------------------------------</span>
+
+<span class="hljs-keyword">if</span> (!<span class="hljs-variable language_">module</span>.<span class="hljs-property">parent</span>) {
+  http.<span class="hljs-title function_">createServer</span>(accept).<span class="hljs-title function_">listen</span>(<span class="hljs-number">8080</span>);
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Server listening at port 8080&#x27;</span>);
+} <span class="hljs-keyword">else</span> {
+  <span class="hljs-built_in">exports</span>.<span class="hljs-property">accept</span> = accept;
+}</code></pre></div>
+</div><div class="pane"><div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">class</span> <span class="hljs-title class_">Uploader</span> {
+
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params">{file, onProgress}</span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">file</span> = file;
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">onProgress</span> = onProgress;
+
+    <span class="hljs-comment">// create fileId that uniquely identifies the file</span>
+    <span class="hljs-comment">// we could also add user session identifier (if had one), to make it even more unique</span>
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">fileId</span> = file.<span class="hljs-property">name</span> + <span class="hljs-string">&#x27;-&#x27;</span> + file.<span class="hljs-property">size</span> + <span class="hljs-string">&#x27;-&#x27;</span> + file.<span class="hljs-property">lastModified</span>;
+  }
+
+  <span class="hljs-keyword">async</span> <span class="hljs-title function_">getUploadedBytes</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">let</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;status&#x27;</span>, {
+      <span class="hljs-attr">headers</span>: {
+        <span class="hljs-string">&#x27;X-File-Id&#x27;</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">fileId</span>
+      }
+    });
+
+    <span class="hljs-keyword">if</span> (response.<span class="hljs-property">status</span> != <span class="hljs-number">200</span>) {
+      <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;Can&#x27;t get uploaded bytes: &quot;</span> + response.<span class="hljs-property">statusText</span>);
+    }
+
+    <span class="hljs-keyword">let</span> text = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">text</span>();
+
+    <span class="hljs-keyword">return</span> +text;
+  }
+
+  <span class="hljs-keyword">async</span> <span class="hljs-title function_">upload</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">startByte</span> = <span class="hljs-keyword">await</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">getUploadedBytes</span>();
+
+    <span class="hljs-keyword">let</span> xhr = <span class="hljs-variable language_">this</span>.<span class="hljs-property">xhr</span> = <span class="hljs-keyword">new</span> <span class="hljs-title class_">XMLHttpRequest</span>();
+    xhr.<span class="hljs-title function_">open</span>(<span class="hljs-string">&quot;POST&quot;</span>, <span class="hljs-string">&quot;upload&quot;</span>, <span class="hljs-literal">true</span>);
+
+    <span class="hljs-comment">// send file id, so that the server knows which file to resume</span>
+    xhr.<span class="hljs-title function_">setRequestHeader</span>(<span class="hljs-string">&#x27;X-File-Id&#x27;</span>, <span class="hljs-variable language_">this</span>.<span class="hljs-property">fileId</span>);
+    <span class="hljs-comment">// send the byte we&#x27;re resuming from, so the server knows we&#x27;re resuming</span>
+    xhr.<span class="hljs-title function_">setRequestHeader</span>(<span class="hljs-string">&#x27;X-Start-Byte&#x27;</span>, <span class="hljs-variable language_">this</span>.<span class="hljs-property">startByte</span>);
+
+    xhr.<span class="hljs-property">upload</span>.<span class="hljs-property">onprogress</span> = <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+      <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">onProgress</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">startByte</span> + e.<span class="hljs-property">loaded</span>, <span class="hljs-variable language_">this</span>.<span class="hljs-property">startByte</span> + e.<span class="hljs-property">total</span>);
+    };
+
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;send the file, starting from&quot;</span>, <span class="hljs-variable language_">this</span>.<span class="hljs-property">startByte</span>);
+    xhr.<span class="hljs-title function_">send</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">file</span>.<span class="hljs-title function_">slice</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">startByte</span>));
+
+    <span class="hljs-comment">// return</span>
+    <span class="hljs-comment">//   true if upload was successful,</span>
+    <span class="hljs-comment">//   false if aborted</span>
+    <span class="hljs-comment">// throw in case of an error</span>
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Promise</span>(<span class="hljs-function">(<span class="hljs-params">resolve, reject</span>) =&gt;</span> {
+
+      xhr.<span class="hljs-property">onload</span> = xhr.<span class="hljs-property">onerror</span> = <span class="hljs-function">() =&gt;</span> {
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;upload end status:&quot;</span> + xhr.<span class="hljs-property">status</span> + <span class="hljs-string">&quot; text:&quot;</span> + xhr.<span class="hljs-property">statusText</span>);
+
+        <span class="hljs-keyword">if</span> (xhr.<span class="hljs-property">status</span> == <span class="hljs-number">200</span>) {
+          <span class="hljs-title function_">resolve</span>(<span class="hljs-literal">true</span>);
+        } <span class="hljs-keyword">else</span> {
+          <span class="hljs-title function_">reject</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;Upload failed: &quot;</span> + xhr.<span class="hljs-property">statusText</span>));
+        }
+      };
+
+      <span class="hljs-comment">// onabort triggers only when xhr.abort() is called</span>
+      xhr.<span class="hljs-property">onabort</span> = <span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">resolve</span>(<span class="hljs-literal">false</span>);
+
+    });
+
+  }
+
+  <span class="hljs-title function_">stop</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">this</span>.<span class="hljs-property">xhr</span>) {
+      <span class="hljs-variable language_">this</span>.<span class="hljs-property">xhr</span>.<span class="hljs-title function_">abort</span>();
+    }
+  }
+
+}</code></pre></div>
+</div></div>
+<p>Comme nous pouvons le voir, les méthodes de mise en réseau modernes sont proches des gestionnaires de fichiers dans leurs capacités - contrôle des en-têtes, indicateur de progression, envoi de parties de fichier, etc...</p>
+<p>Nous pouvons implémenter un upload pouvant être repris et bien plus encore.</p>
+
+</article>
+<nav class="pager"><a class="prev" href="xmlhttprequest.html" rel="prev"><small>← Précédent</small><span>XMLHttpRequest</span></a><a class="next" href="long-polling.html" rel="next"><small>Suivant →</small><span>L'interrogation longue</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/resume-upload" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

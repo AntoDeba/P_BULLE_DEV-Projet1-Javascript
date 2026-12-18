@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'ordonnancement avec setTimeout et setInterval — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details open><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html" class="current"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a><ul class="toc"><li><a href="#settimeout">setTimeout</a></li><li><a href="#setinterval">setInterval</a></li><li><a href="#settimeout-imbrique">setTimeout imbriqué</a></li><li><a href="#settimeout-sans-delai">setTimeout sans délai</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="advanced-functions.html">Travail avancé avec les fonctions</a></nav>
+<h1>L'ordonnancement avec setTimeout et setInterval</h1>
+<p>Peut-être que nous ne voulons pas exécuter une fonction tout de suite, mais à un certain moment dans le futur. Cela s'appelle &quot;ordonnancer (ou planifier) un appel de fonction&quot;.</p>
+<p>Il existe deux méthodes pour cela :</p>
+<ul>
+<li><code>setTimeout</code> permet d'exécuter une fonction une unique fois après un certain laps de temps.</li>
+<li><code>setInterval</code> nous permet d'exécuter une fonction de manière répétée, en commençant après l'intervalle de temps, puis en répétant continuellement à cet intervalle.</li>
+</ul>
+<p>Ces méthodes ne font pas partie de la spécification JavaScript. Mais la plupart des environnements ont un planificateur interne et fournissent ces méthodes. En particulier, elles sont supportées par tous les navigateurs et Node.js.</p>
+<h2 id="settimeout">setTimeout</h2>
+<p>La syntaxe :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> timerId = <span class="hljs-built_in">setTimeout</span>(func|code, [delay], [arg1], [arg2], ...)</code></pre></div>
+<p>Les paramètres :</p>
+<p><code>func|code</code>
+: Fonction ou chaîne de caractères représentant du code à exécuter.
+En général, c'est une fonction. Pour des raisons historiques, une chaîne de caractères représentant du code peut être donnée en argument, mais ce n'est pas recommandé.</p>
+<p><code>delay</code>
+: La durée d'attente avant l'exécution, en millisecondes (1000ms = 1 seconde), par défaut 0.</p>
+<p><code>arg1</code>, <code>arg2</code>...
+: Arguments pour la fonction</p>
+<p>Par exemple, le code ci-dessous appelle la fonction <code>sayHi()</code> une unique fois au bout de 1 seconde :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Hello&#x27;</span>);
+}
+
+<mark><span class="hljs-built_in">setTimeout</span>(sayHi, <span class="hljs-number">1000</span>);</mark></code></pre></div>
+<p>Dans le cas où fonction <code>sayHi()</code> requiert des arguments :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">sayHi</span>(<span class="hljs-params">phrase, who</span>) {
+  <span class="hljs-title function_">alert</span>( phrase + <span class="hljs-string">&#x27;, &#x27;</span> + who );
+}
+
+<mark><span class="hljs-built_in">setTimeout</span>(sayHi, <span class="hljs-number">1000</span>, <span class="hljs-string">&quot;Bonjour&quot;</span>, <span class="hljs-string">&quot;Jean&quot;</span>); <span class="hljs-comment">// Bonjour, Jean</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Si le premier argument est une chaîne de caractères, JavaScript crée alors une fonction à partir de celle-ci.</p>
+<p>Ce qui fait que le code ci-dessous fonctionne aussi :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-built_in">setTimeout</span>(<span class="hljs-string">&quot;alert(&#x27;Bonjour&#x27;)&quot;</span>, <span class="hljs-number">1000</span>);</code></pre></div>
+<p>Cependant, utiliser des chaînes de caractères n'est pas recommandé, il est préférable d'utiliser des fonctions fléchées à la place, comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;Bonjour&#x27;</span>), <span class="hljs-number">1000</span>);</code></pre></div>
+<div class="note smart"><div class="note-h">Passer une fonction, mais sans l'exécuter</div><p>Les développeurs novices font parfois l'erreur d'ajouter des parenthèses <code>()</code> après la fonction :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// Faux!</span>
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-title function_">sayHi</span>(), <span class="hljs-number">1000</span>);</code></pre></div>
+<p>Cela ne fonctionne pas car <code>setTimeout</code> attend une référence à une fonciton. Ici <code>sayHi()</code> appelle la fonction et le <em>résultat de cette exécution</em> est passé à <code>setTimeout</code>. Dans notre cas, le résultat de <code>sayHi()</code> est <code>undefined</code> (la fonction ne renvoie rien), du coup, rien n'est planifié.</p>
+</div>
+<h3 id="annuler-une-tache-avec-cleartimeout">Annuler une tâche avec clearTimeout</h3>
+<p>Un appel à <code>setTimeout</code> renvoie un &quot;identifiant de timer&quot; <code>timerId</code> que l'on peut utiliser pour annuler l'exécution de la fonction.</p>
+<p>La syntaxe pour annuler une tâche planifiée est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> timerId = <span class="hljs-built_in">setTimeout</span>(...);
+<span class="hljs-built_in">clearTimeout</span>(timerId);</code></pre></div>
+<p>Dans le code ci-dessous, nous planifions l'appel à la fonction avant de l'annuler, au final rien ne s'est passé :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> timerId = <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Je n&#x27;arriverai jamais&quot;</span>), <span class="hljs-number">1000</span>);
+<span class="hljs-title function_">alert</span>(timerId); <span class="hljs-comment">// Identifiant du timer</span>
+
+<span class="hljs-built_in">clearTimeout</span>(timerId);
+<span class="hljs-title function_">alert</span>(timerId); <span class="hljs-comment">// Le même identifiant (ne devient pas null après l&#x27;annulation)</span></code></pre></div>
+<p>Comme on peut le voir dans les résultats des <code>alert</code>, dans notre navigateur, l'identifiant du timer est un nombre. Selon l'environnement, il peut être d'un autre type. Par exemple, Node.js renvoie un objet timer équipé d'autres méthodes.</p>
+<p>Encore une fois, il n'y a pas de spécification universelle pour ces méthodes, donc ce n'est pas gênant.</p>
+<p>Pour les navigateurs, les timers sont décrits dans la <a href="https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers" target="_blank" rel="noopener">section des timers</a> de HTML Living Standard.</p>
+<h2 id="setinterval">setInterval</h2>
+<p>La méthode <code>setInterval</code> a la même syntaxe que <code>setTimeout</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> timerId = <span class="hljs-built_in">setInterval</span>(func|code, [delay], [arg1], [arg2], ...)</code></pre></div>
+<p>Tous ses arguments ont la même signfication que précédemment, mais contrairement à <code>setTimeout</code>, <code>setInterval</code> appelle la fonction non pas une fois, mais périodiquement après un interval de temps donné.</p>
+<p>Afin d'annuler les appels futurs à la fonction, il est nécessaire d'appeler <code>clearInterval(timerId)</code>.</p>
+<p>L'exemple suivant affiche le message toutes les 2 secondes, puis arrête la tâche au bout de 5 secondes :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// Se répète toutes les 2 secondes</span>
+<span class="hljs-keyword">let</span> timerId = <span class="hljs-built_in">setInterval</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;tick&#x27;</span>), <span class="hljs-number">2000</span>);
+
+<span class="hljs-comment">// S&#x27;arrête après 5 secondes</span>
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> { <span class="hljs-built_in">clearInterval</span>(timerId); <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;stop&#x27;</span>); }, <span class="hljs-number">5000</span>);</code></pre></div>
+<div class="note smart"><div class="note-h">Le temps continue de s'écouler pendant que <code>alert</code> est affiché</div><p>Dans la majorité des navigateurs, dont Chrome et Firefox, le timer interne continue à s'incrémenter pendant qu'un message est affiché (via <code>alert</code>, <code>confirm</code> ou <code>prompt</code>).</p>
+<p>Donc, si vous exécutez le code ci-dessus et que vous ne fermez pas la fenêtre <code>alert</code> pendant un certain temps, la prochaine <code>alert</code> sera affichée immédiatement lorsque vous le faites. L'intervalle réel entre les alertes sera inférieur à 2 secondes.</p>
+</div>
+<h2 id="settimeout-imbrique">setTimeout imbriqué</h2>
+<p>Il y a deux façon d'ordonnancer l'exécution périodique d'une tâche.</p>
+<p>L'un est <code>setInterval</code>. L'autre est un <code>setTimeout</code> imbriqué, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">/** Au lieu de :
+let timerId = setInterval(() =&gt; alert(&#x27;tick&#x27;), 2000);
+*/</span>
+
+<span class="hljs-keyword">let</span> timerId = <span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">tick</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">&#x27;tick&#x27;</span>);
+<mark>  timerId = <span class="hljs-built_in">setTimeout</span>(tick, <span class="hljs-number">2000</span>); <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+}, <span class="hljs-number">2000</span>);</code></pre></div>
+<p>Le <code>setTimeout</code> ci-dessus planifie le prochain appel de la fonction à la fin de l'appel en cours <code>(*)</code>.</p>
+<p>Le <code>setTimeout</code> imbriqué est une méthode plus flexible que <code>setInterval</code>. Ainsi, le prochain appel peut être programmé différemment, en fonction des résultats de l'appel en cours.</p>
+<p>Par exemple, on peut avoir besoin d'implémenter un service qui envoie une requête à un serveur toutes les 5 secondes pour récupérer de la donnée, mais dans le cas où le serveur est surchargé, on doit augmenter le délai à 10 secondes, puis 20 secondes, 40 secondes...</p>
+<p>Voici le pseudo-code correspondant :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> delay = <span class="hljs-number">5000</span>;
+
+<span class="hljs-keyword">let</span> timerId = <span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">request</span>(<span class="hljs-params"></span>) {
+  ...send request...
+
+  <span class="hljs-keyword">if</span> (request failed due to server overload) {
+    <span class="hljs-comment">// Augmente l&#x27;intervalle avant le prochain appel</span>
+    delay *= <span class="hljs-number">2</span>;
+  }
+
+  timerId = <span class="hljs-built_in">setTimeout</span>(request, delay);
+
+}, delay);</code></pre></div>
+<p>Ou par exemple, si les fonction qu'on souhaite planifier demandent beaucoup de ressources CPU, on peut alors mesurer leur temps d'exécution et planifier le prochain appel en fonction.</p>
+<p>Et si les fonctions que nous planifions sont gourmandes en ressources processeur, nous pouvons mesurer le temps pris par l'exécution et planifier le prochain appel tôt ou tard.</p>
+<p><strong>Un <code>setTimeout</code> imbriqué permet de définir le délai entre les exécutions plus précisément que <code>setInterval</code>.</strong></p>
+<p>Comparons deux blocs de codes, le premier utilise <code>setInterval</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>;
+<span class="hljs-built_in">setInterval</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">func</span>(i++);
+}, <span class="hljs-number">100</span>);</code></pre></div>
+<p>Le second utilise un <code>setTimeout</code> imbriqué :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">1</span>;
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">run</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">func</span>(i++);
+  <span class="hljs-built_in">setTimeout</span>(run, <span class="hljs-number">100</span>);
+}, <span class="hljs-number">100</span>);</code></pre></div>
+<p>Dans le cas du <code>setInterval</code> l'ordonnanceur interne va appeler <code>func(i++)</code> toutes les 100ms :</p>
+<p><img src="a/settimeout-setinterval/setinterval-interval.svg" alt=""></p>
+<p>Rien d'étrange ?</p>
+<p><strong>Le vrai délai entre deux appels à <code>func</code> est plus court que dans le code.</strong></p>
+<p>C'est normal car le temps d'exécution de <code>func</code> &quot;consomme&quot; une partie de ce délai.</p>
+<p>Il est donc possible que le temps d'exécution de <code>func</code> soit plus long que prévu et prenne plus de 100ms.</p>
+<p>Dans ce cas le moteur interne attend que l'exécution de <code>func</code> soit terminée, puis consulte l'ordonnanceur et si le délai est déjà &quot;consommé&quot;, il réexécute la fonction <em>immédiatement</em>.</p>
+<p>Dans ce cas extrême, si la fonction qui s'exécute met toujours plus de temps que <code>delay</code> ms, alors les appels successifs vont s'effectuer sans aucun temps de pause.</p>
+<p>Et voici l'image pour le <code>setTimeout</code> imbriqué :</p>
+<p><img src="a/settimeout-setinterval/settimeout-interval.svg" alt=""></p>
+<p><strong>Le <code>setTimeout</code> imbriqué garantit le délai fixé (ici 100 ms).</strong></p>
+<p>Dans ce cas, c'est parce que le nouvel appel est planifié à la fin du précédent.</p>
+<div class="note smart"><div class="note-h">Le ramasse-miettes et le callback setInterval/setTimeout</div><p>Quand une fonction est passée à <code>setInterval</code>/<code>setTimeout</code>, une référence interne à cette fonction est créée et conservée dans l'ordonnanceur. Cela empêche que la fonction soit détruite par le ramasse-miettes, même si il n'y a pas d'autres références à cette dernière.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// La fonction reste en mémoire jusqu&#x27;à ce que l&#x27;ordonnanceur l&#x27;exécute</span>
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {...}, <span class="hljs-number">100</span>);</code></pre></div>
+<p>Pour <code>setInterval</code>, la fonction reste en mémoire jusqu'à ce qu'on appelle <code>clearInterval</code>.</p>
+<p>Mais il y a un effet de bord, une fonction référence l'environement lexical extérieur, donc tant qu'elle existe, les variables extérieures existent aussi. Ces variables peuvent occuper autant d'espace mémoire que la fonction elle-même. De ce fait quand on n'a plus besoin d'une fonction planifiée, il est préférable de l'annuler, même si elle est courte.</p>
+</div>
+<h2 id="settimeout-sans-delai">setTimeout sans délai</h2>
+<p>Il y a un cas d'usage particulier : <code>setTimeout(func, 0)</code> ou plus simplement <code>setTimeout(func)</code>.</p>
+<p>Ceci programme l'exécution de <code>func</code> dès que possible. Mais le planificateur ne l'invoquera qu'une fois le script en cours d'exécution terminé.</p>
+<p>La fonction est donc programmée pour s'exécuter &quot;juste après&quot; le script en cours.</p>
+<p>Par exemple, le code ci dessous affiche &quot;Hello&quot;, et immédiatement après, &quot;World&quot; :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;World&quot;</span>));
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Hello&quot;</span>);</code></pre></div>
+<p>La première ligne &quot;met l'appel dans le calendrier après 0 ms&quot;. Mais le planificateur &quot;vérifiera le calendrier&quot; uniquement une fois le script en cours terminé. <code>&quot;Hello&quot;</code> est donc le premier, et <code>&quot;World&quot;</code> -- après.</p>
+<p>Il y a aussi d'autres cas d'usage avancés d'ordonnancement à délai nul, spécifique au cas des navigateurs web, dont nous parlerons dans le chapitre <a href="event-loop.html">La boucle d'événement: les microtâches et les macrotâches</a>.</p>
+<div class="note smart"><div class="note-h">Un délai nul n'est pas vraiment nul (pour un navigateur)</div><p>Dans le navigateur, la fréquence d'exécution des timers imbriqués est limitée. Le <a href="https://html.spec.whatwg.org/multipage/timers-and-user-prompts.html#timers" target="_blank" rel="noopener">HTML Living Standard</a> indique : &quot;après cinq timers imbriqués, l'intervalle est forcé d'être d'au moins 4 millisecondes.&quot;.</p>
+<p>Nous allons illustrer ce que cela veut dire dans l'exemple ci-dessous. L'appel à <code>setTimeout</code> s'y ré-ordonnance lui-même avec un délai nul. Chaque appel se souvient de l'heure de l'appel précédent grâce au tableau <code>times</code>. Cela va nous permettre de mesurer les délais réels entre les exécutions :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> start = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+<span class="hljs-keyword">let</span> times = [];
+
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">run</span>(<span class="hljs-params"></span>) {
+  times.<span class="hljs-title function_">push</span>(<span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>() - start); <span class="hljs-comment">// on garde en mémoire le délai depuis l&#x27;appel précédent</span>
+
+  <span class="hljs-keyword">if</span> (start + <span class="hljs-number">100</span> &lt; <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>()) <span class="hljs-title function_">alert</span>(times); <span class="hljs-comment">// on affiche les délais si plus de 100ms se sont écoulées</span>
+  <span class="hljs-keyword">else</span> <span class="hljs-built_in">setTimeout</span>(run); <span class="hljs-comment">// sinon on planifie un nouvel appel</span>
+});
+
+<span class="hljs-comment">// voici un exemple de résultat :</span>
+<span class="hljs-comment">// 1,1,1,1,9,15,20,24,30,35,40,45,50,55,59,64,70,75,80,85,90,95,100</span></code></pre></div>
+<p>Les 4 premiers timers s'exécutent immédiatemment (comme indiqué dans la spécification), ensuite on peut voir <code>9, 15, 20, 24...</code>. Le délai minimum de 4ms entre appel entre alors en jeu.</p>
+<p>Cette même limitation s'applique si on utilise <code>setInterval</code> au lieu de <code>setTimeout</code> : <code>setInterfal(f)</code> appelle <code>f</code> un certain nombre de fois avec un délai nul avant d'observer un délai d'au moins 4ms.</p>
+<p>Cette limitation est l'héritage d'un lointain passé et beaucoup de scripts se basent dessus, d'où la nécessité de cette limitation pour des raisons historiques.</p>
+<p>Pour le JavaScript côté serveur, cette limitation n'existe pas, et il existe d'autres façon de planifier immédiatement des tâches asynchrones, notamment <a href="https://nodejs.org/api/timers.html" target="_blank" rel="noopener">setImmediate</a> pour Node.js. Il faut donc garder à l'esprit que ce nota bene est spécifique aux navigateurs web.</p>
+</div>
+<h2 id="resume">Résumé</h2>
+<ul>
+<li>Les méthodes <code>setInterval(func, delay, ...args)</code> et <code>setTimeout(func, delay, ...args)</code> permettent d'exécuter <code>func</code> respectivement une seul fois/périodiquement après <code>delay</code> millisecondes.</li>
+<li>Pour annuler l'exécution, nous devons appeler <code>clearInterval/clearTimeout</code> avec la valeur renvoyée par <code>setInterval/setTimeout</code>.</li>
+<li>Les appels de <code>setTimeout</code> imbriqués sont une alternative plus flexible à <code>setInterval</code>, ils permettent de configurer le temps <em>entre</em> les exécution plus précisément.</li>
+<li>L'ordonnancement à délai nul avec <code>setTimeout(func, 0)</code> (le même que <code>setTimeout(func)</code>) permet de planifier l'exécution &quot;dès que possible, mais seulement une fois que le bloc de code courant a été exécuté&quot;.</li>
+<li>Le navigateur limite le délai minimal pour cinq appels imbriqués ou plus de <code>setTimeout</code> ou pour <code>setInterval</code> (après le 5ème appel) à 4 ms. C'est pour des raisons historiques.</li>
+</ul>
+<p>Veuillez noter que toutes les méthodes de planification ne garantissent pas le délai exact.</p>
+<p>Par exemple, le timer interne au navigateur peut être ralenti pour de nombreuses raisons :</p>
+<ul>
+<li>Le CPU est surchargé.</li>
+<li>L'onglet du navigateur est en tâche de fond.</li>
+<li>L'ordinateur est en mode économie d'énergie.</li>
+</ul>
+<p>Tout ceci peut augmenter la résolution de l'horloge (le délai minimum) jusqu'à 300ms voire 1000ms en fonction du navigateur et des paramètres de performance au niveau du système d'exploitation.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-output-numbers-100ms"><div class="task-h"><h3><a href="#task-output-numbers-100ms">Un résultat par seconde</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Écrire une fonction <code>printNumbers(from, to)</code> qui affiche un nombre par seconde, en partant de <code>from</code> jusqu'à <code>to</code>.</p>
+<p>Faites deux variantes de la solution :</p>
+<ol>
+<li>utilisant <code>setInterval</code>,</li>
+<li>Utilisation de <code>setTimeout</code> imbriqué.</li>
+</ol>
+<details class="solution"><summary>Solution</summary><p>Avec <code>setInterval</code>:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">printNumbers</span>(<span class="hljs-params"><span class="hljs-keyword">from</span>, to</span>) {
+  <span class="hljs-keyword">let</span> current = <span class="hljs-keyword">from</span>;
+
+  <span class="hljs-keyword">let</span> timerId = <span class="hljs-built_in">setInterval</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(current);
+    <span class="hljs-keyword">if</span> (current == to) {
+      <span class="hljs-built_in">clearInterval</span>(timerId);
+    }
+    current++;
+  }, <span class="hljs-number">1000</span>);
+}
+
+<span class="hljs-comment">// usage:</span>
+<span class="hljs-title function_">printNumbers</span>(<span class="hljs-number">5</span>, <span class="hljs-number">10</span>);</code></pre></div>
+<p>Utilisation de <code>setTimeout</code> imbriqué :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">printNumbers</span>(<span class="hljs-params"><span class="hljs-keyword">from</span>, to</span>) {
+  <span class="hljs-keyword">let</span> current = <span class="hljs-keyword">from</span>;
+
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">go</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(current);
+    <span class="hljs-keyword">if</span> (current &lt; to) {
+      <span class="hljs-built_in">setTimeout</span>(go, <span class="hljs-number">1000</span>);
+    }
+    current++;
+  }, <span class="hljs-number">1000</span>);
+}
+
+<span class="hljs-comment">// utilisation :</span>
+<span class="hljs-title function_">printNumbers</span>(<span class="hljs-number">5</span>, <span class="hljs-number">10</span>);</code></pre></div>
+<p>Notons que, dans les deux solutions, il y a un délai initial avant le premier résultat. En effet, la fonction est appelée pour la première fois au bout de <code>1000ms</code>.</p>
+<p>Afin d'exécuter la fonction immédiatement, on peut ajouter un autre appel avant <code>setInterval</code>.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">printNumbers</span>(<span class="hljs-params"><span class="hljs-keyword">from</span>, to</span>) {
+  <span class="hljs-keyword">let</span> current = <span class="hljs-keyword">from</span>;
+
+  <span class="hljs-keyword">function</span> <span class="hljs-title function_">go</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-title function_">alert</span>(current);
+    <span class="hljs-keyword">if</span> (current == to) {
+      <span class="hljs-built_in">clearInterval</span>(timerId);
+    }
+    current++;
+  }
+
+<mark>  <span class="hljs-title function_">go</span>();</mark>
+  <span class="hljs-keyword">let</span> timerId = <span class="hljs-built_in">setInterval</span>(go, <span class="hljs-number">1000</span>);
+}
+
+<span class="hljs-title function_">printNumbers</span>(<span class="hljs-number">5</span>, <span class="hljs-number">10</span>);</code></pre></div>
+</details></div><div class="task" id="task-rewrite-settimeout"><div class="task-h"><h3><a href="#task-rewrite-settimeout">Réécrire setTimeout avec setInterval</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Voici une fonction qui utilise un <code>setTimeout</code> imbriqué pour découper une tâche en petit bouts.</p>
+<p>Réécrire le bloc suivant en utilisant <code>setInterval</code>:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+
+<span class="hljs-keyword">let</span> start = <span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>();
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">count</span>(<span class="hljs-params"></span>) {
+
+  <span class="hljs-keyword">if</span> (i == <span class="hljs-number">1000000000</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Done in &quot;</span> + (<span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>() - start) + <span class="hljs-string">&#x27;ms&#x27;</span>);
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-built_in">setTimeout</span>(count);
+  }
+
+  <span class="hljs-comment">// un morceau d&#x27;une très grosse tâche</span>
+  <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> j = <span class="hljs-number">0</span>; j &lt; <span class="hljs-number">1000000</span>; j++) {
+    i++;
+  }
+
+}
+
+<span class="hljs-title function_">count</span>();</code></pre></div>
+</div><div class="task" id="task-settimeout-result"><div class="task-h"><h3><a href="#task-settimeout-result">Que va afficher setTimeout ?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Dans le code ci-dessous il y a une exécution planifié par <code>setTimeout</code>, suivie par un calcul conséquent qui prend plus de 100ms à tourner.</p>
+<p>Quand la fonction planifiée va-t-elle s'exécuter ?</p>
+<ol>
+<li>Après la boucle.</li>
+<li>Avant la boucle.</li>
+<li>Au début de la boucle.</li>
+</ol>
+<p>Qu'est-ce que <code>alert</code> va afficher ?</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(i), <span class="hljs-number">100</span>); <span class="hljs-comment">// ?</span>
+
+<span class="hljs-comment">// on considère que cette fonction met plus de 100ms à s&#x27;exécuter</span>
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> j = <span class="hljs-number">0</span>; j &lt; <span class="hljs-number">100000000</span>; j++) {
+  i++; 
+}</code></pre></div>
+<details class="solution"><summary>Solution</summary><p><code>setTimeout</code> ne peut s'exécuter qu'une fois le bloc de code courant terminé.</p>
+<p>Le <code>i</code> sera donc le dernier : <code>100000000</code>.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>;
+
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-title function_">alert</span>(i), <span class="hljs-number">100</span>); <span class="hljs-comment">// 100000000</span>
+
+<span class="hljs-comment">// on considère que cette fonction met plus de 100ms à s&#x27;exécuter</span>
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> j = <span class="hljs-number">0</span>; j &lt; <span class="hljs-number">100000000</span>; j++) {
+  i++; 
+}</code></pre></div>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="new-function.html" rel="prev"><small>← Précédent</small><span>La syntaxe &quot;new Function&quot;</span></a><a class="next" href="call-apply-decorators.html" rel="next"><small>Suivant →</small><span>Décorateurs et transferts, call/apply</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/settimeout-setinterval" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

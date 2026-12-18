@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map et Set — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details open><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html" class="current"><span class="num">5.7</span><span>Map et Set</span></a><ul class="toc"><li><a href="#map">Map</a></li><li><a href="#iteration-dans-map">Itération dans Map</a></li><li><a href="#object-entries-creer-une-map-a-partir-d-un-objet">Object.entries: Créer une Map à partir d'un objet</a></li><li><a href="#object-fromentries-objet-a-partir-d-une-map">Object.fromEntries: Objet à partir d'une Map</a></li><li><a href="#set">Set</a></li><li><a href="#parcourir-un-set">Parcourir un Set</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="data-types.html">Types de données</a></nav>
+<h1>Map et Set</h1>
+<p>Jusqu'à présent, nous avons découvert les structures de données complexes suivantes :</p>
+<ul>
+<li>Les objets sont utilisés pour stocker des collections de clés.</li>
+<li>Les tableaux sont utilisés pour stocker des collections ordonnées.</li>
+</ul>
+<p>Mais ce n'est pas suffisant pour la vie réelle. C'est pourquoi <code>Map</code> et <code>Set</code> existent également.</p>
+<h2 id="map">Map</h2>
+<p>Une <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Map" target="_blank" rel="noopener">Map</a> est une collection d'éléments de données saisis, tout comme un <code>Object</code>. Mais la principale différence est que <code>Map</code> autorise les clés de tout type.</p>
+<p>Voici les méthodes et les propriétés d'une <code>Map</code> :</p>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/Map" target="_blank" rel="noopener"><code>new Map()</code></a> -- créer la map.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set" target="_blank" rel="noopener"><code>map.set(key, value)</code></a> -- stocke la valeur par la clé.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get" target="_blank" rel="noopener"><code>map.get(key)</code></a> -- renvoie la valeur par la clé, <code>undefined</code> si <code>key</code> n'existe pas dans la map.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/has" target="_blank" rel="noopener"><code>map.has(key)</code></a> -- retourne <code>true</code> si la <code>key</code> existe, <code>false</code> sinon.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/delete" target="_blank" rel="noopener"><code>map.delete(key)</code></a> -- supprime l'élément (la paire clé/valeur) par la clé.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/clear" target="_blank" rel="noopener"><code>map.clear()</code></a> -- supprime tout de la map.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/size" target="_blank" rel="noopener"><code>map.size</code></a> -- renvoie le nombre d'éléments actuel.</li>
+</ul>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+
+map.<span class="hljs-title function_">set</span>(<span class="hljs-string">&#x27;1&#x27;</span>, <span class="hljs-string">&#x27;str1&#x27;</span>);   <span class="hljs-comment">// une clé de type chaîne de caractère</span>
+map.<span class="hljs-title function_">set</span>(<span class="hljs-number">1</span>, <span class="hljs-string">&#x27;num1&#x27;</span>);     <span class="hljs-comment">// une clé de type numérique</span>
+map.<span class="hljs-title function_">set</span>(<span class="hljs-literal">true</span>, <span class="hljs-string">&#x27;bool1&#x27;</span>); <span class="hljs-comment">// une clé de type booléenne</span>
+
+<span class="hljs-comment">// souvenez-vous, dans un `Object`, les clés sont converties en chaîne de caractères</span>
+<span class="hljs-comment">// alors que `Map` conserve le type d&#x27;origine de la clé,</span>
+<span class="hljs-comment">// c&#x27;est pourquoi les deux appels suivants retournent des valeurs  :</span>
+
+<span class="hljs-title function_">alert</span>( map.<span class="hljs-title function_">get</span>(<span class="hljs-number">1</span>)   ); <span class="hljs-comment">// &#x27;num1&#x27;</span>
+<span class="hljs-title function_">alert</span>( map.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;1&#x27;</span>) ); <span class="hljs-comment">// &#x27;str1&#x27;</span>
+
+<span class="hljs-title function_">alert</span>( map.<span class="hljs-property">size</span> ); <span class="hljs-comment">// 3</span></code></pre></div>
+<p>Au travers de cet exemple nous pouvons voir, qu'à la différence des <code>Objects</code>, les clés ne sont pas converties en chaîne de caractère.
+Il est donc possible d'utiliser n'importe quel type.</p>
+<div class="note smart"><div class="note-h"><code>map[key]</code> n'est pas la bonne façon d'utiliser un <code>Map</code></div><p>Bien que <code>map[key]</code> fonctionne également, par exemple nous pouvons définir <code>map[key] = 2</code>, cela traite <code>map</code> comme un objet JavaScript simple, ce qui implique toutes les limitations correspondantes (uniquement des clés chaîne de caractères/symbol etc.).</p>
+<p>Nous devons donc utiliser les méthodes de <code>map</code> : <code>set</code>, <code>get</code> et ainsi de suite.</p>
+</div>
+<p><strong>Map peut également utiliser des objets comme clés.</strong></p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> john = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span> };
+
+<span class="hljs-comment">// pour chaque utilisateur, nous stockons le nombre de visites</span>
+<span class="hljs-keyword">let</span> visitsCountMap = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+
+<span class="hljs-comment">// john est utilisé comme clé dans la map</span>
+visitsCountMap.<span class="hljs-title function_">set</span>(john, <span class="hljs-number">123</span>);
+
+<span class="hljs-title function_">alert</span>( visitsCountMap.<span class="hljs-title function_">get</span>(john) ); <span class="hljs-comment">// 123</span></code></pre></div>
+<p>Utiliser des objets comme clés est l'une des fonctionnalités les plus notables et les plus importantes de <code>Map</code>. La même chose ne compte pas pour <code>Object</code>. Une chaîne de caractères comme clé dans <code>Object</code> est très bien, mais nous ne pouvons pas utiliser un autre <code>Object</code> comme clé dans <code>Object</code>.</p>
+<p>Essayons de faire comme l'exemple précédent directement avec un <code>Object</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> john = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span> };
+<span class="hljs-keyword">let</span> ben = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Ben&quot;</span> };
+
+<span class="hljs-keyword">let</span> visitsCountObj = {}; <span class="hljs-comment">// on créé notre object</span>
+
+visitsCountObj[ben] = <span class="hljs-number">234</span>; <span class="hljs-comment">// essayez d&#x27;utiliser l&#x27;objet ben comme clé</span>
+visitsCountObj[john] = <span class="hljs-number">123</span>; <span class="hljs-comment">// essayez d&#x27;utiliser l&#x27;objet john comme clé, l&#x27;objet ben sera remplacé</span>
+
+<mark><span class="hljs-comment">// C&#x27;est ce qui a été écrit!</span>
+<span class="hljs-title function_">alert</span>( visitsCountObj[<span class="hljs-string">&quot;[object Object]&quot;</span>] ); <span class="hljs-comment">// 123</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>Comme <code>visitesCountObj</code> est un objet, il convertit toutes les clés <code>Object</code>, telles que <code>john</code> et <code>ben</code> ci-dessus, en la même chaîne de caractères <code>&quot;[object Object]&quot;</code>. Certainement pas ce que nous voulons.</p>
+<div class="note smart"><div class="note-h">Comment <code>Map</code> compare les clés</div><p>Pour tester l'égalité entre les clés, <code>Map</code> se base sur l'algorithme <a href="https://tc39.github.io/ecma262/#sec-samevaluezero" target="_blank" rel="noopener">SameValueZero</a>.
+C'est grosso modo la même chose que l'opérateur de stricte égalité <code>===</code>, à la différence que <code>NaN</code> est considéré comme étant égal à <code>NaN</code>.
+<code>NaN</code> peut donc être utilisé comme clé.</p>
+<p>Cet algorithme ne peut pas être modifié.</p>
+</div>
+<div class="note smart"><div class="note-h">Chaînage</div><p>Chaque appel à <code>map.set</code> retourne la <code>map</code> elle-même, ce qui nous permet d'enchaîner les appels :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">map.<span class="hljs-title function_">set</span>(<span class="hljs-string">&#x27;1&#x27;</span>, <span class="hljs-string">&#x27;str1&#x27;</span>)
+  .<span class="hljs-title function_">set</span>(<span class="hljs-number">1</span>, <span class="hljs-string">&#x27;num1&#x27;</span>)
+  .<span class="hljs-title function_">set</span>(<span class="hljs-literal">true</span>, <span class="hljs-string">&#x27;bool1&#x27;</span>);</code></pre></div>
+</div>
+<h2 id="iteration-dans-map">Itération dans Map</h2>
+<p>Il existe 3 façons de parcourir les éléments d'une <code>map</code> :</p>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/keys" target="_blank" rel="noopener"><code>map.keys()</code></a> -- renvoie un itérable pour les clés,</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/values" target="_blank" rel="noopener"><code>map.values()</code></a> -- renvoie un itérable pour les valeurs,</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/entries" target="_blank" rel="noopener"><code>map.entries()</code></a> -- renvoie un itérable pour les entrées <code>[key, value]</code>, il est utilisé par défaut dans <code>for..of</code>.</li>
+</ul>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> recipeMap = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>([
+  [<span class="hljs-string">&#x27;cucumber&#x27;</span>, <span class="hljs-number">500</span>],
+  [<span class="hljs-string">&#x27;tomatoes&#x27;</span>, <span class="hljs-number">350</span>],
+  [<span class="hljs-string">&#x27;onion&#x27;</span>,    <span class="hljs-number">50</span>]
+]);
+
+<span class="hljs-comment">// on parcourt les clés (les légumes)</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> vegetable <span class="hljs-keyword">of</span> recipeMap.<span class="hljs-title function_">keys</span>()) {
+  <span class="hljs-title function_">alert</span>(vegetable); <span class="hljs-comment">// cucumber, tomatoes, onion</span>
+}
+
+<span class="hljs-comment">// on parcourt les valeurs (les montants)</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> amount <span class="hljs-keyword">of</span> recipeMap.<span class="hljs-title function_">values</span>()) {
+  <span class="hljs-title function_">alert</span>(amount); <span class="hljs-comment">// 500, 350, 50</span>
+}
+
+<span class="hljs-comment">// on parcourt les entries (couple [clé, valeur])</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> entry <span class="hljs-keyword">of</span> recipeMap) { <span class="hljs-comment">// équivalent à : recipeMap.entries()</span>
+  <span class="hljs-title function_">alert</span>(entry); <span class="hljs-comment">// cucumber,500 (etc.)</span>
+}</code></pre></div>
+<div class="note smart"><div class="note-h">L'ordre d'insertion est conservé</div><p>Contraitement aux <code>Object</code>, <code>Map</code> conserve l'ordre d'insertion des valeurs.</p>
+</div>
+<p>Il est aussi possible d'utiliser <code>forEach</code> avec <code>Map</code> comme on pourrait le faire avec un tableau :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// exécute la fonction pour chaque couple (key, value)</span>
+recipeMap.<span class="hljs-title function_">forEach</span>( <span class="hljs-function">(<span class="hljs-params">value, key, map</span>) =&gt;</span> {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${key}</span>: <span class="hljs-subst">${value}</span>`</span>); <span class="hljs-comment">// cucumber: 500 etc.</span>
+});</code></pre></div>
+<h2 id="object-entries-creer-une-map-a-partir-d-un-objet">Object.entries: Créer une Map à partir d'un objet</h2>
+<p>Lorsqu'une <code>Map</code> est créée, nous pouvons passer un tableau (ou un autre itérable) contenant des paires clé/valeur pour l'initialisation, comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// tableau de paires [clé, valeur]</span>
+<span class="hljs-keyword">let</span> map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>([
+  [<span class="hljs-string">&#x27;1&#x27;</span>,  <span class="hljs-string">&#x27;str1&#x27;</span>],
+  [<span class="hljs-number">1</span>,    <span class="hljs-string">&#x27;num1&#x27;</span>],
+  [<span class="hljs-literal">true</span>, <span class="hljs-string">&#x27;bool1&#x27;</span>]
+]);
+
+<span class="hljs-title function_">alert</span>( map.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;1&#x27;</span>) ); <span class="hljs-comment">// str1</span></code></pre></div>
+<p>Si nous avons un objet simple et que nous souhaitons en créer une <code>Map</code>, nous pouvons utiliser la méthode intégrée <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/entries" target="_blank" rel="noopener">Object.entries(obj)</a> qui renvoie un tableau de paires clé/valeur pour un objet exactement dans ce format.</p>
+<p>Nous pouvons donc créer une <code>Map</code> à partir d'un objet de la manière suivante :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> obj = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">30</span>
+};
+
+<mark><span class="hljs-keyword">let</span> map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>(<span class="hljs-title class_">Object</span>.<span class="hljs-title function_">entries</span>(obj));</mark>
+
+<span class="hljs-title function_">alert</span>( map.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;name&#x27;</span>) ); <span class="hljs-comment">// John</span></code></pre></div>
+<p>Ici, <code>Object.entries</code> renvoie le tableau de paires clé/valeur : <code>[ [&quot;name&quot;, &quot;John&quot;], [&quot;age&quot;, 30] ]</code>. C'est ce dont a besoin la <code>Map</code>.</p>
+<h2 id="object-fromentries-objet-a-partir-d-une-map">Object.fromEntries: Objet à partir d'une Map</h2>
+<p>Nous venons de voir comment créer une <code>Map</code> à partir d'un objet simple avec <code>Object.entries(obj)</code>.</p>
+<p>Il existe une méthode <code>Object.fromEntries</code> qui fait l'inverse : étant donné un tableau de paires <code>[clé, valeur]</code>, elle crée un objet à partir de ces paires :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> prices = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">fromEntries</span>([
+  [<span class="hljs-string">&#x27;banana&#x27;</span>, <span class="hljs-number">1</span>],
+  [<span class="hljs-string">&#x27;orange&#x27;</span>, <span class="hljs-number">2</span>],
+  [<span class="hljs-string">&#x27;meat&#x27;</span>, <span class="hljs-number">4</span>]
+]);
+
+<span class="hljs-comment">// maintenant, prices = { banana: 1, orange: 2, meat: 4 }</span>
+
+<span class="hljs-title function_">alert</span>(prices.<span class="hljs-property">orange</span>); <span class="hljs-comment">// 2</span></code></pre></div>
+<p>Nous pouvons utiliser <code>Object.fromEntries</code> pour obtenir un objet simple à partir d'une <code>Map</code>.</p>
+<p>Par exemple, nous stockons les données dans une <code>Map</code>, mais nous devons les transmettre à un code tiers qui attend un objet simple.</p>
+<p>Voici comment procéder :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+map.<span class="hljs-title function_">set</span>(<span class="hljs-string">&#x27;banana&#x27;</span>, <span class="hljs-number">1</span>);
+map.<span class="hljs-title function_">set</span>(<span class="hljs-string">&#x27;orange&#x27;</span>, <span class="hljs-number">2</span>);
+map.<span class="hljs-title function_">set</span>(<span class="hljs-string">&#x27;meat&#x27;</span>, <span class="hljs-number">4</span>);
+
+<mark><span class="hljs-keyword">let</span> obj = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">fromEntries</span>(map.<span class="hljs-title function_">entries</span>()); <span class="hljs-comment">// créer un objet simple (*)</span></mark><span class="hljs-comment"></span>
+
+<span class="hljs-comment">// terminé!</span>
+<span class="hljs-comment">// obj = { banana: 1, orange: 2, meat: 4 }</span>
+
+<span class="hljs-title function_">alert</span>(obj.<span class="hljs-property">orange</span>); <span class="hljs-comment">// 2</span></code></pre></div>
+<p>Un appel à <code>map.entries()</code> renvoie un itérable de paires clé/valeur, exactement dans le bon format pour <code>Object.fromEntries</code>.</p>
+<p>Nous pourrions également raccourcir la ligne (*) :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> obj = <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">fromEntries</span>(map); <span class="hljs-comment">// .entries() omis</span></code></pre></div>
+<p>C'est la même chose, car <code>Object.fromEntries</code> attend un objet itérable en argument. Pas nécessairement un tableau. Et l'itération standard pour une <code>map</code> renvoie les mêmes paires clé/valeur que <code>map.entries()</code>. Ainsi, nous obtenons un objet simple avec les mêmes clés/valeurs que la <code>map</code>.</p>
+<h2 id="set">Set</h2>
+<p>Un <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set" target="_blank" rel="noopener"><code>Set</code></a> est une collection de types spéciaux - &quot;ensemble de valeurs&quot; (sans clés), où chaque valeur ne peut apparaître qu'une seule fois.</p>
+<p>Ses principales méthodes sont :</p>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/Set" target="_blank" rel="noopener"><code>new Set([iterable])</code></a> -- crée le set et si un objet <code>iterable</code> est fourni (généralement un tableau), en copie les valeurs dans le set.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add" target="_blank" rel="noopener"><code>set.add(value)</code></a> -- ajoute une valeur, renvoie le set lui-même.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/delete" target="_blank" rel="noopener"><code>set.delete(value)</code></a> -- supprime la valeur, renvoie <code>true</code> si <code>value</code> existait au moment de l'appel, sinon <code>false</code>.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has" target="_blank" rel="noopener"><code>set.has(value)</code></a> -- renvoie <code>true</code> si la valeur existe dans le set sinon <code>false</code>.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/clear" target="_blank" rel="noopener"><code>set.clear()</code></a> -- supprime tout du set.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/size" target="_blank" rel="noopener"><code>set.size</code></a> -- c'est le nombre d'éléments.</li>
+</ul>
+<p>Ce qu'il faut surtout savoir c'est que lorsque l'on appelle plusieurs fois <code>set.add(value)</code> avec la même valeur, la méthode ne fait rien.
+C'est pourquoi chaque valeur est unique dans un <code>Set</code>.</p>
+<p>Par exemple, nous souhaitons nous souvenir de tous nos visiteurs. Mais chaque visiteurs doit être unique.</p>
+<p><code>Set</code> est exactement ce qu'il nous faut :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> set = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>();
+
+<span class="hljs-keyword">let</span> john = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span> };
+<span class="hljs-keyword">let</span> pete = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Pete&quot;</span> };
+<span class="hljs-keyword">let</span> mary = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;Mary&quot;</span> };
+
+<span class="hljs-comment">// visites, certains utilisateurs viennent plusieurs fois</span>
+set.<span class="hljs-title function_">add</span>(john);
+set.<span class="hljs-title function_">add</span>(pete);
+set.<span class="hljs-title function_">add</span>(mary);
+set.<span class="hljs-title function_">add</span>(john);
+set.<span class="hljs-title function_">add</span>(mary);
+
+<span class="hljs-comment">// set conserve une fois chaque visiteurs</span>
+<span class="hljs-title function_">alert</span>( set.<span class="hljs-property">size</span> ); <span class="hljs-comment">// 3</span>
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> user <span class="hljs-keyword">of</span> set) {
+  <span class="hljs-title function_">alert</span>(user.<span class="hljs-property">name</span>); <span class="hljs-comment">// John (puis Pete et Mary)</span>
+}</code></pre></div>
+<p>L'alternative à <code>Set</code> aurait pu être un tableau d'utilisateurs en vérifiant avant chaque insertion que l'élément n'existe pas en utilisant <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Objets_globaux/Array/find" target="_blank" rel="noopener">arr.find</a>. Cependant les performances auraient été moins bonnes car cette méthode parcours chaque élément du tableau. <code>Set</code> est beaucoup plus efficace car il est optimisé en interne pour vérifier l'unicité des valeurs.</p>
+<h2 id="parcourir-un-set">Parcourir un Set</h2>
+<p>Nous pouvons parcourir les éléments d'un Set avec <code>for..of</code> ou en utilisant <code>forEach</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> set = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>([<span class="hljs-string">&quot;oranges&quot;</span>, <span class="hljs-string">&quot;apples&quot;</span>, <span class="hljs-string">&quot;bananas&quot;</span>]);
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> value <span class="hljs-keyword">of</span> set) <span class="hljs-title function_">alert</span>(value);
+
+<span class="hljs-comment">// même chose en utilisant forEach:</span>
+set.<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">value, valueAgain, set</span>) =&gt;</span> {
+  <span class="hljs-title function_">alert</span>(value);
+});</code></pre></div>
+<p>A noter que la fonction de callback utilisée par <code>forEach</code> prend 3 arguments en paramètres : une <code>value</code>, puis <em>la même valeur</em> <code>valueAgain</code>, et enfin le set lui-même.</p>
+<p>C'est pour la compatibilité avec <code>Map</code> où le callback <code>forEach</code> passé possède trois arguments. Ça a l'air un peu étrange, c'est sûr. Mais cela peut aider à remplacer facilement <code>Map</code> par <code>Set</code> dans certains cas, et vice versa.</p>
+<p>Les méthodes pour parcourir les éléments d'une <code>Map</code> peuvent être utilisées :</p>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/keys" target="_blank" rel="noopener"><code>set.keys()</code></a> -- renvoie un objet itérable pour les valeurs,</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/values" target="_blank" rel="noopener"><code>set.values()</code></a> -- identique à <code>set.keys()</code>, pour compatibilité avec <code>Map</code>,</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/entries" target="_blank" rel="noopener"><code>set.entries()</code></a> -- renvoie un objet itérable pour les entrées <code>[value, value]</code>, existe pour la compatibilité avec <code>Map</code>.</li>
+</ul>
+<h2 id="resume">Résumé</h2>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map" target="_blank" rel="noopener"><code>Map</code></a> -- est une collection de valeurs-clés.</p>
+<p>Méthodes et propriétés :</p>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/Map" target="_blank" rel="noopener"><code>new Map([iterable])</code></a> -- crée la map, avec un <code>iterable</code> facultatif (par exemple un tableau) de paires <code>[key, value]</code> pour l'initialisation.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set" target="_blank" rel="noopener"><code>map.set(key, value)</code></a> -- stocke la valeur par la clé, renvoie la map elle-même.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/get" target="_blank" rel="noopener"><code>map.get(key)</code></a> -- renvoie la valeur par la clé, <code>undefined</code> si <code>key</code> n'existe pas dans la map.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/has" target="_blank" rel="noopener"><code>map.has(key)</code></a> -- retourne <code>true</code> si la <code>key</code> existe, <code>false</code> sinon.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/delete" target="_blank" rel="noopener"><code>map.delete(key)</code></a> -- supprime l'élément par la clé, renvoie <code>true</code> si <code>key</code> existait au moment de l'appel, sinon <code>false</code>.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/clear" target="_blank" rel="noopener"><code>map.clear()</code></a> -- supprime tout de la map.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/size" target="_blank" rel="noopener"><code>map.size</code></a> -- renvoie le nombre d'éléments actuel.</li>
+</ul>
+<p>La différence entre <code>Map</code> avec un objet traditionel :</p>
+<ul>
+<li>N'importe quel type peut être utilisé comme clé.</li>
+<li>Accès à des méthodes tels que <code>size</code>.</li>
+</ul>
+<p><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set" target="_blank" rel="noopener"><code>Set</code></a> -- est une collection de valeurs uniques.</p>
+<p>Méthodes et propriétés :</p>
+<ul>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/Set" target="_blank" rel="noopener"><code>new Set([iterable])</code></a> -- crée le set avec un <code>iterable</code> facultatif (par exemple un tableau) de valeurs pour l'initialisation.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add" target="_blank" rel="noopener"><code>set.add(value)</code></a> -- ajoute une valeur (ne fait rien si <code>value</code> existe), renvoie l'ensemble lui-même.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/delete" target="_blank" rel="noopener"><code>set.delete(value)</code></a> -- supprime la valeur, renvoie <code>true</code> si <code>value</code> existait au moment de l'appel, sinon <code>false</code>.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/has" target="_blank" rel="noopener"><code>set.has(value)</code></a> -- renvoie <code>true</code> si la valeur existe dans l'ensemble, sinon <code>false</code>.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/clear" target="_blank" rel="noopener"><code>set.clear()</code></a> -- supprime tout du set.</li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/size" target="_blank" rel="noopener"><code>set.size</code></a> -- c'est le nombre d'éléments.</li>
+</ul>
+<p>On ne peut pas dire que les éléments dans une <code>Map</code> ou un <code>Set</code> sont désordonnés car ils sont toujours parcourut par ordre d'insertion.
+Il est cependant impossible de réorganiser les éléments ou bien de les retrouver par leur index.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-array-unique-map"><div class="task-h"><h3><a href="#task-array-unique-map">Filtrer les membres uniques du tableau</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Disons que <code>arr</code> est un tableau.</p>
+<p>Créez une fonction <code>unique(arr)</code> qui devrait renvoyer un tableau avec les éléments uniques d'arr.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">unique</span>(<span class="hljs-params">arr</span>) {
+  <span class="hljs-comment">/* your code */</span>
+}
+
+<span class="hljs-keyword">let</span> values = [<span class="hljs-string">&quot;Hare&quot;</span>, <span class="hljs-string">&quot;Krishna&quot;</span>, <span class="hljs-string">&quot;Hare&quot;</span>, <span class="hljs-string">&quot;Krishna&quot;</span>,
+  <span class="hljs-string">&quot;Krishna&quot;</span>, <span class="hljs-string">&quot;Krishna&quot;</span>, <span class="hljs-string">&quot;Hare&quot;</span>, <span class="hljs-string">&quot;Hare&quot;</span>, <span class="hljs-string">&quot;:-O&quot;</span>
+];
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">unique</span>(values) ); <span class="hljs-comment">// Hare, Krishna, :-O</span></code></pre></div>
+<p>P.S. Ici, les chaînes de caractères sont utilisées, mais elles peuvent être des valeurs de n'importe quel type.</p>
+<p>P.P.S. Utilisez <code>Set</code> pour stocker des valeurs uniques.</p>
+</div><div class="task" id="task-filter-anagrams"><div class="task-h"><h3><a href="#task-filter-anagrams">Filter les anagrams</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p><a href="https://fr.wikipedia.org/wiki/Anagramme" target="_blank" rel="noopener">Anagrams</a> sont des mots qui ont le même nombre de mêmes lettres, mais dans un ordre différent.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang=""><pre><code class="hljs">nap - pan
+ear - are - era
+cheaters - hectares - teachers</code></pre></div>
+<p>Ecrivez une fonction <code>aclean(arr)</code> qui retourne un tableau nettoyé des anagrammes.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> arr = [<span class="hljs-string">&quot;nap&quot;</span>, <span class="hljs-string">&quot;teachers&quot;</span>, <span class="hljs-string">&quot;cheaters&quot;</span>, <span class="hljs-string">&quot;PAN&quot;</span>, <span class="hljs-string">&quot;ear&quot;</span>, <span class="hljs-string">&quot;era&quot;</span>, <span class="hljs-string">&quot;hectares&quot;</span>];
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">aclean</span>(arr) ); <span class="hljs-comment">// &quot;nap,teachers,ear&quot; ou &quot;PAN,cheaters,era&quot;</span></code></pre></div>
+<p>De chaque groupe d’anagrammes ne devrait rester qu’un mot, peu importe lequel.</p>
+<details class="solution"><summary>Solution</summary><p>Pour trouver tous les anagrammes, divisons chaque mot en lettres et trions-les. Lorsque ils sont triés par lettres, tous les anagrammes sont identiques.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang=""><pre><code class="hljs">nap, pan -&gt; anp
+ear, era, are -&gt; aer
+cheaters, hectares, teachers -&gt; aceehrst
+...</code></pre></div>
+<p>Nous allons utiliser les variantes triées par lettre comme clés de map pour stocker une seule valeur pour chaque clé :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">aclean</span>(<span class="hljs-params">arr</span>) {
+  <span class="hljs-keyword">let</span> map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> word <span class="hljs-keyword">of</span> arr) {
+    <span class="hljs-comment">// diviser le mot en lettres, les trier et les rejoindre</span>
+<mark>    <span class="hljs-keyword">let</span> sorted = word.<span class="hljs-title function_">toLowerCase</span>().<span class="hljs-title function_">split</span>(<span class="hljs-string">&#x27;&#x27;</span>).<span class="hljs-title function_">sort</span>().<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27;&#x27;</span>); <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+    map.<span class="hljs-title function_">set</span>(sorted, word);
+  }
+
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(map.<span class="hljs-title function_">values</span>());
+}
+
+<span class="hljs-keyword">let</span> arr = [<span class="hljs-string">&quot;nap&quot;</span>, <span class="hljs-string">&quot;teachers&quot;</span>, <span class="hljs-string">&quot;cheaters&quot;</span>, <span class="hljs-string">&quot;PAN&quot;</span>, <span class="hljs-string">&quot;ear&quot;</span>, <span class="hljs-string">&quot;era&quot;</span>, <span class="hljs-string">&quot;hectares&quot;</span>];
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">aclean</span>(arr) );</code></pre></div>
+<p>Le tri des lettres se fait par la chaîne d'appels en ligne <code>(*)</code>.</p>
+<p>Pour plus de commodité, divisons-le en plusieurs lignes :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> sorted = word <span class="hljs-comment">// PAN</span>
+  .<span class="hljs-title function_">toLowerCase</span>() <span class="hljs-comment">// pan</span>
+  .<span class="hljs-title function_">split</span>(<span class="hljs-string">&#x27;&#x27;</span>) <span class="hljs-comment">// [&#x27;p&#x27;,&#x27;a&#x27;,&#x27;n&#x27;]</span>
+  .<span class="hljs-title function_">sort</span>() <span class="hljs-comment">// [&#x27;a&#x27;,&#x27;n&#x27;,&#x27;p&#x27;]</span>
+  .<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27;&#x27;</span>); <span class="hljs-comment">// anp</span></code></pre></div>
+<p>Deux mots différents, <code>'PAN'</code> et <code>'nap'</code>, reçoivent la même forme de lettre triée <code>'anp'</code>.</p>
+<p>La ligne suivante place le mot dans le map :</p>
+<div class="code" data-lang="js"><pre><code class="hljs">map.<span class="hljs-title function_">set</span>(sorted, word);</code></pre></div>
+<p>Si nous rencontrons à nouveau un mot trié de la même manière, il écrasera la valeur précédente avec la même clé dans le map. Nous aurons donc toujours au maximum un mot par lettre.</p>
+<p>À la fin <code>Array.from(map.values())</code> prends un itérable sur les valeurs du <code>Map</code> (nous n'avons pas besoin des clés dans le résultat) et renvoi un tableau avec celles-ci.</p>
+<p>Ici, nous pourrions également utiliser un objet simple au lieu du <code>Map</code>, car les clés sont des chaînes de caractères.</p>
+<p>Voilà à quoi la solution peut ressembler :</p>
+<div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">aclean</span>(<span class="hljs-params">arr</span>) {
+  <span class="hljs-keyword">let</span> obj = {};
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; arr.<span class="hljs-property">length</span>; i++) {
+    <span class="hljs-keyword">let</span> sorted = arr[i].<span class="hljs-title function_">toLowerCase</span>().<span class="hljs-title function_">split</span>(<span class="hljs-string">&quot;&quot;</span>).<span class="hljs-title function_">sort</span>().<span class="hljs-title function_">join</span>(<span class="hljs-string">&quot;&quot;</span>);
+    obj[sorted] = arr[i];
+  }
+
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">values</span>(obj);
+}
+
+<span class="hljs-keyword">let</span> arr = [<span class="hljs-string">&quot;nap&quot;</span>, <span class="hljs-string">&quot;teachers&quot;</span>, <span class="hljs-string">&quot;cheaters&quot;</span>, <span class="hljs-string">&quot;PAN&quot;</span>, <span class="hljs-string">&quot;ear&quot;</span>, <span class="hljs-string">&quot;era&quot;</span>, <span class="hljs-string">&quot;hectares&quot;</span>];
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">aclean</span>(arr) );</code></pre></div>
+</details></div><div class="task" id="task-iterable-keys"><div class="task-h"><h3><a href="#task-iterable-keys">Clés Iterables</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Nous voulons obtenir un tableau de <code>map.keys()</code> dans une variable puis lui appliquer des méthodes spécifiques aux tableaux, par ex: <code>.push</code>.</p>
+<p>Mais cela ne fonctionne pas :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+
+map.<span class="hljs-title function_">set</span>(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;John&quot;</span>);
+
+<span class="hljs-keyword">let</span> keys = map.<span class="hljs-title function_">keys</span>();
+
+<mark><span class="hljs-comment">// Error: keys.push is not a function</span>
+keys.<span class="hljs-title function_">push</span>(<span class="hljs-string">&quot;more&quot;</span>);</mark></code></pre></div>
+<p>Pourquoi ? Comment pouvons-nous corriger le code pour que <code>keys.push</code> fonctionne ?</p>
+<details class="solution"><summary>Solution</summary><p>C’est parce que <code>map.keys()</code> retourne un itérable, mais pas un tableau.</p>
+<p>Nous pouvons le convertir en tableau en utilisant <code>Array.from</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> map = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+
+map.<span class="hljs-title function_">set</span>(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;John&quot;</span>);
+
+<mark><span class="hljs-keyword">let</span> keys = <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(map.<span class="hljs-title function_">keys</span>());</mark>
+
+keys.<span class="hljs-title function_">push</span>(<span class="hljs-string">&quot;more&quot;</span>);
+
+<span class="hljs-title function_">alert</span>(keys); <span class="hljs-comment">// name, more</span></code></pre></div>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="iterable.html" rel="prev"><small>← Précédent</small><span>Iterables</span></a><a class="next" href="weakmap-weakset.html" rel="next"><small>Suivant →</small><span>WeakMap et WeakSet</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/map-set" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'affectation par décomposition — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details open><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html" class="current"><span class="num">5.10</span><span>L'affectation par décomposition</span></a><ul class="toc"><li><a href="#decomposition-d-un-tableau">Décomposition d'un tableau</a></li><li><a href="#decomposition-d-object">Décomposition d'object</a></li><li><a href="#decomposition-imbriquee">Décomposition imbriquée</a></li><li><a href="#parametres-de-fonction-intelligente">Paramètres de fonction intelligente</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="data-types.html">Types de données</a></nav>
+<h1>L'affectation par décomposition</h1>
+<p>Les deux structures de données les plus utilisées en JavaScript sont <code>Object</code> et <code>Array</code>.</p>
+<ul>
+<li>Les objets nous permettent de créer une seule entité qui stocke les éléments de données par clé.</li>
+<li>Les tableaux nous permettent de rassembler des éléments de données dans une liste ordonnée.</li>
+</ul>
+<p>Mais lorsque nous transmettons ceux-ci à une fonction, il se peut que celle-ci n'ait pas besoin d'un objet / tableau dans son ensemble, mais plutôt de morceaux individuels.</p>
+<p><em>L'affectation par décomposition</em>  est une syntaxe spéciale qui nous permet de &quot;décompresser&quot; des tableaux ou des objets dans un ensemble de variables, ce qui est parfois plus pratique.</p>
+<p>La décomposition fonctionne également très bien avec des fonctions complexes comportant de nombreux paramètres, valeurs par défaut, etc.</p>
+<h2 id="decomposition-d-un-tableau">Décomposition d'un tableau</h2>
+<p>Voici un exemple de la façon dont un tableau est décomposé en variables :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// nous avons un tableau avec le prénom et le nom</span>
+<span class="hljs-keyword">let</span> arr = [<span class="hljs-string">&quot;John&quot;</span>, <span class="hljs-string">&quot;Smith&quot;</span>]
+
+<mark><span class="hljs-comment">// l&#x27;affectation par décomposition</span>
+<span class="hljs-comment">// sets firstName = arr[0]</span>
+<span class="hljs-comment">// and surname = arr[1]</span>
+<span class="hljs-keyword">let</span> [firstName, surname] = arr;</mark>
+
+<span class="hljs-title function_">alert</span>(firstName); <span class="hljs-comment">// John</span>
+<span class="hljs-title function_">alert</span>(surname);  <span class="hljs-comment">// Smith</span></code></pre></div>
+<p>Maintenant, nous pouvons travailler avec des variables plutôt que des parties du tableau.</p>
+<p>Cela a l'air pas mal quand c'est combiné avec <code>split</code> ou tout autre méthode de renvoi de tableau :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> [firstName, surname] = <span class="hljs-string">&quot;John Smith&quot;</span>.<span class="hljs-title function_">split</span>(<span class="hljs-string">&#x27; &#x27;</span>);
+<span class="hljs-title function_">alert</span>(firstName); <span class="hljs-comment">// John</span>
+<span class="hljs-title function_">alert</span>(surname);  <span class="hljs-comment">// Smith</span></code></pre></div>
+<p>Comme vous pouvez le voir, la syntaxe est simple. Il y a cependant plusieurs détails particuliers. Voyons plus d'exemples, pour mieux le comprendre.</p>
+<div class="note smart"><div class="note-h">\</div><p>Cette manipulation est appelée &quot;affectation par décomposition&quot;, car elle &quot;se décompose&quot; en copiant ses éléments dans des variables. Mais le tableau lui-même n'est pas modifié.</p>
+<p>C’est juste une façon plus courte d’écrire :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// let [firstName, surname] = arr;</span>
+<span class="hljs-keyword">let</span> firstName = arr[<span class="hljs-number">0</span>];
+<span class="hljs-keyword">let</span> surname = arr[<span class="hljs-number">1</span>];</code></pre></div>
+</div>
+<div class="note smart"><div class="note-h">Ignorer les éléments en utilisant des virgules</div><p>Les éléments indésirables du tableau peuvent également être supprimés via une virgule supplémentaire :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><mark><span class="hljs-comment">// second element is not needed</span>
+<span class="hljs-keyword">let</span> [firstName, , title] = [<span class="hljs-string">&quot;Julius&quot;</span>, <span class="hljs-string">&quot;Caesar&quot;</span>, <span class="hljs-string">&quot;Consul&quot;</span>, <span class="hljs-string">&quot;of the Roman Republic&quot;</span>];</mark>
+
+<span class="hljs-title function_">alert</span>( title ); <span class="hljs-comment">// Consul</span></code></pre></div>
+<p>Dans le code ci-dessus, le deuxième élément du tableau est ignoré, le troisième est attribué à <code>title</code> et le reste du tableau est également ignoré (car il n'y a pas de variables pour eux).</p>
+</div>
+<div class="note smart"><div class="note-h">Fonctionne avec n'importe quel itérable à droite</div><p>...En fait, nous pouvons l’utiliser avec n’importe quel itérable, pas seulement les tableaux :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> [a, b, c] = <span class="hljs-string">&quot;abc&quot;</span>; <span class="hljs-comment">// [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]</span>
+<span class="hljs-keyword">let</span> [one, two, three] = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>([<span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-number">3</span>]);</code></pre></div>
+<p>That works, because internally a destructuring assignment works by iterating over the right value. It's a kind of syntax sugar for calling <code>for..of</code> over the value to the right of <code>=</code> and assigning the values.</p>
+</div>
+<div class="note smart"><div class="note-h">Attribuer n'importe quoi à la partie gauche</div><p>Nous pouvons utiliser n'importe quels &quot;assignables&quot; à gauche.</p>
+<p>Par exemple, une propriété d'objet :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {};
+[user.<span class="hljs-property">name</span>, user.<span class="hljs-property">surname</span>] = <span class="hljs-string">&quot;John Smith&quot;</span>.<span class="hljs-title function_">split</span>(<span class="hljs-string">&#x27; &#x27;</span>);
+
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-property">name</span>); <span class="hljs-comment">// John</span>
+<span class="hljs-title function_">alert</span>(user.<span class="hljs-property">surname</span>); <span class="hljs-comment">// Smith</span></code></pre></div>
+</div>
+<div class="note smart"><div class="note-h">Boucler avec .entries()</div><p>Dans le chapitre précédent, nous avons vu la méthode <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Object/entries" target="_blank" rel="noopener">Object.entries(obj)</a>.</p>
+<p>Nous pouvons l'utiliser avec la décomposition pour boucler sur les clés et valeurs d'un objet :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">age</span>: <span class="hljs-number">30</span>
+};
+
+<span class="hljs-comment">// boucler sur les clés et les valeurs</span>
+<mark><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> [key, value] <span class="hljs-keyword">of</span> <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">entries</span>(user)) {</mark>
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${key}</span>:<span class="hljs-subst">${value}</span>`</span>); <span class="hljs-comment">// name:John, ensuite age:30</span>
+}</code></pre></div>
+<p>Le code similaire pour un <code>Map</code> est plus simple, car il est itérable :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Map</span>();
+user.<span class="hljs-title function_">set</span>(<span class="hljs-string">&quot;name&quot;</span>, <span class="hljs-string">&quot;John&quot;</span>);
+user.<span class="hljs-title function_">set</span>(<span class="hljs-string">&quot;age&quot;</span>, <span class="hljs-string">&quot;30&quot;</span>);
+
+<mark><span class="hljs-comment">// Map est itéré sous forme de paires [key, value], ce qui est très pratique pour la déstructuration</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> [key, value] <span class="hljs-keyword">of</span> user) {</mark>
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${key}</span>:<span class="hljs-subst">${value}</span>`</span>); <span class="hljs-comment">// name:John, ensuite age:30</span>
+}</code></pre></div>
+</div>
+<div class="note smart"><div class="note-h">Astuce d'échange de variables</div><p>Il existe une astuce bien connue pour permuter les valeurs de deux variables à l'aide d'une affectation de déstructuration :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> guest = <span class="hljs-string">&quot;Jane&quot;</span>;
+<span class="hljs-keyword">let</span> admin = <span class="hljs-string">&quot;Pete&quot;</span>;
+
+<span class="hljs-comment">// Permutons les valeurs : guest=Pete, admin=Jane</span>
+<mark>[guest, admin] = [admin, guest];</mark>
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-string">`<span class="hljs-subst">${guest}</span> <span class="hljs-subst">${admin}</span>`</span>); <span class="hljs-comment">// Pete Jane (échangé avec succès !)</span></code></pre></div>
+<p>Ici, nous créons un tableau temporaire de deux variables et le déstructurons immédiatement dans l'ordre permuté.</p>
+<p>Nous pouvons échanger plus de deux variables de cette façon.</p>
+</div>
+<h3 id="le-rest">Le rest '...'</h3>
+<p>Habituellement, si le tableau est plus long que la liste à gauche, les éléments &quot;supplémentaires&quot; sont omis.</p>
+<p>Par exemple, ici, seuls deux éléments sont pris et le reste est simplement ignoré :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> [name1, name2] = [<span class="hljs-string">&quot;Julius&quot;</span>, <span class="hljs-string">&quot;Caesar&quot;</span>, <span class="hljs-string">&quot;Consul&quot;</span>, <span class="hljs-string">&quot;of the Roman Republic&quot;</span>];
+
+<span class="hljs-title function_">alert</span>(name1); <span class="hljs-comment">// Julius</span>
+<span class="hljs-title function_">alert</span>(name2); <span class="hljs-comment">// Caesar</span>
+<span class="hljs-comment">// Les autres éléments ne sont affectés nulle part</span></code></pre></div>
+<p>Si nous souhaitons également rassembler tout ce qui suit, nous pouvons ajouter un paramètre supplémentaire qui permet d'obtenir &quot;le reste&quot; à l'aide de trois points <code>&quot;...&quot;</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> [name1, name2, <mark>...rest</mark>] = [<span class="hljs-string">&quot;Julius&quot;</span>, <span class="hljs-string">&quot;Caesar&quot;</span>, <mark><span class="hljs-string">&quot;Consul&quot;</span>, <span class="hljs-string">&quot;of the Roman Republic&quot;</span></mark>];
+
+<mark><span class="hljs-comment">// reste est un tableau d&#x27;éléments, à partir du 3ème</span>
+<span class="hljs-title function_">alert</span>(rest[<span class="hljs-number">0</span>]); <span class="hljs-comment">// Consul</span>
+<span class="hljs-title function_">alert</span>(rest[<span class="hljs-number">1</span>]); <span class="hljs-comment">// of the Roman Republic</span>
+<span class="hljs-title function_">alert</span>(rest.<span class="hljs-property">length</span>); <span class="hljs-comment">// 2</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>La valeur de <code>rest</code> est le tableau des éléments du tableau restants.</p>
+<p>Nous pouvons utiliser n’importe quel autre nom de variable à la place de <code>rest</code>, assurez-vous simplement qu’il a trois points devant lui et soit placé en dernier dans l’affectation par décomposition.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> [name1, name2, <mark>...titles</mark>] = [<span class="hljs-string">&quot;Julius&quot;</span>, <span class="hljs-string">&quot;Caesar&quot;</span>, <span class="hljs-string">&quot;Consul&quot;</span>, <span class="hljs-string">&quot;of the Roman Republic&quot;</span>];
+<span class="hljs-comment">// maintenant titles = [&quot;Consul&quot;, &quot;of the Roman Republic&quot;]</span></code></pre></div>
+<h3 id="les-valeurs-par-defaut">Les valeurs par défaut</h3>
+<p>Si le tableau est plus court que la liste des variables à gauche, il n'y aura aucune erreur. Les valeurs absentes sont considérées comme non définies :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><mark><span class="hljs-keyword">let</span> [firstName, surname] = [];</mark>
+
+<span class="hljs-title function_">alert</span>(firstName); <span class="hljs-comment">// undefined</span>
+<span class="hljs-title function_">alert</span>(surname); <span class="hljs-comment">// undefined</span></code></pre></div>
+<p>Si nous voulons qu'une valeur &quot;par défaut&quot; remplace la valeur manquante, nous pouvons la fournir en utilisant <code>=</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><mark><span class="hljs-comment">// les valeurs par défaut</span>
+<span class="hljs-keyword">let</span> [name = <span class="hljs-string">&quot;Guest&quot;</span>, surname = <span class="hljs-string">&quot;Anonymous&quot;</span>] = [<span class="hljs-string">&quot;Julius&quot;</span>];</mark>
+
+<span class="hljs-title function_">alert</span>(name);    <span class="hljs-comment">// Julius (depuis le tableau)</span>
+<span class="hljs-title function_">alert</span>(surname); <span class="hljs-comment">// Anonymous (valeur par défaut)</span></code></pre></div>
+<p>Les valeurs par défaut peuvent être des expressions plus complexes ou même des appels de fonction. Ils ne sont évalués que si la valeur n'est pas fournie.</p>
+<p>Par exemple, nous utilisons ici la fonction <code>prompt</code> pour deux valeurs par défaut :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// ne demande que le nom de famille</span>
+<span class="hljs-keyword">let</span> [name = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&#x27;name?&#x27;</span>), surname = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&#x27;surname?&#x27;</span>)] = [<span class="hljs-string">&quot;Julius&quot;</span>];
+
+<span class="hljs-title function_">alert</span>(name);    <span class="hljs-comment">// Julius (depuis le tableau)</span>
+<span class="hljs-title function_">alert</span>(surname); <span class="hljs-comment">// saisi par l&#x27;utilisateur</span></code></pre></div>
+<p>Notez que le <code>prompt</code> ne s'exécutera que pour la valeur manquante (<code>surname</code>).</p>
+<h2 id="decomposition-d-object">Décomposition d'object</h2>
+<p>L'affectation par décomposition fonctionne également avec les objets.</p>
+<p>La syntaxe de base est la suivante :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> {var1, var2} = {<span class="hljs-attr">var1</span>:…, <span class="hljs-attr">var2</span>:…}</code></pre></div>
+<p>Nous devrions avoir un objet existant sur le côté droit, que nous voulons diviser en variables. La partie gauche contient un &quot;modèle&quot; de type objet pour les propriétés correspondantes. Dans le cas le plus simple, c'est une liste de noms de variables dans <code>{...}</code>.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> options = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Menu&quot;</span>,
+  <span class="hljs-attr">width</span>: <span class="hljs-number">100</span>,
+  <span class="hljs-attr">height</span>: <span class="hljs-number">200</span>
+};
+
+<mark><span class="hljs-keyword">let</span> {title, width, height} = options;</mark>
+
+<span class="hljs-title function_">alert</span>(title);  <span class="hljs-comment">// Menu</span>
+<span class="hljs-title function_">alert</span>(width);  <span class="hljs-comment">// 100</span>
+<span class="hljs-title function_">alert</span>(height); <span class="hljs-comment">// 200</span></code></pre></div>
+<p>Les propriétés <code>options.title</code>, <code>options.width</code> et <code>options.height</code> sont affectées aux variables correspondantes.</p>
+<p>L'ordre n'a pas d'importance. Cela fonctionne aussi :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// changé l&#x27;ordre dans let {...}</span>
+<span class="hljs-keyword">let</span> {height, width, title} = { <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Menu&quot;</span>, <span class="hljs-attr">height</span>: <span class="hljs-number">200</span>, <span class="hljs-attr">width</span>: <span class="hljs-number">100</span> }</code></pre></div>
+<p>Le pattern à gauche peut être plus complexe et spécifier le mapping entre propriétés et variables.</p>
+<p>Si nous voulons affecter une propriété à une variable portant un autre nom, par exemple, <code>options.width</code> pour aller dans la variable nommée <code>w</code>, alors nous pouvons la définir en utilisant deux points :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> options = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Menu&quot;</span>,
+  <span class="hljs-attr">width</span>: <span class="hljs-number">100</span>,
+  <span class="hljs-attr">height</span>: <span class="hljs-number">200</span>
+};
+
+<mark><span class="hljs-comment">// { sourceProperty: targetVariable }</span>
+<span class="hljs-keyword">let</span> {<span class="hljs-attr">width</span>: w, <span class="hljs-attr">height</span>: h, title} = options;</mark>
+
+<span class="hljs-comment">// width -&gt; w</span>
+<span class="hljs-comment">// height -&gt; h</span>
+<span class="hljs-comment">// title -&gt; title</span>
+
+<span class="hljs-title function_">alert</span>(title);  <span class="hljs-comment">// Menu</span>
+<span class="hljs-title function_">alert</span>(w);      <span class="hljs-comment">// 100</span>
+<span class="hljs-title function_">alert</span>(h);      <span class="hljs-comment">// 200</span></code></pre></div>
+<p>Les deux points montrent &quot;quoi: va où&quot;. Dans l'exemple ci-dessus, la propriété <code>width</code> est définie sur <code>w</code>, la propriété <code>height</code> est définie sur <code>h</code> et le <code>title</code> est attribué au même nom.</p>
+<p>Pour les propriétés potentiellement manquantes, nous pouvons définir les valeurs par défaut à l'aide de <code>&quot;=&quot;</code>, comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> options = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Menu&quot;</span>
+};
+
+<mark><span class="hljs-keyword">let</span> {width = <span class="hljs-number">100</span>, height = <span class="hljs-number">200</span>, title} = options;</mark>
+
+<span class="hljs-title function_">alert</span>(title);  <span class="hljs-comment">// Menu</span>
+<span class="hljs-title function_">alert</span>(width);  <span class="hljs-comment">// 100</span>
+<span class="hljs-title function_">alert</span>(height); <span class="hljs-comment">// 200</span></code></pre></div>
+<p>Comme pour les tableaux ou les paramètres de fonction, les valeurs par défaut peuvent être des expressions ou même des appels de fonction. Elles seront évaluées si la valeur n'est pas fournie.</p>
+<p>Le code <code>prompt</code> ci-dessous demande la <code>width</code>, mais pas le <code>title</code>.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> options = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Menu&quot;</span>
+};
+
+<mark><span class="hljs-keyword">let</span> {width = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;width?&quot;</span>), title = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;title?&quot;</span>)} = options;</mark>
+
+<span class="hljs-title function_">alert</span>(title);  <span class="hljs-comment">// Menu</span>
+<span class="hljs-title function_">alert</span>(width);  <span class="hljs-comment">// saisi par l&#x27;utilisateur</span></code></pre></div>
+<p>Nous pouvons également combiner les deux points et l'égalité :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> options = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Menu&quot;</span>
+};
+
+<mark><span class="hljs-keyword">let</span> {<span class="hljs-attr">width</span>: w = <span class="hljs-number">100</span>, <span class="hljs-attr">height</span>: h = <span class="hljs-number">200</span>, title} = options;</mark>
+
+<span class="hljs-title function_">alert</span>(title);  <span class="hljs-comment">// Menu</span>
+<span class="hljs-title function_">alert</span>(w);      <span class="hljs-comment">// 100</span>
+<span class="hljs-title function_">alert</span>(h);      <span class="hljs-comment">// 200</span></code></pre></div>
+<p>Si nous avons un objet complexe avec de nombreuses propriétés, nous pouvons extraire que ce dont nous avons besoin :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> options = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Menu&quot;</span>,
+  <span class="hljs-attr">width</span>: <span class="hljs-number">100</span>,
+  <span class="hljs-attr">height</span>: <span class="hljs-number">200</span>
+};
+
+<span class="hljs-comment">// extraire uniquement le titre en tant que variable</span>
+<span class="hljs-keyword">let</span> { title } = options;
+
+<span class="hljs-title function_">alert</span>(title); <span class="hljs-comment">// Menu</span></code></pre></div>
+<h3 id="le-pattern-rest">Le pattern rest &quot;...&quot;</h3>
+<p>Et si l'objet a plus de propriétés que de variables ? Peut-on en prendre puis assigner le &quot;rest&quot; quelque part ?</p>
+<p>Nous pouvons utiliser le modèle rest, comme nous l'avons fait avec les tableaux. Il n'est pas pris en charge par certains navigateurs plus anciens (IE, utilisez Babel pour le polyfiller), mais fonctionne avec les modernes.</p>
+<p>Cela ressemble à ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> options = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Menu&quot;</span>,
+  <span class="hljs-attr">height</span>: <span class="hljs-number">200</span>,
+  <span class="hljs-attr">width</span>: <span class="hljs-number">100</span>
+};
+
+<mark><span class="hljs-comment">// title = propriété nommée title</span>
+<span class="hljs-comment">// rest = objet avec le reste des propriétés</span>
+<span class="hljs-keyword">let</span> {title, ...rest} = options;</mark>
+
+<span class="hljs-comment">// maintenant title=&quot;Menu&quot;, rest={height: 200, width: 100}</span>
+<span class="hljs-title function_">alert</span>(rest.<span class="hljs-property">height</span>);  <span class="hljs-comment">// 200</span>
+<span class="hljs-title function_">alert</span>(rest.<span class="hljs-property">width</span>);   <span class="hljs-comment">// 100</span></code></pre></div>
+<div class="note smart"><div class="note-h">Attention, sans <code>let</code>, ça coince</div><p>Dans les exemples ci-dessus, les variables ont été déclarées juste avant l'affectation : <code>let {…} = {…}</code>. Bien sûr, nous pourrions aussi utiliser des variables existantes. Mais il y a un problème.</p>
+<p>Cela ne fonctionnera pas :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> title, width, height;
+
+<span class="hljs-comment">// erreur dans cette ligne</span>
+{title, width, height} = {<span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Menu&quot;</span>, <span class="hljs-attr">width</span>: <span class="hljs-number">200</span>, <span class="hljs-attr">height</span>: <span class="hljs-number">100</span>};</code></pre></div>
+<p>Le problème est que JavaScript traite <code>{...}</code> dans le flux de code principal (pas dans une autre expression) en tant que bloc de code. De tels blocs de code peuvent être utilisés pour regrouper des instructions, comme ceci :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs">{
+  <span class="hljs-comment">// un bloc de code</span>
+  <span class="hljs-keyword">let</span> message = <span class="hljs-string">&quot;Hello&quot;</span>;
+  <span class="hljs-comment">// ...</span>
+  <span class="hljs-title function_">alert</span>( message );
+}</code></pre></div>
+<p>Donc ici, JavaScript suppose que nous avons un bloc de code, c'est pourquoi il y a une erreur. Nous voulons plutôt la déstructuration.</p>
+<p>Pour montrer à JavaScript qu'il ne s'agit pas d'un bloc de code, nous pouvons envelopper l'expression entre parenthèses <code>(...)</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> title, width, height;
+
+<span class="hljs-comment">// maintenant c&#x27;est bon</span>
+<mark>(</mark>{title, width, height} = {<span class="hljs-attr">title</span>: <span class="hljs-string">&quot;Menu&quot;</span>, <span class="hljs-attr">width</span>: <span class="hljs-number">200</span>, <span class="hljs-attr">height</span>: <span class="hljs-number">100</span>}<mark>)</mark>;
+
+<span class="hljs-title function_">alert</span>( title ); <span class="hljs-comment">// Menu</span></code></pre></div>
+</div>
+<h2 id="decomposition-imbriquee">Décomposition imbriquée</h2>
+<p>Si un objet ou un tableau contient d'autres objets et tableaux imbriqués, nous pouvons utiliser des modèles à gauche plus complexes pour extraire des parties plus profondes.</p>
+<p>Dans le code ci-dessous, <code>options</code> a un autre objet dans la propriété <code>size</code> et un tableau dans la propriété <code>items</code>. Le modèle à gauche de l'affectation a la même structure pour en extraire des valeurs :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> options = {
+  <span class="hljs-attr">size</span>: {
+    <span class="hljs-attr">width</span>: <span class="hljs-number">100</span>,
+    <span class="hljs-attr">height</span>: <span class="hljs-number">200</span>
+  },
+  <span class="hljs-attr">items</span>: [<span class="hljs-string">&quot;Cake&quot;</span>, <span class="hljs-string">&quot;Donut&quot;</span>],
+  <span class="hljs-attr">extra</span>: <span class="hljs-literal">true</span>
+};
+
+<span class="hljs-comment">// affectation par décomposition divisée sur plusieurs lignes pour la clarté</span>
+<span class="hljs-keyword">let</span> {
+  <span class="hljs-attr">size</span>: { <span class="hljs-comment">// mettre la taille ici</span>
+    width,
+    height
+  },
+  <span class="hljs-attr">items</span>: [item1, item2], <span class="hljs-comment">// attribuer des éléments ici</span>
+  title = <span class="hljs-string">&quot;Menu&quot;</span> <span class="hljs-comment">// non présent dans l&#x27;objet (la valeur par défaut est utilisée)</span>
+} = options;
+
+<span class="hljs-title function_">alert</span>(title);  <span class="hljs-comment">// Menu</span>
+<span class="hljs-title function_">alert</span>(width);  <span class="hljs-comment">// 100</span>
+<span class="hljs-title function_">alert</span>(height); <span class="hljs-comment">// 200</span>
+<span class="hljs-title function_">alert</span>(item1);  <span class="hljs-comment">// Cake</span>
+<span class="hljs-title function_">alert</span>(item2);  <span class="hljs-comment">// Donut</span></code></pre></div>
+<p>Toutes les propriétés de l'objet <code>options</code>, à l'exception de <code>extra</code> qui est absente dans la partie gauche, sont affectés aux variables correspondantes :</p>
+<p><img src="a/destructuring-assignment/destructuring-complex.svg" alt=""></p>
+<p>Finnalement nous avons <code>width</code>, <code>height</code>, <code>item1</code>, <code>item2</code> et <code>title</code> à partir de la valeur par défaut.</p>
+<p>Notez qu'il n'y a pas de variables pour <code>size</code> et <code>items</code>, car nous prenons leur contenu à la place.</p>
+<h2 id="parametres-de-fonction-intelligente">Paramètres de fonction intelligente</h2>
+<p>Il peut arriver qu'une fonction ait plusieurs paramètres, dont la plupart sont facultatifs. C’est particulièrement vrai pour les interfaces utilisateur. Imaginez une fonction qui crée un menu. Il peut avoir une largeur, une hauteur, un titre, une liste d’articles, etc.</p>
+<p>Voici une mauvaise façon d’écrire ce genre de fonction :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">showMenu</span>(<span class="hljs-params">title = <span class="hljs-string">&quot;Untitled&quot;</span>, width = <span class="hljs-number">200</span>, height = <span class="hljs-number">100</span>, items = []</span>) {
+  <span class="hljs-comment">// ...</span>
+}</code></pre></div>
+<p>Dans la vraie vie, le problème est de savoir comment retenir l'ordre des arguments. Habituellement, les IDE essaient de nous aider, surtout si le code est bien documenté, mais quand même… Un autre problème est de savoir comment appeler une fonction lorsque la plupart des paramètres sont corrects par défaut.</p>
+<p>Comme ceci ?</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// undefined où les valeurs par défaut sont adéquates</span>
+<span class="hljs-title function_">showMenu</span>(<span class="hljs-string">&quot;My Menu&quot;</span>, <span class="hljs-literal">undefined</span>, <span class="hljs-literal">undefined</span>, [<span class="hljs-string">&quot;Item1&quot;</span>, <span class="hljs-string">&quot;Item2&quot;</span>])</code></pre></div>
+<p>C’est moche. Et devient illisible lorsque nous traitons plus de paramètres.</p>
+<p>La décomposition vient à la rescousse !</p>
+<p>Nous pouvons passer des paramètres sous forme d'objet, et la fonction les décomposent immédiatement en variables :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// on passe un objet à fonction</span>
+<span class="hljs-keyword">let</span> options = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;My menu&quot;</span>,
+  <span class="hljs-attr">items</span>: [<span class="hljs-string">&quot;Item1&quot;</span>, <span class="hljs-string">&quot;Item2&quot;</span>]
+};
+
+<span class="hljs-comment">// ...et il est immédiatement étendu aux variables</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">showMenu</span>(<span class="hljs-params"></span><mark><span class="hljs-params">{title = <span class="hljs-string">&quot;Untitled&quot;</span>, width = <span class="hljs-number">200</span>, height = <span class="hljs-number">100</span>, items = []}</span></mark><span class="hljs-params"></span>) {
+  <span class="hljs-comment">// title, items – pris des options,</span>
+  <span class="hljs-comment">// width, height – défauts utilisés</span>
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">`<span class="hljs-subst">${title}</span> <span class="hljs-subst">${width}</span> <span class="hljs-subst">${height}</span>`</span> ); <span class="hljs-comment">// My Menu 200 100</span>
+  <span class="hljs-title function_">alert</span>( items ); <span class="hljs-comment">// Item1, Item2</span>
+}
+
+<span class="hljs-title function_">showMenu</span>(options);</code></pre></div>
+<p>Nous pouvons également utiliser une décomposition plus complexe avec des objets imbriqués et des mappings de deux points :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> options = {
+  <span class="hljs-attr">title</span>: <span class="hljs-string">&quot;My menu&quot;</span>,
+  <span class="hljs-attr">items</span>: [<span class="hljs-string">&quot;Item1&quot;</span>, <span class="hljs-string">&quot;Item2&quot;</span>]
+};
+
+<mark><span class="hljs-keyword">function</span> <span class="hljs-title function_">showMenu</span>(<span class="hljs-params">{
+  title = <span class="hljs-string">&quot;Untitled&quot;</span>,
+  width: w = <span class="hljs-number">100</span>,  // width va à w
+  height: h = <span class="hljs-number">200</span>, // height va à h
+  items: [item1, item2] // items premier élément va à item1, deuxième à item2
+}</span>) {</mark>
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">`<span class="hljs-subst">${title}</span> <span class="hljs-subst">${w}</span> <span class="hljs-subst">${h}</span>`</span> ); <span class="hljs-comment">// My Menu 100 200</span>
+  <span class="hljs-title function_">alert</span>( item1 ); <span class="hljs-comment">// Item1</span>
+  <span class="hljs-title function_">alert</span>( item2 ); <span class="hljs-comment">// Item2</span>
+}
+
+<span class="hljs-title function_">showMenu</span>(options);</code></pre></div>
+<p>La syntaxe complète est la même que pour une affectation par décomposition :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span>(<span class="hljs-params">{
+  incomingProperty: varName = defaultValue
+  ...
+}</span>)</code></pre></div>
+<p>Ensuite, pour un objet de paramètres, il y aura une variable <code>varName</code> pour la propriété <code>incomingProperty</code>, avec <code>defaultValue</code> par défaut.</p>
+<p>Veuillez noter qu'une telle déstructuration suppose que <code>showMenu()</code> a un argument. Si nous voulons toutes les valeurs par défaut, alors nous devrions spécifier un objet vide :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">showMenu</span>({}); <span class="hljs-comment">// ok, toutes les valeurs par défaut</span>
+
+<span class="hljs-title function_">showMenu</span>(); <span class="hljs-comment">// cela donnerait une erreur</span></code></pre></div>
+<p>Nous pouvons résoudre ce problème en faisant de <code>{}</code> la valeur par défaut pour l'objet entier de paramètres :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">showMenu</span>(<span class="hljs-params">{ title = <span class="hljs-string">&quot;Menu&quot;</span>, width = <span class="hljs-number">100</span>, height = <span class="hljs-number">200</span> }</span><mark><span class="hljs-params"> = {}</span></mark><span class="hljs-params"></span>) {
+  <span class="hljs-title function_">alert</span>( <span class="hljs-string">`<span class="hljs-subst">${title}</span> <span class="hljs-subst">${width}</span> <span class="hljs-subst">${height}</span>`</span> );
+}
+
+<span class="hljs-title function_">showMenu</span>(); <span class="hljs-comment">// Menu 100 200</span></code></pre></div>
+<p>Dans le code ci-dessus, la totalité des arguments objet est <code>{}</code> par défaut, il y a donc toujours quelque chose à décomposer.</p>
+<h2 id="resume">Résumé</h2>
+<ul>
+<li>
+<p>L'affectation par décomposition permet de mapper instantanément un objet ou un tableau sur de nombreuses variables.</p>
+</li>
+<li>
+<p>La syntaxe complète de l'objet :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> {prop : varName = <span class="hljs-keyword">default</span>, ...rest} = object</code></pre></div>
+<p>Cela signifie que la propriété <code>prop</code> doit aller dans la variable <code>varName</code> et que, si aucune propriété de ce type n'existe, la valeur <code>default</code> doit être utilisée.</p>
+<p>Les propriétés d'objet sans mappage sont copiées dans l'objet <code>rest</code>.</p>
+</li>
+<li>
+<p>La syntaxe complète du tableau :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> [item1 = <span class="hljs-keyword">default</span>, item2, ...rest] = array</code></pre></div>
+<p>Le premier item va à <code>item1</code>; le second passe à <code>item2</code>, tout le reste du tableau correspond au <code>rest</code>.</p>
+</li>
+<li>
+<p>Il est possible d'extraire des données de tableaux / objets imbriqués, pour cela le côté gauche doit avoir la même structure que le droit.</p>
+</li>
+</ul>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-destruct-user"><div class="task-h"><h3><a href="#task-destruct-user">L'affectation par décomposition</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Nous avons un objet :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">years</span>: <span class="hljs-number">30</span>
+};</code></pre></div>
+<p>Écrivez l'affectation par décomposition qui se lit comme suit :</p>
+<ul>
+<li>La propriété <code>name</code> dans la variable <code>name</code>.</li>
+<li>La propriété <code>years</code> dans la variable <code>age</code>.</li>
+<li>La propriété <code>isAdmin</code> dans la variable <code>isAdmin</code> (false si absent)</li>
+</ul>
+<p>Voici un exemple des valeurs après votre affectation :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> user = { <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>, <span class="hljs-attr">years</span>: <span class="hljs-number">30</span> };
+
+<span class="hljs-comment">// votre code à gauche ::</span>
+<span class="hljs-comment">// ... = user</span>
+
+<span class="hljs-title function_">alert</span>( name ); <span class="hljs-comment">// John</span>
+<span class="hljs-title function_">alert</span>( age ); <span class="hljs-comment">// 30</span>
+<span class="hljs-title function_">alert</span>( isAdmin ); <span class="hljs-comment">// false</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> user = {
+  <span class="hljs-attr">name</span>: <span class="hljs-string">&quot;John&quot;</span>,
+  <span class="hljs-attr">years</span>: <span class="hljs-number">30</span>
+};
+
+<span class="hljs-keyword">let</span> {name, <span class="hljs-attr">years</span>: age, isAdmin = <span class="hljs-literal">false</span>} = user;
+
+<span class="hljs-title function_">alert</span>( name ); <span class="hljs-comment">// John</span>
+<span class="hljs-title function_">alert</span>( age ); <span class="hljs-comment">// 30</span>
+<span class="hljs-title function_">alert</span>( isAdmin ); <span class="hljs-comment">// false</span></code></pre></div>
+</details></div><div class="task" id="task-max-salary"><div class="task-h"><h3><a href="#task-max-salary">Le salaire maximal</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Il y a un objet <code>salaries</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> salaries = {
+  <span class="hljs-string">&quot;John&quot;</span>: <span class="hljs-number">100</span>,
+  <span class="hljs-string">&quot;Pete&quot;</span>: <span class="hljs-number">300</span>,
+  <span class="hljs-string">&quot;Mary&quot;</span>: <span class="hljs-number">250</span>
+};</code></pre></div>
+<p>Créer la fonction <code>topSalary(salaries)</code> qui renvoie le nom de la personne la mieux payée.</p>
+<ul>
+<li>Si <code>salaries</code> est vide, devrait retourner <code>null</code>.</li>
+<li>S'il y a plusieurs personnes les mieux payées, renvoyez-en une.</li>
+</ul>
+<p>P.S. Utilisez <code>Object.entries</code> et la décomposition pour parcourir les paires clé / valeur.</p>
+</div></section>
+</article>
+<nav class="pager"><a class="prev" href="keys-values-entries.html" rel="prev"><small>← Précédent</small><span>Object.keys, values, entries</span></a><a class="next" href="date.html" rel="next"><small>Suivant →</small><span>Date et Temps</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/destructuring-assignment" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

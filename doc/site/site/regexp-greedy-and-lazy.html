@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantificateurs gloutons ou paresseux — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details open><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html" class="current"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a><ul class="toc"><li><a href="#recherche-gloutonne">Recherche gloutonne</a></li><li><a href="#mode-paresseux">Mode paresseux</a></li><li><a href="#approche-alternative">Approche alternative</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="regular-expressions.html">Expressions régulières</a></nav>
+<h1>Quantificateurs gloutons ou paresseux</h1>
+<p>Les quantificateurs, à première vue très simples, peuvent parfois être retors.</p>
+<p>Pour réussir à trouver des motifs plus complexes que <code class="pattern">/\d+/</code>, nous devons voir plus en détail comment se déroule une recherche.</p>
+<p>Prenons comme exemple la tâche suivante.</p>
+<p>Nous avons un texte dans lequel nous devons remplacer tous les guillemets droits (doubles) <code>&quot;...&quot;</code> par des guillemets français : <code>«...»</code>, souvent préférés comme typographie dans de nombreux pays.</p>
+<p>Par exemple : <code>&quot;Hello, world&quot;</code> devrait se transformer en <code>«Hello, world»</code>. Il existe aussi d'autres guillemets, comme <code>„Witaj, świecie!”</code> (polonais) ou <code>「你好，世界」</code> (chinois), mais pour notre exemple choisissons <code>«...»</code>.</p>
+<p>La première chose à faire est de trouver ces guillemets droits, et nous pourrons ensuite les remplacer.</p>
+<p>Une expression régulière comme <code class="pattern">/&quot;.+&quot;/g</code> (des guillemets, puis quelque chose, puis d'autres guillemets) semble être une bonne approche...</p>
+<p>Pas exactement, voyons cela :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/&quot;.+&quot;/g</span>;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;a &quot;witch&quot; and her &quot;broom&quot; is one&#x27;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// &quot;witch&quot; and her &quot;broom&quot;</span></code></pre></div>
+<p>... Nous pouvons voir que cela ne marche pas vraiment comme prévu !</p>
+<p>Au lieu de trouver deux correspondances <code class="match">&quot;witch&quot;</code> et <code class="match">&quot;broom&quot;</code>, il n'en trouve qu'une : <code class="match">&quot;witch&quot; and her &quot;broom&quot;</code>.</p>
+<p>Voyons cela comme &quot;La gourmandise est un défaut qui cause beaucoup de torts à ceux qui s’y livrent&quot;.</p>
+<h2 id="recherche-gloutonne">Recherche gloutonne</h2>
+<p>Pour trouver une correspondance, le moteur d'expression régulière utilise l'algorithme suivant :</p>
+<ul>
+<li>Pour chacune des positions de la chaîne de caractère
+<ul>
+<li>Essaye de trouver le motif à cette position.</li>
+<li>Si aucune correspondance, va à la prochaine position.</li>
+</ul>
+</li>
+</ul>
+<p>Cette description succincte ne suffit peut-être pas à mettre en évidence l'échec précédent, alors voyons plus en détail comment se déroule la recherche du motif <code class="pattern">&quot;.+&quot;</code>.</p>
+<ol>
+<li>
+<p>Le premier caractère du motif sont des guillemets droits <code class="pattern">&quot;</code>.</p>
+<p>Le moteur d'expression régulière essaye de les trouver à la position zéro de la chaîne source <code class="subject">a &quot;witch&quot; and her &quot;broom&quot; is one</code>, mais comme il y a un <code class="subject">a</code> à cette place, il n'y a pas de correspondance possible.</p>
+<p>Puis il avance : va aux positions suivantes dans la chaîne source et essaye d'y trouver le premier caractère du motif, il échoue une nouvelle fois, avant de trouver les guillemets en troisième position :</p>
+<p><img src="a/regexp-greedy-and-lazy/witch_greedy1.svg" alt=""></p>
+</li>
+<li>
+<p>Les premiers guillemets trouvés, le moteur essaye de trouver la correspondance pour la suite du motif. Il essaye de voir si le reste de la chaîne suit le motif <code class="pattern">.+&quot;</code>.</p>
+<p>Dans notre cas le caractère suivant dans le motif est <code class="pattern">.</code> (un point). Il signifie &quot;tout caractère, nouvelle ligne exceptée&quot;, la lettre suivante de la chaîne <code class="match">'w'</code> correspond bien :</p>
+<p><img src="a/regexp-greedy-and-lazy/witch_greedy2.svg" alt=""></p>
+</li>
+<li>
+<p>Le point est alors répété avec le quantificateur <code class="pattern">.+</code>. le moteur d'expression régulière ajoute à la correspondance, les caractères les uns à la suite des autres.</p>
+<p>... Jusqu'à quand ? Comme tout caractère correspond au point, il ne s'arrête qu'une fois arrivé à la fin de chaîne :</p>
+<p><img src="a/regexp-greedy-and-lazy/witch_greedy3.svg" alt=""></p>
+</li>
+<li>
+<p>La répétition du motif <code class="pattern">.+</code> maintenant finie, il essaye de trouver le caractère suivant. Ce sont des guillemets droits <code class="pattern">&quot;</code>. Mais problème : arrivé en bout de chaîne, il n'y a plus de caractère !</p>
+<p>Le moteur d'expression régulière comprend qu'il a pris trop de <code class="pattern">.+</code> et commence à revenir sur ses pas.</p>
+<p>En d'autres termes, il réduit la correspondance avec le quantificateur d'un caractère :</p>
+<p><img src="a/regexp-greedy-and-lazy/witch_greedy4.svg" alt=""></p>
+<p>Il considère maintenant que <code class="pattern">.+</code> se termine un caractère avant la fin de la chaîne et essaye de la trouver la fin du motif à partir de cette position.</p>
+<p>Et s'il y avait des guillemets ici, alors la recherche s'arrêterait, mais le dernier caractère est <code class="subject">'e'</code>, il n'y a donc toujours pas de correspondance.</p>
+</li>
+<li>
+<p>... Le moteur d'expression régulière diminue encore le nombre de répétitions de <code class="pattern">.+</code> d'un autre caractère :</p>
+<p><img src="a/regexp-greedy-and-lazy/witch_greedy5.svg" alt=""></p>
+<p>les guillemets <code class="pattern">'&quot;'</code> ne correspondent pas à <code class="subject">'n'</code>.</p>
+</li>
+<li>
+<p>Le moteur continue sa marche arrière : il réduit le nombre de répétitions de <code class="pattern">'.'</code> jusqu'à trouver une correspondance pour la suite du motif (dans notre cas <code class="pattern">'&quot;'</code>) :</p>
+<p><img src="a/regexp-greedy-and-lazy/witch_greedy6.svg" alt=""></p>
+</li>
+<li>
+<p>La correspondance au motif est complète.</p>
+</li>
+<li>
+<p>La première correspondance est donc <code class="match">&quot;witch&quot; and her &quot;broom&quot;</code>. Si l'expression régulière porte le marqueur <code class="pattern">g</code>, alors la recherche continuera à partir de la fin de cette première correspondance. Comme il n'y a plus de guillemets dans la suite de la chaîne <code class="subject">is one</code>, il n'y pas d'autres correspondances.</p>
+</li>
+</ol>
+<p>Ce n'est peut-être pas ce que nous attendions, mais c'est bien ainsi que cela fonctionne.</p>
+<p><strong>En mode glouton (mode par défaut) un caractère suivi d'un quantificateur est répété autant de fois que possible.</strong></p>
+<p>Le moteur d'expression régulière ajoute autant de caractères que possible pour le motif <code class="pattern">.+</code>, puis réduit la correspondance caractère par caractère, si la suite du motif ne trouve pas de correspondance.</p>
+<p>Nous avons besoin d'autre chose pour mener à bien notre tâche. Et le mode paresseux va pouvoir nous aider.</p>
+<h2 id="mode-paresseux">Mode paresseux</h2>
+<p>Le mode paresseux des quantificateurs est l'opposé du mode glouton. Il signifie : &quot;répète le motif le moins de fois possible&quot;.</p>
+<p>Nous pouvons l'activer en ajoutant un <code class="pattern">'?'</code> après le quantificateur, il devient alors  <code class="pattern">*?</code> ou <code class="pattern">+?</code> ou encore <code class="pattern">??</code> pour le <code class="pattern">'?'</code>.</p>
+<p>Pour clarifier les choses : le point d'interrogation <code class="pattern">?</code> est en général un quantificateur (zero ou un), mais si nous l'ajoutons <em>à la suite d'un autre quantificateur (ou bien de lui-même)</em> il prend une autre signification -- il change le mode de correspondance de glouton à paresseux.</p>
+<p>La regexp <code class="pattern">/&quot;.+?&quot;/g</code> fonctionne alors comme prévu : elle trouve <code class="match">&quot;witch&quot;</code> et <code class="match">&quot;broom&quot;</code>:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/&quot;.+?&quot;/g</span>;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;a &quot;witch&quot; and her &quot;broom&quot; is one&#x27;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// &quot;witch&quot;, &quot;broom&quot;</span></code></pre></div>
+<p>Pour bien comprendre la différence, suivons cette recherche pas à pas.</p>
+<ol>
+<li>
+<p>La première étape est la même : elle trouve le premier motif <code class="pattern">'&quot;'</code> en 3ᵉ position :</p>
+<p><img src="a/regexp-greedy-and-lazy/witch_greedy1.svg" alt=""></p>
+</li>
+<li>
+<p>L'étape suivante est aussi semblable : le moteur trouve une correspondance pour le point <code class="pattern">'.'</code>:</p>
+<p><img src="a/regexp-greedy-and-lazy/witch_greedy2.svg" alt=""></p>
+</li>
+<li>
+<p>La recherche prend ensuite un chemin different. Comme nous somme en mode paresseux pour <code class="pattern">+?</code>, le moteur n'essaye pas de faire correspondre à nouveau un point, mais s'arrête et essaye immédiatement de trouver une correspondance à la suite du motif <code class="pattern">'&quot;'</code> :</p>
+<p><img src="a/regexp-greedy-and-lazy/witch_lazy3.svg" alt=""></p>
+<p>S'il y avait des guillemets ici, alors la recherche s'arrêterait, mais il y a un <code>'i'</code>, donc pas de correspondance.</p>
+</li>
+<li>
+<p>Le moteur d'expression régulière augmente alors le nombre de répétitions pour le point et essaye à nouveau :</p>
+<p><img src="a/regexp-greedy-and-lazy/witch_lazy4.svg" alt=""></p>
+<p>Nouvel échec. Le nombre de répétitions augmente alors encore et encore ...</p>
+</li>
+<li>
+<p>... Jusqu'à trouver une correspondance à la suite du motif :</p>
+<p><img src="a/regexp-greedy-and-lazy/witch_lazy5.svg" alt=""></p>
+</li>
+<li>
+<p>La recherche suivante commence alors depuis la fin de la correspondance et ressort une autre résultat :</p>
+<p><img src="a/regexp-greedy-and-lazy/witch_lazy6.svg" alt=""></p>
+</li>
+</ol>
+<p>Dans cet exemple nous avons vu comment le mode paresseux fonctionne pour <code class="pattern">+?</code>. Les quantificateurs <code class="pattern">*?</code> et <code class="pattern">??</code> fonctionne de la même manière -- le moteur de regexp augmente le nombre de répétitions seulement si le reste du motif ne trouve pas de correspondance à cette position.</p>
+<p><strong>La paresse n'est active que pour le quantificateur suivi de <code>?</code>.</strong></p>
+<p>Les autres quantificateurs restent gloutons.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;123 456&quot;</span>.<span class="hljs-title function_">match</span>(<span class="hljs-regexp">/\d+ \d+?/</span>) ); <span class="hljs-comment">// 123 4</span></code></pre></div>
+<ol>
+<li>
+<p>Le motif <code class="pattern">\d+</code> essaye de trouver autant de chiffres que possible (mode glouton), il trouve donc  <code class="match">123</code> et s'arrête, car le caractère suivant est un <code class="pattern">' '</code>.</p>
+</li>
+<li>
+<p>Il y a ensuite un espace dans le motif, il y bien correspondance.</p>
+</li>
+<li>
+<p>Enfin il y a <code class="pattern">\d+?</code>. Le quantificateur est en mode paresseux, il trouve donc un chiffre <code class="match">4</code> et vérifie si la suite du motif trouve une correspondance à partir d'ici.</p>
+<p>... Mais il n'y a plus rien dans le motif après <code class="pattern">\d+?</code>.</p>
+<p>Le mode paresseux ne répète rien sans en avoir besoin. Le motif est terminé, donc la recherche aussi. Nous avons une correspondance <code class="match">123 4</code>.</p>
+</li>
+</ol>
+<div class="note smart"><div class="note-h">Optimisations</div><p>Les moteurs d'expression régulière récents arrive à optimiser leurs algorithmes internes. Ils fonctionnent donc un peu différemment.</p>
+<p>Mais pour comprendre comment fonctionnent les expression régulières et pour en construire, nous n'avons pas besoin d'en savoir plus. Ils sont seulement utilisés en interne pour optimiser les choses.</p>
+<p>Comme les expressions régulières complexes sont difficiles à optimiser, la recherche peut se dérouler exactement comme nous l'avons décri.</p>
+</div>
+<h2 id="approche-alternative">Approche alternative</h2>
+<p>Avec les expressions régulières, Il y a souvent plusieurs façons pour arriver au même résultat.</p>
+<p>Dans notre cas, nous pouvons trouver des chaines de caractères entre guillemets sans mode paresseux en utilisant la regexp <code class="pattern">&quot;[^&quot;]+&quot;</code>:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/&quot;[^&quot;]+&quot;/g</span>;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;a &quot;witch&quot; and her &quot;broom&quot; is one&#x27;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// &quot;witch&quot;, &quot;broom&quot;</span></code></pre></div>
+<p>La regexp <code class="pattern">&quot;[^&quot;]+&quot;</code> donne le bon résultat, parce qu'il cherche des guillemets <code class="pattern">'&quot;'</code> suivis par un ou plusieurs &quot;non-guillemets&quot;  <code class="pattern">[^&quot;]</code>, et ensuite les guillemets de fin.</p>
+<p>Quand le moteur de regexp cherche le motif <code class="pattern">[^&quot;]+</code> il arrête ses répétitions en rencontrant les guillemets suivant, et renvoie la correspondance.</p>
+<p>Mais notez que, que cette logique ne remplace pas les quantificateurs paresseux !</p>
+<p>C'est juste différent. Suivant les cas, nous pourrons avoir besoin de l'un comme de l'autre.</p>
+<p><strong>Examinons un exemple où les quantificateurs paresseux échouent mais cette variante fonctionne.</strong></p>
+<p>Par exemple, nous souhaitons trouver des liens de la forme <code>&lt;a href=&quot;...&quot; class=&quot;doc&quot;&gt;</code>, quel que soit le <code>href</code>.</p>
+<p>Quelle expression régulière utiliser ?</p>
+<p>Une première idée pourrait donner : <code class="pattern">/&lt;a href=&quot;.*&quot; class=&quot;doc&quot;&gt;/g</code>.</p>
+<p>Voyons cela :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;...&lt;a href=&quot;link&quot; class=&quot;doc&quot;&gt;...&#x27;</span>;
+<span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/&lt;a href=&quot;.*&quot; class=&quot;doc&quot;&gt;/g</span>;
+
+<span class="hljs-comment">// Ça fonctionne !</span>
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// &lt;a href=&quot;link&quot; class=&quot;doc&quot;&gt;</span></code></pre></div>
+<p>Cela a fonctionné. Mais voyons ce qu'il se passe s'il y a plusieurs liens dans le texte ?</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;...&lt;a href=&quot;link1&quot; class=&quot;doc&quot;&gt;... &lt;a href=&quot;link2&quot; class=&quot;doc&quot;&gt;...&#x27;</span>;
+<span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/&lt;a href=&quot;.*&quot; class=&quot;doc&quot;&gt;/g</span>;
+
+<span class="hljs-comment">// Oups! Les deux liens dans la même correspondance!</span>
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// &lt;a href=&quot;link1&quot; class=&quot;doc&quot;&gt;... &lt;a href=&quot;link2&quot; class=&quot;doc&quot;&gt;</span></code></pre></div>
+<p>Cette fois le résultat n'est pas le bon, pour la même raison que l'exemple avec &quot;witches&quot;. Le quantificateur <code class="pattern">.*</code> a pris trop de caractères.</p>
+<p>La correspondance ressemble à cela :</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;.....................................&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;doc&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;link1&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;doc&quot;</span>&gt;</span>... <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;link2&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;doc&quot;</span>&gt;</span></code></pre></div>
+<p>Modifions le motif en rendant le quantificateur <code class="pattern">.*?</code> paresseux :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;...&lt;a href=&quot;link1&quot; class=&quot;doc&quot;&gt;... &lt;a href=&quot;link2&quot; class=&quot;doc&quot;&gt;...&#x27;</span>;
+<span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/&lt;a href=&quot;.*?&quot; class=&quot;doc&quot;&gt;/g</span>;
+
+<span class="hljs-comment">// Ça fonctionne !</span>
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// &lt;a href=&quot;link1&quot; class=&quot;doc&quot;&gt;, &lt;a href=&quot;link2&quot; class=&quot;doc&quot;&gt;</span></code></pre></div>
+<p>L'expression régulière semble fonctionner à présent, il y a bien deux correspondances :</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;.....&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;doc&quot;</span>&gt;</span>    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;.....&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;doc&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;link1&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;doc&quot;</span>&gt;</span>... <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;link2&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;doc&quot;</span>&gt;</span></code></pre></div>
+<p>... Mais testons-la sur un autre texte :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;...&lt;a href=&quot;link1&quot; class=&quot;wrong&quot;&gt;... &lt;p style=&quot;&quot; class=&quot;doc&quot;&gt;...&#x27;</span>;
+<span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/&lt;a href=&quot;.*?&quot; class=&quot;doc&quot;&gt;/g</span>;
+
+<span class="hljs-comment">// Mauvaise correspondance !</span>
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// &lt;a href=&quot;link1&quot; class=&quot;wrong&quot;&gt;... &lt;p style=&quot;&quot; class=&quot;doc&quot;&gt;</span></code></pre></div>
+<p>Et maintenant ça échoue. La correspondance inclue non seulement le lien, mais aussi beaucoup du texte suivant, incluant <code>&lt;p...&gt;</code>.</p>
+<p>Pourquoi ?</p>
+<p>Voici ce qu'il se passe:</p>
+<ol>
+<li>Pour commencer la regexp trouve un début de lien <code class="match">&lt;a href=&quot;</code>.</li>
+<li>Il cherche ensuite le motif <code class="pattern">.*?</code>: prend un caractère (mode paresseux !), vérifie s'il a une correspondance pour <code class="pattern">&quot; class=&quot;doc&quot;&gt;</code> (aucune).</li>
+<li>Puis prend un caractère supplémentaire dans <code class="pattern">.*?</code>, et ainsi de suite... jusqu'à atteindre finalement <code class="match">&quot; class=&quot;doc&quot;&gt;</code>.</li>
+</ol>
+<p>Mais voilà le problème : c'est déjà au-delà du lien <code>&lt;a...&gt;</code>, dans un autre balise <code>&lt;p&gt;</code>. Pas vraiment ce que nous souhaitons.</p>
+<p>Voici le schéma de la correspondance en alignant les caractères :</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;...................................&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;doc&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;link1&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;wrong&quot;</span>&gt;</span>... <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;doc&quot;</span>&gt;</span></code></pre></div>
+<p>Nous avons donc besoin que le motif recherche <code>&lt;a href=&quot;...something...&quot; class=&quot;doc&quot;&gt;</code>, mais les modes, glouton ou paresseux, rencontrent des problèmes.</p>
+<p>Une alternative fonctionnelle peut être : <code class="pattern">href=&quot;[^&quot;]*&quot;</code>. Cela prendra tous les caractères à l'intérieur de l'attribut <code>href</code> jusqu'aux prochains guillemets, juste ce qu'il faut.</p>
+<p>Un exemple fonctionnel :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str1 = <span class="hljs-string">&#x27;...&lt;a href=&quot;link1&quot; class=&quot;wrong&quot;&gt;... &lt;p style=&quot;&quot; class=&quot;doc&quot;&gt;...&#x27;</span>;
+<span class="hljs-keyword">let</span> str2 = <span class="hljs-string">&#x27;...&lt;a href=&quot;link1&quot; class=&quot;doc&quot;&gt;... &lt;a href=&quot;link2&quot; class=&quot;doc&quot;&gt;...&#x27;</span>;
+<span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/&lt;a href=&quot;[^&quot;]*&quot; class=&quot;doc&quot;&gt;/g</span>;
+
+<span class="hljs-comment">// Ça marche !</span>
+<span class="hljs-title function_">alert</span>( str1.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// null, aucune corespondance, c&#x27;est bien le résultat attendu</span>
+<span class="hljs-title function_">alert</span>( str2.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// &lt;a href=&quot;link1&quot; class=&quot;doc&quot;&gt;, &lt;a href=&quot;link2&quot; class=&quot;doc&quot;&gt;</span></code></pre></div>
+<h2 id="resume">Résumé</h2>
+<p>Les quantificateurs ont deux modes de travail :</p>
+<p>Glouton
+: Par défaut le moteur d'expression régulière essaye de répéter le caractère quantifié autant de fois que possible. Par exemple, <code class="pattern">\d+</code> consomme tous les chiffres possibles. Quand il devient impossible d'en consommer d'autre (plus aucun chiffre ou fin de chaîne), il continue alors pour trouver la fin du motif. S'il ne trouve pas de correspondance, il réduit alors le nombre de répétitions effectuées (il revient sur ses pas) et essaye à nouveau.</p>
+<p>Paresseux
+: Activé par le point d'interrogation <code class="pattern">?</code> après le quantificateur. Le moteur de regexp essaye de trouver une correspondance pour le reste du motif avant chaque répétition du caractère quantifié.</p>
+<p>Comme nous l'avons vu, Le mode paresseux n'est pas la &quot;panacée&quot; de la recherche gloutonne. Une alternative est une recherche gloutonne bien dosé, avec des exclusions, comme dans le motif <code class="pattern">&quot;[^&quot;]+&quot;</code>.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-lazy-greedy"><div class="task-h"><h3><a href="#task-lazy-greedy">Correspondance pour /d+? d+?/</a></h3></div><p>Quel est la correspondance trouvée ici ?</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">alert</span>( <span class="hljs-string">&quot;123 456&quot;</span>.<span class="hljs-title function_">match</span>(<span class="hljs-regexp">/\d+? \d+?/g</span>) ); <span class="hljs-comment">// ?</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>La réponse est : <code class="match">123 4</code>.</p>
+<p>Pour commencer, le motif paresseux <code class="pattern">\d+?</code> essaye de prendre aussi peu de chiffres que possible, mais il doit atteindre ensuite un espace, donc il prend  <code class="match">123</code>.</p>
+<p>Ensuite le second <code>\d+?</code> prend seulement un chiffre, parce que ça suffit.</p>
+</details></div><div class="task" id="task-find-html-comments"><div class="task-h"><h3><a href="#task-find-html-comments">Trouvez des commentaires HTML</a></h3></div><p>Trouvez tous les commentaires HTML dans le texte :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/your regexp/g</span>;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">`... &lt;!-- My -- comment
+ test --&gt; ..  &lt;!----&gt; .. 
+`</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// &#x27;&lt;!-- My -- comment \n test --&gt;&#x27;, &#x27;&lt;!----&gt;&#x27;</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><p>Nous devons trouver le début d'un commentaire <code class="match">&lt;!--</code>, puis tout jusqu'à la fin de <code class="match">--&gt;</code>.</p>
+<p>Une expression régulière possible est <code class="pattern">&lt;!--.*?--&gt;</code> -- le quantificateur paresseux arrête le point juste avant <code class="match">--&gt;</code>. Nous avons aussi besoin du marqueur <code class="pattern">s</code> pour que le point inclue les nouvelles lignes.</p>
+<p>Les commentaires multi-lignes ne seraient pas trouvés sans ce marqueur :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/&lt;!--.*?--&gt;/g</span>s;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">`... &lt;!-- My -- comment
+ test --&gt; ..  &lt;!----&gt; ..
+`</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// &#x27;&lt;!-- My -- comment \n test --&gt;&#x27;, &#x27;&lt;!----&gt;&#x27;</span></code></pre></div>
+</details></div><div class="task" id="task-find-html-tags-greedy-lazy"><div class="task-h"><h3><a href="#task-find-html-tags-greedy-lazy">Trouver des balises HTML</a></h3></div><p>Écrire une expression régulière pour trouver toutes les balises HTML (ouvrantes et fermantes) avec leurs attributs.</p>
+<p>Exemple d'usage :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/your regexp/g</span>;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;&lt;&gt; &lt;a href=&quot;/&quot;&gt; &lt;input type=&quot;radio&quot; checked&gt; &lt;b&gt;&#x27;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// &#x27;&lt;a href=&quot;/&quot;&gt;&#x27;, &#x27;&lt;input type=&quot;radio&quot; checked&gt;&#x27;, &#x27;&lt;b&gt;&#x27;</span></code></pre></div>
+<p>Pour simplifier un peu, nous considérons ici qu'une balise ne peut pas contenir de <code>&lt;</code> ou <code>&gt;</code> (même à l'intérieur de guillemets).</p>
+<details class="solution"><summary>Solution</summary><p>Une solution <code class="pattern">&lt;[^&lt;&gt;]+&gt;</code>.</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> regexp = <span class="hljs-regexp">/&lt;[^&lt;&gt;]+&gt;/g</span>;
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;&lt;&gt; &lt;a href=&quot;/&quot;&gt; &lt;input type=&quot;radio&quot; checked&gt; &lt;b&gt;&#x27;</span>;
+
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">match</span>(regexp) ); <span class="hljs-comment">// &#x27;&lt;a href=&quot;/&quot;&gt;&#x27;, &#x27;&lt;input type=&quot;radio&quot; checked&gt;&#x27;, &#x27;&lt;b&gt;&#x27;</span></code></pre></div>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="regexp-quantifiers.html" rel="prev"><small>← Précédent</small><span>Quantificateurs +, *, ? et {n}</span></a><a class="next" href="regexp-groups.html" rel="next"><small>Suivant →</small><span>Groupes capturant</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/regexp-greedy-and-lazy" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

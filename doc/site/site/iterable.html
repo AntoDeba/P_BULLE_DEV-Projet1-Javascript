@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iterables — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details open><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html" class="current"><span class="num">5.6</span><span>Iterables</span></a><ul class="toc"><li><a href="#symbol-iterator">Symbol.iterator</a></li><li><a href="#string-est-iterable">String est iterable</a></li><li><a href="#appeler-explicitement-un-iterateur">Appeler explicitement un itérateur</a></li><li><a href="#iterables-et-array-likes">Iterables et array-likes <a id="array-like"></a></a></li><li><a href="#array-from">Array.from</a></li><li><a href="#resume">Résumé</a></li></ul></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="data-types.html">Types de données</a></nav>
+<h1>Iterables</h1>
+<p>Les objets <em>Iterable</em> sont une généralisation des tableaux. C'est un concept qui permet de rendre n'importe quel objet utilisable dans une boucle <code>for..of</code>.</p>
+<p>Bien sûr, les tableaux sont itérables. Mais il existe de nombreux autres objets intégrés, qui sont également itérables. Par exemple, les chaînes de caractères sont également itérables.</p>
+<p>Si un objet n'est pas techniquement un tableau, mais représente une collection (liste, set) de quelque chose, alors <code>for..of</code> est une excellente syntaxe pour boucler dessus, voyons comment le faire fonctionner.</p>
+<h2 id="symbol-iterator">Symbol.iterator</h2>
+<p>Nous pouvons facilement saisir le concept des itérables en faisant le nôtre.</p>
+<p>Par exemple, nous avons un objet qui n'est pas un tableau, mais qui semble convenir pour une boucle <code>for..of</code>.</p>
+<p>Comme un objet <code>range</code> qui représente un intervalle de nombres :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> range = {
+  <span class="hljs-attr">from</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">to</span>: <span class="hljs-number">5</span>
+};
+
+<span class="hljs-comment">// Nous voulons que le for..of fonctionne :</span>
+<span class="hljs-comment">// for (let num of range) ... num=1,2,3,4,5</span></code></pre></div>
+<p>Pour rendre la <code>range</code> itérable (et donc laisser <code>for..of</code> faire son travail), nous devons ajouter une méthode à l'objet nommé <code>Symbol.iterator</code> (un symbole intégré spécial que pour cela).</p>
+<ol>
+<li>Lorsque <code>for..of</code> démarre, il appelle cette méthode une fois (ou des erreurs si il n'est pas trouvé). La méthode doit retourner un <em>iterator</em> -- un objet avec la méthode <code>next</code>.</li>
+<li>À partir de là, <code>for..of</code> ne fonctionne <em>qu'avec cet objet retourné</em>.</li>
+<li>Quand <code>for..of</code> veut la valeur suivante, il appelle <code>next()</code> sur cet objet.</li>
+<li>Le résultat de <code>next()</code> doit avoir la forme <code>{done: Boolean, value: any}</code>, où <code>done = true</code> signifie que l'itération est terminée, sinon <code>value</code> doit être la nouvelle valeur.</li>
+</ol>
+<p>Voici l'implémentation complète de <code>range</code> avec les remarques :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> range = {
+  <span class="hljs-attr">from</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">to</span>: <span class="hljs-number">5</span>
+};
+
+<span class="hljs-comment">// 1. l&#x27;appel d&#x27;un for..of appelle initialement ceci</span>
+range[<span class="hljs-title class_">Symbol</span>.<span class="hljs-property">iterator</span>] = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+
+  <span class="hljs-comment">// ...il retourne l&#x27;objet itérateur :</span>
+  <span class="hljs-comment">// 2. À partir de là, for..of fonctionne uniquement avec cet itérateur, lui demandant les valeurs suivantes</span>
+  <span class="hljs-keyword">return</span> {
+    <span class="hljs-attr">current</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">from</span>,
+    <span class="hljs-attr">last</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">to</span>,
+
+    <span class="hljs-comment">// 3. next() est appelée à chaque itération par la boucle for..of</span>
+    <span class="hljs-title function_">next</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-comment">// 4. il devrait renvoyer la valeur sous forme d&#x27;objet {done: .., valeur: ...}</span>
+      <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">this</span>.<span class="hljs-property">current</span> &lt;= <span class="hljs-variable language_">this</span>.<span class="hljs-property">last</span>) {
+        <span class="hljs-keyword">return</span> { <span class="hljs-attr">done</span>: <span class="hljs-literal">false</span>, <span class="hljs-attr">value</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">current</span>++ };
+      } <span class="hljs-keyword">else</span> {
+        <span class="hljs-keyword">return</span> { <span class="hljs-attr">done</span>: <span class="hljs-literal">true</span> };
+      }
+    }
+  };
+};
+
+<span class="hljs-comment">// maintenant ça marche !</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> num <span class="hljs-keyword">of</span> range) {
+  <span class="hljs-title function_">alert</span>(num); <span class="hljs-comment">// 1, ensuite 2, 3, 4, 5</span>
+}</code></pre></div>
+<p>Veuillez noter la fonctionnalité principale des iterables : separation of concerns (séparation des préoccupations).</p>
+<ul>
+<li>Le <code>range</code> lui-même n'a pas la méthode <code>next()</code>.</li>
+<li>Au lieu de cela, un autre objet, appelé &quot;iterator&quot;, est créé par l'appel à <code>range[Symbol.iterator]()</code>, et sa méthode <code>next()</code> génère des valeurs pour l'itération.</li>
+</ul>
+<p>Ainsi, l'objet itérateur est séparé de l'objet sur lequel il est itéré.</p>
+<p>Techniquement, nous pouvons les fusionner et utiliser <code>range</code> lui-même comme itérateur pour simplifier le code.</p>
+<p>Comme ça :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> range = {
+  <span class="hljs-attr">from</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">to</span>: <span class="hljs-number">5</span>,
+
+  [<span class="hljs-title class_">Symbol</span>.<span class="hljs-property">iterator</span>]() {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">current</span> = <span class="hljs-variable language_">this</span>.<span class="hljs-property">from</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>;
+  },
+
+  <span class="hljs-title function_">next</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">this</span>.<span class="hljs-property">current</span> &lt;= <span class="hljs-variable language_">this</span>.<span class="hljs-property">to</span>) {
+      <span class="hljs-keyword">return</span> { <span class="hljs-attr">done</span>: <span class="hljs-literal">false</span>, <span class="hljs-attr">value</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">current</span>++ };
+    } <span class="hljs-keyword">else</span> {
+      <span class="hljs-keyword">return</span> { <span class="hljs-attr">done</span>: <span class="hljs-literal">true</span> };
+    }
+  }
+};
+
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> num <span class="hljs-keyword">of</span> range) {
+  <span class="hljs-title function_">alert</span>(num); <span class="hljs-comment">// 1, ensuite 2, 3, 4, 5</span>
+}</code></pre></div>
+<p>Maintenant, <code>range[Symbol.iterator]()</code> renvoie l'objet <code>range</code> lui-même : il dispose de la méthode <code>next()</code> et se souvient de la progression de l'itération en cours dans <code>this.current</code>. C'est plus court? Oui. Et parfois c'est aussi bien.</p>
+<p>L'inconvénient est qu'il est maintenant impossible d'avoir deux boucles <code>for..of</code> s'exécutant simultanément sur l'objet: elles partageront l'état d'itération, car il n'y a qu'un seul itérateur -- l'objet lui-même. Cependant, il est rare de disposer de deux for-of parallèles, faisables avec certains scénarios asynchrones.</p>
+<div class="note smart"><div class="note-h">Itérateurs infinis</div><p>Des itérateurs infinis sont également possibles. Par exemple, <code>range</code> devient infini pour <code>range.to = Infinity</code>. Ou nous pouvons créer un objet itérable qui génère une suite infinie de nombres pseudo-aléatoires. Il peut être aussi utile.</p>
+<p>Il n'y a pas de limitation sur <code>next</code>, il peut renvoyer de plus en plus de valeurs, c'est normal.</p>
+<p>Bien sûr, la boucle <code>for..of</code> sur une telle itération serait sans fin. Mais on peut toujours l'arrêter en utilisant <code>break</code>.</p>
+</div>
+<h2 id="string-est-iterable">String est iterable</h2>
+<p>Les tableaux et les chaînes de caractères sont les iterables intégrés les plus largement utilisés.</p>
+<p>Pour une chaîne de caractères, <code>for..of</code> boucle sur ses caractères :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> char <span class="hljs-keyword">of</span> <span class="hljs-string">&quot;test&quot;</span>) {
+  <span class="hljs-comment">// se déclenche 4 fois: une fois pour chaque caractère</span>
+  <span class="hljs-title function_">alert</span>( char ); <span class="hljs-comment">// t, ensuite e, ensuite s, ensuite t</span>
+}</code></pre></div>
+<p>Et cela fonctionne correctement avec les paires de substitution !</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;𝒳😂&#x27;</span>;
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> char <span class="hljs-keyword">of</span> str) {
+    <span class="hljs-title function_">alert</span>( char ); <span class="hljs-comment">// 𝒳, et ensuite 😂</span>
+}</code></pre></div>
+<h2 id="appeler-explicitement-un-iterateur">Appeler explicitement un itérateur</h2>
+<p>Pour une compréhension plus approfondie, voyons comment utiliser explicitement un itérateur.</p>
+<p>Nous allons parcourir une chaîne de caractères de la même manière que <code>for..of</code>, mais avec des appels directs. Ce code crée un itérateur de chaîne de caractères et en récupère la valeur &quot;manuellement&quot; :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&quot;Hello&quot;</span>;
+
+<span class="hljs-comment">// fait la même chose que</span>
+<span class="hljs-comment">// for (let char of str) alert(char);</span>
+
+<mark><span class="hljs-keyword">let</span> iterator = str[<span class="hljs-title class_">Symbol</span>.<span class="hljs-property">iterator</span>]();</mark>
+
+<span class="hljs-keyword">while</span> (<span class="hljs-literal">true</span>) {
+  <span class="hljs-keyword">let</span> result = iterator.<span class="hljs-title function_">next</span>();
+  <span class="hljs-keyword">if</span> (result.<span class="hljs-property">done</span>) <span class="hljs-keyword">break</span>;
+  <span class="hljs-title function_">alert</span>(result.<span class="hljs-property">value</span>); <span class="hljs-comment">// affiche les caractères un par un</span>
+}</code></pre></div>
+<p>Cela est rarement nécessaire, mais nous donne plus de contrôle sur le processus que <code>for..of</code>. Par exemple, nous pouvons scinder le processus d'itération : itérer un peu, puis arrêter, faire autre chose, puis reprendre plus tard.</p>
+<h2 id="iterables-et-array-likes">Iterables et array-likes <a id="array-like"></a></h2>
+<p>Il existe deux termes officiels qui se ressemblent mais qui sont très différents. Assurez-vous de bien les comprendre pour éviter la confusion.</p>
+<ul>
+<li><em>Iterables</em> sont des objets qui implémentent la méthode <code>Symbol.iterator</code>, comme décrit ci-dessus.</li>
+<li><em>Array-likes</em> sont des objets qui ont des index et des <code>length</code>, ils ressemblent donc à des tableaux.</li>
+</ul>
+<p>Lorsque nous utilisons JavaScript pour des tâches pratiques dans un navigateur ou d'autres environnements, il est possible que nous rencontrions des objets qui sont iterables ou des array-like, ou les deux.</p>
+<p>Par exemple, les chaînes de caractères sont à la fois iterables (<code>for..of</code> fonctionne dessus) et des array-likes (elles ont des index numériques et une longueur).</p>
+<p>Mais un itérable peut ne pas ressembler à un array-like. Et inversement, un array-like peut ne pas être itérable.</p>
+<p>Par exemple, la <code>range</code> dans l'exemple ci-dessus est itérable, mais pas comme un array-like, car elle n'a pas de propriétés indexées et de <code>length</code>.</p>
+<p>Et voici l'objet qui ressemble à un tableau, mais pas itérable :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arrayLike = { <span class="hljs-comment">// a des index et une longueur =&gt; semblable à un tableau</span>
+  <span class="hljs-number">0</span>: <span class="hljs-string">&quot;Hello&quot;</span>,
+  <span class="hljs-number">1</span>: <span class="hljs-string">&quot;World&quot;</span>,
+  <span class="hljs-attr">length</span>: <span class="hljs-number">2</span>
+};
+
+<mark><span class="hljs-comment">// Erreur (pas de Symbol.iterator)</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> item <span class="hljs-keyword">of</span> arrayLike) {}</mark></code></pre></div>
+<p>Les iterables et les array-likes ne sont généralement <em>pas des tableaux</em>, ils n'ont pas <code>push</code>, <code>pop</code>, etc. C'est plutôt gênant si nous avons un tel objet et que nous voulons travailler avec lui comme avec un tableau. Par exemple, nous aimerions travailler avec une plage en utilisant les méthodes de tableau. Comment y parvenir ?</p>
+<h2 id="array-from">Array.from</h2>
+<p>Il existe une méthode universelle <a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/from" target="_blank" rel="noopener">Array.from</a> qui prend une valeur itérable ou array-like et en fait un &quot;vrai&quot; <code>Array</code>. Ensuite, nous pouvons appeler des méthodes de tableau dessus.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> arrayLike = {
+  <span class="hljs-number">0</span>: <span class="hljs-string">&quot;Hello&quot;</span>,
+  <span class="hljs-number">1</span>: <span class="hljs-string">&quot;World&quot;</span>,
+  <span class="hljs-attr">length</span>: <span class="hljs-number">2</span>
+};
+
+<mark><span class="hljs-keyword">let</span> arr = <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(arrayLike); <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+<span class="hljs-title function_">alert</span>(arr.<span class="hljs-title function_">pop</span>()); <span class="hljs-comment">// World (la méthode fonctionne)</span></code></pre></div>
+<p><code>Array.from</code> à la ligne <code>(*)</code> prend l'objet, l'examine comme étant un objet itérable ou un array-like, crée ensuite un nouveau tableau et y copie tous les éléments.</p>
+<p>Il en va de même pour un itérable :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// en supposant que cette &quot;range&quot; est tirée de l&#x27;exemple ci-dessus</span>
+<span class="hljs-keyword">let</span> arr = <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(range);
+<span class="hljs-title function_">alert</span>(arr); <span class="hljs-comment">// 1,2,3,4,5 (array toString conversion fonctionne)</span></code></pre></div>
+<p>La syntaxe complète de <code>Array.from</code> permet aussi de fournir une fonction optionnelle de &quot;mapping&quot; :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(obj[, mapFn, thisArg])</code></pre></div>
+<p>Le second argument <code>mapFn</code> peut être une fonction à appliquer à chaque élément avant de l'ajouter au tableau, et <code>thisArg</code> permet d'en définir le <code>this</code>.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-comment">// en supposant que cette &quot;range&quot; est tirée de l&#x27;exemple ci-dessus</span>
+
+<span class="hljs-comment">// met au carré chaque nombre</span>
+<span class="hljs-keyword">let</span> arr = <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(range, <span class="hljs-function"><span class="hljs-params">num</span> =&gt;</span> num * num);
+
+<span class="hljs-title function_">alert</span>(arr); <span class="hljs-comment">// 1,4,9,16,25</span></code></pre></div>
+<p>Ici, nous utilisons <code>Array.from</code> pour transformer une chaîne en un tableau de caractères :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;𝒳😂&#x27;</span>;
+
+<span class="hljs-comment">// divise une chaîne en un tableau de caractères</span>
+<span class="hljs-keyword">let</span> chars = <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(str);
+
+<span class="hljs-title function_">alert</span>(chars[<span class="hljs-number">0</span>]); <span class="hljs-comment">// 𝒳</span>
+<span class="hljs-title function_">alert</span>(chars[<span class="hljs-number">1</span>]); <span class="hljs-comment">// 😂</span>
+<span class="hljs-title function_">alert</span>(chars.<span class="hljs-property">length</span>); <span class="hljs-comment">// 2</span></code></pre></div>
+<p>Contrairement à <code>str.split</code>, il repose sur la nature itérable de la chaîne et donc, tout comme <code>for..of</code>, fonctionne correctement avec des paires de substitution.</p>
+<p>Techniquement, il fait la même chose que :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;𝒳😂&#x27;</span>;
+
+<span class="hljs-keyword">let</span> chars = []; <span class="hljs-comment">// Array.from en interne fait la même boucle</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> char <span class="hljs-keyword">of</span> str) {
+  chars.<span class="hljs-title function_">push</span>(char);
+}
+
+<span class="hljs-title function_">alert</span>(chars);</code></pre></div>
+<p>...Mais c'est plus court.</p>
+<p>Nous pouvons même créer une fonction <code>slice</code> qui prend en compte les paires de substitution :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">slice</span>(<span class="hljs-params">str, start, end</span>) {
+  <span class="hljs-keyword">return</span> <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(str).<span class="hljs-title function_">slice</span>(start, end).<span class="hljs-title function_">join</span>(<span class="hljs-string">&#x27;&#x27;</span>);
+}
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;𝒳😂𩷶&#x27;</span>;
+
+<span class="hljs-title function_">alert</span>( <span class="hljs-title function_">slice</span>(str, <span class="hljs-number">1</span>, <span class="hljs-number">3</span>) ); <span class="hljs-comment">// 😂𩷶</span>
+
+<span class="hljs-comment">// les méthodes native ne supporte pas les paires de substitution</span>
+<span class="hljs-title function_">alert</span>( str.<span class="hljs-title function_">slice</span>(<span class="hljs-number">1</span>, <span class="hljs-number">3</span>) ); <span class="hljs-comment">// ordures (deux pièces de paires de substitution différentes)</span></code></pre></div>
+<h2 id="resume">Résumé</h2>
+<p>Les objets pouvant être utilisés dans <code>for..of</code> s'appellent <em>iterable</em>.</p>
+<ul>
+<li>Techniquement, les iterables doivent implémenter la méthode nommée <code>Symbol.iterator</code>.
+<ul>
+<li>Le résultat de <code>obj[Symbol.iterator]()</code> s'appelle un <em>itérateur</em>. Il gère le processus d'itération ultérieur.</li>
+<li>Un itérateur doit avoir la méthode nommée <code>next()</code> qui retourne un objet <code>{done: Boolean, value: any}</code>, ici <code>done: true</code> dénote la fin du processus de l'itération, sinon <code>value</code> est la valeur suivante.</li>
+</ul>
+</li>
+<li>La méthode <code>Symbol.iterator</code> est appelée automatiquement par <code>for..of</code>, mais nous pouvons aussi le faire directement.</li>
+<li>Les iterables intégrés tels que des chaînes de caractères ou des tableaux implémentent également <code>Symbol.iterator</code>.</li>
+<li>L'itérateur de chaîne de caractères connaît les paires de substitution.</li>
+</ul>
+<p>Les objets qui ont des propriétés indexées et des <code>length</code> sont appelés <em>array-like</em>. De tels objets peuvent également avoir d'autres propriétés et méthodes, mais ne possèdent pas les méthodes intégrées des tableaux.</p>
+<p>Si nous regardons à l'intérieur de la spécification -- nous verrons que la plupart des méthodes intégrées supposent qu'elles fonctionnent avec des éléments iterables ou des array-like au lieu de &quot;vrais&quot; tableaux, car c'est plus abstrait.</p>
+<p><code>Array.from(obj[, mapFn, thisArg])</code> créer un véritable <code>Array</code> à partir d'un <code>obj</code> itérable ou array-like, et nous pouvons ensuite utiliser des méthodes de tableau sur celui-ci. Les arguments optionnels <code>mapFn</code> et <code>thisArg</code> nous permettent d'appliquer une fonction à chaque élément.</p>
+
+</article>
+<nav class="pager"><a class="prev" href="array-methods.html" rel="prev"><small>← Précédent</small><span>Méthodes de tableau</span></a><a class="next" href="map-set.html" rel="next"><small>Suivant →</small><span>Map et Set</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/iterable" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Fetch — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details open><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html" class="current"><span class="num">6</span><span>API Fetch</span></a><ul class="toc"><li><a href="#referrer-referrerpolicy">referrer, referrerPolicy</a></li><li><a href="#mode">mode</a></li><li><a href="#credentials">credentials</a></li><li><a href="#cache">cache</a></li><li><a href="#redirect">redirect</a></li><li><a href="#integrity">integrity</a></li><li><a href="#keepalive">keepalive</a></li></ul></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="network.html">Requêtes réseau</a></nav>
+<h1>API Fetch</h1>
+<p>Jusqu'à présent, nous en savons pas mal sur <code>fetch</code>.</p>
+<p>Voyons le reste de l'API, pour couvrir toutes ses capacités.</p>
+<div class="note smart"><p>Remarque: la plupart de ces options sont rarement utilisées. Vous pouvez ignorer ce chapitre et continuer à utiliser <code>fetch</code> correctement.</p>
+<p>Pourtant, il est bon de savoir ce que <code>fetch</code> peut faire, donc si le besoin s'en fait sentir, vous pouvez revenir et lire les détails.</p>
+</div>
+<p>Voici la liste complète de toutes les options possibles de <code>fetch</code> avec leurs valeurs par défaut (alternatives dans les commentaires) :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> promise = <span class="hljs-title function_">fetch</span>(url, {
+  <span class="hljs-attr">method</span>: <span class="hljs-string">&quot;GET&quot;</span>, <span class="hljs-comment">// POST, PUT, DELETE, etc.</span>
+  <span class="hljs-attr">headers</span>: {
+    <span class="hljs-comment">// la valeur de l&#x27;en-tête du type de contenu est généralement définie automatiquement</span>
+    <span class="hljs-comment">// selon la requête du body</span>
+    <span class="hljs-string">&quot;Content-Type&quot;</span>: <span class="hljs-string">&quot;text/plain;charset=UTF-8&quot;</span>
+  },
+  <span class="hljs-attr">body</span>: <span class="hljs-literal">undefined</span>, <span class="hljs-comment">// string, FormData, Blob, BufferSource, ou URLSearchParams</span>
+  <span class="hljs-attr">referrer</span>: <span class="hljs-string">&quot;about:client&quot;</span>, <span class="hljs-comment">// ou &quot;&quot; to send no Referer header,</span>
+  <span class="hljs-comment">// or an url from the current origin</span>
+  <span class="hljs-attr">referrerPolicy</span>: <span class="hljs-string">&quot;strict-origin-when-cross-origin&quot;</span>, <span class="hljs-comment">// no-referrer-when-downgrade, no-referrer, origin, same-origin...</span>
+  <span class="hljs-attr">mode</span>: <span class="hljs-string">&quot;cors&quot;</span>, <span class="hljs-comment">// same-origin, no-cors</span>
+  <span class="hljs-attr">credentials</span>: <span class="hljs-string">&quot;same-origin&quot;</span>, <span class="hljs-comment">// omit, include</span>
+  <span class="hljs-attr">cache</span>: <span class="hljs-string">&quot;default&quot;</span>, <span class="hljs-comment">// no-store, reload, no-cache, force-cache, or only-if-cached</span>
+  <span class="hljs-attr">redirect</span>: <span class="hljs-string">&quot;follow&quot;</span>, <span class="hljs-comment">// manual, error</span>
+  <span class="hljs-attr">integrity</span>: <span class="hljs-string">&quot;&quot;</span>, <span class="hljs-comment">// un hash, comme &quot;sha256-abcdef1234567890&quot;</span>
+  <span class="hljs-attr">keepalive</span>: <span class="hljs-literal">false</span>, <span class="hljs-comment">// true</span>
+  <span class="hljs-attr">signal</span>: <span class="hljs-literal">undefined</span>, <span class="hljs-comment">// AbortController pour annuler la requête</span>
+  <span class="hljs-attr">window</span>: <span class="hljs-variable language_">window</span> <span class="hljs-comment">// null</span>
+});</code></pre></div>
+<p>Une liste impressionnante, non ?</p>
+<p>Nous avons entièrement couvert <code>method</code>, <code>headers</code> et <code>body</code> dans le chapitre <a href="fetch.html">Fetch</a>.</p>
+<p>L'option <code>signal</code> est couverte dans <a href="fetch-abort.html">Fetch: Abort</a>.</p>
+<p>Explorons maintenant le reste des capacités.</p>
+<h2 id="referrer-referrerpolicy">referrer, referrerPolicy</h2>
+<p>Ces options régissent la façon dont <code>fetch</code> définit l'en-tête HTTP <code>Referer</code>.</p>
+<p>Habituellement, cet en-tête est défini automatiquement et contient l'url de la page à l'origine de la requête. Dans la plupart des scénarios, ce n'est pas important du tout, parfois, pour des raisons de sécurité, il est logique de le supprimer ou de le raccourcir.</p>
+<p><strong>L'option <code>referer</code> permet de définir n'importe quel <code>Referer</code> dans l'origine actuelle) ou de le supprimer.</strong></p>
+<p>Pour n'envoyer aucun referer, définissez une chaîne de caractères vide :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/page&#x27;</span>, {
+<mark>  <span class="hljs-attr">referrer</span>: <span class="hljs-string">&quot;&quot;</span> <span class="hljs-comment">// pas de header Referer</span></mark><span class="hljs-comment"></span>
+});</code></pre></div>
+<p>Pour définir une autre URL dans l'origine actuelle :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/page&#x27;</span>, {
+  <span class="hljs-comment">// en supposant que nous sommes sur https://javascript.info</span>
+  <span class="hljs-comment">// nous pouvons définir n&#x27;importe quel en-tête Referer, mais uniquement dans l&#x27;origine actuelle</span>
+<mark>  <span class="hljs-attr">referrer</span>: <span class="hljs-string">&quot;https://javascript.info/anotherpage&quot;</span></mark>
+});</code></pre></div>
+<p><strong>L'option <code>referrerPolicy</code> établit des règles générales pour <code>Referer</code>.</strong></p>
+<p>Les requêtes sont divisées en 3 types :</p>
+<ol>
+<li>Requête à la même origine.</li>
+<li>Requête à une autre origine.</li>
+<li>Requête de HTTPS à HTTP (du protocole sûr au protocole non sécurisé).</li>
+</ol>
+<p>Contrairement à l'option <code>referrer</code> qui permet de définir la valeur exacte de <code>Referer</code>, <code>referrerPolicy</code> indique les règles générales du navigateur pour chaque type de requête.</p>
+<p>Les valeurs possibles sont décrites dans la <a href="https://w3c.github.io/webappsec-referrer-policy/" target="_blank" rel="noopener">spécification Referrer Policy</a>:</p>
+<ul>
+<li><strong><code>&quot;strict-origin-when-cross-origin&quot;</code></strong> -- la valeur par défaut : pour la même origine, envoie le <code>Referer</code> complet, pour l'origine croisée, envoie uniquement l'origine, à moins qu'il ne s'agisse d'une requête HTTPS→HTTP , puis n'envoie rien.</li>
+<li><strong><code>&quot;no-referrer-when-downgrade&quot;</code></strong> -- le <code>Referer</code> complet est toujours envoyé, sauf si nous envoyons une requête de HTTPS à HTTP (vers le protocole le moins sécurisé).</li>
+<li><strong><code>&quot;no-referrer&quot;</code></strong> -- n'envoie jamais le <code>Referer</code>.</li>
+<li><strong><code>&quot;origine&quot;</code></strong> -- n'envoie que l'origine dans le <code>Referer</code>, pas l'URL complète de la page, par ex. uniquement <code>http://site.com</code> au lieu de <code>http://site.com/path</code>.</li>
+<li><strong><code>&quot;origin-when-cross-origin&quot;</code></strong> -- envoie le <code>Referer</code> complet à la même origine, mais uniquement la partie d'origine pour les requêtes cross-origin (comme ci-dessus).</li>
+<li><strong><code>&quot;same-origin&quot;</code></strong> -- envoie le <code>Referer</code> complet à la même origine, mais pas de <code>Referer</code> pour les requêtes cross-origin.</li>
+<li><strong><code>&quot;strict-origin&quot;</code></strong> -- envoie uniquement l'origine, pas le <code>Referer</code> pour les requêtes HTTPS→HTTP.</li>
+<li><strong><code>&quot;unsafe-url&quot;</code></strong> -- envoie toujours l'url complète dans <code>Referer</code>, même pour les requêtes HTTPS→HTTP.</li>
+</ul>
+<p>Voici un tableau avec toutes les combinaisons :</p>
+<table>
+<thead>
+<tr>
+<th>Valeur</th>
+<th>Pour la même origine</th>
+<th>Pour une autre origine</th>
+<th>HTTPS→HTTP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&quot;no-referrer&quot;</code></td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>&quot;no-referrer-when-downgrade&quot;</code></td>
+<td>full</td>
+<td>full</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>&quot;origin&quot;</code></td>
+<td>origin</td>
+<td>origin</td>
+<td>origin</td>
+</tr>
+<tr>
+<td><code>&quot;origin-when-cross-origin&quot;</code></td>
+<td>full</td>
+<td>origin</td>
+<td>origin</td>
+</tr>
+<tr>
+<td><code>&quot;same-origin&quot;</code></td>
+<td>full</td>
+<td>-</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>&quot;strict-origin&quot;</code></td>
+<td>origin</td>
+<td>origin</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>&quot;strict-origin-when-cross-origin&quot;</code> or <code>&quot;&quot;</code> (default)</td>
+<td>full</td>
+<td>origin</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>&quot;unsafe-url&quot;</code></td>
+<td>full</td>
+<td>full</td>
+<td>full</td>
+</tr>
+</tbody>
+</table>
+<p>Disons que nous avons une zone d'administration avec une structure d'URL qui ne devrait pas être connue de l'extérieur du site.</p>
+<p>Si nous envoyons un <code>fetch</code>, alors par défaut, il envoie toujours l'en-tête <code>Referer</code> avec l'url complète de notre page (sauf lorsque nous demandons de HTTPS à HTTP, alors pas de <code>Referer</code>).</p>
+<p>Par exemple : <code>Referer: https://javascript.info/admin/secret/paths</code>.</p>
+<p>Si nous souhaitons que d'autres sites Web connaissent uniquement la partie origin, pas le chemin URL, nous pouvons définir l'option :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;https://another.com/page&#x27;</span>, {
+  <span class="hljs-comment">// ...</span>
+  <span class="hljs-attr">referrerPolicy</span>: <span class="hljs-string">&quot;origin-when-cross-origin&quot;</span> <span class="hljs-comment">// Referer: https://javascript.info</span>
+});</code></pre></div>
+<p>Nous pouvons le mettre à tous les appels <code>fetch</code>, peut-être l'intégrer dans la bibliothèque JavaScript de notre projet qui fait toutes les requêtes et utilise <code>fetch</code> à l'intérieur.</p>
+<p>Sa seule différence par rapport au comportement par défaut est que pour les requêtes vers une autre origine, <code>fetch</code> envoie uniquement la partie origine de l'URL (par exemple <code>https://javascript.info</code>, sans le chemin). Pour les requêtes à notre origine, nous obtenons toujours le <code>Referer</code> complet (peut-être utile à des fins de débogage).</p>
+<div class="note smart"><div class="note-h">La Referrer policy n'est pas seulement pour <code>fetch</code></div><p>La Referrer policy, décrite dans la <a href="https://w3c.github.io/webappsec-referrer-policy/" target="_blank" rel="noopener">spécification</a>, n'est pas seulement pour <code>fetch</code>, mais plus globale.</p>
+<p>Plus particulièrement, il est possible de définir la politique par défaut pour toute la page en utilisant l'en-tête HTTP <code>Referrer-Policy</code>, ou par lien, avec <code>&lt;a rel=&quot;noreferrer&quot;&gt;</code>.</p>
+</div>
+<h2 id="mode">mode</h2>
+<p>L'option <code>mode</code> est un garde-fou qui empêche les requêtes cross-origin occasionnelles :</p>
+<ul>
+<li><strong><code>&quot;cors&quot;</code></strong> -- par défaut, les requêtes cross-origin sont autorisées, comme décrit dans <a href="fetch-crossorigin.html">Fetch: Requêtes Cross-Origin</a>,</li>
+<li><strong><code>&quot;same-origin&quot;</code></strong> -- les requêtes cross-origin requests sont interdites,</li>
+<li><strong><code>&quot;no-cors&quot;</code></strong> -- seules les requêtes cross-origin sécurisées sont autorisées.</li>
+</ul>
+<p>Cette option peut être utile lorsque l'URL de <code>fetch</code> provient d'un tiers, et nous voulons un &quot;interrupteur de mise hors tension&quot; pour limiter les capacités de cross-origin.</p>
+<h2 id="credentials">credentials</h2>
+<p>L'option <code>credentials</code> spécifie si <code>fetch</code> doit envoyer des cookies et des en-têtes d'autorisation HTTP avec la requête.</p>
+<ul>
+<li><strong><code>&quot;same-origin&quot;</code></strong> -- par défaut, n'envoyez pas de requêtes cross-origin,</li>
+<li><strong><code>&quot;include&quot;</code></strong> -- toujours envoyer, nécessite <code>Accept-Control-Allow-Credentials</code> du serveur cross-origin pour que JavaScript accède à la réponse, qui a été traitée dans le chapitre <a href="fetch-crossorigin.html">Fetch: Requêtes Cross-Origin</a>,</li>
+<li><strong><code>&quot;omit&quot;</code></strong> -- ne jamais envoyer, même pour des requêtes cross-origin.</li>
+</ul>
+<h2 id="cache">cache</h2>
+<p>Par défaut, les requêtes <code>fetch</code> utilisent la mise en cache HTTP standard. Autrement dit, il honore les en-têtes <code>Expires</code> et <code>Cache-Control</code>, envoie <code>If-Modified-Since</code>, et ainsi de suite. Tout comme les requêtes HTTP régulières.</p>
+<p>Les options <code>cache</code> permettent d'ignorer le cache HTTP ou d'affiner son utilisation :</p>
+<ul>
+<li><strong><code>&quot;default&quot;</code></strong> -- <code>fetch</code> utilise des règles et des en-têtes de cache HTTP standard,</li>
+<li><strong><code>&quot;no-store&quot;</code></strong> -- ignore totalement le cache HTTP, ce mode devient la valeur par défaut si nous définissons un en-tête <code>If-Modified-Since</code>, <code>If-None-Match</code>, <code>If-Unmodified-Since</code>, <code>If-Match</code>, ou <code>If-Range</code>,</li>
+<li><strong><code>&quot;reload&quot;</code></strong> -- ne prenez pas le résultat du cache HTTP (le cas échéant), mais remplissez le cache avec la réponse (si les en-têtes de réponse le permettent),</li>
+<li><strong><code>&quot;no-cache&quot;</code></strong> -- créer une requête conditionnelle s'il y a une réponse mise en cache, et sinon une requête normale. Remplissez le cache HTTP avec la réponse,</li>
+<li><strong><code>&quot;force-cache&quot;</code></strong> -- utilise une réponse du cache HTTP, même si elle est périmée. S'il n'y a pas de réponse dans le cache HTTP, fait une requête HTTP régulière, se comporte normalement,</li>
+<li><strong><code>&quot;only-if-cached&quot;</code></strong> -- utilise une réponse du cache HTTP, même si elle est périmée. S'il n'y a pas de réponse dans le cache HTTP, alors erreur. Fonctionne uniquement lorsque le <code>mode</code> est sur <code>&quot;same-origin&quot;</code>.</li>
+</ul>
+<h2 id="redirect">redirect</h2>
+<p>Normalement, <code>fetch</code> suit de manière transparente les redirections HTTP, comme 301, 302 etc.</p>
+<p>L'option <code>redirect</code> permet de changer cela :</p>
+<ul>
+<li><strong><code>&quot;follow&quot;</code></strong> -- par défaut, suit les redirections HTTP,</li>
+<li><strong><code>&quot;error&quot;</code></strong> -- erreur en cas de redirection HTTP,</li>
+<li><strong><code>&quot;manual&quot;</code></strong> -- permet de traiter manuellement les redirections HTTP. En cas de redirection, nous obtiendrons un objet de réponse spécial, avec <code>response.hype=&quot;opaqueredirect&quot;</code> et un statut zéro/vide ainsi que la plupart des autres propriétés.</li>
+</ul>
+<h2 id="integrity">integrity</h2>
+<p>L'option <code>intégrité</code> permet de vérifier si la réponse correspond à la somme de contrôle connue à l'avance.</p>
+<p>Comme décrit dans la <a href="https://w3c.github.io/webappsec-subresource-integrity/" target="_blank" rel="noopener">spécification</a>, les fonctions de hachage prises en charge sont SHA-256, SHA-384 et SHA-512, il peut y en avoir d'autres en fonction du navigateur.</p>
+<p>Par exemple, nous téléchargeons un fichier et nous savons que sa somme de contrôle SHA-256 est &quot;abcdef&quot; (une vraie somme de contrôle est plus longue, bien sûr).</p>
+<p>Nous pouvons le mettre dans l'option <code>integrity</code>, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;http://site.com/file&#x27;</span>, {
+  <span class="hljs-attr">integrity</span>: <span class="hljs-string">&#x27;sha256-abcdef&#x27;</span>
+});</code></pre></div>
+<p>Ensuite, <code>fetch</code> calculera SHA-256 seul et le comparera avec notre chaîne de caractères. En cas de non-concordance, une erreur est déclenchée.</p>
+<h2 id="keepalive">keepalive</h2>
+<p>L'option <code>keepalive</code> indique que la demande peut &quot;survivre&quot; à la page Web qui l'a initiée.</p>
+<p>Par exemple, nous recueillons des statistiques sur la façon dont le visiteur actuel utilise notre page (clics de souris, fragments de page qu'il consulte), pour analyser et améliorer l'expérience utilisateur.</p>
+<p>Lorsque le visiteur quitte notre page -- nous aimerions enregistrer les données sur notre serveur.</p>
+<p>Nous pouvons utiliser l'événement <code>window.onunload</code> pour cela :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-variable language_">window</span>.<span class="hljs-property">onunload</span> = <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;/analytics&#x27;</span>, {
+    <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;POST&#x27;</span>,
+    <span class="hljs-attr">body</span>: <span class="hljs-string">&quot;statistics&quot;</span>,
+<mark>    <span class="hljs-attr">keepalive</span>: <span class="hljs-literal">true</span></mark>
+  });
+};</code></pre></div>
+<p>Normalement, lorsqu'un document est déchargé, toutes les requêtes réseau associées sont abandonnées. Mais l'option <code>keepalive</code> indique au navigateur d'exécuter la requête en arrière-plan, même après avoir quitté la page. Cette option est donc essentielle à la réussite de notre demande.</p>
+<p>Elle a quelques limitations :</p>
+<ul>
+<li>Nous ne pouvons pas envoyer des mégaoctets : la limite de corps pour les requêtes <code>keepalive</code> est de 64kb.
+<ul>
+<li>Si nous avons besoin de rassembler beaucoup de statistiques sur la visite, nous devons les envoyer régulièrement par paquets, afin qu'il ne reste plus grand-chose pour la dernière requête <code>onunload</code>.</li>
+<li>Cette limite s'applique à toutes les demandes <code>keepalive</code> ensemble. En d'autres termes, nous pouvons effectuer plusieurs requêtes <code>keepalive</code> en parallèle, mais la somme de leurs longueurs de corps ne doit pas dépasser 64 Kb.</li>
+</ul>
+</li>
+<li>Nous ne pouvons pas gérer la réponse du serveur si le document est déchargé. Donc, dans notre exemple, <code>fetch</code> réussira grâce à <code>keepalive</code>, mais les fonctions suivantes ne fonctionneront pas.
+<ul>
+<li>Dans la plupart des cas, comme l'envoi de statistiques, ce n'est pas un problème, car le serveur accepte simplement les données et envoie généralement une réponse vide à de telles demandes.</li>
+</ul>
+</li>
+</ul>
+
+</article>
+<nav class="pager"><a class="prev" href="fetch-crossorigin.html" rel="prev"><small>← Précédent</small><span>Fetch: Requêtes Cross-Origin</span></a><a class="next" href="url.html" rel="next"><small>Suivant →</small><span>Les objets URL</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/fetch-api" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fetch: Requêtes Cross-Origin — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details open><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html" class="current"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a><ul class="toc"><li><a href="#pourquoi-cors-est-il-necessaire-un-bref-historique">Pourquoi CORS est-il nécessaire ? Un bref historique</a></li><li><a href="#requetes-securisees">Requêtes sécurisées</a></li><li><a href="#cors-pour-des-requetes-securisees">CORS pour des requêtes sécurisées</a></li><li><a href="#en-tetes-de-reponse">En-têtes de réponse</a></li><li><a href="#requetes-non-securisees">Requêtes &quot;Non-sécurisées&quot;</a></li><li><a href="#identifiants">Identifiants</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="network.html">Requêtes réseau</a></nav>
+<h1>Fetch: Requêtes Cross-Origin</h1>
+<p>Si nous envoyons une requête <code>fetch</code> à un autre site Web, elle échouera probablement.</p>
+<p>Par exemple, essayons de récupérer <code>http://example.com</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">try</span> {
+  <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;http://example.com&#x27;</span>);
+} <span class="hljs-keyword">catch</span>(err) {
+  <span class="hljs-title function_">alert</span>(err); <span class="hljs-comment">// Échec de la récupération</span>
+}</code></pre></div>
+<p>La récupération échoue, comme prévu.</p>
+<p>Le concept principal ici est <em>origin</em> - un triplet domaine/port/protocole.</p>
+<p>Les requêtes cross-origin - celles envoyées vers un autre domaine (même un sous-domaine) ou un protocole ou un port - nécessitent des en-têtes spéciaux du côté distant.</p>
+<p>Cette politique est appelée &quot;CORS&quot;: Cross-Origin Resource Sharing.</p>
+<h2 id="pourquoi-cors-est-il-necessaire-un-bref-historique">Pourquoi CORS est-il nécessaire ? Un bref historique</h2>
+<p>CORS existe pour protéger Internet des diaboliques pirates.</p>
+<p>Plus sérieusement, faisons une très brève digression historique.</p>
+<p><strong>Pendant de nombreuses années, un script d'un site n'a pas pu accéder au contenu d'un autre site.</strong></p>
+<p>Cette règle simple mais puissante a été le fondement de la sécurité Internet. Par exemple. un script malveillant du site Web <code>hacker.com</code> ne pouvait pas accéder à la boîte aux lettres de l'utilisateur sur le site Web <code>gmail.com</code>. Les gens se sentaient en sécurité.</p>
+<p>JavaScript n'avait pas non plus de méthodes spéciales pour effectuer des requêtes réseau à l'époque. C'était un langage pour s'amuser à décorer une page Web.</p>
+<p>Mais les développeurs Web ont demandé plus de puissance. Diverses astuces ont été inventées pour contourner la limitation et faire des demandes à d'autres sites Web.</p>
+<h3 id="utilisation-de-formulaires">Utilisation de formulaires</h3>
+<p>Une façon de communiquer avec un autre serveur était de soumettre un <code>&lt;form&gt;</code>. Les gens l'ont soumis dans un <code>&lt;iframe&gt;</code>, juste pour rester sur la page actuelle, comme ceci :</p>
+<div class="code" data-lang="html"><pre><code class="hljs"><span class="hljs-comment">&lt;!-- depuis la cible --&gt;</span>
+<mark><span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;iframe&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span></mark>
+
+<span class="hljs-comment">&lt;!-- un formulaire pourrait être généré dynamiquement et soumis par JavaScript --&gt;</span>
+<mark><span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;iframe&quot;</span> <span class="hljs-attr">method</span>=<span class="hljs-string">&quot;POST&quot;</span> <span class="hljs-attr">action</span>=<span class="hljs-string">&quot;http://another.com/…&quot;</span>&gt;</span></mark>
+  ...
+<span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span></code></pre></div>
+<p>Ainsi, il était possible de faire une demande GET/POST vers un autre site, même sans méthodes de mise en réseau, car les formulaires peuvent envoyer des données n'importe où. Mais comme il est interdit d'accéder au contenu d'un <code>&lt;iframe&gt;</code> depuis un autre site, il n'était pas possible de lire la réponse.</p>
+<p>Pour être précis, il y avait en fait des astuces pour cela, ils nécessitaient des scripts spéciaux à la fois sur l'iframe et sur la page. La communication avec l'iframe était donc techniquement possible. Pour le moment, il est inutile d'entrer dans les détails, laissons ces dinosaures reposer en paix.</p>
+<h3 id="utilisation-de-scripts">Utilisation de scripts</h3>
+<p>Une autre astuce consistait à utiliser une balise <code>script</code>. Un script peut avoir n'importe quel <code>src</code>, avec n'importe quel domaine, comme <code>&lt;script src=&quot;http://another.com/…&quot;&gt;</code>. Il est possible d'exécuter un script à partir de n'importe quel site Web.</p>
+<p>Si un site Web, par exemple <code>another.com</code> avait pour but d'exposer des données pour ce type d'accès, alors un protocole dit &quot;JSONP (JSON with padding)&quot; aurait été utilisé.</p>
+<p>Voici comment cela fonctionnait.</p>
+<p>Disons que nous, sur notre site, devons obtenir les données de <code>http://another.com</code>, telles que la météo :</p>
+<ol>
+<li>
+<p>Tout d'abord, en amont, nous déclarons une fonction globale pour accepter les données, par exemple <code>gotWeather</code>.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// 1. Déclarons la fonction pour traiter les données météorologiques</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">gotWeather</span>(<span class="hljs-params">{ temperature, humidity }</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`temperature: <span class="hljs-subst">${temperature}</span>, humidity: <span class="hljs-subst">${humidity}</span>`</span>);
+}</code></pre></div>
+</li>
+<li>
+<p>Ensuite, nous écrivons une balise <code>&lt;script&gt;</code> avec <code>src=&quot;http://another.com/weather.json?callback=gotWeather&quot;</code>, en utilisant le nom de notre fonction comme paramètre d'URL <code>callback</code>.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> script = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;script&#x27;</span>);
+script.<span class="hljs-property">src</span> = <span class="hljs-string">`http://another.com/weather.json?callback=gotWeather`</span>;
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">append</span>(script);</code></pre></div>
+</li>
+<li>
+<p>Le serveur distant <code>another.com</code> génère dynamiquement un script qui appelle <code>gotWeather(...)</code> avec les données qu'il souhaite que nous recevions.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// La réponse attendue du serveur ressemble à ceci :</span>
+<span class="hljs-title function_">gotWeather</span>({
+  <span class="hljs-attr">temperature</span>: <span class="hljs-number">25</span>,
+  <span class="hljs-attr">humidity</span>: <span class="hljs-number">78</span>
+});</code></pre></div>
+</li>
+<li>
+<p>Lorsque le script distant se charge et s'exécute, <code>gotWeather</code> s'exécute et, comme c'est notre fonction, nous avons les données.</p>
+</li>
+</ol>
+<p>Cela fonctionne et ne viole pas la sécurité, car les deux parties ont convenu de transmettre les données de cette façon. Et, lorsque les deux parties sont d'accord, ce n'est certainement pas un hack. Il existe encore des services qui offrent ce genre d'accès, car cela fonctionne même pour les très anciens navigateurs.</p>
+<p>Après un certain temps, les méthodes de mise en réseau en JavaScript sont apparues dans le navigateur.</p>
+<p>Au début, les requêtes cross-origin étaient interdites. Mais à la suite de longues discussions, les requêtes cross-origin ont été autorisées, mais avec de nouvelles capacités nécessitant une autorisation explicite du serveur, exprimées en en-têtes spéciaux.</p>
+<h2 id="requetes-securisees">Requêtes sécurisées</h2>
+<p>Il existe deux types de requêtes cross-origin :</p>
+<ol>
+<li>Les requêtes sécurisées</li>
+<li>Toutes les autres.</li>
+</ol>
+<p>Les requêtes sécurisées sont bien plus simples à faire, alors commençons par elles.</p>
+<p>Une requête est sécurisée si elle remplit deux conditions :</p>
+<ol>
+<li><a href="https://fetch.spec.whatwg.org/#cors-safelisted-method" target="_blank" rel="noopener">Méthode sécurisée</a> : GET, POST ou HEAD</li>
+<li><a href="https://fetch.spec.whatwg.org/#cors-safelisted-request-header" target="_blank" rel="noopener">En-têtes simples</a> -- les seuls en-têtes personnalisés autorisés sont :
+<ul>
+<li><code>Accept</code>,</li>
+<li><code>Accept-Language</code>,</li>
+<li><code>Content-Language</code>,</li>
+<li><code>Content-Type</code> avec la valeur <code>application/x-www-form-urlencoded</code>, <code>multipart/form-data</code> ou <code>text/plain</code>.</li>
+</ul>
+</li>
+</ol>
+<p>Toute autre demande est considérée comme &quot;non sécurisée&quot;. Par exemple, une demande avec la méthode <code>PUT</code> ou avec un en-tête <code>API-Key</code> ne correspond pas aux limitations.</p>
+<p><strong>La différence essentielle est qu’une requête sécurisée peut être faite avec un <code>&lt;form&gt;</code> ou un <code>&lt;script&gt;</code>, sans méthodes spéciales.</strong></p>
+<p>Ainsi, même un très ancien serveur doit être prêt à accepter une demande sécurisée.</p>
+<p>Contrairement à cela, les requêtes avec des en-têtes non standard ou par exemple la méthode <code>DELETE</code> ne peut pas être créée de cette façon. Pendant longtemps, JavaScript n'a pas pu faire de telles requêtes. Un ancien serveur peut donc supposer que de telles requêtes proviennent d'une source privilégiée, &quot;car une page Web ne peut pas les envoyer&quot;.</p>
+<p>Lorsque nous essayons de faire une requête non sécurisée, le navigateur envoie une demande spéciale de &quot;contrôle en amont&quot; qui demande au serveur -- accepte-t-il ou non ces requêtes cross-origin ?</p>
+<p>Et, à moins que le serveur ne confirme explicitement cela avec ces en-têtes, une demande non sécurisée n'est pas envoyée.</p>
+<p>Nous allons maintenant entrer dans les détails.</p>
+<h2 id="cors-pour-des-requetes-securisees">CORS pour des requêtes sécurisées</h2>
+<p>Si une requête est une cross-origin, le navigateur lui ajoute toujours l'en-tête <code>Origin</code>.</p>
+<p>Par exemple, si nous requêtons <code>https://anywhere.com/request</code> depuis <code>https://javascript.info/page</code>, les en-têtes ressembleront à cela :</p>
+<div class="code" data-lang="http"><pre><code class="hljs">GET /request
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>anywhere.com
+<mark>Origin: https://javascript.info</mark>
+...</code></pre></div>
+<p>Comme vous pouvez le voir, l'en-tête <code>Origin</code> contient exactement l'origine (domaine/protocole/port), sans chemin.</p>
+<p>Le serveur peut inspecter le <code>Origin</code> et, s'il est convenu d'accepter une telle demande, ajoute un en-tête spécial <code>Access-Control-Allow-Origin</code> à la réponse. Cet en-tête doit contenir l'origine autorisée (dans notre cas <code>https://javascript.info</code>), ou une étoile <code>*</code>. Ensuite, la réponse est réussie, sinon c'est une erreur.</p>
+<p>Le navigateur joue ici le rôle d'un médiateur de confiance :</p>
+<ol>
+<li>Il garantit que l'<code>Origin</code> correcte est envoyée avec une requête cross-origin.</li>
+<li>Il vérifie pour permettre <code>Access-Control-Allow-Origin</code> dans la réponse, si elle existe, alors JavaScript est autorisé à accéder à la réponse, sinon il échoue avec une erreur.</li>
+</ol>
+<p><img src="a/fetch-crossorigin/xhr-another-domain.svg" alt=""></p>
+<p>Voici un exemple de réponse de serveur permissive :</p>
+<div class="code" data-lang="http"><pre><code class="hljs">200 OK
+Content-Type:text/html; charset=UTF-8
+<mark>Access-Control-Allow-Origin: https://javascript.info</mark></code></pre></div>
+<h2 id="en-tetes-de-reponse">En-têtes de réponse</h2>
+<p>Pour les requêtes cross-origin, par défaut, JavaScript ne peut accéder qu'aux en-têtes de réponse dits &quot;sécurisés&quot; :</p>
+<ul>
+<li><code>Cache-Control</code></li>
+<li><code>Content-Language</code></li>
+<li><code>Content-Length</code></li>
+<li><code>Content-Type</code></li>
+<li><code>Expires</code></li>
+<li><code>Last-Modified</code></li>
+<li><code>Pragma</code></li>
+</ul>
+<p>L'accès à tout autre en-tête de réponse provoque une erreur.</p>
+<p>Pour accorder un accès JavaScript à tout autre en-tête de réponse, le serveur doit envoyer l'en-tête <code>Access-Control-Expose-Headers</code>. Il contient une liste séparée par des virgules de noms d'en-tête non sécurisés qui doivent être rendus accessibles.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="http"><pre><code class="hljs">200 OK
+Content-Type:text/html; charset=UTF-8
+<span class="hljs-attribute">Content-Length</span><span class="hljs-punctuation">: </span>12345
+<span class="hljs-attribute">Content-Encoding</span><span class="hljs-punctuation">: </span>gzip
+<span class="hljs-attribute">API-Key</span><span class="hljs-punctuation">: </span>2c9de507f2c54aa1
+<span class="hljs-attribute">Access-Control-Allow-Origin</span><span class="hljs-punctuation">: </span>https://javascript.info
+<mark>Access-Control-Expose-Headers: Content-Encoding,API-Key</mark></code></pre></div>
+<p>Avec ce genre d'en-tête <code>Access-Control-Expose-Headers</code>, le script est autorisé à lire les en-têtes <code>Content-Encoding</code> et <code>API-Key</code> de la réponse.</p>
+<h2 id="requetes-non-securisees">Requêtes &quot;Non-sécurisées&quot;</h2>
+<p>Nous pouvons utiliser n'importe quelle méthode HTTP : pas seulement <code>GET/POST</code>, mais aussi <code>PATCH</code>, <code>DELETE</code> et d'autres.</p>
+<p>Il y a quelque temps, personne ne pouvait même imaginer qu'une page Web puisse faire de telles demandes. Il peut donc toujours exister des services web qui traitent une méthode non standard comme un signal : &quot;Ce n'est pas un navigateur&quot;. Ils peuvent en tenir compte lors de la vérification des droits d'accès.</p>
+<p>Ainsi, pour éviter les malentendus, toute demande &quot;non sûre&quot; - qui ne pouvait pas être faite par le passé, le navigateur ne fait pas de telles demandes tout de suite. Avant d'envoyer une demande préliminaire, dite de &quot;contrôle en amont&quot;, demandant l'autorisation.</p>
+<p>Une demande de contrôle en amont utilise la méthode <code>OPTIONS</code>, pas de corps et deux en-têtes :</p>
+<ul>
+<li>L’en-tête <code>Access-Control-Request-Method</code> contient la méthode de la requête non sécurisée.</li>
+<li>L’en-tête <code>Access-Control-Request-Headers</code> fournit une liste séparée par des virgules de ses en-têtes HTTP non sécurisés.</li>
+<li>L’en-tête <code>Origin</code> indique d'où vient la demande. (comme <code>https://javascript.info</code>)</li>
+</ul>
+<p>Si le serveur accepte de répondre aux requêtes, il doit répondre avec un corps vide, le statut 200 et des en-têtes :</p>
+<ul>
+<li><code>Access-Control-Allow-Origin</code> doit être soit <code>*</code> soit l'origine de la demande, telle que <code>https://javascript.info</code>, pour l'autoriser.</li>
+<li><code>Access-Control-Allow-Methods</code> doit avoir la méthode autorisée.</li>
+<li><code>Access-Control-Allow-Headers</code> doit avoir une liste d'en-têtes autorisés.</li>
+<li>De plus, l'en-tête <code>Access-Control-Max-Age</code> peut spécifier un nombre de secondes pour mettre en cache les autorisations. Ainsi, le navigateur n'aura pas à envoyer de contrôle en amont pour les requêtes ultérieures qui satisfont aux autorisations données.</li>
+</ul>
+<p><img src="a/fetch-crossorigin/xhr-preflight.svg" alt=""></p>
+<p>Voyons comment cela fonctionne étape par étape, par exemple, pour une requête cross-origin <code>PATCH</code> (cette méthode est souvent utilisée pour mettre à jour les données) :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;https://site.com/service.json&#x27;</span>, {
+  <span class="hljs-attr">method</span>: <span class="hljs-string">&#x27;PATCH&#x27;</span>,
+  <span class="hljs-attr">headers</span>: {
+    <span class="hljs-string">&#x27;Content-Type&#x27;</span>: <span class="hljs-string">&#x27;application/json&#x27;</span>,
+    <span class="hljs-string">&#x27;API-Key&#x27;</span>: <span class="hljs-string">&#x27;secret&#x27;</span>
+  }
+});</code></pre></div>
+<p>Il y a trois raisons pour lesquelles la demande n'est pas sécurisée (une suffit) :</p>
+<ul>
+<li>La méthode <code>PATCH</code></li>
+<li><code>Content-Type</code> ne fait pas partie de : <code>application/x-www-form-urlencoded</code>, <code>multipart/form-data</code>, <code>text/plain</code>.
+<ul>
+<li>Entête &quot;Non-sécurisée&quot; <code>API-Key</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 id="etape-1-requete-de-controle-en-amont">Étape 1 (requête de contrôle en amont)</h3>
+<p>Avant d'envoyer une telle requête, le navigateur envoie lui-même une requête de contrôle en amont qui ressemble à ceci :</p>
+<div class="code" data-lang="http"><pre><code class="hljs">OPTIONS /service.json
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>site.com
+<span class="hljs-attribute">Origin</span><span class="hljs-punctuation">: </span>https://javascript.info
+<span class="hljs-attribute">Access-Control-Request-Method</span><span class="hljs-punctuation">: </span>PATCH
+<span class="hljs-attribute">Access-Control-Request-Headers</span><span class="hljs-punctuation">: </span>Content-Type,API-Key</code></pre></div>
+<ul>
+<li>La méthode : <code>OPTIONS</code>.</li>
+<li>Le chemin -- exactement le même que la requête principale : <code>/service.json</code>.</li>
+<li>En-têtes Cross-origin spéciaux :
+<ul>
+<li><code>Origin</code> -- l'origine de la source.</li>
+<li><code>Access-Control-Request-Method</code> -- méthode demandée.</li>
+<li><code>Access-Control-Request-Headers</code> -- une liste d'en-têtes &quot;non sécurisés&quot; séparés par des virgules.</li>
+</ul>
+</li>
+</ul>
+<h3 id="etape-2-reponse-en-amont">Étape 2 (réponse en amont)</h3>
+<p>Le serveur doit répondre avec le statut 200 et les en-têtes :</p>
+<ul>
+<li><code>Access-Control-Allow-Origin: https://javascript.info</code></li>
+<li><code>Access-Control-Allow-Methods: PATCH</code></li>
+<li><code>Access-Control-Allow-Headers: Content-Type,API-Key</code>.</li>
+</ul>
+<p>Cela permet une communication future, sinon une erreur est déclenchée.</p>
+<p>Si le serveur attend d'autres méthodes et en-têtes à l'avenir, il est logique de les autoriser à l'avance en les ajoutant à la liste.</p>
+<p>Par exemple, cette réponse autorise également <code>PUT</code>, <code>DELETE</code> et des en-têtes supplémentaires :</p>
+<div class="code" data-lang="http"><pre><code class="hljs">200 OK
+<span class="hljs-attribute">Access-Control-Allow-Origin</span><span class="hljs-punctuation">: </span>https://javascript.info
+<span class="hljs-attribute">Access-Control-Allow-Methods</span><span class="hljs-punctuation">: </span>PUT,PATCH,DELETE
+<span class="hljs-attribute">Access-Control-Allow-Headers</span><span class="hljs-punctuation">: </span>API-Key,Content-Type,If-Modified-Since,Cache-Control
+<span class="hljs-attribute">Access-Control-Max-Age</span><span class="hljs-punctuation">: </span>86400</code></pre></div>
+<p>Maintenant, le navigateur peut voir que <code>PATCH</code> est dans <code>Access-Control-Allow-Methods</code> et <code>Content-Type,API-Key</code> sont dans la liste <code>Access-Control-Allow-Headers</code>, il envoie donc la requête principale.</p>
+<p>S'il y a un en-tête <code>Access-Control-Max-Age</code> avec un certain nombre de secondes, alors les autorisations de contrôle en amont sont mises en cache pour le temps donné. La réponse ci-dessus sera mise en cache pendant 86400 secondes (un jour). Dans ce délai, les demandes ultérieures n'entraîneront pas de contrôle en amont. En supposant qu'ils correspondent aux quotas mis en cache, ils seront envoyés directement.</p>
+<h3 id="etape-3-requete-reelle">Étape 3 (requête réelle)</h3>
+<p>Lorsque le contrôle en amont réussit, le navigateur fait maintenant la requête principale. Ici, le processus est le même que pour les requêtes sécurisées.</p>
+<p>La requête principale a un en-tête <code>Origin</code> (car il s'agit d'une cross-origin) :</p>
+<div class="code" data-lang="http"><pre><code class="hljs">PATCH /service.json
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>site.com
+<span class="hljs-attribute">Content-Type</span><span class="hljs-punctuation">: </span>application/json
+<span class="hljs-attribute">API-Key</span><span class="hljs-punctuation">: </span>secret
+<span class="hljs-attribute">Origin</span><span class="hljs-punctuation">: </span>https://javascript.info</code></pre></div>
+<h3 id="etape-4-reponse-reelle">Étape 4 (réponse réelle)</h3>
+<p>Le serveur ne doit pas oublier d'ajouter <code>Access-Control-Allow-Origin</code> à la réponse principale. Un contrôle en amont réussi ne dispense pas de cela :</p>
+<div class="code" data-lang="http"><pre><code class="hljs"><span class="hljs-attribute">Access-Control-Allow-Origin</span><span class="hljs-punctuation">: </span>https://javascript.info</code></pre></div>
+<p>Ensuite, JavaScript est capable de lire la réponse du serveur principal.</p>
+<div class="note smart"><p>La requête de contrôle en amont se produit &quot;dans les coulisses&quot;, elle est invisible pour JavaScript.</p>
+<p>JavaScript n'obtient la réponse à la requête principale ou une erreur que s'il n'y a pas d'autorisation de serveur.</p>
+</div>
+<h2 id="identifiants">Identifiants</h2>
+<p>Une requête cross-origin initiée par du code JavaScript par défaut n'apporte pas d'informations d'identification (cookies ou authentification HTTP).</p>
+<p>C'est rare pour les requêtes HTTP. Habituellement, une requête pour <code>http://site.com</code> est accompagnée de tous les cookies de ce domaine. Mais les requêtes cross-origin faites par des méthodes JavaScript sont une exception.</p>
+<p>Par exemple, <code>fetch('http://another.com')</code> n'envoie aucun cookie, même ceux(!) qui appartiennent au domaine <code>another.com</code>.</p>
+<p>Pourquoi ?</p>
+<p>En effet, une requête avec des informations d'identification est beaucoup plus puissante que sans. Si cela est autorisé, il accorde à JavaScript le pouvoir d'agir au nom de l'utilisateur et d'accéder à des informations sensibles à l'aide de ses informations d'identification.</p>
+<p>Le serveur fait-il vraiment autant confiance au script ? Ensuite, il doit explicitement autoriser les requêtes avec des informations d'identification avec un en-tête supplémentaire.</p>
+<p>Pour envoyer les informations d'identification dans <code>fetch</code>, nous devons ajouter l'option <code>credentials: &quot;include&quot;</code>, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">fetch</span>(<span class="hljs-string">&#x27;http://another.com&#x27;</span>, {
+  <span class="hljs-attr">credentials</span>: <span class="hljs-string">&quot;include&quot;</span>
+});</code></pre></div>
+<p>Maintenant, <code>fetch</code> envoie des cookies provenant de <code>another.com</code> avec requête à ce site.</p>
+<p>Si le serveur est configuré pour accepter une requête <em>avec des informations d'identification</em>, il doit ajouter un en-tête <code>Access-Control-Allow-Credentials: true</code> à la réponse, en plus de <code>Access-Control-Allow-Origin</code>.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="http"><pre><code class="hljs">200 OK
+<span class="hljs-attribute">Access-Control-Allow-Origin</span><span class="hljs-punctuation">: </span>https://javascript.info
+<span class="hljs-attribute">Access-Control-Allow-Credentials</span><span class="hljs-punctuation">: </span>true</code></pre></div>
+<p>Veuillez noter : <code>Access-Control-Allow-Origin</code> est interdit d'utiliser une étoile <code>*</code> pour les demandes avec des informations d'identification. Comme indiqué ci-dessus, il doit y fournir l'origine exacte. C'est une mesure de sécurité supplémentaire, pour garantir que le serveur sait vraiment à qui il fait confiance pour effectuer de telles demandes.</p>
+<h2 id="resume">Résumé</h2>
+<p>Du point de vue du navigateur, il existe deux types de requêtes cross-origin : &quot;sécurisées&quot; et toutes les autres.</p>
+<p>Les requêtes simples doivent satisfaire aux conditions suivantes :</p>
+<ul>
+<li>Méthode : GET, POST ou HEAD.</li>
+<li>En-têtes - nous ne pouvons définir que :
+<ul>
+<li><code>Accept</code></li>
+<li><code>Accept-Language</code></li>
+<li><code>Content-Language</code></li>
+<li><code>Content-Type</code> pour la valeur <code>application/x-www-form-urlencoded</code>, <code>multipart/form-data</code> ou <code>text/plain</code>.</li>
+</ul>
+</li>
+</ul>
+<p>La différence essentielle est que les requêtes sécurisées étaient réalisables depuis très longtemps en utilisant des balises <code>&lt;form&gt;</code> ou <code>&lt;script&gt;</code>, alors que les requêtes non sécurisées étaient impossibles pour les navigateurs pendant longtemps.</p>
+<p>Ainsi, la différence pratique est que les demandes sécurisées sont envoyées immédiatement, avec l'en-tête <code>Origin</code>, tandis que pour les autres, le navigateur fait une requête préliminaire de &quot;contrôle en amont&quot;, demandant la permission.</p>
+<p><strong>Pour les requêtes sécurisées :</strong></p>
+<ul>
+<li>→ Le navigateur envoie l'en-tête <code>Origin</code> avec l'origine.</li>
+<li>← Pour les requêtes sans informations d'identification (non envoyées par défaut), le serveur doit définir :
+<ul>
+<li><code>Access-Control-Allow-Origin</code> avec <code>*</code> ou la même valeur que <code>Origin</code></li>
+</ul>
+</li>
+<li>← Pour les requêtes avec informations d'identification, le serveur doit définir :
+<ul>
+<li><code>Access-Control-Allow-Origin</code> avec la même valeur que <code>Origin</code></li>
+<li><code>Access-Control-Allow-Credentials</code> à <code>true</code></li>
+</ul>
+</li>
+</ul>
+<p>En outre, pour accorder un accès JavaScript à tous les en-têtes de réponse, sauf <code>Cache-Control</code>,  <code>Content-Language</code>, <code>Content-Type</code>, <code>Expires</code>, <code>Last-Modified</code> ou <code>Pragma</code>, le serveur doit répertorier ceux autorisés dans l'en-tête <code>Access-Control-Expose-Headers</code>.</p>
+<p><strong>Pour les requêtes non sécurisées, une demande préalable de &quot;contrôle en amont&quot; est émise avant celle demandée :</strong></p>
+<ul>
+<li>→ Le navigateur envoie la requête <code>OPTIONS</code> à la même URL, avec en-têtes :
+<ul>
+<li><code>Access-Control-Request-Method</code> a demandé la méthode.</li>
+<li><code>Access-Control-Request-Headers</code> répertorie les en-têtes non sécurisés demandés.</li>
+</ul>
+</li>
+<li>← Le serveur doit répondre avec le statut 200 et les en-têtes :
+<ul>
+<li><code>Access-Control-Allow-Methods</code> avec une liste de méthodes autorisées,</li>
+<li><code>Access-Control-Allow-Headers</code> avec une liste des en-têtes autorisés,</li>
+<li><code>Access-Control-Max-Age</code> avec un certain nombre de secondes pour mettre en cache les autorisations.</li>
+</ul>
+</li>
+<li>Ensuite, la requête réelle est envoyée, le schéma &quot;sécurisé&quot; précédent est appliqué.</li>
+</ul>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-do-we-need-origin"><div class="task-h"><h3><a href="#task-do-we-need-origin">Pourquoi avons-nous besoin d'Origin ?</a></h3><span class="importance" title="Importance de 1 à 5">importance : 5</span></div><p>Comme vous le savez probablement, il y a un en-tête HTTP <code>Referer</code>, qui contient généralement une URL de la page qui a initié une requête réseau.</p>
+<p>Par exemple, lors de la récupération de <code>http://google.com</code> à partir de <code>http://javascript.info/some/url</code>, les en-têtes ressemblent à ceci :</p>
+<div class="code" data-lang=""><pre><code class="hljs">Accept: */*
+Accept-Charset: utf-8
+Accept-Encoding: gzip,deflate,sdch
+Connection: keep-alive
+Host: google.com
+<mark>Origin: http://javascript.info
+Referer: http://javascript.info/some/url</mark></code></pre></div>
+<p>Comme vous pouvez le voir, <code>Referer</code> et <code>Origin</code> sont présents.</p>
+<p>Questions :</p>
+<ol>
+<li>Pourquoi <code>Origin</code> est nécessaire, si <code>Referer</code> a encore plus d'informations ?</li>
+<li>Est-il possible qu'il n'y ait pas de <code>Referer</code> ou <code>Origin</code>, ou est-ce incorrect ?</li>
+</ol>
+<details class="solution"><summary>Solution</summary><p>Nous avons besoin de <code>Origin</code>, car parfois <code>Referer</code> est absent. Par exemple, lorsque nous faisons un <code>fetch</code> de la page HTTP à partir de la page HTTPS (accès moins sécurisé de plus sécurisé), il n'y a pas de <code>Referer</code>.</p>
+<p>Le <a href="http://en.wikipedia.org/wiki/Content_Security_Policy" target="_blank" rel="noopener">Content Security Policy</a> peut interdire l'envoi d'un <code>Referer</code>.</p>
+<p>Comme nous le verrons, <code>fetch</code> a des options qui empêchent d'envoyer le <code>Referer</code> et permettent même de le changer (dans le même site).</p>
+<p>Par spécification, <code>Referer</code> est un en-tête HTTP facultatif.</p>
+<p>Précisément parce que <code>Referer</code> n'est pas fiable, <code>Origin</code> a été inventé. Le navigateur garantit une origine correcte pour les requêtes cross-origin.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="fetch-abort.html" rel="prev"><small>← Précédent</small><span>Fetch: Abort</span></a><a class="next" href="fetch-api.html" rel="next"><small>Suivant →</small><span>API Fetch</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/fetch-crossorigin" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Générateurs — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html"><span class="num">3.2</span><span>Style de codage</span></a></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details open><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html" class="current"><span class="num">12.1</span><span>Générateurs</span></a><ul class="toc"><li><a href="#fonctions-de-generateur">Fonctions de générateur</a></li><li><a href="#les-generateurs-sont-iterables">Les générateurs sont itérables</a></li><li><a href="#utilisation-de-generateurs-pour-les-iterables">Utilisation de générateurs pour les itérables</a></li><li><a href="#composition-du-generateur">Composition du générateur</a></li><li><a href="#yield-est-une-route-a-double-sens">&quot;yield&quot; est une route à double sens</a></li><li><a href="#generator-throw">generator.throw</a></li><li><a href="#generator-return">generator.return</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="generators-iterators.html">Générateurs, itération avancée</a></nav>
+<h1>Générateurs</h1>
+<p>Les fonctions régulières ne renvoient qu'une seule valeur (ou rien).</p>
+<p>Les générateurs peuvent renvoyer (&quot;rendement&quot;) plusieurs valeurs, l'une après l'autre, à la demande. Ils fonctionnent très bien avec les <a href="iterable.html">iterables</a>, permettant de créer des flux de données en toute simplicité.</p>
+<h2 id="fonctions-de-generateur">Fonctions de générateur</h2>
+<p>Pour créer un générateur, nous avons besoin d'une construction syntaxique spéciale: <code>fonction*</code>, appelée &quot;fonction générateur&quot;.</p>
+<p>Cela ressemble à ça:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">2</span>;
+  <span class="hljs-keyword">return</span> <span class="hljs-number">3</span>;
+}</code></pre></div>
+<p>Les fonctions du générateur se comportent différemment des fonctions normales. Lorsqu'une telle fonction est appelée, elle n'exécute pas son code. Au lieu de cela, elle renvoie un objet spécial, appelé &quot;objet générateur&quot;, pour gérer l'exécution.</p>
+<p>Jetez un oeil ici:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">2</span>;
+  <span class="hljs-keyword">return</span> <span class="hljs-number">3</span>;
+}
+
+<span class="hljs-comment">// &quot;fonction générateur&quot; crée &quot;objet générateur&quot;</span>
+<span class="hljs-keyword">let</span> generator = <span class="hljs-title function_">generateSequence</span>();
+<mark><span class="hljs-title function_">alert</span>(generator); <span class="hljs-comment">// [object Generator]</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>L'exécution du code de la fonction n'a pas encore commencé:</p>
+<p><img src="a/generators/generateSequence-1.svg" alt=""></p>
+<p>La principale méthode d'un générateur est <code>next()</code>. Lorsqu'il est appelé, il est exécuté jusqu'à la déclaration de <code>&lt;valeur&gt; yield</code> la plus proche (la <code>valeur</code> peut être omise, alors il est <code>undefined</code>). Ensuite, l'exécution de la fonction s'interrompt et la <code>valeur</code> yield est renvoyée au code externe.</p>
+<p>Le résultat de <code>next()</code> est toujours un objet avec deux propriétés:</p>
+<ul>
+<li><code>value</code>: la valeur yielded.</li>
+<li><code>done</code>: <code>true</code> si le code de la fonction est terminé, sinon <code>false</code>.</li>
+</ul>
+<p>Par exemple, ici nous créons le générateur et obtenons sa première valeur yield:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">2</span>;
+  <span class="hljs-keyword">return</span> <span class="hljs-number">3</span>;
+}
+
+<span class="hljs-keyword">let</span> generator = <span class="hljs-title function_">generateSequence</span>();
+
+<mark><span class="hljs-keyword">let</span> one = generator.<span class="hljs-title function_">next</span>();</mark>
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(one)); <span class="hljs-comment">// {value: 1, done: false}</span></code></pre></div>
+<p>Pour l'instant, nous n'avons obtenu que la première valeur, et l'exécution de la fonction est sur la deuxième ligne:</p>
+<p><img src="a/generators/generateSequence-2.svg" alt=""></p>
+<p>Appelons <code>generator.next()</code> encore une fois. Il reprend l'exécution du code et retourne le <code>yield</code> suivant:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> two = generator.<span class="hljs-title function_">next</span>();
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(two)); <span class="hljs-comment">// {value: 2, done: false}</span></code></pre></div>
+<p><img src="a/generators/generateSequence-3.svg" alt=""></p>
+<p>Et, si nous l'appelons une troisième fois, l'exécution atteint l'instruction <code>return</code> qui termine la fonction:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> three = generator.<span class="hljs-title function_">next</span>();
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(three)); <span class="hljs-comment">// {value: 3, </span><mark><span class="hljs-comment">done: true</span></mark><span class="hljs-comment">}</span></code></pre></div>
+<p><img src="a/generators/generateSequence-4.svg" alt=""></p>
+<p>Le générateur est maintenant terminé. Nous devrions voir avec <code>done:true</code> et traiter <code>value:3</code> comme résultat final.</p>
+<p>De nouveaux appels de <code>generator.next()</code> n'ont plus de sens maintenant. Si nous les faisons quand même, ils retournent le même objet: <code>{done: true}</code>.</p>
+<div class="note smart"><div class="note-h"><code>function* f(…)</code> or <code>function *f(…)</code>?</div><p>Les deux syntaxes sont correctes.</p>
+<p>Mais généralement, la première syntaxe est préférée, car l'étoile <code>*</code> indique qu'il s'agit d'une fonction de générateur, elle décrit le type, pas le nom, elle doit donc rester avec le mot clé <code>function</code>.</p>
+</div>
+<h2 id="les-generateurs-sont-iterables">Les générateurs sont itérables</h2>
+<p>Comme vous l'avez probablement déjà deviné en regardant la méthode <code>next()</code>, les générateurs sont <a href="iterable.html">iterable</a>.</p>
+<p>Nous pouvons parcourir leurs valeurs en utilisant <code>for..of</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">2</span>;
+  <span class="hljs-keyword">return</span> <span class="hljs-number">3</span>;
+}
+
+<span class="hljs-keyword">let</span> generator = <span class="hljs-title function_">generateSequence</span>();
+
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> value <span class="hljs-keyword">of</span> generator) {
+  <span class="hljs-title function_">alert</span>(value); <span class="hljs-comment">// 1, then 2</span>
+}</code></pre></div>
+<p>Cela semble beaucoup plus agréable que d'appeler <code>.next().value</code>, non?</p>
+<p>...Mais veuillez noter: l'exemple ci-dessus montre <code>1</code>, puis <code>2</code>, et c'est tout. le <code>3</code> n'est pas montré!</p>
+<p>C'est parce que l'iteration <code>for..of</code> ignore la dernière <code>value</code>, quand<code>done: true</code>. Donc, si nous voulons que tous les résultats soient affichés par <code>for..of</code>, nous devons les retourner avec <code>yield</code>:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">2</span>;
+<mark>  <span class="hljs-keyword">yield</span> <span class="hljs-number">3</span>;</mark>
+}
+
+<span class="hljs-keyword">let</span> generator = <span class="hljs-title function_">generateSequence</span>();
+
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> value <span class="hljs-keyword">of</span> generator) {
+  <span class="hljs-title function_">alert</span>(value); <span class="hljs-comment">// 1, then 2, then 3</span>
+}</code></pre></div>
+<p>Comme les générateurs sont itérables, nous pouvons appeler toutes les fonctionnalités associées, par exemple la syntaxe spread <code>...</code> :</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">2</span>;
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">3</span>;
+}
+
+<span class="hljs-keyword">let</span> sequence = [<span class="hljs-number">0</span>, ...<span class="hljs-title function_">generateSequence</span>()];
+
+<span class="hljs-title function_">alert</span>(sequence); <span class="hljs-comment">// 0, 1, 2, 3</span></code></pre></div>
+<p>Dans le code ci-dessus, <code>...generateSequence()</code> transforme l'objet générateur itérable en tableau d'éléments (Essayer d'en savoir plus sur la syntaxe spread dans le chapitre <a href="https://fr.javascript.info/rest-parameters-spread-operator#spread-operator" target="_blank" rel="noopener"></a>)</p>
+<h2 id="utilisation-de-generateurs-pour-les-iterables">Utilisation de générateurs pour les itérables</h2>
+<p>Il y a quelque temps, dans le chapitre <a href="iterable.html">Iterables</a> nous avons créé un objet <code>range</code> qui retourne les valeurs <code>from..to</code>.</p>
+<p>Ici, rappelons-nous ce code:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> range = {
+  <span class="hljs-attr">from</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">to</span>: <span class="hljs-number">5</span>,
+
+  <span class="hljs-comment">// for..of range appelle cette méthode une fois au tout début</span>
+  [<span class="hljs-title class_">Symbol</span>.<span class="hljs-property">iterator</span>]() {
+    <span class="hljs-comment">// ...il renvoie l&#x27;objet itérateur:</span>
+    <span class="hljs-comment">// en avant, for..of ne fonctionne qu&#x27;avec cet objet, lui demandant les valeurs suivantes</span>
+    <span class="hljs-keyword">return</span> {
+      <span class="hljs-attr">current</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">from</span>,
+      <span class="hljs-attr">last</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">to</span>,
+
+      <span class="hljs-comment">// next() est appelé à chaque itération par la boucle for..of</span>
+      <span class="hljs-title function_">next</span>(<span class="hljs-params"></span>) {
+        <span class="hljs-comment">// il doit renvoyer la valeur en tant qu&#x27;objet {done:.., value :...}</span>
+        <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">this</span>.<span class="hljs-property">current</span> &lt;= <span class="hljs-variable language_">this</span>.<span class="hljs-property">last</span>) {
+          <span class="hljs-keyword">return</span> { <span class="hljs-attr">done</span>: <span class="hljs-literal">false</span>, <span class="hljs-attr">value</span>: <span class="hljs-variable language_">this</span>.<span class="hljs-property">current</span>++ };
+        } <span class="hljs-keyword">else</span> {
+          <span class="hljs-keyword">return</span> { <span class="hljs-attr">done</span>: <span class="hljs-literal">true</span> };
+        }
+      }
+    };
+  }
+};
+
+<span class="hljs-comment">// l&#x27;itération sur la plage renvoie des nombres de range.from à range.to</span>
+<span class="hljs-title function_">alert</span>([...range]); <span class="hljs-comment">// 1,2,3,4,5</span></code></pre></div>
+<p>Nous pouvons utiliser une fonction de générateur pour l'itération en la fournissant comme pour <code>Symbol.iterator</code>.</p>
+<p>Voici la même <code>range</code>, mais beaucoup plus compact:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">let</span> range = {
+  <span class="hljs-attr">from</span>: <span class="hljs-number">1</span>,
+  <span class="hljs-attr">to</span>: <span class="hljs-number">5</span>,
+
+  *[<span class="hljs-title class_">Symbol</span>.<span class="hljs-property">iterator</span>]() { <span class="hljs-comment">// un raccourci pour [Symbol.iterator]: function*()</span>
+    <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> value = <span class="hljs-variable language_">this</span>.<span class="hljs-property">from</span>; value &lt;= <span class="hljs-variable language_">this</span>.<span class="hljs-property">to</span>; value++) {
+      <span class="hljs-keyword">yield</span> value;
+    }
+  }
+};
+
+<span class="hljs-title function_">alert</span>( [...range] ); <span class="hljs-comment">// 1,2,3,4,5</span></code></pre></div>
+<p>Cela fonctionne, car <code>range[Symbol.iterator]()</code> renvoie maintenant un générateur, et les méthodes de générateur sont exactement ce que <code>for..of</code> attend:</p>
+<ul>
+<li>il a la méthode <code>.next()</code></li>
+<li>qui renvoie des valeurs sous la forme <code>{value: ..., done: true/false}</code></li>
+</ul>
+<p>Ce n'est pas une coïncidence, bien sûr. Des générateurs ont été ajoutés au langage JavaScript en pensant aux itérateurs, pour les implémenter plus facilement.</p>
+<p>La variante avec générateur est beaucoup plus concise que le code itérable original de <code>range</code>, et garde la même fonctionnalité.</p>
+<div class="note smart"><div class="note-h">Les générateurs peuvent générer des valeurs pour toujours</div><p>Dans les exemples ci-dessus, nous avons généré des séquences finies, mais nous pouvons également créer un générateur qui donne des valeurs pour toujours. Par exemple, une séquence sans fin de nombres pseudo-aléatoires.</p>
+<p>Cela nécessiterait sûrement un <code>break</code> (ou un <code>return</code>) dans <code>for..of</code> sur un tel générateur, sinon la boucle se répéterait pour toujours et se bloquerait.</p>
+</div>
+<h2 id="composition-du-generateur">Composition du générateur</h2>
+<p>La composition des générateurs est une caractéristique spéciale des générateurs qui permet &quot;d'incorporer&quot; les générateurs de manière transparente les uns dans les autres.</p>
+<p>Par exemple, nous avons une fonction qui génère une séquence de nombres:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-params">start, end</span>) {
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = start; i &lt;= end; i++) <span class="hljs-keyword">yield</span> i;
+}</code></pre></div>
+<p>Maintenant, nous aimerions le réutiliser pour une séquence plus complexe:</p>
+<ul>
+<li>d'abord, les chiffres <code>0..9</code> (avec des codes de caractères 48..57),</li>
+<li>suivi de lettres de l'alphabet en majuscules <code>A..Z</code> (codes de caractères 65..90)</li>
+<li>suivi de lettres de l'alphabet en minuscules <code>a..z</code> (codes de caractères 97..122)</li>
+</ul>
+<p>Nous pouvons utiliser cette séquence, par exemple pour créer des mots de passe en sélectionnant des caractères (pourrait également ajouter des caractères de syntaxe), mais générons-le d'abord.</p>
+<p>Dans une fonction régulière, pour combiner les résultats de plusieurs autres fonctions, nous les appelons, stockons les résultats, puis les rejoignons à la fin.</p>
+<p>Pour les générateurs, il existe une syntaxe spéciale <code>yield*</code> pour &quot;incorporer&quot; (composer) un générateur dans un autre.</p>
+<p>Le générateur composé:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-params">start, end</span>) {
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = start; i &lt;= end; i++) <span class="hljs-keyword">yield</span> i;
+}
+
+<span class="hljs-keyword">function</span>* <span class="hljs-title function_">generatePasswordCodes</span>(<span class="hljs-params"></span>) {
+
+<mark>  <span class="hljs-comment">// 0..9</span>
+  <span class="hljs-keyword">yield</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-number">48</span>, <span class="hljs-number">57</span>);
+
+  <span class="hljs-comment">// A..Z</span>
+  <span class="hljs-keyword">yield</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-number">65</span>, <span class="hljs-number">90</span>);
+
+  <span class="hljs-comment">// a..z</span>
+  <span class="hljs-keyword">yield</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-number">97</span>, <span class="hljs-number">122</span>);</mark>
+
+}
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;&#x27;</span>;
+
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> code <span class="hljs-keyword">of</span> <span class="hljs-title function_">generatePasswordCodes</span>()) {
+  str += <span class="hljs-title class_">String</span>.<span class="hljs-title function_">fromCharCode</span>(code);
+}
+
+<span class="hljs-title function_">alert</span>(str); <span class="hljs-comment">// 0..9A..Za..z</span></code></pre></div>
+<p>La directive <code>yield*</code> <em>délègue</em> l'exécution à un autre générateur. Ce terme signifie que <code>yield* gen</code> itère sur le générateur <code>gen</code> et transmet de manière transparente ses yiels à l'extérieur. Comme si les valeurs étaient fournies par le générateur extérieur.</p>
+<p>Le résultat est le même que si nous insérions le code des générateurs imbriqués:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">generateSequence</span>(<span class="hljs-params">start, end</span>) {
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = start; i &lt;= end; i++) <span class="hljs-keyword">yield</span> i;
+}
+
+<span class="hljs-keyword">function</span>* <span class="hljs-title function_">generateAlphaNum</span>(<span class="hljs-params"></span>) {
+
+<mark>  <span class="hljs-comment">// yield* generateSequence(48, 57);</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">48</span>; i &lt;= <span class="hljs-number">57</span>; i++) <span class="hljs-keyword">yield</span> i;
+
+  <span class="hljs-comment">// yield* generateSequence(65, 90);</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">65</span>; i &lt;= <span class="hljs-number">90</span>; i++) <span class="hljs-keyword">yield</span> i;
+
+  <span class="hljs-comment">// yield* generateSequence(97, 122);</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">97</span>; i &lt;= <span class="hljs-number">122</span>; i++) <span class="hljs-keyword">yield</span> i;</mark>
+
+}
+
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">&#x27;&#x27;</span>;
+
+<span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> code <span class="hljs-keyword">of</span> <span class="hljs-title function_">generateAlphaNum</span>()) {
+  str += <span class="hljs-title class_">String</span>.<span class="hljs-title function_">fromCharCode</span>(code);
+}
+
+<span class="hljs-title function_">alert</span>(str); <span class="hljs-comment">// 0..9A..Za..z</span></code></pre></div>
+<p>Une composition de générateur est un moyen naturel d'insérer le flux d'un générateur dans un autre. Il n'utilise pas de mémoire supplémentaire pour stocker les résultats intermédiaires.</p>
+<h2 id="yield-est-une-route-a-double-sens">&quot;yield&quot; est une route à double sens</h2>
+<p>Jusqu'à présent, les générateurs étaient similaires aux objets itérables, avec une syntaxe spéciale pour générer des valeurs. Mais en fait, ils sont beaucoup plus puissants et flexibles.</p>
+<p>C'est parce que <code>yield</code> est une route à double sens : il renvoie non seulement le résultat à l'extérieur, mais peut également transmettre la valeur à l'intérieur du générateur.</p>
+<p>Pour ce faire, nous devons appeler <code>generator.next(arg)</code>, avec un argument. Cet argument devient le résultat de <code>yield</code>.</p>
+<p>Voyons un exemple:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">gen</span>(<span class="hljs-params"></span>) {
+<mark>  <span class="hljs-comment">// Passe une question au code externe et attend une réponse</span>
+  <span class="hljs-keyword">let</span> result = <span class="hljs-keyword">yield</span> <span class="hljs-string">&quot;2 + 2 = ?&quot;</span>; <span class="hljs-comment">// (*)</span></mark><span class="hljs-comment"></span>
+
+  <span class="hljs-title function_">alert</span>(result);
+}
+
+<span class="hljs-keyword">let</span> generator = <span class="hljs-title function_">gen</span>();
+
+<span class="hljs-keyword">let</span> question = generator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span>; <span class="hljs-comment">// &lt;-- yield retournes une valeur</span>
+
+generator.<span class="hljs-title function_">next</span>(<span class="hljs-number">4</span>); <span class="hljs-comment">// --&gt; passe le résultat dans le générateur  </span></code></pre></div>
+<p><img src="a/generators/genYield2.svg" alt=""></p>
+<ol>
+<li>Le premier appel <code>generator.next()</code> est toujours sans argument. Il démarre l'exécution et renvoie le résultat du premier <code>yield &quot;2+2=?&quot;</code>. À ce stade, le générateur suspend l'exécution (toujours sur cette ligne).</li>
+<li>Ensuite, comme le montre l'image ci-dessus, le résultat de <code>yield</code> entre dans la variable <code>question</code> du code appelant.</li>
+<li>Sur <code>generator.next(4)</code>, le générateur reprend et <code>4</code> entre comme résultat: <code>let result = 4</code>.</li>
+</ol>
+<p>Veuillez noter que le code externe n'a pas à appeler immédiatement <code>next(4)</code>. Cela peut prendre du temps. Ce n'est pas un problème : le générateur attendra.</p>
+<p>Par exemple:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// reprend le générateur après un certain temps</span>
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> generator.<span class="hljs-title function_">next</span>(<span class="hljs-number">4</span>), <span class="hljs-number">1000</span>);</code></pre></div>
+<p>Comme nous pouvons le voir, contrairement aux fonctions régulières, un générateur et le code appelant peuvent échanger les résultats en passant des valeurs dans <code>next/yield</code>.</p>
+<p>Pour rendre les choses plus évidentes, voici un autre exemple, avec plus d'appels:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">gen</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> ask1 = <span class="hljs-keyword">yield</span> <span class="hljs-string">&quot;2 + 2 = ?&quot;</span>;
+
+  <span class="hljs-title function_">alert</span>(ask1); <span class="hljs-comment">// 4</span>
+
+  <span class="hljs-keyword">let</span> ask2 = <span class="hljs-keyword">yield</span> <span class="hljs-string">&quot;3 * 3 = ?&quot;</span>
+
+  <span class="hljs-title function_">alert</span>(ask2); <span class="hljs-comment">// 9</span>
+}
+
+<span class="hljs-keyword">let</span> generator = <span class="hljs-title function_">gen</span>();
+
+<span class="hljs-title function_">alert</span>( generator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span> ); <span class="hljs-comment">// &quot;2 + 2 = ?&quot;</span>
+
+<span class="hljs-title function_">alert</span>( generator.<span class="hljs-title function_">next</span>(<span class="hljs-number">4</span>).<span class="hljs-property">value</span> ); <span class="hljs-comment">// &quot;3 * 3 = ?&quot;</span>
+
+<span class="hljs-title function_">alert</span>( generator.<span class="hljs-title function_">next</span>(<span class="hljs-number">9</span>).<span class="hljs-property">done</span> ); <span class="hljs-comment">// true</span></code></pre></div>
+<p>L'image d'exécution:</p>
+<p><img src="a/generators/genYield2-2.svg" alt=""></p>
+<ol>
+<li>Le premier <code>.next()</code> démarre l'exécution... Il atteint le premier <code>yield</code>.</li>
+<li>Le résultat est renvoyé au code externe.</li>
+<li>Le second <code>.next(4)</code> retourne <code>4</code> au générateur à la suite du premier <code>yield</code>, et reprend l'exécution.</li>
+<li>...Il atteint le deuxième <code>yield</code>, qui devient le résultat de l'appel du générateur.</li>
+<li>Le troisième <code>next(9)</code> passe <code>9</code> dans le générateur à la suite du deuxième <code>yield</code> et reprend l'exécution qui atteint la fin de la fonction, donc <code>done: true</code>.</li>
+</ol>
+<p>C'est comme un jeu de &quot;ping-pong&quot;. Chaque <code>next(value)</code> (à l'exclusion du premier) passe une valeur dans le générateur, qui devient le résultat du <code>yield</code> actuel, puis récupère le résultat du prochain <code>yield</code>.</p>
+<h2 id="generator-throw">generator.throw</h2>
+<p>Comme nous l'avons observé dans les exemples ci-dessus, le code externe peut transmettre une valeur au générateur, à la suite de <code>yield</code>.</p>
+<p>...Mais il peut aussi y initier (lancer) une erreur. C'est naturel, car une erreur est une sorte de résultat.</p>
+<p>Pour passer une erreur dans un <code>yield</code>, nous devons appeler <code>generator.throw(err)</code>. Dans ce cas, le <code>err</code> est jeté dans la ligne avec ce <code>yield</code>.</p>
+<p>Par exemple, ici le yield de <code>&quot;2 + 2 = ?&quot;</code> conduit à une erreur:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">gen</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">try</span> {
+    <span class="hljs-keyword">let</span> result = <span class="hljs-keyword">yield</span> <span class="hljs-string">&quot;2 + 2 = ?&quot;</span>; <span class="hljs-comment">// (1)</span>
+
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;L&#x27;exécution n&#x27;atteint pas ici, car l&#x27;exception est levée juste au-dessus&quot;</span>);
+  } <span class="hljs-keyword">catch</span>(e) {
+    <span class="hljs-title function_">alert</span>(e); <span class="hljs-comment">// montre l&#x27;erreur</span>
+  }
+}
+
+<span class="hljs-keyword">let</span> generator = <span class="hljs-title function_">gen</span>();
+
+<span class="hljs-keyword">let</span> question = generator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span>;
+
+<mark>generator.<span class="hljs-keyword">throw</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;La réponse est introuvable dans ma base de données&quot;</span>)); <span class="hljs-comment">// (2)</span></mark><span class="hljs-comment"></span></code></pre></div>
+<p>L'erreur, jetée dans le générateur sur la ligne <code>(2)</code> conduit à une exception dans la ligne <code>(1)</code> avec <code>yield</code>. Dans l'exemple ci-dessus, <code>try..catch</code> l'attrape et s'affiche.</p>
+<p>Si nous ne l'attrapons pas, alors comme toute exception, il fait &quot;retomber&quot; le générateur dans le code appelant.</p>
+<p>La ligne actuelle du code appelant est la ligne avec <code>generator.throw</code>, étiquetée comme <code>(2)</code>. Nous pouvons donc l'attraper ici, comme ceci:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">generate</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">let</span> result = <span class="hljs-keyword">yield</span> <span class="hljs-string">&quot;2 + 2 = ?&quot;</span>; <span class="hljs-comment">// Error in this line</span>
+}
+
+<span class="hljs-keyword">let</span> generator = <span class="hljs-title function_">generate</span>();
+
+<span class="hljs-keyword">let</span> question = generator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span>;
+
+<mark><span class="hljs-keyword">try</span> {
+  generator.<span class="hljs-keyword">throw</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">&quot;La réponse est introuvable dans ma base de données&quot;</span>));
+} <span class="hljs-keyword">catch</span>(e) {
+  <span class="hljs-title function_">alert</span>(e); <span class="hljs-comment">// shows the error</span>
+}</mark></code></pre></div>
+<p>Si nous n'attrapons pas l'erreur là, alors, comme d'habitude, elle passe au code d'appel externe (le cas échéant) et, s'il n'est pas détecté, tue le script.</p>
+<h2 id="generator-return">generator.return</h2>
+<p><code>generator.return(value)</code> termine l'exécution du générateur et renvoie la <code>value</code> donnée.</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">gen</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">1</span>;
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">2</span>;
+  <span class="hljs-keyword">yield</span> <span class="hljs-number">3</span>;
+}
+
+<span class="hljs-keyword">const</span> g = <span class="hljs-title function_">gen</span>();
+
+g.<span class="hljs-title function_">next</span>();        <span class="hljs-comment">// { value: 1, done: false }</span>
+g.<span class="hljs-keyword">return</span>(<span class="hljs-string">&#x27;foo&#x27;</span>); <span class="hljs-comment">// { value: &quot;foo&quot;, done: true }</span>
+g.<span class="hljs-title function_">next</span>();        <span class="hljs-comment">// { value: undefined, done: true }</span></code></pre></div>
+<p>Si nous utilisons à nouveau <code>generator.return()</code> dans un générateur terminé, il renverra à nouveau cette valeur (<a href="https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Generator/return" target="_blank" rel="noopener">MDN</a>).</p>
+<p>Souvent, nous ne l'utilisons pas, car la plupart du temps, nous voulons obtenir toutes les valeurs de retour, mais cela peut être utile lorsque nous voulons arrêter le générateur dans une condition spécifique.</p>
+<h2 id="resume">Résumé</h2>
+<ul>
+<li>Les générateurs sont créés par des fonctions de générateur <code>function* f(…) {…}</code>.</li>
+<li>À l'intérieur des générateurs (uniquement), il existe un operateur <code>yield</code>.</li>
+<li>Le code externe et le générateur peuvent échanger les résultats via les appels <code>next/yield</code>.</li>
+</ul>
+<p>Dans le JavaScript moderne, les générateurs sont rarement utilisés. Mais parfois, ils sont utiles, car la capacité d'une fonction à échanger des données avec le code appelant pendant l'exécution est tout à fait unique. Et, certainement, ils sont parfaits pour fabriquer des objets itérables.</p>
+<p>De plus, dans le chapitre suivant, nous apprendrons les générateurs asynchrones, qui sont utilisés pour lire des flux de données générées de manière asynchrone (par exemple, des récupérations paginées sur un réseau) dans la boucle <code>for wait ... of</code>.</p>
+<p>Dans la programmation Web, nous travaillons souvent avec des données en streaming, c'est donc un autre cas d'utilisation très important.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-pseudo-random-generator"><div class="task-h"><h3><a href="#task-pseudo-random-generator">Pseudo-random generator</a></h3></div><p>Il y a de nombreux cas où nous avons besoin de données aléatoires.</p>
+<p>L'un d'eux est le test. Nous aurons peut-être besoin de données aléatoires: texte, chiffres, etc., pour bien tester les choses.</p>
+<p>En JavaScript, nous pourrions utiliser <code>Math.random()</code>. Mais si quelque chose ne va pas, nous aimerions pouvoir répéter le test en utilisant exactement les mêmes données.</p>
+<p>Pour cela, on utilise des &quot;générateurs pseudo-aléatoires&quot;(seeded pseudo-random generators). Ils prennent une &quot;graine&quot;, la première valeur, puis génèrent les suivantes à l'aide d'une formule. De sorte que la même graine donne la même séquence, de sorte que tout le flux est facilement reproductible. Il suffit de rappeler la graine pour la répéter.</p>
+<p>Un exemple d'une telle formule, qui génère des valeurs distribuées de manière assez uniforme:</p>
+<div class="code" data-lang=""><pre><code class="hljs">next = previous * 16807 % 2147483647</code></pre></div>
+<p>Si on utilise <code>1</code> comme graine, les valeurs seront:</p>
+<ol>
+<li><code>16807</code></li>
+<li><code>282475249</code></li>
+<li><code>1622650073</code></li>
+<li>...etc...</li>
+</ol>
+<p>La tâche ici est de créer une fonction de générateur <code>pseudoRandom(seed)</code> qui prend une <code>seed</code>(graine) et crée le générateur avec cette formule.</p>
+<p>Exemple d'utilisation:</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">let</span> generator = <span class="hljs-title function_">pseudoRandom</span>(<span class="hljs-number">1</span>);
+
+<span class="hljs-title function_">alert</span>(generator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span>); <span class="hljs-comment">// 16807</span>
+<span class="hljs-title function_">alert</span>(generator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span>); <span class="hljs-comment">// 282475249</span>
+<span class="hljs-title function_">alert</span>(generator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span>); <span class="hljs-comment">// 1622650073</span></code></pre></div>
+<details class="solution"><summary>Solution</summary><div class="code" data-lang="js" data-run data-demo><pre><code class="hljs"><span class="hljs-keyword">function</span>* <span class="hljs-title function_">pseudoRandom</span>(<span class="hljs-params">seed</span>) {
+  <span class="hljs-keyword">let</span> value = seed;
+
+  <span class="hljs-keyword">while</span>(<span class="hljs-literal">true</span>) {
+    value = value * <span class="hljs-number">16807</span> % <span class="hljs-number">2147483647</span>;
+    <span class="hljs-keyword">yield</span> value;
+  }
+
+};
+
+<span class="hljs-keyword">let</span> generator = <span class="hljs-title function_">pseudoRandom</span>(<span class="hljs-number">1</span>);
+
+<span class="hljs-title function_">alert</span>(generator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span>); <span class="hljs-comment">// 16807</span>
+<span class="hljs-title function_">alert</span>(generator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span>); <span class="hljs-comment">// 282475249</span>
+<span class="hljs-title function_">alert</span>(generator.<span class="hljs-title function_">next</span>().<span class="hljs-property">value</span>); <span class="hljs-comment">// 1622650073</span></code></pre></div>
+<p>Veuillez noter que la même chose peut être faite avec une fonction régulière, comme ceci:</p>
+<div class="code" data-lang="js" data-run><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">pseudoRandom</span>(<span class="hljs-params">seed</span>) {
+  <span class="hljs-keyword">let</span> value = seed;
+
+  <span class="hljs-keyword">return</span> <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    value = value * <span class="hljs-number">16807</span> % <span class="hljs-number">2147483647</span>;
+    <span class="hljs-keyword">return</span> value;
+  }
+}
+
+<span class="hljs-keyword">let</span> generator = <span class="hljs-title function_">pseudoRandom</span>(<span class="hljs-number">1</span>);
+
+<span class="hljs-title function_">alert</span>(<span class="hljs-title function_">generator</span>()); <span class="hljs-comment">// 16807</span>
+<span class="hljs-title function_">alert</span>(<span class="hljs-title function_">generator</span>()); <span class="hljs-comment">// 282475249</span>
+<span class="hljs-title function_">alert</span>(<span class="hljs-title function_">generator</span>()); <span class="hljs-comment">// 1622650073</span></code></pre></div>
+<p>Cela fonctionne aussi. Mais alors nous perdons la capacité à itérer avec  <code>for..of</code> et d'utiliser une composition de générateur, qui pourrait être utile ailleurs.</p>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="generators-iterators.html" rel="prev"><small>← Précédent</small><span>Générateurs, itération avancée</span></a><a class="next" href="async-iterators-generators.html" rel="next"><small>Suivant →</small><span>Itérateurs et générateurs asynchrones</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/generators" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>

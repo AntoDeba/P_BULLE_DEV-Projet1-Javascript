@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style de codage — Tutoriel JavaScript</title>
+<link rel="stylesheet" href="assets/hljs.css">
+<link rel="stylesheet" href="assets/style.css">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" type="button" aria-label="Sommaire">☰</button>
+  <a class="brand" href="index.html">Tutoriel JavaScript</a>
+  <div class="search"><input type="search" placeholder="Rechercher…  ( / )" aria-label="Rechercher" autocomplete="off"><div class="results" hidden></div></div>
+  <button class="theme-btn" type="button" title="Thème clair / sombre">◐</button>
+</header>
+<aside class="sidebar"><ul class="tree"><li><details open><summary><a href="js.html"><span>JavaScript le langage</span></a></summary><ul><li><details><summary><a href="getting-started.html"><span class="num">1</span><span>Une introduction</span></a></summary><ul><li><a href="intro.html"><span class="num">1.1</span><span>Une Introduction à JavaScript</span></a></li><li><a href="manuals-specifications.html"><span class="num">1.2</span><span>Manuels et spécifications</span></a></li><li><a href="code-editors.html"><span class="num">1.3</span><span>Les éditeurs de code</span></a></li><li><a href="devtools.html"><span class="num">1.4</span><span>La console de développement</span></a></li></ul></details></li><li><details><summary><a href="first-steps.html"><span class="num">2</span><span>Fondamentaux JavaScript</span></a></summary><ul><li><a href="hello-world.html"><span class="num">2.1</span><span>Hello, world!</span></a></li><li><a href="structure.html"><span class="num">2.2</span><span>Structure du code</span></a></li><li><a href="strict-mode.html"><span class="num">2.3</span><span>Le mode moderne, &quot;use strict&quot;</span></a></li><li><a href="variables.html"><span class="num">2.4</span><span>Les variables</span></a></li><li><a href="types.html"><span class="num">2.5</span><span>Les types de données</span></a></li><li><a href="alert-prompt-confirm.html"><span class="num">2.6</span><span>Interaction: alert, prompt, confirm</span></a></li><li><a href="type-conversions.html"><span class="num">2.7</span><span>Les conversions de types</span></a></li><li><a href="operators.html"><span class="num">2.8</span><span>Opérateurs de base, mathématiques</span></a></li><li><a href="comparison.html"><span class="num">2.9</span><span>Comparaisons</span></a></li><li><a href="ifelse.html"><span class="num">2.10</span><span>Branche conditionnelle : if, '?'</span></a></li><li><a href="logical-operators.html"><span class="num">2.11</span><span>Opérateurs logiques</span></a></li><li><a href="nullish-coalescing-operator.html"><span class="num">2.12</span><span>L'opérateur de coalescence des nuls '??'</span></a></li><li><a href="while-for.html"><span class="num">2.13</span><span>Boucles : while et for</span></a></li><li><a href="switch.html"><span class="num">2.14</span><span>La déclaration &quot;switch&quot;</span></a></li><li><a href="function-basics.html"><span class="num">2.15</span><span>Fonctions</span></a></li><li><a href="function-expressions.html"><span class="num">2.16</span><span>Fonctions Expressions</span></a></li><li><a href="arrow-functions-basics.html"><span class="num">2.17</span><span>Fonctions fléchées, les bases</span></a></li><li><a href="javascript-specials.html"><span class="num">2.18</span><span>JavaScript specials</span></a></li></ul></details></li><li><details open><summary><a href="code-quality.html"><span class="num">3</span><span>Qualité du code</span></a></summary><ul><li><a href="debugging-chrome.html"><span class="num">3.1</span><span>Débogage dans le navigateur</span></a></li><li><a href="coding-style.html" class="current"><span class="num">3.2</span><span>Style de codage</span></a><ul class="toc"><li><a href="#syntaxe">Syntaxe</a></li><li><a href="#placement-des-fonctions">Placement des fonctions</a></li><li><a href="#guides-de-style">Guides de style</a></li><li><a href="#linters-automatises">Linters automatisés</a></li><li><a href="#resume">Résumé</a></li><li><a href="#exercices">Exercices</a></li></ul></li><li><a href="comments.html"><span class="num">3.3</span><span>Commentaires</span></a></li><li><a href="ninja-code.html"><span class="num">3.4</span><span>Ninja code</span></a></li><li><a href="testing-mocha.html"><span class="num">3.5</span><span>Testing automatisé avec Mocha</span></a></li><li><a href="polyfills.html"><span class="num">3.6</span><span>Polyfills et transpilers</span></a></li></ul></details></li><li><details><summary><a href="object-basics.html"><span class="num">4</span><span>Objets: les bases</span></a></summary><ul><li><a href="object.html"><span class="num">4.1</span><span>Objets</span></a></li><li><a href="object-copy.html"><span class="num">4.2</span><span>Les références d'objet et leur copie</span></a></li><li><a href="garbage-collection.html"><span class="num">4.3</span><span>Ramasse-miettes (garbage collection)</span></a></li><li><a href="object-methods.html"><span class="num">4.4</span><span>Méthodes d'objet, &quot;this&quot;</span></a></li><li><a href="constructor-new.html"><span class="num">4.5</span><span>Le constructeur, l'opérateur &quot;new&quot;</span></a></li><li><a href="optional-chaining.html"><span class="num">4.6</span><span>Chaînage optionnel '?.'</span></a></li><li><a href="symbol.html"><span class="num">4.7</span><span>Type symbole</span></a></li><li><a href="object-toprimitive.html"><span class="num">4.8</span><span>Conversion d'objet en primitive</span></a></li></ul></details></li><li><details><summary><a href="data-types.html"><span class="num">5</span><span>Types de données</span></a></summary><ul><li><a href="primitives-methods.html"><span class="num">5.1</span><span>Méthodes des primitives</span></a></li><li><a href="number.html"><span class="num">5.2</span><span>Nombres</span></a></li><li><a href="string.html"><span class="num">5.3</span><span>Strings</span></a></li><li><a href="array.html"><span class="num">5.4</span><span>Arrays</span></a></li><li><a href="array-methods.html"><span class="num">5.5</span><span>Méthodes de tableau</span></a></li><li><a href="iterable.html"><span class="num">5.6</span><span>Iterables</span></a></li><li><a href="map-set.html"><span class="num">5.7</span><span>Map et Set</span></a></li><li><a href="weakmap-weakset.html"><span class="num">5.8</span><span>WeakMap et WeakSet</span></a></li><li><a href="keys-values-entries.html"><span class="num">5.9</span><span>Object.keys, values, entries</span></a></li><li><a href="destructuring-assignment.html"><span class="num">5.10</span><span>L'affectation par décomposition</span></a></li><li><a href="date.html"><span class="num">5.11</span><span>Date et Temps</span></a></li><li><a href="json.html"><span class="num">5.12</span><span>JSON methods, toJSON</span></a></li></ul></details></li><li><details><summary><a href="advanced-functions.html"><span class="num">6</span><span>Travail avancé avec les fonctions</span></a></summary><ul><li><a href="recursion.html"><span class="num">6.1</span><span>Récursion et pile</span></a></li><li><a href="rest-parameters-spread.html"><span class="num">6.2</span><span>Les paramètres Rest et la syntaxe spread</span></a></li><li><a href="closure.html"><span class="num">6.3</span><span>Variable scope, closure</span></a></li><li><a href="var.html"><span class="num">6.4</span><span>L'ancien &quot;var&quot;</span></a></li><li><a href="global-object.html"><span class="num">6.5</span><span>L'objet global</span></a></li><li><a href="function-object.html"><span class="num">6.6</span><span>L'objet Function, NFE</span></a></li><li><a href="new-function.html"><span class="num">6.7</span><span>La syntaxe &quot;new Function&quot;</span></a></li><li><a href="settimeout-setinterval.html"><span class="num">6.8</span><span>L'ordonnancement avec setTimeout et setInterval</span></a></li><li><a href="call-apply-decorators.html"><span class="num">6.9</span><span>Décorateurs et transferts, call/apply</span></a></li><li><a href="bind.html"><span class="num">6.10</span><span>Le &quot;bind&quot; de fonction</span></a></li><li><a href="arrow-functions.html"><span class="num">6.11</span><span>Les fonctions fléchées revisitées</span></a></li></ul></details></li><li><details><summary><a href="object-properties.html"><span class="num">7</span><span>Configuration des propriétés d'objet</span></a></summary><ul><li><a href="property-descriptors.html"><span class="num">7.1</span><span>Attributs et descripteurs de propriétés</span></a></li><li><a href="property-accessors.html"><span class="num">7.2</span><span>Getters et Setters de propriété</span></a></li></ul></details></li><li><details><summary><a href="prototypes.html"><span class="num">8</span><span>Prototypes, héritage</span></a></summary><ul><li><a href="prototype-inheritance.html"><span class="num">8.1</span><span>Héritage prototypal</span></a></li><li><a href="function-prototype.html"><span class="num">8.2</span><span>F.prototype</span></a></li><li><a href="native-prototypes.html"><span class="num">8.3</span><span>Prototypes natifs</span></a></li><li><a href="prototype-methods.html"><span class="num">8.4</span><span>Méthodes de prototypes, objets sans <strong>proto</strong></span></a></li></ul></details></li><li><details><summary><a href="classes.html"><span class="num">9</span><span>Classes</span></a></summary><ul><li><a href="class.html"><span class="num">9.1</span><span>Syntaxe de base de la Classe</span></a></li><li><a href="class-inheritance.html"><span class="num">9.2</span><span>Héritage de classe</span></a></li><li><a href="static-properties-methods.html"><span class="num">9.3</span><span>Propriétés et méthodes statiques</span></a></li><li><a href="private-protected-properties-methods.html"><span class="num">9.4</span><span>Propriétés et méthodes privées et protégées</span></a></li><li><a href="extend-natives.html"><span class="num">9.5</span><span>Extension des classes intégrées</span></a></li><li><a href="instanceof.html"><span class="num">9.6</span><span>Vérification de classe : &quot;instanceof&quot;</span></a></li><li><a href="mixins.html"><span class="num">9.7</span><span>Les mixins</span></a></li></ul></details></li><li><details><summary><a href="error-handling.html"><span class="num">10</span><span>La gestion des erreurs</span></a></summary><ul><li><a href="try-catch.html"><span class="num">10.1</span><span>Gestion des erreurs, &quot;try...catch&quot;</span></a></li><li><a href="custom-errors.html"><span class="num">10.2</span><span>Les erreurs personnalisées, extension de Error</span></a></li></ul></details></li><li><details><summary><a href="async.html"><span class="num">11</span><span>Promesses, async/await</span></a></summary><ul><li><a href="callbacks.html"><span class="num">11.1</span><span>Introduction: callbacks</span></a></li><li><a href="promise-basics.html"><span class="num">11.2</span><span>Promesse (promise)</span></a></li><li><a href="promise-chaining.html"><span class="num">11.3</span><span>Chaînage des promesses</span></a></li><li><a href="promise-error-handling.html"><span class="num">11.4</span><span>Gestion des erreurs avec des promesses</span></a></li><li><a href="promise-api.html"><span class="num">11.5</span><span>Promesse API</span></a></li><li><a href="promisify.html"><span class="num">11.6</span><span>Promisification</span></a></li><li><a href="microtask-queue.html"><span class="num">11.7</span><span>Les micro-tâches</span></a></li><li><a href="async-await.html"><span class="num">11.8</span><span>Async/await</span></a></li></ul></details></li><li><details><summary><a href="generators-iterators.html"><span class="num">12</span><span>Générateurs, itération avancée</span></a></summary><ul><li><a href="generators.html"><span class="num">12.1</span><span>Générateurs</span></a></li><li><a href="async-iterators-generators.html"><span class="num">12.2</span><span>Itérateurs et générateurs asynchrones</span></a></li></ul></details></li><li><details><summary><a href="modules.html"><span class="num">13</span><span>Modules</span></a></summary><ul><li><a href="modules-intro.html"><span class="num">13.1</span><span>Modules, introduction</span></a></li><li><a href="import-export.html"><span class="num">13.2</span><span>Exporter et importer</span></a></li><li><a href="modules-dynamic-imports.html"><span class="num">13.3</span><span>Importations dynamiques</span></a></li></ul></details></li><li><details><summary><a href="js-misc.html"><span class="num">14</span><span>Divers</span></a></summary><ul><li><a href="proxy.html"><span class="num">14.1</span><span>Proxy et Reflect</span></a></li><li><a href="eval.html"><span class="num">14.2</span><span>Eval : exécution d'un texte code</span></a></li><li><a href="currying-partials.html"><span class="num">14.3</span><span>Curryfication</span></a></li><li><a href="reference-type.html"><span class="num">14.4</span><span>Type référence</span></a></li><li><a href="bigint.html"><span class="num">14.5</span><span>BigInt</span></a></li><li><a href="unicode.html"><span class="num">14.6</span><span>Unicode et fonctionnement des chaînes de caractères</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="ui.html"><span>Navigateur : Document, Évènements, Interfaces</span></a></summary><ul><li><details><summary><a href="document.html"><span class="num">1</span><span>Document</span></a></summary><ul><li><a href="browser-environment.html"><span class="num">1.1</span><span>L'environnement du navigateur, spécifications</span></a></li><li><a href="dom-nodes.html"><span class="num">1.2</span><span>L'arbre DOM</span></a></li><li><a href="dom-navigation.html"><span class="num">1.3</span><span>Parcourir le DOM</span></a></li><li><a href="searching-elements-dom.html"><span class="num">1.4</span><span>Recherches: getElement*, querySelector*</span></a></li><li><a href="basic-dom-node-properties.html"><span class="num">1.5</span><span>Propriétés de nœud : type, balise et contenu</span></a></li><li><a href="dom-attributes-and-properties.html"><span class="num">1.6</span><span>Attributs et propriétés</span></a></li><li><a href="modifying-document.html"><span class="num">1.7</span><span>Modification du document</span></a></li><li><a href="styles-and-classes.html"><span class="num">1.8</span><span>Styles et classes</span></a></li><li><a href="size-and-scroll.html"><span class="num">1.9</span><span>Taille des éléments et défilement</span></a></li><li><a href="size-and-scroll-window.html"><span class="num">1.10</span><span>Tailles des fenêtres et défilement</span></a></li><li><a href="coordinates.html"><span class="num">1.11</span><span>Coordonnées</span></a></li></ul></details></li><li><details><summary><a href="events.html"><span class="num">2</span><span>Introduction to Events</span></a></summary><ul><li><a href="introduction-browser-events.html"><span class="num">2.1</span><span>Introduction to browser events</span></a></li><li><a href="bubbling-and-capturing.html"><span class="num">2.2</span><span>Bubbling and capturing</span></a></li><li><a href="event-delegation.html"><span class="num">2.3</span><span>Délégation d'événement</span></a></li><li><a href="default-browser-action.html"><span class="num">2.4</span><span>Actions par défaut du navigateur</span></a></li><li><a href="dispatch-events.html"><span class="num">2.5</span><span>Distribution d'événements personnalisés</span></a></li></ul></details></li><li><details><summary><a href="event-details.html"><span class="num">3</span><span>UI Events</span></a></summary><ul><li><a href="mouse-events-basics.html"><span class="num">3.1</span><span>Evenements de la souris</span></a></li><li><a href="mousemove-mouseover-mouseout-mouseenter-mouseleave.html"><span class="num">3.2</span><span>Déplacer la souris : mouseover/out, mouseenter/leave</span></a></li><li><a href="mouse-drag-and-drop.html"><span class="num">3.3</span><span>Les évènements Glisser-Déposer de la souris</span></a></li><li><a href="pointer-events.html"><span class="num">3.4</span><span>Les événements de pointeur</span></a></li><li><a href="keyboard-events.html"><span class="num">3.5</span><span>Le Clavier: les évènements keydown et keyup</span></a></li><li><a href="onscroll.html"><span class="num">3.6</span><span>Le Défilement</span></a></li></ul></details></li><li><details><summary><a href="forms-controls.html"><span class="num">4</span><span>Forms, controls</span></a></summary><ul><li><a href="form-elements.html"><span class="num">4.1</span><span>Propriétés de formulaire</span></a></li><li><a href="focus-blur.html"><span class="num">4.2</span><span>Focus: focus/blur</span></a></li><li><a href="events-change-input.html"><span class="num">4.3</span><span>Les événements: change, input, cut, copy, paste</span></a></li><li><a href="forms-submit.html"><span class="num">4.4</span><span>Formulaires: l'événement et la méthode &quot;submit&quot;</span></a></li></ul></details></li><li><details><summary><a href="loading.html"><span class="num">5</span><span>Chargement du document et des ressources</span></a></summary><ul><li><a href="onload-ondomcontentloaded.html"><span class="num">5.1</span><span>Page: DOMContentLoaded, load, beforeunload, unload</span></a></li><li><a href="script-async-defer.html"><span class="num">5.2</span><span>Les scripts: async, defer</span></a></li><li><a href="onload-onerror.html"><span class="num">5.3</span><span>Chargement des ressources: onload et onerror</span></a></li></ul></details></li><li><details><summary><a href="ui-misc.html"><span class="num">6</span><span>Miscellaneous</span></a></summary><ul><li><a href="mutation-observer.html"><span class="num">6.1</span><span>Mutation observer</span></a></li><li><a href="selection-range.html"><span class="num">6.2</span><span>Selection et Range</span></a></li><li><a href="event-loop.html"><span class="num">6.3</span><span>La boucle d'événement: les microtâches et les macrotâches</span></a></li></ul></details></li></ul></details></li><li><details><summary><a href="frames-and-windows.html"><span>Cadres et fenêtres</span></a></summary><ul><li><a href="popup-windows.html"><span class="num">1</span><span>Les méthodes de pop-ups et fenêtres</span></a></li><li><a href="cross-window-communication.html"><span class="num">2</span><span>Communication entre les fenêtres</span></a></li><li><a href="clickjacking.html"><span class="num">3</span><span>L'attaque par clickjacking</span></a></li></ul></details></li><li><details><summary><a href="binary.html"><span>Les données binaires et les fichiers</span></a></summary><ul><li><a href="arraybuffer-binary-arrays.html"><span class="num">1</span><span>ArrayBuffer, tableaux binaires</span></a></li><li><a href="text-decoder.html"><span class="num">2</span><span>TextDecoder and TextEncoder</span></a></li><li><a href="blob.html"><span class="num">3</span><span>Blob</span></a></li><li><a href="file.html"><span class="num">4</span><span>File and FileReader</span></a></li></ul></details></li><li><details><summary><a href="network.html"><span>Requêtes réseau</span></a></summary><ul><li><a href="fetch.html"><span class="num">1</span><span>Fetch</span></a></li><li><a href="formdata.html"><span class="num">2</span><span>FormData</span></a></li><li><a href="fetch-progress.html"><span class="num">3</span><span>Fetch: Download progress</span></a></li><li><a href="fetch-abort.html"><span class="num">4</span><span>Fetch: Abort</span></a></li><li><a href="fetch-crossorigin.html"><span class="num">5</span><span>Fetch: Requêtes Cross-Origin</span></a></li><li><a href="fetch-api.html"><span class="num">6</span><span>API Fetch</span></a></li><li><a href="url.html"><span class="num">7</span><span>Les objets URL</span></a></li><li><a href="xmlhttprequest.html"><span class="num">8</span><span>XMLHttpRequest</span></a></li><li><a href="resume-upload.html"><span class="num">9</span><span>Upload pouvant être repris</span></a></li><li><a href="long-polling.html"><span class="num">10</span><span>L'interrogation longue</span></a></li><li><a href="websocket.html"><span class="num">11</span><span>WebSocket</span></a></li><li><a href="server-sent-events.html"><span class="num">12</span><span>Server Sent Events</span></a></li></ul></details></li><li><details><summary><a href="data-storage.html"><span>Stockage des données dans le navigateur</span></a></summary><ul><li><a href="cookie.html"><span class="num">1</span><span>Cookies, document.cookie</span></a></li><li><a href="localstorage.html"><span class="num">2</span><span>LocalStorage, sessionStorage</span></a></li><li><a href="indexeddb.html"><span class="num">3</span><span>indexeddb</span></a></li></ul></details></li><li><details><summary><a href="animation.html"><span>Animation</span></a></summary><ul><li><a href="bezier-curve.html"><span class="num">1</span><span>Courbe de Bézier</span></a></li><li><a href="css-animations.html"><span class="num">2</span><span>CSS-animations</span></a></li><li><a href="js-animation.html"><span class="num">3</span><span>Animations JavaScript</span></a></li></ul></details></li><li><details><summary><a href="web-components.html"><span>Composants Web</span></a></summary><ul><li><a href="webcomponents-intro.html"><span class="num">1</span><span>Prenons un peu de recul</span></a></li><li><a href="custom-elements.html"><span class="num">2</span><span>Custom elements</span></a></li><li><a href="shadow-dom.html"><span class="num">3</span><span>DOM fantôme</span></a></li><li><a href="template-element.html"><span class="num">4</span><span>L'élément Template</span></a></li><li><a href="slots-composition.html"><span class="num">5</span><span>Shadow DOM slots, composition</span></a></li><li><a href="shadow-dom-style.html"><span class="num">6</span><span>Application de style depuis le Shadow DOM</span></a></li><li><a href="shadow-dom-events.html"><span class="num">7</span><span>DOM fantôme et événements</span></a></li></ul></details></li><li><details><summary><a href="regular-expressions.html"><span>Expressions régulières</span></a></summary><ul><li><a href="regexp-introduction.html"><span class="num">1</span><span>Modèles et marqueurs</span></a></li><li><a href="regexp-character-classes.html"><span class="num">2</span><span>Classes de caractères</span></a></li><li><a href="regexp-unicode.html"><span class="num">3</span><span>Unicode: indicateur &quot;u&quot; et classe \p{...}</span></a></li><li><a href="regexp-anchors.html"><span class="num">4</span><span>Ancres : début ^ et fin $ d'une chaîne de caractères</span></a></li><li><a href="regexp-multiline-mode.html"><span class="num">5</span><span>Multiline mode of anchors ^ $, flag &quot;m&quot;</span></a></li><li><a href="regexp-boundary.html"><span class="num">6</span><span>Limite de mot : \b</span></a></li><li><a href="regexp-escaping.html"><span class="num">7</span><span>Échappement, caractères spéciaux</span></a></li><li><a href="regexp-character-sets-and-ranges.html"><span class="num">8</span><span>Ensembles et intervalles [...]</span></a></li><li><a href="regexp-quantifiers.html"><span class="num">9</span><span>Quantificateurs +, *, ? et {n}</span></a></li><li><a href="regexp-greedy-and-lazy.html"><span class="num">10</span><span>Quantificateurs gloutons ou paresseux</span></a></li><li><a href="regexp-groups.html"><span class="num">11</span><span>Groupes capturant</span></a></li><li><a href="regexp-backreferences.html"><span class="num">12</span><span>Rétro référence dans le pattern : \N et \k<name></span></a></li><li><a href="regexp-alternation.html"><span class="num">13</span><span>Alternance (OU) |</span></a></li><li><a href="regexp-lookahead-lookbehind.html"><span class="num">14</span><span>Lookahead et Lookbehind</span></a></li><li><a href="regexp-catastrophic-backtracking.html"><span class="num">15</span><span>La rétroaction catastrophique</span></a></li><li><a href="regexp-sticky.html"><span class="num">16</span><span>Marqueur collant &quot;y&quot;, recherche depuis une position</span></a></li><li><a href="regexp-methods.html"><span class="num">17</span><span>Methodes des Expressions Rationnelles et des chaînes de caractères</span></a></li></ul></details></li></ul></aside>
+<main>
+<article>
+<nav class="crumbs"><a href="index.html">Accueil</a> <span>›</span> <a href="js.html">JavaScript le langage</a> <span>›</span> <a href="code-quality.html">Qualité du code</a></nav>
+<h1>Style de codage</h1>
+<p>Notre code doit être aussi propre et lisible que possible.</p>
+<p>C’est en fait un art de la programmation -- prendre une tâche complexe et la coder de manière correcte et lisible par l’homme. Un bon style de code aide grandement à cela.</p>
+<p>Une chose à aider est le bon style de code.</p>
+<h2 id="syntaxe">Syntaxe</h2>
+<p>Voici un aide-mémoire avec quelques règles suggérées (plus de détails ci-dessous) :</p>
+<p><img src="a/coding-style/code-style.svg" alt=""></p>
+<!--
+```js
+function pow(x, n) {
+  let result = 1;
+
+  for (let i = 0; i < n; i++) {
+    result *= x;
+  }
+
+  return result;
+}
+
+let x = prompt("x?", "");
+let n = prompt("n?", "");
+
+if (n < 0) {
+  alert(`Power ${n} is not supported,
+    please enter a non-negative integer number`);
+} else {
+  alert( pow(x, n) );
+}
+```
+
+-->
+<p>Discutons maintenant des règles et de leurs raisons en détail.</p>
+<div class="note warn"><div class="note-h">Il n'y a pas de règles \</div><p>Rien n'est figé ici. Ce sont des préférences de style, pas des dogmes religieux.</p>
+</div>
+<h3 id="accolades">Accolades</h3>
+<p>Dans la plupart des projets JavaScript, les accolades sont écrites sur la même ligne que le mot clé correspondant, et non sur la nouvelle ligne, dans un style dit «égyptien». Il y a aussi un espace avant un crochet d’ouverture.</p>
+<p>Comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">if</span> (condition) {
+  <span class="hljs-comment">// fait ceci</span>
+  <span class="hljs-comment">// ...et cela</span>
+  <span class="hljs-comment">// ...et cela</span>
+}</code></pre></div>
+<p>Une construction sur une seule ligne, comme <code>if (condition) doSomething()</code>, est un cas important. Devrions-nous utiliser des accolades ?</p>
+<p>Voici les variantes annotées pour que vous puissiez juger de leur lisibilité :</p>
+<ol>
+<li>😠 Les débutants font parfois cela. C'est une mauvaise pratique ! Les accolades ne sont pas nécessaires :<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">if</span> (n &lt; <span class="hljs-number">0</span>) <mark>{</mark><span class="hljs-title function_">alert</span>(<span class="hljs-string">`Power <span class="hljs-subst">${n}</span> is not supported`</span>);<mark>}</mark></code></pre></div>
+</li>
+<li>😠 Lorsque vous n'utilisez pas d'accolades, évitez de passer pas à la ligne car il est facile de se tromper :<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">if</span> (n &lt; <span class="hljs-number">0</span>)
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Power <span class="hljs-subst">${n}</span> is not supported`</span>);</code></pre></div>
+</li>
+<li>😏 Ne pas utiliser d'accolade sur une seule ligne, est acceptable tant que cela reste court :<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">if</span> (n &lt; <span class="hljs-number">0</span>) <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Power <span class="hljs-subst">${n}</span> is not supported`</span>);</code></pre></div>
+</li>
+<li>😃 Voici une bonne manière de faire :<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">if</span> (n &lt; <span class="hljs-number">0</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Power <span class="hljs-subst">${n}</span> is not supported`</span>);
+}</code></pre></div>
+</li>
+</ol>
+<p>Pour un code tres court, une ligne est autorisée, par exemple <code>if (cond) return null</code>. Mais la variante numéro 4 est généralement plus lisible.</p>
+<h3 id="longueur-de-la-ligne">Longueur de la ligne</h3>
+<p>Personne n'aime lire une longue ligne horizontale de code. La meilleure pratique est de la scinder.</p>
+<p>Par exemple :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// les guillemets backtick ` permettent de scinder la chaîne de caractères en plusieurs lignes</span>
+<span class="hljs-keyword">let</span> str = <span class="hljs-string">`
+  ECMA International&#x27;s TC39 is a group of JavaScript developers,
+  implementers, academics, and more, collaborating with the community
+  to maintain and evolve the definition of JavaScript.
+`</span>;</code></pre></div>
+<p>Et pour les déclarations <code>if</code> :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">if</span> (
+  id === <span class="hljs-number">123</span> &amp;&amp;
+  moonPhase === <span class="hljs-string">&#x27;Waning Gibbous&#x27;</span> &amp;&amp;
+  zodiacSign === <span class="hljs-string">&#x27;Libra&#x27;</span>
+) {
+  <span class="hljs-title function_">letTheSorceryBegin</span>();
+}</code></pre></div>
+<p>La longueur de ligne maximale est convenue au niveau de l'équipe. C’est généralement 80 ou 120 caractères.</p>
+<h3 id="indentations">Indentations</h3>
+<p>Il existe deux types d'indentations :</p>
+<ul>
+<li>
+<p><strong>Un retrait horizontal : 2 ou 4 espaces.</strong></p>
+<p>Une indentation horizontale est faite en utilisant 2 ou 4 espaces ou le symbole  horizontal de tabulation (touche <kbd>Tab</kbd>). Lequel choisir est une vieille guerre sainte. Les espaces sont plus communs de nos jours.</p>
+<p>Un des avantages des espaces sur les tabulations est qu’ils permettent des configurations de retrait plus flexibles que le symbole tabulation.</p>
+<p>Par exemple, nous pouvons aligner les arguments avec la parenthèse d’ouverture, comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-title function_">show</span>(<span class="hljs-params">parameters,
+     aligned, <span class="hljs-comment">// 5 espaces à gauche</span>
+     one,
+     after,
+     another
+  </span>) {
+  <span class="hljs-comment">// ...</span>
+}</code></pre></div>
+</li>
+<li>
+<p><strong>Un retrait vertical: lignes vides pour fractionner le code en blocs logiques.</strong></p>
+<p>Même une seule fonction peut souvent être divisée en blocs logiques. Dans l'exemple ci-dessous, l'initialisation des variables, la boucle principale et le retour du résultat sont fractionnés verticalement :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">pow</span>(<span class="hljs-params">x, n</span>) {
+  <span class="hljs-keyword">let</span> result = <span class="hljs-number">1</span>;
+  <span class="hljs-comment">//              &lt;--</span>
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+    result *= x;
+  }
+  <span class="hljs-comment">//              &lt;--</span>
+  <span class="hljs-keyword">return</span> result;
+}</code></pre></div>
+<p>Insérez une nouvelle ligne où cela aide à rendre le code plus lisible. Il ne devrait pas y avoir plus de neuf lignes de code sans indentation verticale.</p>
+</li>
+</ul>
+<h3 id="un-point-virgule">Un point-virgule</h3>
+<p>Un point-virgule doit être présent après chaque déclaration. Même si cela pourrait éventuellement être ignoré.</p>
+<p>Il y a des langages où le point-virgule est vraiment optionnel. Il est donc rarement utilisé. Mais dans JavaScript, il y a peu de cas où un saut de ligne n'est parfois pas interprété comme un point-virgule. Cela laisse place à des erreurs de programmation. Plus d'informations à ce sujet dans le chapitre <a href="structure.html#semicolon">Structure du code</a>.</p>
+<p>Si vous êtes un programmeur JavaScript expérimenté, vous pouvez choisir un style de code sans point-virgule comme <a href="https://standardjs.com/" target="_blank" rel="noopener">StandardJS</a>. Autrement, il est préférable d’utiliser des points-virgules pour éviter les pièges possibles. La majorité des développeurs mettent des points-virgules.</p>
+<h3 id="niveaux-d-imbrications">Niveaux d'imbrications</h3>
+<p>Il ne devrait pas y avoir trop de niveaux d'imbrication.</p>
+<p>Par exemple, dans une boucle, c’est parfois une bonne idée d’utiliser la directive <a href="while-for.html#continue">&quot;continue&quot;</a> pour éviter une imbrication supplémentaire.</p>
+<p>Par exemple, au lieu d’ajouter un <code>if</code> imbriqué conditionnel comme ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++) {
+  <span class="hljs-keyword">if</span> (cond) {
+    ... <span class="hljs-comment">// &lt;- un autre niveau d&#x27;imbrication</span>
+  }
+}</code></pre></div>
+<p>Nous pouvons écrire :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">10</span>; i++) {
+  <span class="hljs-keyword">if</span> (!cond) <mark><span class="hljs-keyword">continue</span></mark>;
+  ...  <span class="hljs-comment">// &lt;- pas de niveau d&#x27;imbrication supplémentaire</span>
+}</code></pre></div>
+<p>Une chose similaire peut être faite avec <code>if</code>/<code>else</code> et <code>return</code>.</p>
+<p>Par exemple, les deux constructions ci-dessous sont identiques.</p>
+<p>Le premier :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">pow</span>(<span class="hljs-params">x, n</span>) {
+  <span class="hljs-keyword">if</span> (n &lt; <span class="hljs-number">0</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Negative &#x27;n&#x27; not supported&quot;</span>);
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-keyword">let</span> result = <span class="hljs-number">1</span>;
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+      result *= x;
+    }
+
+    <span class="hljs-keyword">return</span> result;
+  }
+}</code></pre></div>
+<p>Et ceci :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">pow</span>(<span class="hljs-params">x, n</span>) {
+  <span class="hljs-keyword">if</span> (n &lt; <span class="hljs-number">0</span>) {
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Negative &#x27;n&#x27; not supported&quot;</span>);
+    <span class="hljs-keyword">return</span>;
+  }
+
+  <span class="hljs-keyword">let</span> result = <span class="hljs-number">1</span>;
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+    result *= x;
+  }
+
+  <span class="hljs-keyword">return</span> result;
+}</code></pre></div>
+<p>Le second est plus lisible, parce que le &quot;cas marginal&quot; de <code>n &lt; 0</code> est traité tôt. Une fois la vérification effectuée, nous pouvons passer au flux de code &quot;principal&quot; sans avoir besoin d'imbrication supplémentaire.</p>
+<h2 id="placement-des-fonctions">Placement des fonctions</h2>
+<p>Si vous écrivez plusieurs fonctions &quot;helper&quot; (auxiliaires) et le code pour les utiliser, il existe trois façons de les placer.</p>
+<ol>
+<li>
+<p>Déclarez les fonctions <em>au-dessus</em> du code qui les utilise :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// </span><mark><span class="hljs-comment">fonctions declarations</span></mark><span class="hljs-comment"></span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">createElement</span>(<span class="hljs-params"></span>) {
+  ...
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">setHandler</span>(<span class="hljs-params">elem</span>) {
+  ...
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">walkAround</span>(<span class="hljs-params"></span>) {
+  ...
+}
+
+<span class="hljs-comment">// </span><mark><span class="hljs-comment">le code qui les utilise</span></mark><span class="hljs-comment"></span>
+<span class="hljs-keyword">let</span> elem = <span class="hljs-title function_">createElement</span>();
+<span class="hljs-title function_">setHandler</span>(elem);
+<span class="hljs-title function_">walkAround</span>();</code></pre></div>
+</li>
+<li>
+<p>Le code d'abord, puis les fonctions</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-comment">// </span><mark><span class="hljs-comment">le code qui utilise les fonctions</span></mark><span class="hljs-comment"></span>
+<span class="hljs-keyword">let</span> elem = <span class="hljs-title function_">createElement</span>();
+<span class="hljs-title function_">setHandler</span>(elem);
+<span class="hljs-title function_">walkAround</span>();
+
+<span class="hljs-comment">// --- </span><mark><span class="hljs-comment">fonctions helper</span></mark><span class="hljs-comment"> ---</span>
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">createElement</span>(<span class="hljs-params"></span>) {
+  ...
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">setHandler</span>(<span class="hljs-params">elem</span>) {
+  ...
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">walkAround</span>(<span class="hljs-params"></span>) {
+  ...
+}</code></pre></div>
+</li>
+<li>
+<p>Mixte : une fonction est décrite là où elle a été utilisée pour la première fois.</p>
+</li>
+</ol>
+<p>La plupart du temps, la deuxième variante est préférée.</p>
+<p>C’est parce qu’en lisant du code, nous voulons d’abord savoir ce qu’il fait. Si le code commence en premier, il devient clair dès le début. Ensuite, nous n’aurons peut-être pas besoin de lire les fonctions du tout, surtout si leur nom décrit ce qu’elles font réellement.</p>
+<h2 id="guides-de-style">Guides de style</h2>
+<p>Un guide de style contient des règles générales sur &quot;comment écrire&quot; du code. Exemple : les quotes à utiliser, le nombre d'espaces pour indenter, la longueur de ligne maximale, etc. Beaucoup de petites choses.</p>
+<p>Lorsque tous les membres d'une équipe utilisent le même guide de style, le code est uniforme. Peu importe qui l’a écrit, c’est toujours le même style.</p>
+<p>Bien sûr, une équipe peut toujours écrire son propre guide de style, mais cela n’est généralement pas nécessaire. Il existe de nombreux guides existants à choisir.</p>
+<p>Par exemple :</p>
+<ul>
+<li><a href="https://google.github.io/styleguide/jsguide.html" target="_blank" rel="noopener">Google JavaScript Style Guide</a></li>
+<li><a href="https://github.com/airbnb/javascript" target="_blank" rel="noopener">Airbnb JavaScript Style Guide</a></li>
+<li><a href="https://github.com/rwaldron/idiomatic.js" target="_blank" rel="noopener">Idiomatic.JS</a></li>
+<li><a href="https://standardjs.com/" target="_blank" rel="noopener">StandardJS</a></li>
+<li>(il y en a plus)</li>
+</ul>
+<p>Si vous êtes un développeur novice, commencez par le cheatsheet au début de ce chapitre. Ensuite, vous pouvez parcourir d'autres guides de style pour trouver plus d'idées et décider lequel vous préférez.</p>
+<h2 id="linters-automatises">Linters automatisés</h2>
+<p>Les linters sont des outils permettant de vérifier automatiquement le style de votre code et de formuler des suggestions d'amélioration.</p>
+<p>Ce qui est génial avec eux, c'est que la vérification du style trouve également des bugs, comme une faute de frappe dans une variable ou un nom de fonction. En raison de cette fonctionnalité, l'utilisation d'un linter est recommandée même si vous ne souhaitez pas vous en tenir à un &quot;style de code&quot; particulier.</p>
+<p>Voici quelques linters bien connus :</p>
+<ul>
+<li><a href="http://www.jslint.com/" target="_blank" rel="noopener">JSLint</a> -- l'un des premiers linters.</li>
+<li><a href="http://www.jshint.com/" target="_blank" rel="noopener">JSHint</a> -- plus de paramètres que JSLint.</li>
+<li><a href="http://eslint.org/" target="_blank" rel="noopener">ESLint</a> -- probablement le plus récent.</li>
+</ul>
+<p>Tous peuvent faire le travail. L'auteur utilise <a href="http://eslint.org/" target="_blank" rel="noopener">ESLint</a>.</p>
+<p>La plupart des linters sont intégrés aux éditeurs: il suffit d'activer le plug-in dans l'éditeur et de configurer le style.</p>
+<p>Par exemple, pour ESLint, vous devez procéder comme suit :</p>
+<ol>
+<li>Installer <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js</a>.</li>
+<li>Installer ESLint avec la commande <code>npm install -g eslint</code> (npm est un gestionnaire de paquets JavaScript).</li>
+<li>Créez un fichier de configuration nommé <code>.eslintrc</code> dans la racine de votre projet JavaScript (dans le dossier contenant tous vos fichiers).</li>
+<li>Installez / activez le plug-in pour votre éditeur qui s'intègre à ESLint. La majorité des éditeurs en ont un.</li>
+</ol>
+<p>Voici un exemple de <code>.eslintrc</code>:</p>
+<div class="code" data-lang="js"><pre><code class="hljs">{
+  <span class="hljs-string">&quot;extends&quot;</span>: <span class="hljs-string">&quot;eslint:recommended&quot;</span>,
+  <span class="hljs-string">&quot;env&quot;</span>: {
+    <span class="hljs-string">&quot;browser&quot;</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-string">&quot;node&quot;</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-string">&quot;es6&quot;</span>: <span class="hljs-literal">true</span>
+  },
+  <span class="hljs-string">&quot;rules&quot;</span>: {
+    <span class="hljs-string">&quot;no-console&quot;</span>: <span class="hljs-number">0</span>,
+    <span class="hljs-string">&quot;indent&quot;</span>: <span class="hljs-number">2</span>
+  }
+}</code></pre></div>
+<p>Ici, la directive <code>&quot;extends&quot;</code> indique que nous nous basons sur l'ensemble de paramètres &quot;eslint:recommended&quot;, puis nous spécifions les nôtres.</p>
+<p>Il est aussi possible de télécharger des ensembles de règles de style à partir du Web et de les étendre. Voir <a href="http://eslint.org/docs/user-guide/getting-started" target="_blank" rel="noopener">http://eslint.org/docs/user-guide/getting-started</a> pour plus de détails sur l'installation.</p>
+<p>De plus, certains IDE prennent en charge le linting nativement, ce qui peut également être bien, mais pas aussi ajustables que ESLint.</p>
+<h2 id="resume">Résumé</h2>
+<p>Toutes les règles de syntaxe de ce chapitre et les guides de style visent à améliorer la lisibilité, elles sont donc toutes discutables.</p>
+<p>Lorsque nous pensons à écrire du &quot;meilleur&quot; code, les questions que nous devrions nous poser sont les suivantes : &quot;Qu'est-ce qui rend le code plus lisible et plus facile à comprendre ?&quot; et &quot;Qu'est-ce qui peut nous aider à éviter les erreurs ?&quot;. Telles sont les principales choses à garder à l'esprit lors du choix et du débat sur les styles de code.</p>
+<p>Lisez les guides de style pour connaître les dernières idées à ce sujet et suivez celles que vous trouvez les meilleures.</p>
+<section class="tasks"><h2 id="exercices">Exercices</h2><div class="task" id="task-style-errors"><div class="task-h"><h3><a href="#task-style-errors">Mauvais style</a></h3><span class="importance" title="Importance de 1 à 5">importance : 4</span></div><p>Quel est le problème avec le style de code ci-dessous ?</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">pow</span>(<span class="hljs-params">x,n</span>)
+{
+  <span class="hljs-keyword">let</span> result=<span class="hljs-number">1</span>;
+  <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> i=<span class="hljs-number">0</span>;i&lt;n;i++) {result*=x;}
+  <span class="hljs-keyword">return</span> result;
+}
+
+<span class="hljs-keyword">let</span> x=<span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;x?&quot;</span>,<span class="hljs-string">&#x27;&#x27;</span>), n=<span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;n?&quot;</span>,<span class="hljs-string">&#x27;&#x27;</span>)
+<span class="hljs-keyword">if</span> (n&lt;=<span class="hljs-number">0</span>)
+{
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Power <span class="hljs-subst">${n}</span> is not supported, please enter an integer number greater than zero`</span>);
+}
+<span class="hljs-keyword">else</span>
+{
+  <span class="hljs-title function_">alert</span>(<span class="hljs-title function_">pow</span>(x,n))
+}</code></pre></div>
+<p>Réparer le.</p>
+<details class="solution"><summary>Solution</summary><p>Vous pouvez noter ce qui suit :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">pow</span>(<span class="hljs-params">x,n</span>)  <span class="hljs-comment">// &lt;- pas d&#x27;espace entre les arguments</span>
+{  <span class="hljs-comment">// &lt;- accolade sur une ligne séparée</span>
+  <span class="hljs-keyword">let</span> result=<span class="hljs-number">1</span>;   <span class="hljs-comment">// &lt;- pas d&#x27;espaces des deux côtés de =</span>
+  <span class="hljs-keyword">for</span>(<span class="hljs-keyword">let</span> i=<span class="hljs-number">0</span>;i&lt;n;i++) {result*=x;}   <span class="hljs-comment">// &lt;- pas d&#x27;espaces</span>
+  <span class="hljs-comment">// le contenu de {...} devrait être sur une nouvelle ligne</span>
+  <span class="hljs-keyword">return</span> result;
+}
+
+<span class="hljs-keyword">let</span> x=<span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;x?&quot;</span>,<span class="hljs-string">&#x27;&#x27;</span>), n=<span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;n?&quot;</span>,<span class="hljs-string">&#x27;&#x27;</span>) <span class="hljs-comment">// &lt;-- techniquement possible,</span>
+<span class="hljs-comment">// mais mieux vaut en faire 2 lignes, il n&#x27;y a également pas d&#x27;espaces et de ;</span>
+<span class="hljs-keyword">if</span> (n&lt;=<span class="hljs-number">0</span>)  <span class="hljs-comment">// &lt;- pas d&#x27;espaces à l&#x27;intérieur (n &lt;= 0), et devrait être une ligne supplémentaire au-dessus</span>
+{   <span class="hljs-comment">// &lt;- accolade sur une ligne séparée</span>
+  <span class="hljs-comment">// ci-dessous - une longue ligne, peut être utile de la scinder en 2 lignes</span>
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Power <span class="hljs-subst">${n}</span> is not supported, please enter an integer number greater than zero`</span>);
+}
+<span class="hljs-keyword">else</span> <span class="hljs-comment">// &lt;- pourrait l&#x27;écrire sur une seule ligne comme &quot;} else {&quot;</span>
+{
+  <span class="hljs-title function_">alert</span>(<span class="hljs-title function_">pow</span>(x,n))  <span class="hljs-comment">// pas d&#x27;espaces et ; manquant</span>
+}</code></pre></div>
+<p>La variante réparée :</p>
+<div class="code" data-lang="js"><pre><code class="hljs"><span class="hljs-keyword">function</span> <span class="hljs-title function_">pow</span>(<span class="hljs-params">x, n</span>) {
+  <span class="hljs-keyword">let</span> result = <span class="hljs-number">1</span>;
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; n; i++) {
+    result *= x;
+  }
+
+  <span class="hljs-keyword">return</span> result;
+}
+
+<span class="hljs-keyword">let</span> x = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;x?&quot;</span>, <span class="hljs-string">&quot;&quot;</span>);
+<span class="hljs-keyword">let</span> n = <span class="hljs-title function_">prompt</span>(<span class="hljs-string">&quot;n?&quot;</span>, <span class="hljs-string">&quot;&quot;</span>);
+
+<span class="hljs-keyword">if</span> (n &lt;= <span class="hljs-number">0</span>) {
+  <span class="hljs-title function_">alert</span>(<span class="hljs-string">`Power <span class="hljs-subst">${n}</span> is not supported,
+    please enter an integer number greater than zero`</span>);
+} <span class="hljs-keyword">else</span> {
+  <span class="hljs-title function_">alert</span>( <span class="hljs-title function_">pow</span>(x, n) );
+}</code></pre></div>
+</details></div></section>
+</article>
+<nav class="pager"><a class="prev" href="debugging-chrome.html" rel="prev"><small>← Précédent</small><span>Débogage dans le navigateur</span></a><a class="next" href="comments.html" rel="next"><small>Suivant →</small><span>Commentaires</span></a></nav>
+<footer>Contenu : tutoriel javascript.info en français (licence CC BY-NC-SA). Version hors ligne générée localement. <a href="https://fr.javascript.info/coding-style" target="_blank" rel="noopener">Voir en ligne ↗</a></footer>
+</main>
+<script src="assets/app.js"></script>
+</body>
+</html>
